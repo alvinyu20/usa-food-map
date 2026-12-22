@@ -215,8 +215,8 @@
   "parent": "chinese",
   "top": [
    "San Francisco, CA",
-   "Alhambra, CA",
-   "New York, NY"
+   "New York, NY",
+   "Alhambra, CA"
   ],
   "spot": "san-francisco-ca",
   "in": null,
@@ -452,7 +452,7 @@
   ],
   "spot": "rowland-heights-ca",
   "in": "Greater Los Angeles",
-  "areas": 52,
+  "areas": 51,
   "score": 83
  },
  {
