@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageOps
 from concurrent.futures import ThreadPoolExecutor
 src=open("cand/fetch.py").read().split("T=json.load")[0]; exec(src)
-r=S.get("https://www2.census.gov/programs-surveys/metro-micro/geographic-delineation-files/list1_2023.xlsx",timeout=90); r.raise_for_status(); Path("cand/list1.xlsx").write_bytes(r.content)
+r=S.get("https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx",timeout=90); r.raise_for_status(); Path("cand/list1.xlsx").write_bytes(r.content)
 d=pd.read_excel("cand/list1.xlsx",header=2,dtype=str); d=d[d["CBSA Code"].str.fullmatch(r"\d{5}",na=False)]
 m=d.drop_duplicates("CBSA Code")
 ST=dict(x.split(" ",1) for x in "AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC D.C.|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming|PR Puerto Rico".split("|"))
