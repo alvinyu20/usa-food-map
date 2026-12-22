@@ -1,0 +1,33 @@
+name: Build food guides
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/pages/**", "data/taste/**", scripts/build_site.py, scripts/guides.py]
+permissions:
+  contents: write
+  pages: write
+concurrency: rebuild-${{ github.ref }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python scripts/build_site.py
+      - name: Save changed pages and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data food credits.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Build food guides"
+            git pull --rebase
+            git push
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Pages is not switched on yet"
+          fi

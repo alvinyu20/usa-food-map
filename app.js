@@ -1,4 +1,5 @@
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
+import { explorer } from "./explore.js";
 import { cellToParent, cellToBoundary } from "./vendor/h3-js.mjs";
 
 /* ---------- helpers ---------- */
@@ -22,7 +23,7 @@ const STATES = Object.fromEntries("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|C
 
 /* ---------- state ---------- */
 let index = [], data = null, map = null, mapReady = false;
-let view = "best", min = 30, query = "", me = null, open = null, hot = null;
+let view = "best", min = 30, query = "", me = null, open = null, hot = null, style = null;
 const cache = new Map();
 const title = (h) => `${h.name}, ${h.state}`;
 const and = (list) => (list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0] || "");
@@ -46,7 +47,12 @@ function headline(h) {
   if (a) return b?.share ? `${a.name} and ${b.name} lead` : `Mostly ${a.name}`;
   return styles.length ? `Stands out for ${and(styles.slice(0, 2).map((p) => p.short))}` : "";
 }
-const link = (h) => `#${data.id}${h ? `/${h.id}` : ""}`;
+const link = (h) => `#${data.id}${style ? `:${style}` : ""}${h ? `/${h.id}` : ""}`;
+const about = (id) => explorer.byId.get(id);
+const plate = (id) => about(id)?.img || null;
+// How strongly an area leans toward one style: how many places, weighted by how unusual that is
+const lean = (h, id) => { const p = (h.parts || []).find((x) => x.id === id); return p && p.restaurants >= 3 && p.times >= 1.1 ? p.restaurants * Math.log2(1 + p.times) : 0; };
+const spots = (h, id) => h.parts.find((x) => x.id === id).restaurants;
 
 const VIEWS = {
   best: { pick: (h) => h, note: () => "" },
@@ -60,6 +66,7 @@ function picked() {
   let list = VIEWS[view].pick(data.hubs).filter((h) => h.score >= min);
   const q = plain(query.trim());
   if (q) list = list.filter((h) => plain(`${h.name}, ${h.state} ${STATES[h.state] || ""} ${h.streets.join(" ")}`).includes(q));
+  if (style) list = list.filter((h) => lean(h, style)).sort((a, b) => lean(b, style) - lean(a, style));
   if (me) list = list.map((h) => ({ ...h, away: miles(me[1], me[0], h.lat, h.lon) })).sort((a, b) => a.away - b.away);
   return list;
 }
@@ -67,82 +74,98 @@ function picked() {
 /* ---------- list ---------- */
 function drawList() {
   const list = picked(), note = VIEWS[view].note();
-  $("#note").textContent = note;
-  $("#note").hidden = !note;
-  $("#list").innerHTML = list.map((h) => {
+  $("#note").textContent = style ? `Counted from restaurant names, so rougher than the full map. Colors still show ${data.name} overall.` : note;
+  $("#note").hidden = !note && !style;
+  $("#list").innerHTML = list.map((h, at) => {
     const lead = headline(h);
-    const street = lead || (h.streets.length ? h.streets.join(" and ") : `${num(h.restaurants)} restaurants nearby`);
+    const street = (!style && lead) || (h.streets.length ? h.streets.join(" and ") : `${num(h.restaurants)} restaurants nearby`);
     const sub = me ? `${num(Math.round(h.away))} miles away` : view === "talked" ? `Named by ${h.praise.length} of ${data.sources.length}, ranked ${h.rank} here` : street;
-    return `<li><button data-id="${h.id}"><span class="n">${h.rank}</span><span><b>${esc(title(h))}</b><small>${esc(sub)}</small></span>${chip(h.score)}</button></li>`;
+    return `<li><button data-id="${h.id}"><span class="n">${style ? at + 1 : h.rank}</span><span><b>${esc(title(h))}</b><small>${esc(sub)}</small></span>${style ? `<span class="chip plain">${spots(h, style)}</span>` : chip(h.score)}</button></li>`;
   }).join("") || `<li class="none">No areas match. Try a lower score or a different search.</li>`;
   if (mapReady) map.getSource("hubs").setData(hubPoints(list));
 }
 
+const ICON = { back: "M14.5 6l-6 6 6 6", next: "M9.5 6l6 6-6 6", pin: "M12 21s6.5-6.2 6.5-11a6.5 6.5 0 0 0-13 0C5.500 14.800 12 21 12 21zM12 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z" };
+const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+const short = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : num(n));
+
+/* An area: a dish, what to go for, two numbers. Everything else waits behind one tap. */
 function detail(h) {
   const list = picked(), at = list.findIndex((x) => x.id === h.id);
-  const pct = (100 * h.restaurants) / Math.max(h.all_restaurants, 1);
-  const trust = data.supply_only ? {
-    high: "High for the count: there are plenty of restaurants. It says nothing about how good each one is.",
-    medium: "Medium. There are only a few dozen restaurants to go on.",
-    low: "Low. There are fewer than ten restaurants to go on.",
-  }[h.confidence] : {
-    high: "High. The population estimate is solid and both signals agree.",
-    medium: "Medium. The population estimate is a bit noisy here, or the two signals disagree somewhat.",
-    low: "Low. There are few people or restaurants to go on, or the two signals disagree.",
-  }[h.confidence];
-  const praise = data.sources.filter((s) => h.praise.includes(s.id)), n = data.sources.length;
-  const { groups, styles } = behind(h), shown = groups.filter((p) => p.share >= 0.03).slice(0, 6);
-  const mix = `${shown.length ? `<h3>Who is behind it</h3>${shown.map((p) => `
-      <div class="part"><b>${p.map ? `<a href="#${p.id}">${esc(p.name)}</a>` : esc(p.name)}</b><em>${Math.round(p.share * 100)}%</em><i><span style="--w:${p.share * 100}%"></span></i>
-      <small>About ${about10(p.residents)} residents, ${num(p.restaurants)} restaurant${p.restaurants === 1 ? "" : "s"}</small></div>`).join("")}` : ""}
-    ${styles.length ? `<h3>Stands out for</h3><ul>${styles.map((p) => `<li>${esc(p.name)}: ${num(p.restaurants)} restaurants, ${p.times} times the usual share</li>`).join("")}</ul>
-      <p class="soft">Counted from restaurant names and tags, so it misses places that don't say what they cook.</p>` : ""}`;
-  const bar = (label, v) => `<div class="bar"><span>${label}</span><i><span style="--w:${v}%"></span></i><b>${Math.round(v)}</b></div>`;
+  const { groups, styles } = behind(h);
+  const menu = explorer.dishesOf(style || data.id);
+  const known = [...groups.filter((p) => p.share >= 0.05), ...styles].filter((p) => p.restaurants > 0).slice(0, 3);
+  // The photo comes from whatever this area does most of
+  const main = style ? null : [...known].sort((a, b) => b.restaurants - a.restaurants)[0], own = main ? explorer.dishesOf(main.id).filter((d) => d.i !== plate(main.id)) : [];
+  const shots = own.length ? own : menu, shot = shots[(h.rank - 1) % Math.max(shots.length, 1)];
+  const place = style ? data.hubs.filter((x) => lean(x, style)).sort((a, b) => lean(b, style) - lean(a, style)).indexOf(h) + 1 : h.rank;
+  const mark = style ? "background:var(--glow);color:#141b2e" : `background:${color(h.score)};color:${h.score >= 60 ? "#141b2e" : "#fff"}`;
+  const go = known.length >= 2
+    ? known.map((p) => ({ name: p.short || p.name, sub: `${num(p.restaurants)} spot${p.restaurants === 1 ? "" : "s"}`, img: plate(p.id), to: p.map ? `#${p.id}` : `#${data.id}:${p.id}` }))
+    : menu.filter((d) => d !== shot).slice(0, 3).map((d) => ({ name: d.n, sub: "", img: d.i, to: about(d.c).guide ? `food/${d.c}/` : null }));
+  const sure = { high: [3, "Strong evidence"], medium: [2, "Decent evidence"], low: [1, "Thin evidence"] }[h.confidence];
+  const people = data.counted ? about10(h.residents) : 0;
   $("#detail").innerHTML = `
-    <div class="steps"><button id="back">All areas</button>
-      <span><button id="prev" ${at > 0 ? "" : "disabled"}>Previous</button><button id="next" ${at >= 0 && at < list.length - 1 ? "" : "disabled"}>Next</button></span></div>
-    <h2 tabindex="-1">${esc(title(h))}</h2>
-    ${h.streets.length ? `<p class="start">Start around ${esc(h.streets.join(" and "))}</p>` : ""}
-    <div class="total">${chip(h.score)}<span>Ranked ${h.rank} in the US for ${esc(data.name)} food</span></div>
-    ${mix}
-    <h3>Why it scores this way</h3>
-    ${data.supply_only ? `<p>${esc(data.supply_only)}</p>` : bar("Community", h.community)}${bar("Restaurants", h.supply)}
-    <p>Within about 6 miles:</p>
-    <ul>
-      ${!data.counted ? "" : `<li>About ${about10(h.residents)} ${esc(data.name)} residents (give or take ${about10(h.moe)}), or 1 in ${num(Math.max(1, Math.round(h.population / Math.max(h.residents, 1))))} people${data.supply_only ? " (not part of the score)" : ""}</li>`}
-      ${h.born == null ? "" : `<li>About ${about10(h.born)} people born in ${esc(data.born_in)}</li>`}
-      <li>${num(h.restaurants)} ${esc(data.name)} restaurants, ${pct < 1 ? pct.toFixed(1) : Math.round(pct)}% of all places to eat</li>
-    </ul>
-    <h3>How sure we are</h3><p>${trust}</p>
-    ${!n ? "" : `<h3>What national writers say</h3>${praise.length
-      ? `<p>Named by ${praise.length} of the ${n} write-ups we checked. This does not change the score.</p>
-         <ul>${praise.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher)}: ${esc(s.title)}</a>${s.year ? ` (${s.year})` : ""}</li>`).join("")}</ul>`
-      : h.near_praise ? "<p>Not named itself, but a place within about 40 miles is.</p>"
-        : `<p>None of the ${n} write-ups we checked names this area. That may say more about the writers than the food.</p>`}`}`;
+    <div class="shot">${shot ? `<img src="img/dishes/${shot.i}.webp" alt="">` : ""}
+      <div class="steps"><button id="back" aria-label="All areas">${icon("back")}</button><span><button id="prev" aria-label="Previous area" ${at > 0 ? "" : "disabled"}>${icon("back")}</button><button id="next" aria-label="Next area" ${at >= 0 && at < list.length - 1 ? "" : "disabled"}>${icon("next")}</button></span></div>
+      ${shot ? `<small>${esc(shot.n)}</small>` : ""}</div>
+    <div class="place"><h2 tabindex="-1">${esc(title(h))}</h2><span class="rank" style="${mark}">#${place}<i> in the US</i></span></div>
+    ${h.streets.length ? `<p class="pin">${icon("pin")}${esc(h.streets.join(" and "))}</p>` : ""}
+    ${go.length ? `<h3>${known.length >= 2 ? "Stands out for" : "Order this"}</h3><div class="go-for">${go.map((g) => `<${g.to ? `a href="${g.to}"` : "div"}><span class="dish">${g.img ? `<img src="img/plates/${g.img}.webp" alt="">` : ""}</span><b>${esc(g.name)}</b>${g.sub ? `<small>${g.sub}</small>` : ""}</${g.to ? "a" : "div"}>`).join("")}</div>` : ""}
+    <div class="facts"><div><b>${short(style ? spots(h, style) : h.restaurants)}</b>${style ? esc(about(style).name.length > 14 ? "" : about(style).name) + " spots" : "restaurants"}</div>${people && !data.supply_only ? `<div><b>${short(Math.round(h.residents / 10) * 10)}</b>${esc(data.name.length > 18 ? "" : data.name)} residents</div>` : ""}
+      <div class="sure" title="${sure[1]}"><b aria-hidden="true">${[1, 2, 3].map((k) => `<i${k <= sure[0] ? ' class="on"' : ""}></i>`).join("")}</b>${sure[1]}</div></div>
+    <details><summary>See the numbers</summary>${numbers(h, groups, styles)}</details>`;
   $("#back").onclick = () => { location.hash = link(); };
   $("#prev").onclick = () => { location.hash = link(list[at - 1]); };
   $("#next").onclick = () => { location.hash = link(list[at + 1]); };
 }
 
+function numbers(h, groups, styles) {
+  const pct = (100 * h.restaurants) / Math.max(h.all_restaurants, 1);
+  const row = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+  const bar = (label, v) => `<div class="bar"><span>${label}</span><i><span style="--w:${v}%"></span></i><b>${Math.round(v)}</b></div>`;
+  const praise = data.sources.filter((s) => h.praise.includes(s.id)), n = data.sources.length;
+  const why = { high: data.supply_only ? "Plenty of restaurants to count." : "People and restaurants agree, and the counts are solid.",
+    medium: data.supply_only ? "Only a few dozen restaurants to go on." : "The counts are a bit noisy here, or people and restaurants disagree.",
+    low: data.supply_only ? "Fewer than ten restaurants to go on." : "Few people or restaurants to go on, or the two disagree." }[h.confidence];
+  return `
+    ${bar("Score", h.score)}${data.supply_only ? "" : bar("Community", h.community)}${bar("Restaurants", h.supply)}
+    <table>
+      ${data.counted ? row("Residents", `${about10(h.residents)} ± ${about10(h.moe)}`) + row("Share of everyone", `1 in ${num(Math.max(1, Math.round(h.population / Math.max(h.residents, 1))))}`) : ""}
+      ${h.born == null ? "" : row(`Born in ${esc(data.born_in)}`, about10(h.born))}
+      ${row("Share of places to eat", `${pct < 1 ? pct.toFixed(1) : Math.round(pct)}%`)}
+      ${groups.filter((p) => p.share >= 0.03).slice(0, 6).map((p) => row(esc(p.name), `${Math.round(p.share * 100)}% <small>${about10(p.residents)} people, ${num(p.restaurants)} spots</small>`)).join("")}
+      ${styles.map((p) => row(esc(p.name), `${num(p.restaurants)} spots <small>${p.times}× the usual</small>`)).join("")}
+    </table>
+    <p class="soft">Everything is within about 6 miles. ${why}${data.supply_only ? ` ${esc(data.supply_only)}` : ""}</p>
+    ${praise.length ? `<p class="soft">Named by ${praise.length} of ${n} national write-ups:</p><ul>${praise.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher)}</a>${s.year ? ` (${s.year})` : ""}</li>`).join("")}</ul>` : ""}`;
+}
+
 /* ---------- moving around: #vietnamese or #vietnamese/westminster-ca ---------- */
 async function route() {
-  const [cid, hid] = decodeURIComponent(location.hash.slice(1)).split("/");
-  let entry = index.find((c) => c.id === cid) || index[0];
+  const asked = location.hash;
+  const [first, hid] = decodeURIComponent(location.hash.slice(1)).split("/"), [cid, sid] = first.split(":");
+  let entry = index.find((c) => c.id === cid);
+  document.body.classList.toggle("exploring", !entry);
+  if (!entry) { document.title = "USA World Food Map"; explorer.show(); return; }
   if (entry.pool === false) entry = index.find((c) => c.parent === entry.id);  // a heading, so open its first map
-  const changed = data?.id !== entry.id;
-  if (changed) await load(entry);
+  const changed = data?.id !== entry.id, restyled = (sid || null) !== style;
+  style = sid || null;
+  if (changed) { query = ""; $("#find").value = ""; await load(entry); if (asked !== location.hash) return; } else if (restyled) { drawParts(); drawList(); }
   const h = data.hubs.find((x) => x.id === hid) || null, had = open;
   open = h;
   $("#browse").hidden = !!h;
   $("#detail").hidden = !h;
+  $("#panel").classList.toggle("deep", !!h);
+  startMap();
   if (h) {
     detail(h);
     $("#scroll").scrollTop = 0;
     $("#detail h2").focus({ preventScroll: true });
     if (phone() && sheet.at !== 1) sheet.to(1);
     fly(h);
-  } else if (had || changed) {
-    if (changed) $("#scroll").scrollTop = 0;
+  } else if (had || changed || restyled) {
+    if (changed || restyled) $("#scroll").scrollTop = 0;
     if (had) document.querySelector(`#list [data-id="${had.id}"]`)?.focus();
     if (had) home();
   }
@@ -154,22 +177,29 @@ async function load(entry) {
   let next;
   try { next = await cache.get(entry.id); } catch (e) { cache.delete(entry.id); throw e; }
   data = next;
-  $("#cuisine-name").textContent = data.name;
-  $("#cuisine").classList.toggle("long", data.name.length > 18);
-  $("#cuisine").setAttribute("aria-label", `${data.name}. Change cuisine`);
-  $("#lead").textContent = `Where ${data.name} food is likely at its best`;
+  $("#lead").hidden = true;
   document.title = `${data.name} food in the US`;
   $(".views").hidden = !data.sources.length;
   drawParts();
   if (!data.sources.length) setView("best"); else drawList();
-  if (mapReady) await paintHexes();
+  if (mapReady) paintHexes();
 }
 
 function drawParts() {
-  const f = family(), maps = (f?.parts || []).filter((p) => p.map), box = $("#parts");
-  box.hidden = !maps.length;
-  box.innerHTML = maps.length ? [...(f.pool === false ? [] : [{ id: f.id, name: "All" }]), ...maps].map((p) =>
-    `<a href="#${p.id}" ${p.id === data.id ? 'aria-current="page"' : ""}>${esc(p.name)}</a>`).join("") : "";
+  const f = family(), box = $("#parts"), who = about(style || data.id), name = who?.name || data.name, face = plate(style || data.id);
+  $("#cuisine-name").textContent = name;
+  $("#cuisine-name").classList.toggle("long", name.length > 14);
+  $("#face").hidden = !face;
+  if (face) $("#face").src = `img/plates/${face}.webp`;
+  $("#guide").hidden = !who?.guide;
+  if (who?.guide) $("#guide").href = `food/${who.id}/`;
+  // Cuisines with their own map, then styles we can pick out of this map by restaurant names
+  const maps = (f?.parts || []).filter((p) => p.map).map((p) => ({ ...p, to: `#${p.id}`, on: p.id === data.id }));
+  const kinds = data.id === f?.id ? (f.parts || []).filter((p) => !p.map && data.hubs.filter((h) => lean(h, p.id)).length >= 3).map((p) => ({ ...p, to: `#${data.id}:${p.id}`, on: p.id === style })) : [];
+  const all = [...maps, ...kinds];
+  box.hidden = !all.length;
+  box.innerHTML = all.length ? [...(f.pool === false ? [] : [{ id: f.id, short: "All", to: `#${f.id}`, on: f.id === data.id && !style, bare: true }]), ...all].map((p) =>
+    `<a href="${p.to}" ${p.on ? 'aria-current="page"' : ""}>${!p.bare && plate(p.id) ? `<img src="img/plates/${plate(p.id)}.webp" alt="">` : ""}${esc(p.short || p.name)}</a>`).join("") : "";
   const on = box.querySelector("[aria-current]");
   if (on) box.scrollLeft = on.offsetLeft - box.offsetLeft - 40;
 }
@@ -179,68 +209,6 @@ function setView(v) {
   document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === v));
   drawList();
 }
-
-/* ---------- cuisine picker: search by name, region or dish ---------- */
-const picker = {
-  hits: [], at: 0,
-  show() { $("#pick-search").value = ""; this.draw(); $("#picker").showModal(); $("#pick-search").focus(); this.mark(true); },
-  draw() {
-    const q = plain($("#pick-search").value.trim());
-    // Every category, its parts with their own map, and the rest of its parts as a way in
-    const rate = (name, dishes = []) => {
-      const n = plain(name);
-      if (n.startsWith(q)) return [6];
-      if (n.split(/[^a-z']+/).some((w) => w.startsWith(q))) return [5];
-      if (n.includes(q)) return [4];
-      const dish = dishes.find((d) => plain(d).includes(q));
-      return dish ? [3, `Known for <mark>${esc(dish)}</mark>`] : [0];
-    };
-    const best = (c) => {
-      if (!q) return [1];
-      if (c.pool === false) return [rate(c.name)[0]];  // its parts all have maps, so they turn up themselves
-      const own = rate(c.name, c.dishes);
-      if (own[0]) return own;
-      for (const p of (c.parts || []).filter((x) => !x.map)) {
-        const [s, why] = rate(p.name, p.dishes);
-        if (s) return [s - 0.5, why ? `${why}, a ${esc(p.name)} dish` : `Includes <mark>${esc(p.name)}</mark>`];
-      }
-      return [plain(c.region).includes(q) ? 1 : 0];
-    };
-    const why = new Map();
-    const found = index.filter((c) => q || !c.parent).map((c) => { const [s, w] = best(c); if (w) why.set(c.id, w); return { c, s }; }).filter((x) => x.s);
-    const groups = new Map();
-    if (q) groups.set("", found.sort((a, b) => b.s - a.s || a.c.name.localeCompare(b.c.name)).map((x) => x.c));
-    else for (const { c } of found) {
-      groups.set(c.region, [...(groups.get(c.region) || []), c]);
-    }
-    this.hits = [...groups.values()].flat();
-    this.at = q ? 0 : Math.max(0, this.hits.findIndex((c) => c.id === data?.id));
-    let i = 0;
-    $("#pick-list").innerHTML = this.hits.length ? [...groups].map(([region, list]) =>
-      `<div role="group" ${region ? `aria-label="${esc(region)}"` : ""}>${region ? `<h3>${esc(region)}</h3>` : ""}<div class="grid">${list.map((c) => {
-        const inside = c.parts?.length && (!q || c.pool === false) ? `Includes ${esc(c.parts.slice(0, 3).map((p) => p.short).join(", "))}${c.parts.length > 3 ? ` and ${c.parts.length - 3} more` : ""}` : "";
-        return `<div class="opt ${c.id === data?.id ? "now" : ""}" role="option" id="opt-${i}" data-i="${i++}"><b>${esc(c.name)}</b><small>${why.get(c.id) || inside || `Best bet: ${esc(c.top[0] || "none yet")}`}</small></div>`;
-      }).join("")}</div></div>`).join("") : `<p class="none">Nothing for “${esc($("#pick-search").value)}” yet.</p>`;
-    this.mark();
-  },
-  mark(scroll) {
-    document.querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-selected", +o.dataset.i === this.at));
-    const o = $(`#opt-${this.at}`);
-    $("#pick-search").setAttribute("aria-activedescendant", o ? o.id : "");
-    if (scroll) o?.scrollIntoView({ block: "nearest" });
-  },
-  choose(i) { const c = this.hits[i]; if (!c) return; $("#picker").close(); location.hash = `#${c.id}`; },
-  key(e) {
-    const top = (i) => $(`#opt-${i}`)?.offsetTop, cols = Math.max(1, this.hits.filter((_, i) => top(i) === top(0)).length);
-    const step = { ArrowDown: cols, ArrowUp: -cols, ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (e.key === "Enter") { e.preventDefault(); this.choose(this.at); }
-    else if (step && !(Math.abs(step) === 1 && cols > 1 && $("#pick-search").value)) {
-      e.preventDefault();
-      this.at = Math.min(this.hits.length - 1, Math.max(0, this.at + step));
-      this.mark(true);
-    }
-  },
-};
 
 /* ---------- phone: a sheet you can drag to three heights ---------- */
 const sheet = {
@@ -425,14 +393,15 @@ async function drawMap() {
 }
 
 /* ---------- about ---------- */
-function about() {
+function explain() {
+  if (!data) return explainAll();
   const t = data.test, s = t?.size_controlled, n = data.sources.length;
   const row = (r) => `<tr><th>${esc(r.ranking)}</th><td>${r["strong@20"]}</td><td>${r["places@20"]}</td><td>${r["places@50"]}</td></tr>`;
   $("#about-body").innerHTML = `
-    <h2>How this works</h2>
+    <h2>How the ${esc(data.name)} map works</h2>
     <p>The map predicts where a cuisine is likely to be at its best. It scores areas, not restaurants.</p>
     ${data.note ? `<p>${esc(data.note)}</p>` : ""}
-    ${data.hubs.some((h) => h.parts) ? `<p>This map puts several cuisines or styles together, then shows which ones stand behind each area. The percentages under Who is behind it average each group's share of people and of restaurants.</p>` : ""}
+    ${data.hubs.some((h) => h.parts) ? `<p>This map puts several cuisines or styles together, then shows which ones stand behind each area. The percentages in an area's numbers average each group's share of people and of restaurants.</p>` : ""}
     <h3>The score</h3>
     ${data.supply_only ? `<p>${esc(data.supply_only)} Most other maps also count the community.</p><ul>` : `<p>Every spot gets two marks, then the two are combined so it needs both.</p>
     <ul>
@@ -467,6 +436,34 @@ function verdict(t) {
 }
 
 /* ---------- start ---------- */
+/* The map loads the first time a cuisine is opened, so the home page stays quick */
+let begun = false;
+async function startMap() {
+  if (begun) return;
+  begun = true;
+  try {
+    await drawMap();
+    if (open) { map.setFilter("hub-on", ["==", ["get", "id"], open.id]); fly(open); }
+  } catch (e) {
+    console.error(e);
+    mapReady = false; map = null;
+    $("#legend").hidden = true;
+    $("#map").innerHTML = "<p>The map couldn't load in this browser. The list of areas still works.</p>";
+  }
+  document.body.dataset.map = "1";
+}
+
+function explainAll() {
+  $("#about-body").innerHTML = `
+    <h2>How it works</h2>
+    <p>Pick a cuisine and the map predicts where in the US it is likely to be at its best. It scores areas, not restaurants.</p>
+    <p>A place scores high when many people from that culture live nearby and many restaurants there cook the food. National chains are left out. Each cuisine is scored on its own, so compare ranks between cuisines, not scores.</p>
+    <p>Thai, French and Jewish deli go by restaurants alone, because their food spread without big communities.</p>
+    <p>Treat it as a good guess. People are counted from census surveys, restaurants from an open map that misses some and keeps a few that have closed.</p>
+    <p class="soft">US Census Bureau, American Community Survey 2020-2024. Restaurants from <a href="https://overturemaps.org">Overture Maps Foundation</a>. Photos from Wikimedia Commons, credited <a href="credits.html">here</a> and on each food guide.</p>`;
+  $("#about").showModal();
+}
+
 async function start() {
   $("#min").style.setProperty("--ramp", `linear-gradient(90deg, ${RAMP.map((c, i) => `${c} ${((STOPS[i] - 30) / 60) * 100}% ${(((STOPS[i + 1] ?? 90) - 30) / 60) * 100}%`).join(",")})`);
   $(".ticks").innerHTML = "<span>30</span><span>60</span><span>90</span>";
@@ -479,39 +476,25 @@ async function start() {
   $("#near").onclick = () => {
     const b = $("#near");
     if (me) { me = null; b.setAttribute("aria-pressed", false); return drawList(); }
-    b.textContent = "Finding you";
-    const done = (ok) => { b.textContent = "Near me"; b.setAttribute("aria-pressed", ok); drawList(); };
+    b.classList.add("busy");
+    const done = (ok) => { b.classList.remove("busy"); b.setAttribute("aria-pressed", ok); drawList(); };
     const fail = () => { done(false); $("#note").hidden = false; $("#note").textContent = "Your browser didn't share a location. Search for your city instead."; };
     if (!navigator.geolocation) return fail();
     navigator.geolocation.getCurrentPosition((p) => { me = [p.coords.longitude, p.coords.latitude]; done(true); }, fail, { timeout: 10000 });
   };
-  $("#cuisine").onclick = () => picker.show();
-  $("#pick-search").oninput = () => picker.draw();
-  $("#pick-search").onkeydown = (e) => picker.key(e);
-  $("#pick-list").onclick = (e) => { const o = e.target.closest(".opt"); if (o) picker.choose(+o.dataset.i); };
-  $("#pick-list").onpointermove = (e) => { const o = e.target.closest(".opt"); if (o && +o.dataset.i !== picker.at) { picker.at = +o.dataset.i; picker.mark(); } };
-  for (const d of [$("#picker"), $("#about")]) d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
-  $("#how").onclick = about;
+  $("#about").addEventListener("click", (e) => { if (e.target === $("#about")) $("#about").close(); });
+  document.querySelectorAll(".how").forEach((b) => { b.onclick = () => (b.closest("#home") ? explainAll() : explain()); });
   $("#about-close").onclick = () => $("#about").close();
   addEventListener("keydown", (e) => {
     if (e.target.matches("input") || $("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "/") { e.preventDefault(); picker.show(); }
-    if (e.key === "Escape" && open) location.hash = link();
+    if (e.key === "/") { e.preventDefault(); location.hash = "#"; setTimeout(() => $("#search").focus(), 30); }
+    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = open ? link() : "#";
   });
   sheet.init();
-  index = await fetchJSON("data/map/index.json");
-  const go = () => route().catch((e) => { console.error(e); $("#lead").textContent = "That cuisine couldn't load. Refresh the page to try again."; });
+  [index] = await Promise.all([fetchJSON("data/map/index.json"), explorer.init()]);
+  const go = () => route().catch((e) => { console.error(e); $("#lead").hidden = false; $("#lead").textContent = "That cuisine couldn't load. Refresh the page to try again."; });
   addEventListener("hashchange", go);
   await go();
-  try {
-    await drawMap();
-    if (open) { map.setFilter("hub-on", ["==", ["get", "id"], open.id]); fly(open); }
-  } catch (e) {
-    console.error(e);
-    mapReady = false; map = null;
-    $("#legend").hidden = true;
-    $("#map").innerHTML = "<p>The map couldn't load in this browser. The list of areas still works.</p>";
-  }
   document.body.dataset.ready = "1";
 }
-start().catch((e) => { console.error(e); $("#cuisine-name").textContent = "USA food map"; $("#lead").textContent = "The data couldn't load. Refresh the page to try again."; });
+start().catch((e) => { console.error(e); $("#results").innerHTML = "<p>The data couldn't load. Refresh the page to try again.</p>"; });

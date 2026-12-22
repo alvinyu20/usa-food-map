@@ -1,0 +1,444 @@
+# Same format as guides-1.txt
+
+@thai||Thai|อาหารไทย|Sour, salty, sweet and hot, all in one bite. Herbs and chilies are pounded into pastes, then balanced with lime, fish sauce and palm sugar.
++ Pad thai|Pad thai|Rice noodles fried with egg, shrimp and peanuts.|122221
++ Green curry|Green curry|Fresh green chilies and coconut milk. It can be very hot.|302233
++ Tom yum|Tom yum|Hot and sour soup, clear or creamy.|331313
++ Massaman curry|Massaman curry|Mild and rich, with potatoes, peanuts and warm spices.|112233
++ Mango sticky rice|Mango sticky rice|Warm sticky rice in sweet coconut milk.|003030
+* Phat kaphrao|Pad kra pao|Meat, chilies and holy basil over rice. Add a fried egg.|302313
+* Green papaya salad|Som tam|Green papaya pounded with lime, fish sauce and chilies.|332311
+* Khao soi|Khao soi|Coconut curry noodles with a crispy top, from Chiang Mai.|212233
+* Boat noodles|Boat noodles|Small bowls of dark, intense broth.|212313
+* Nam phrik|Nam phrik|A pounded chili dip, eaten with vegetables.|321311
+= Savory: fish sauce, shrimp paste
+= Sour: lime, tamarind
+= Sweet: palm sugar
+= Spicy: fresh and dried chilies
+= Aromatic: lemongrass, galangal, makrut lime leaf, Thai basil, holy basil
+= Rich: coconut milk, mostly in the center and south
+> Order more dishes than people and share them all.
+> Use a spoon and fork. Chopsticks are mostly for noodle soups.
+> Eat sticky rice with your hand. Pinch off a small ball and dip it.
+~ Red curry 302333|Pad see ew 001310|Grilled chicken 111212|Tom kha soup 221223|Larb 330313|Crab fried rice 111210
+
+@isan-and-northern-thai|thai|Isan|อาหารอีสาน|Loud, sour and hot, from Thailand's dry northeast. Much of it is shared with Laos next door.
+! Sticky rice|Eaten by hand, so sauces are sharp instead of soupy.
+! Very little coconut|Creamy curries mostly come from elsewhere.
+! Pla ra|Cloudy fermented fish sauce, much funkier than the clear kind.
++ Green papaya salad|Som tam|With peanuts it's friendly. With pla ra it's funky.|332311
++ Larb|Larb|Chopped meat with lime, herbs and toasted rice.|330313
+* Kai yang|Gai yang|Marinated chicken over charcoal, with a spicy dip.|111212
+~ Nam tok beef 330312|Bamboo shoot salad 320311|Sour sausage 120321|Tom saep soup 330303|Jungle curry 300303|Sticky rice 000000
+
+@northern-thai|thai|Northern Thai|อาหารเหนือ|Earthy and herbal, from Chiang Mai and the hills. Milder and less sweet than Bangkok's food.
+! Sticky rice again|As in Isan, it's the daily rice.
+! Burmese and Yunnanese touches|You can taste the old trade routes.
+! Pork every way|Sausage, crackling, curry.
++ Khao soi|Khao soi|Egg noodles in coconut curry, with pickles and shallots.|212233
+* Sai oua|Sai ua|Grilled sausage packed with lemongrass and chili.|201223
+* Kaeng hang le|Hang le curry|Slow pork curry with ginger and tamarind.|122233
+* Nam phrik num|Nam phrik num|Roasted green chili dip, with pork crackling.|310201
+* Nam ngiao|Nam ngiao|Tomatoey pork noodle soup with dried chilies.|221312
+~ Nam phrik ong 211311|Northern larb 300303|Kaeng khae 200203|Steamed blood rice 000211|Crispy pork 000120
+
+@southern-thai|thai|Southern Thai|อาหารใต้|The most intense Thai food: hot, turmeric-yellow and full of seafood, close to Malaysia.
+! Fresh turmeric|It colors and perfumes the curries.
+! Hotter|Even many Thais find it fierce.
+! Muslim cooking too|Rotis, biryani-style rice and rich curries.
++ Khua kling|Khua kling|Dry-fried minced meat curry. Very hot.|300313
+* Kaeng som|Sour curry|Fish and vegetables in a thin, sharp broth. No coconut.|331312
+* Kaeng tai pla|Kaeng tai pla|Fermented fish curry. The strong stuff.|310313
+* Khao yam|Khao yam|Rice salad with herbs, toasted coconut and shrimp.|121213
+~ Crab curry with noodles 301333|Stink beans with shrimp 301311|Hat Yai fried chicken 100122|Massaman curry 112233
+
+@filipino||Filipino|lutuing Pilipino|Sour, salty and a touch sweet, with garlic and vinegar at the center. Mild on chili in most regions.
++ Philippine adobo|Adobo|Meat braised in vinegar, soy sauce, garlic and bay.|031321
++ Lumpiang Shanghai|Lumpiang Shanghai|Thin, crunchy rolls with sweet chili sauce.|112120
++ Pancit|Pancit|Stir-fried noodles for birthdays and long life. Squeeze on calamansi.|011210
+* Lechon|Lechon|Whole roast pig with crackling skin, the center of any party.|011131
++ Halo-halo|Halo-halo|Shaved ice, milk, beans, jellies and purple yam.|003020
+* Sinigang|Sinigang|Tart tamarind soup. For many, the taste of home.|130200
+* Sisig|Sisig|Chopped pork on a hot plate with calamansi and chili.|220230
+* Kare-kare|Kare-kare|Oxtail in peanut sauce, with salty shrimp paste.|001330
+* Bulalo|Bulalo|Beef shank soup with marrow and corn.|000220
+* Tapsilog|Tapsilog|Cured beef, garlic rice and a fried egg. Breakfast.|012220
+= Sour: cane and coconut vinegar, calamansi, tamarind
+= Savory: soy sauce, fish sauce, bagoong (shrimp or fish paste)
+= Sweet: cane sugar, banana ketchup
+= Rich: pork fat, coconut milk, peanuts
+= Aromatic: lots of garlic, bay leaf, peppercorns
+> Mix your own dip from vinegar, soy, garlic and chili.
+> Spoon and fork, not chopsticks.
+> Everything is made to go with rice.
+~ Pork barbecue 012210|Laing 200231|Chicken inasal 021122|Pinakbet 000310|Arroz caldo 010211|Paksiw 030200|Lechon kawali 010130
+
+@kapampangan|filipino|Kapampangan|lutung Kapampangan|From Pampanga, often called the country's culinary capital. Rich, careful and a bit showy.
+! Sisig started here|It began as a sour snack and became a sizzling plate.
+! Curing|Sweet cured tocino is a local specialty.
+! Spanish roots|Fiesta dishes adapted to local rice and coconut.
++ Sisig|Sisig|Crisp, chopped pork with calamansi and chili.|220230
+* Tocino|Tocino|Sweet cured pork, caramelized in the pan.|013120
+* Bringhe|Bringhe|Sticky rice cousin of paella, with coconut milk and turmeric.|001222
+* Kare-kare|Kare-kare|Peanut stew with shrimp paste on the side.|001330
+~ Adobo 021321|Fermented rice and fish 130200|Longganisa 012121
+
+@visayan|filipino|Visayan|lutong Bisaya|Island cooking from Cebu, Iloilo and Bacolod: grilled, raw or in clear soup.
+! Vinegar and lemongrass|They season both the pig and the chicken.
+! Raw fish|Kinilaw is cured in vinegar, not cooked.
+! No sauce needed|Cebu lechon is seasoned enough to skip it.
++ Chicken inasal|Chicken inasal|Grilled over coals with vinegar, lemongrass and annatto oil.|021123
+* La Paz Batchoy|La Paz batchoy|Noodle soup with pork, liver and cracklings, from Iloilo.|000331
+* Kinilaw|Kinilaw|Raw fish in vinegar and citrus, with ginger and chili.|230212
+* Lechon|Cebu lechon|Stuffed with lemongrass and garlic.|010132
+~ Pork and jackfruit soup 020210|Grilled squid 111210|Humba 012321|Tinola 000211
+
+@ilocano|filipino|Ilocano|lutong Ilokano|Plain-spoken northern food: vegetables, fermented fish and very crisp pork. Many Filipino families in Hawaii come from here.
+! Bagoong|Fermented anchovy seasons nearly everything.
+! Bitter is good|Bitter melon, bitter greens, even bile.
+! Vegetables lead|Meat is often the accent.
++ Bagnet|Bagnet|Pork belly boiled, then fried until it shatters.|010130
+* Pinakbet|Pinakbet|Squash, eggplant, okra and bitter melon in bagoong.|000310
+* Dinengdeng|Dinengdeng|Light vegetable stew with grilled fish.|000300
+* Papaitan|Papaitan|A bitter, gingery stew of goat or beef offal.|120212
+~ Longganisa 020221|Empanada 010120|Higado 020210|Vigan sinanglaw 120212
+
+@malaysian-singaporean-and-indonesian||Malaysian, Singaporean and Indonesian||Chili paste, coconut, lemongrass and shrimp paste. Malay, Javanese, Chinese and Indian cooks have shaped each other's food here for centuries.
++ Nasi goreng|Nasi goreng|Fried rice with sweet soy and chili, under an egg.|202321
++ Satay|Satay|Charcoal skewers with peanut sauce.|102232
++ Laksa|Laksa|Noodles in rich coconut curry, or a sharp sour broth.|321333
++ Roti canai|Roti canai|Flaky griddled bread with curry for dipping.|101132
++ Hainanese chicken rice|Hainanese chicken rice|Poached chicken, fragrant rice, chili and ginger.|110222
+* Rendang|Rendang|Beef cooked in coconut and spices until nearly dry.|211333
+* Nasi lemak|Nasi lemak|Coconut rice with sambal, peanuts, anchovies and egg.|202332
+* Gado-gado|Gado-gado|Vegetables, tofu and egg in peanut sauce.|112231
+* Char kway teow|Char kway teow|Smoky flat noodles with shrimp and egg.|102321
+= Spicy: sambal, dried and fresh chilies
+= Savory: shrimp paste, soy sauce, dried anchovies
+= Sweet: palm sugar, sweet soy sauce (kecap manis)
+= Rich: coconut milk, peanuts, candlenuts
+= Aromatic: lemongrass, galangal, turmeric, pandan, makrut lime leaf
+= Sour: tamarind, lime
+> Try the sambal on its own first. Heat varies a lot.
+> Many dishes are eaten with a spoon and fork, or the right hand.
+> Rich dish? Order one with greens or a clear soup.
+~ Asam pedas 331312|Curry puff 200022|Bakso 000310|Morning glory with shrimp paste 200310|Chicken curry 200233
+
+@malaysian|malaysian-singaporean-and-indonesian|Malaysian|masakan Malaysia|Malay, Chinese and Indian food side by side, and often on the same plate.
+! Three traditions|Curry, noodles and roti can all be breakfast.
+! Peranakan|Chinese-Malay cooking gave us many of the laksas.
+! Penang|The street food capital.
++ Nasi lemak|Nasi lemak|The national dish: coconut rice, sambal and crunchy bits.|202332
++ Roti canai|Roti canai|Tear it, dip it, repeat.|101132
++ Char kway teow|Char kway teow|Best when it tastes a little smoky.|102321
+* Laksa|Laksa|Ask which kind: creamy curry, or Penang's sour fish broth.|321333
+* Nasi kandar|Nasi kandar|Rice flooded with a mix of curries.|301233
+* Cendol|Cendol|Shaved ice, coconut milk, palm sugar and green jelly.|003030
+~ Asam pedas 331312|Curry noodles 300333|Mee goreng 212311|Hainanese chicken rice 110222|Nasi kerabu 121213
+
+@singaporean|malaysian-singaporean-and-indonesian|Singaporean|Singapore hawker food|One small island, hundreds of hawker stalls. Many cooks spend their lives on a single dish.
+! Hawker centers|Open-air food halls, busy day and night.
+! Rare in the US|Dishes often hide on Malaysian menus.
+! Not Singapore noodles|The curry-yellow noodles aren't from there.
++ Hainanese chicken rice|Hainanese chicken rice|Simple looking. The rice is the star.|110222
++ Chilli crab|Chili crab|Messy, sweet and tangy. Order buns for the sauce.|223221
+* Kaya toast|Kaya toast|Coconut jam and cold butter, with soft eggs and coffee.|003020
+* Black pepper crab|Black pepper crab|Dry, peppery and just as messy.|201222
+* Bak kut teh|Bak kut teh|Peppery pork rib soup.|100212
+~ Laksa 201333|Fish head curry 231213|Hokkien prawn noodles 110310|Char kway teow 102321|Satay 102232
+
+@indonesian|malaysian-singaporean-and-indonesian|Indonesian|masakan Indonesia|Thousands of islands, so there's no single style. Expect sambal, peanuts, sweet soy and deep spice pastes.
+! Sambal|There are hundreds, and every table has one.
+! Java is sweet, Padang is hot|The two styles you'll meet most often.
+! Tempeh|It was invented on Java.
++ Nasi goreng|Nasi goreng|Sweet, smoky fried rice with a crisp shallot top.|202321
++ Satay|Sate|Small skewers, big smoke.|102232
++ Mie goreng|Mie goreng|The noodle version of nasi goreng.|202311
+* Rendang|Rendang|From West Sumatra. It takes hours.|211333
+* Soto ayam|Soto ayam|Bright yellow chicken soup with turmeric and lime.|120213
+* Nasi padang|Nasi padang|Rice and a tableful of small, spicy dishes.|301333
+* Gudeg|Gudeg|Young jackfruit stewed sweet in coconut milk.|003122
+* Rawon|Rawon|Black beef soup, nutty from keluak seeds.|100313
+~ Sambal greens 300210|Bakso 000310|Ayam geprek 300210|Pecel 212221|Grilled fish 212213
+
+@burmese-cambodian-and-lao||Burmese, Cambodian and Lao||Herbs, fermented fish and bright salads from mainland Southeast Asia. Each has its own personality, and none is just like Thai.
++ Lahpet|Tea leaf salad|Fermented tea leaves, crunchy beans and peanuts. Burmese.|120321
++ Larb|Laab|Chopped meat with herbs, lime and toasted rice. Lao.|330313
++ Fish amok|Fish amok|Silky steamed fish curry in banana leaf. Cambodian.|101223
++ Beef lok lak|Lok lak|Seared beef with lime and black pepper dip. Cambodian.|122211
+* Mohinga|Mohinga|Fish and lemongrass noodle soup, Myanmar's breakfast.|110313
+* Nam khao|Nam khao|Crispy rice salad with sour sausage and herbs. Lao.|221222
+* Kuyteav|Kuy teav|Clear pork noodle soup, Cambodia's breakfast.|010310
+* Ohn no khao swè|Ohn no khao swe|Chicken and coconut noodles. Burmese.|111232
+= Savory: fish sauce, prahok, padaek and shrimp paste
+= Sour: lime, tamarind, sour leaves
+= Aromatic: lemongrass, turmeric, galangal, dill, mint
+= Rich: peanuts, sesame, fried garlic oil, and some coconut
+= Spicy: chilies, mostly in Lao food and in the dips
+> Lao: sticky rice in your hand, dipped as you go.
+> Burmese: order a salad. They're the best part.
+> Cambodian: squeeze lime into the pepper and salt dip.
+~ Papaya salad 331310|Burmese pork curry 110322|Cambodian sour soup 130312|Grilled pork and rice 012211|Lao noodle soup 000211
+
+@burmese|burmese-cambodian-and-lao|Burmese|မြန်မာ အစားအစာ|Crunchy salads, oily slow curries and noodles, between India, China and Thailand.
+! Salads|Called thoke. Texture matters as much as flavor.
+! Eating tea|Myanmar is one of the few places that eats tea leaves.
+! Less chili|Onion, garlic, turmeric and shrimp do the work.
++ Lahpet|Tea leaf salad|Mix it all, then add lime.|120321
++ Mohinga|Mohinga|Rice noodles in thick fish and lemongrass soup.|110313
+* Ohn no khao swè|Ohn no khao swe|Coconut chicken noodles with crispy fritters.|111232
+* Nan gyi thoke|Nan gyi thoke|Thick rice noodles tossed with chicken curry.|210222
+* Burmese tofu|Shan tofu|Made from chickpeas, not soy. Try it fried.|110211
+~ Pork curry 100322|Tomato salad 120220|Shan noodles 110211|Pickled tea rice 110211|Fish curry 120312
+
+@cambodian|burmese-cambodian-and-lao|Cambodian|ម្ហូបខ្មែរ|Fragrant more than fiery, built on lemongrass paste and fermented fish.
+! Kroeung|A pounded paste of lemongrass, turmeric and galangal.
+! Prahok|Fermented fish that seasons soups and dips.
+! Sour soups|There's one on most family tables.
++ Fish amok|Fish amok|A steamed coconut fish curry, soft as custard.|101223
++ Beef lok lak|Lok lak|Seared beef over salad, with a lime and pepper dip.|122211
++ Kuyteav|Kuy teav|Pork broth, rice noodles, lots of toppings.|010310
+* Samlar machu|Samlar machu|The sour soup family, with tamarind and herbs.|130312
+* Prahok ktis|Prahok ktis|Pork, coconut and fermented fish dip for raw vegetables.|112333
+* Samlar kako|Samlar kako|Thick stew of vegetables, fish and toasted rice.|010313
+~ Grilled pork and rice 012211|Khmer red curry 102233|Num banh chok 010213|Stir-fried ginger chicken 000212
+
+@lao|burmese-cambodian-and-lao|Lao|ອາຫານລາວ|Sticky rice, wild herbs, chilies and fermented fish. Many Thai favorites, like papaya salad and larb, are believed to have started here.
+! Sticky rice|Laos eats more of it per person than anywhere else.
+! Padaek|Thick, chunky fermented fish sauce.
+! Often under a Thai sign|Many Lao cooks in the US run Thai restaurants. Ask.
++ Larb|Laab|A dish of good luck.|330313
++ Tam mak hoong|Tam mak hoong|Papaya salad, saltier and funkier than the Thai one.|331310
++ Nam khao|Nam khao|Wrap the crispy rice in lettuce.|221222
+* Khao piak sen|Khao piak sen|Chewy noodles in thick chicken soup.|000211
+* Khao poon|Khao poon|Coconut curry noodles with shredded cabbage.|311323
+* Or lam|Or lam|Luang Prabang's herb stew, slightly numbing.|200213
+~ Sticky rice 000000|Grilled beef with jaew 310311|Steamed fish in banana leaf 200203|Lao sausage 110222|Bamboo soup 200203
+
+@hmong|burmese-cambodian-and-lao|Hmong|zaub mov Hmoob|Farm-fresh and unfussy: boiled greens, grilled pork, sticky rice and a fierce pepper sauce. Best found at Hmong markets, like the ones in St Paul.
+! Plain on purpose|The pepper sauce brings the heat.
+! Purple sticky rice|White rice tinted with a handful of black.
+! Many homes|China, Laos, Vietnam and Thailand all left their mark.
+* Larb|Laab|Shared with Lao cooks. Served at gatherings.|330313
+* Green papaya salad|Papaya salad|Very spicy, with shrimp and crab paste.|332311
+* Pho|Fawm|The Hmong name for pho. A weekend favorite.|111213
+~ Boiled pork with greens 000110|Grilled pork belly 000220|Egg rolls 010121|Pepper sauce 320201|Chicken herb soup 000103|Sticky rice 000000
+
+@indian-and-south-asian||Indian and South Asian||Toasted spices, slow gravies, fresh breads and rice. It changes completely every few hundred miles.
++ Butter chicken|Butter chicken|Tandoori chicken in creamy tomato sauce.|122033
++ Biryani|Biryani|Layered rice and meat, perfumed with spices.|211023
++ Samosa|Samosa|Crisp pastry around spiced potatoes.|211012
++ Naan|Naan|Puffy bread from a clay oven.|000010
++ Chana masala|Chana masala|Tangy chickpeas in thick, spiced gravy.|220013
+* Dosa (food)|Dosa|A crisp, sour crepe of fermented rice and lentils.|120112
+* Dal|Dal|Lentils with sizzled spices. Eaten daily across the region.|110013
+* Chaat|Chaat|Crunchy, sweet, sour and spicy street snacks.|232012
+* Thali|Thali|A little of everything on one platter.|221023
+* Momo (food)|Momo|Himalayan dumplings with fiery tomato chutney.|210112
+= Aromatic: cumin, coriander, cardamom, turmeric, garam masala, curry leaves
+= Spicy: green chilies, red chili powder, black pepper
+= Sour: yogurt, tamarind, lemon, dried mango powder
+= Rich: ghee, cream, coconut, cashews
+= Sweet: jaggery, onions cooked down
+> Share a few curries, with both bread and rice.
+> In the south, eat with your right hand off a banana leaf.
+> Many restaurants have a regional dish or two hiding on a generic menu. Ask.
+~ Korma 111033|Lamb curry 210023|Sambar 230013|Aloo gobi 200013|Seekh kebab 200023|Fish curry 220123
+
+@indian|indian-and-south-asian|Indian|भारतीय खाना|Creamy and bread-loving in the north. Rice, lentils and coconut in the south. Most US menus lean north.
+! North and south|Look for tandoor breads, or for dosas.
+! Vegetarian heaven|Few cuisines do vegetables better.
+! Curry isn't one thing|Each sauce has a name and its own spices.
++ Butter chicken|Butter chicken|A Delhi invention.|122033
++ Tandoori chicken|Tandoori chicken|Yogurt and spice, charred in a clay oven.|220013
++ Palak paneer|Palak paneer|Fresh cheese in smooth spinach.|110023
+* Dosa (food)|Dosa|With coconut chutney and sambar.|120112
+* Rogan josh|Rogan josh|Kashmir's deep red lamb curry.|211023
+* Panipuri|Pani puri|Crisp shells filled with spicy, minty water. One bite.|332003
+* Masala chai|Masala chai|Milky tea boiled with ginger and cardamom.|002023
+~ Korma 111033|Dal tadka 110023|Aloo gobi 200013|Sambar 230013|Goan fish curry 220023|Chana masala 220013|Vegetable biryani 211023
+
+@pakistani|indian-and-south-asian|Pakistani|پاکستانی کھانا|Meat, charcoal and slow heat. Bolder and beefier than most Indian food, and halal.
+! Beef and lamb|Kebabs, shanks and trotters.
+! Named for the pan|Karahi is both the wok and the dish.
+! All-day breakfast|Nihari and halwa poori draw weekend crowds.
++ Chicken karahi|Chicken karahi|Tomato, ginger and green chili, cooked fast.|320013
++ Seekh kebab|Seekh kebab|Spiced ground meat on a skewer.|200023
++ Sindhi biryani|Sindhi biryani|Extra spicy, with potatoes and dried plums.|321023
+* Nihari|Nihari|Beef shank stewed overnight.|210133
+* Haleem|Haleem|Wheat, lentils and meat pounded into a thick stew.|210033
+* Chapli kebab|Chapli kebab|Peshawar's flat, craggy patties.|210023
+* Sajji|Sajji|Whole lamb or chicken roasted by the fire. From Balochistan.|000021
+~ Beef korma 210033|Daal chawal 110013|Aloo gosht 200023|Halwa poori 212022
+
+@bangladeshi|indian-and-south-asian|Bangladeshi|বাংলাদেশী খাবার|River fish, mustard and rice, with rich biryanis for weddings. Many US Indian restaurants are run by Bangladeshis.
+! Fish and rice|A proverb says that's what makes a Bengali.
+! Mustard oil|Sharp, and everywhere.
+! Mashes|Bhorta turns almost anything into a side dish.
++ Kacchi biryani|Kacchi biryani|Raw marinated mutton cooked under the rice.|211033
+* Shorshe ilish|Shorshe ilish|Hilsa fish in mustard sauce.|210122
+* Bhurta|Bhorta|Mashed vegetables or fish with chili and mustard oil.|310112
+* Kala bhuna|Kala bhuna|Chittagong's nearly black beef curry.|200023
+* Pitha|Pitha|Rice cakes for winter, sweet or savory.|002010
+~ Beef bhuna 200023|Dried fish mash 300301|Morog polao 101023|Fuchka 232002|Fish curry 210113|Dal 110013
+
+@nepali|indian-and-south-asian|Nepali|नेपाली खाना|Rice, lentils and greens, dumplings and smoky meats, between India and Tibet.
+! Dal bhat|Eaten twice a day by many, with free refills.
+! Fermented greens|Gundruk gives soups a sour kick.
+! Newari food|The Kathmandu Valley's own cuisine, great with a drink.
++ Momo (food)|Momo|Steamed, fried, or swimming in chili sauce.|210112
++ Nepalese cuisine|Dal bhat|Rice, lentils, vegetables and pickle.|120012
+* Sekuwa|Sekuwa|Marinated meat grilled over wood.|210012
+* Thukpa|Thukpa|Warming noodle soup from the mountains.|110202
+* Chatamari|Chatamari|A rice crepe with toppings. Newari.|100011
+* Sel roti|Sel roti|A sweet, crisp rice ring for festivals.|002010
+~ Gundruk soup 130200|Aloo tama 230002|Tomato achar 330002|Choila 310012|Goat curry 200023|Lentil soup 010013
+
+@sri-lankan|indian-and-south-asian|Sri Lankan|ශ්‍රී ලාංකික ආහාර|Darker roasted spices, more coconut and more chili than most Indian food.
+! Rice and curry|Always several curries, never one.
+! Coconut everywhere|Milk, oil and freshly grated.
+! Goraka|A sour dried fruit that seasons fish.
++ Kottu roti|Kottu|Chopped roti fried with egg, vegetables and curry.|301122
++ Appam|Hoppers|Bowl-shaped, lacy crepes, often with an egg.|011010
+* Lamprais|Lamprais|Rice and curries baked in banana leaf. Dutch Burgher.|212223
+* Pol sambola|Pol sambol|Coconut, chili, lime and dried fish.|320220
+* Kiribath|Kiribath|Coconut milk rice for new beginnings.|000020
+~ Devilled chicken 322212|Sour fish curry 230203|Dal curry 100023|Black pork curry 310023|Jackfruit curry 200023|Eggplant moju 222112
+
+@bhutanese|indian-and-south-asian|Bhutanese|འབྲུག་གི་བཟའ་འཐུང|Chilies as a vegetable, not a seasoning. Plus cheese, on nearly everything.
+! Very hot|It may be the spiciest food in the region.
+! Red rice|Nutty, soft and pink.
+! In the US|Often on Nepali menus, since many families are Nepali-speaking.
++ Ema datshi|Ema datshi|Chilies stewed in cheese. The national dish.|300130
+* Bhutanese red rice|Red rice|Grown high in the mountains.|000000
+* Butter tea|Suja|Salty butter tea.|000030
+~ Pork with chilies 300220|Chicken with chilies 300102|Potatoes and cheese 200130|Dried beef and cheese 300230|Chili salsa 320101|Buckwheat noodles 200021
+
+@tibetan|indian-and-south-asian|Tibetan|བོད་ཟས|High-altitude comfort food: noodles, dumplings, barley and beef, gently seasoned.
+! Mild|The heat is in the sauce on the side.
+! Barley|Roasted into tsampa, the staple.
+! Queens and Minneapolis|Two good places to look.
++ Momo (food)|Momo|Juicy beef or vegetable dumplings.|100111
++ Thukpa|Thukpa|Noodle soup with vegetables and meat.|100201
+* Sha phaley|Sha phaley|Fried bread stuffed with beef.|100121
+* Laping|Laping|Cold, slippery starch noodles in chili and vinegar.|320301
+* Tsampa|Tsampa|Roasted barley flour, kneaded with tea.|000010
+~ Beef and radish stew 000112|Spicy fried beef 300202|Steamed bread 000000|Thenthuk 100201|Butter tea 000030
+
+@punjabi-and-north-indian|indian-and-south-asian|Punjabi|ਪੰਜਾਬੀ ਖਾਣਾ|The food most Americans picture as Indian: tandoors, cream, butter and big breads.
+! Tandoor|Clay ovens for bread and meat.
+! Dairy|Butter, yogurt, paneer and lassi.
+! Dhabas|Roadside truck stops set the style.
++ Butter chicken|Butter chicken|Creamy, mild and tomatoey.|122033
++ Dal makhani|Dal makhani|Black lentils simmered for hours with butter.|110033
+* Chole bhature|Chole bhature|Spicy chickpeas with giant puffed bread.|220023
+* Sarson ka saag|Sarson da saag|Mustard greens with corn flatbread. A winter dish.|100022
+* Kulcha|Amritsari kulcha|Stuffed, blistered bread with chickpeas.|110022
+~ Tandoori chicken 220013|Rajma 210013|Palak paneer 110023|Amritsari fish 220013|Kadhi 130013
+
+@mughlai-and-awadhi|indian-and-south-asian|Mughlai and Awadhi|मुग़लई|Court cooking from Delhi and Lucknow. Slow, perfumed and rich, more fragrant than hot.
+! Dum|Pots sealed with dough and cooked in their own steam.
+! Nuts and cream|They thicken the sauces.
+! Perfume|Saffron, cardamom, rose water.
++ Korma|Korma|Meat in a pale yogurt and nut gravy.|111033
++ Biryani|Lucknowi biryani|Gentler and more aromatic than Hyderabad's.|110023
+* Galouti kebab|Galouti kebab|So soft it melts. Made, they say, for a toothless prince.|100033
+* Nihari|Nihari|Slow-stewed shanks for breakfast.|210133
+~ Seekh kebab 200023|Paneer in nut gravy 102033|Rogan josh 210023|Pasanda 111033
+
+@gujarati|indian-and-south-asian|Gujarati|ગુજરાતી ખાણું|Mostly vegetarian, and famous for putting a little sweetness in savory food.
+! Sweet, sour, salty|Jaggery goes in the dal.
+! Snacks|Farsan are steamed or fried bites of chickpea flour.
+! The thali|It keeps coming until you say stop.
++ Dhokla|Dhokla|Fluffy steamed cakes with mustard seeds.|122011
+* Undhiyu|Undhiyu|Winter vegetables, cooked upside down underground.|201013
+* Khandvi (food)|Khandvi|Silky rolls of chickpea flour and yogurt.|120012
+* Thepla|Thepla|Spiced fenugreek flatbread. Every traveler packs it.|110012
+~ Gujarati dal 122013|Gujarati kadhi 122012|Khichdi 000011|Handvo 111012|Bateta nu shaak 212012
+
+@mumbai-and-maharashtrian|indian-and-south-asian|Mumbai and Maharashtrian|मराठी जेवण|India's best-known street snacks, and home cooking with peanuts, coconut and goda masala.
+! Pav|Soft bread rolls, a Portuguese leftover.
+! Chaat by the beach|Crunchy, tangy, eaten standing up.
+! Inland is hotter|Kolhapur's curries are fierce.
++ Vada pav|Vada pav|A spiced potato fritter in a bun.|310012
++ Pav bhaji|Pav bhaji|Buttery mashed vegetables with toasted rolls.|220023
++ Bhelpuri|Bhel puri|Puffed rice with tamarind and chutney.|232002
+* Misal|Misal pav|Sprouted beans in fiery gravy, topped with crunch.|320013
+* Puran poli|Puran poli|Flatbread filled with sweet lentils.|003022
+~ Kolhapuri chicken 300023|Sabudana khichri 110010|Amti 122013|Thalipeeth 100012|Fish thali 220023
+
+@tamil-and-chettinad|indian-and-south-asian|Tamil and Chettinad|தமிழ் உணவு|Rice, lentils and tamarind, with the peppery meat curries of the Chettiar merchants.
+! Fermented batter|It makes dosas and idlis light and tangy.
+! Chettinad|Fresh-ground spices and lots of black pepper.
+! Filter coffee|Strong, milky, poured from a height.
++ Dosa (food)|Dosa|Crisp, tangy, bigger than the plate.|120112
++ Idli|Idli|Steamed rice cakes. Dip them.|110001
+* Chicken Chettinad|Chicken Chettinad|Pepper, coconut and roasted spices.|300023
+* Sambar (dish)|Sambar|Tangy lentil and vegetable stew.|230013
+* Pongal (dish)|Pongal|Soft rice and lentils with ghee and pepper.|100022
+~ Rasam 230003|Curd rice 020011|Medu vada 100011|Fish curry 330013|Lemon rice 130012|Mutton chukka 300013
+
+@telugu-andhra-and-hyderabadi|indian-and-south-asian|Andhra and Hyderabadi|తెలుగు వంటకాలు|Some of the hottest food in India, next to a grand city of biryani.
+! Chili country|Andhra grows them, and uses them.
+! Sour leaves|Gongura brings the tang.
+! Hyderabad|Mughal technique, southern heat.
++ Hyderabadi biryani|Hyderabadi biryani|Raw marinated meat sealed under half-cooked rice.|311023
+* Hyderabadi haleem|Hyderabadi haleem|Pounded meat and wheat, a Ramadan favorite.|210033
+* Pesarattu|Pesarattu|Green mung bean crepe with ginger chutney.|210012
+* Pulihora|Pulihora|Tamarind rice with peanuts.|230012
+~ Gongura mutton 330013|Chili fritters 310011|Gutti vankaya 221022|Andhra chicken curry 300023|Tomato pappu 220012
+
+@kerala|indian-and-south-asian|Kerala|കേരള ഭക്ഷണം|Coconut, curry leaves, black pepper and seafood, from India's green southwest coast.
+! Coconut in everything|Milk, oil and grated flesh.
+! Beef and seafood|Both far more common here than in most of India.
+! Lacy breads|Soft appams soak up stew.
++ Appam|Appam|A lacy rice pancake with a soft middle.|011020
++ Parotta|Porotta|Flaky, coiled flatbread.|000020
+* Kerala beef fry|Beef fry|Slow-roasted with coconut chips and pepper.|300023
+* Sadhya|Sadya|A festival feast of vegetables on a banana leaf.|221023
+* Puttu|Puttu|Steamed cylinders of rice and coconut.|000010
+* Avial|Avial|Mixed vegetables in coconut and yogurt.|120022
+~ Red fish curry 330023|Coconut fish stew 110122|Black chickpea curry 200023|Cabbage thoran 100012|Chicken roast 300023|Prawn curry 220023
+
+@karnataka-and-udupi|indian-and-south-asian|Karnataka and Udupi|ಕರ್ನಾಟಕ ಅಡುಗೆ|Temple-town vegetarian cooking. Udupi restaurants spread the masala dosa around the world.
+! Udupi|Named for a temple town, with no onion or garlic in its strict form.
+! A hint of jaggery|Sambar here is sweeter.
+! Coast and inland|Seafood by the sea, millet on the plateau.
++ Masala dosa|Masala dosa|Filled with spiced potatoes.|210112
+* Bisi bele bath|Bisi bele bath|Hot rice, lentils and tamarind in one pot.|321023
+* Neer dosa|Neer dosa|Thin, soft rice crepes for curry.|000010
+* Kori rotti|Kori rotti|Spicy chicken curry over crisp rice wafers.|310023
+* Ragi mudde|Ragi mudde|Finger millet balls. Dip and swallow.|000000
+* Mysore pak|Mysore pak|Ghee, sugar and chickpea flour.|003030
+~ Udupi sambar 122013|Idli 110001|Kosambari 110011|Ghee roast chicken 321033|Rasam 230003
+
+@bengali|indian-and-south-asian|Bengali|বাঙালি খাবার|Fish, mustard and the best-loved sweets in India, from Kolkata.
+! Courses|Bengalis eat in order, bitter first and sweet last.
+! Mustard|Oil, seeds and paste.
+! Sweets|Mostly made from fresh cheese.
++ Kati roll|Kathi roll|Kebab and onions in flaky flatbread.|210022
++ Rasgulla|Rosogolla|Spongy cheese balls in syrup.|003010
+* Kosha mangsho|Kosha mangsho|Dark, slow-cooked mutton.|201023
+* Machher jhol|Machher jhol|Everyday fish in a light, spiced broth.|200112
+* Kolkata biryani|Kolkata biryani|Fragrant, mild, and always with a potato.|111023
+* Mishti doi|Mishti doi|Caramel-sweet baked yogurt.|013020
+~ Prawns in coconut 101033|Bitter vegetable stew 001012|Chana dal with coconut 101022|Mustard fish 210122|Aloo dum 201013|Fried eggplant 100011
+
+@goan-and-konkani|indian-and-south-asian|Goan|गोंयचें जेवण|Portuguese vinegar meets Indian chilies and coconut, by the sea.
+! Vinegar|Rare in Indian cooking, basic here.
+! Pork|From the region's Catholic kitchens.
+! Fish curry rice|What most people actually eat.
++ Vindaloo|Vindaloo|Pork, garlic, chili and vinegar. No potatoes in the original.|331013
+* Xacuti|Xacuti|Roasted coconut, poppy seeds and many spices.|210033
+* Sorpotel|Sorpotel|Tangy pork and offal stew. Better the next day.|331023
+* Bebinca|Bebinca|A layered coconut milk cake.|003031
+~ Fish curry 220023|Chicken cafreal 220013|Prawn balchao 321213|Chorizo 220022|Sol kadhi 120021
+
+@indo-chinese|indian-and-south-asian|Indo-Chinese|Desi Chinese|Kolkata's Chinese community started it, and India fell in love: soy sauce, green chili and garlic.
+! Dry or gravy|Most dishes come both ways.
+! Manchurian|It has nothing to do with Manchuria.
+! Hakka noodles|Named for the cooks, not for a dish in China.
++ Gobi manchurian|Gobi manchurian|Fried cauliflower in sticky soy and chili sauce.|312210
++ Chilli chicken|Chili chicken|Crisp chicken with peppers and green chilies.|311311
+* Manchow soup|Manchow soup|Dark, peppery, topped with fried noodles.|210311
+~ Hakka noodles 111210|Chili paneer 312221|Schezwan fried rice 301211|Hot and sour soup 230200|Spring rolls 111110

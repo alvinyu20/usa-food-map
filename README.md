@@ -48,3 +48,17 @@ No API keys needed. The site is `index.html`, `style.css` and `app.js` at the ro
 - [Overture Maps Foundation](https://overturemaps.org) places. Mostly CDLA-Permissive-2.0, with Foursquare data under Apache-2.0
 - Streets: [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - Bundled: MapLibre GL JS, h3-js, topojson-client, us-atlas, Overpass font
+
+## Home page and food guides
+
+- `explore.js` is the home page: search by cuisine, dish, craving or city. It reads `data/explore.json` and `data/places.json`.
+- `food/<cuisine>/` holds the guides. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
+- `data/pages/plates.txt` lists the dishes shown for cuisines that have no guide yet.
+- `scripts/build_site.py` makes all of the above. It needs only numpy.
+- Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area.
+
+### Taste bars
+
+Each typical dish is marked 0 to 3 for spicy, sour, sweet, umami, rich and fragrant, by what goes into it. A bar is the average without desserts. For 18 cuisines, the share of about 46,600 published recipes that use each kind of ingredient counts for a third. The marks are a judgment, and some dish lists were extended after the first results looked off, so agreement with the recipes (`python scripts/guides.py`) is not an independent test. A separate check compared 44 cuisines with how often their Wikipedia articles mention each taste. Rank agreement was 0.71 for spicy, 0.58 for sour and 0.17 for sweet. Umami, rich and fragrant have no outside check.
+
+Photos come from Wikimedia Commons. `credits.html` lists every author and license.

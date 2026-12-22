@@ -1,0 +1,352 @@
+# Cuisine guides. One block per page:
+# @id|parent|title|local name|intro
+# + popular dish, * dish that shows the cuisine best:  Wikipedia title|shown name|line|taste
+# = where a flavor comes from:  taste: ingredients      > how to eat it      ! what sets it apart:  heading|line
+# ~ more everyday dishes that count toward the taste profile but are not shown
+# taste is six digits, 0 to 3: spicy, sour, sweet, savory, rich, aromatic
+
+@chinese||Chinese|中国菜|Not one cuisine but many. The north runs on wheat, the south on rice, and every province argues that its own food is best.
++ Xiaolongbao|Soup dumplings|Thin wrappers, pork inside, and a spoonful of hot broth.|001321
++ Kung Pao chicken|Kung pao chicken|Chicken, peanuts and dried chilies in a glossy sweet and sour sauce.|212211
++ Dim sum|Dim sum|Small plates for a long brunch, with tea.|001220
++ Peking duck|Peking duck|Crackling skin wrapped in thin pancakes with sweet bean sauce.|002331
++ Jiaozi|Dumplings|Boiled, steamed or pan-fried, dipped in black vinegar.|010211
+* Mapo tofu|Mapo tofu|Silky tofu in a red, numbing chili and bean sauce.|300322
+* Red braised pork belly|Red-braised pork|Pork belly simmered in soy, sugar and spices until it wobbles.|002332
+* Hot pot|Hot pot|Cook your own meat and vegetables in a shared bubbling broth.|210321
+* Stir-fried tomato and scrambled eggs|Tomato and eggs|The home dish everyone grew up with. Try it over rice.|011110
+* Lanzhou beef noodle soup|Hand-pulled noodles|Dough stretched to order, in clear beef broth with chili oil.|110202
+= Savory: soy sauce, fermented bean paste, oyster sauce, dried mushrooms
+= Sour: black and white rice vinegar
+= Sweet: rock sugar, hoisin
+= Spicy: dried chilies, chili oil, and Sichuan pepper, which numbs more than it burns
+= Aromatic: ginger, scallion, garlic, star anise, five spice
+> Order for the table: one dish per person, plus rice or noodles.
+> Mix it up. Something steamed, something stir-fried, something cold, a soup.
+> Ask what the kitchen is known for. A long menu often hides one great region.
+~ Steamed fish 000201|Stir-fried greens 000110|Hot and sour soup 230200|Cumin lamb 200013|Wonton soup 000200|Smashed cucumber 120110
+
+@cantonese-and-hong-kong|chinese|Cantonese|广东菜|Fresh, light and exact. The cooking stays out of the way so you taste the ingredient.
+! Freshness first|Fish is often steamed whole with just ginger, scallion and soy.
+! Roast meats|Look for ducks and char siu hanging in the window.
+! Dim sum|Brunch with tea, called yum cha.
++ Har gow|Har gow|Shrimp dumplings in a see-through wrapper.|001210
++ Char siu|Char siu|Sweet, sticky barbecued pork.|003221
++ Wonton noodles|Wonton noodles|Springy egg noodles and shrimp wontons in clear broth.|000310
+* Claypot rice|Claypot rice|Rice with a crisp bottom, topped with sausage and chicken.|001321
+* Congee|Congee|Silky rice porridge, good any time of day.|000200
+~ Steamed fish 000201|Roast duck 001232|Stir-fried greens 000110|Beef chow fun 001320|Rice noodle rolls 001210
+
+@sichuan|chinese|Sichuan|四川菜|Hot, numbing and fragrant. The buzz comes from Sichuan pepper, not from the chilies.
+! Mala|Ma means numbing, la means hot. Together they're the signature.
+! Not just hot|Classic sauces also balance sweet, sour, salty and nutty.
+! Doubanjiang|A fermented bean and chili paste behind many of the red sauces.
++ Mapo tofu|Mapo tofu|Soft tofu in a red, numbing sauce.|300322
++ Dandan noodles|Dan dan noodles|Noodles with chili oil, pork and preserved greens.|300322
++ Twice-cooked pork|Twice-cooked pork|Pork belly simmered, sliced, then fried with leeks.|201331
+* Laziji|Laziji|Crisp chicken buried in dried chilies. Eat the chicken, leave the chilies.|300203
+* Shuizhu|Shuizhu|Sliced meat or fish in a bowl of chili oil and broth.|300333
+* Fuqi feipian|Fuqi feipian|Cold sliced beef and offal in chili oil. Better than its odd name.|301323
+~ Fish-fragrant eggplant 222321|Kung pao chicken 212211|Hot pot 300333|Suan cai fish 330212
+
+@hunan|chinese|Hunan|湖南菜|Straight, fresh chili heat, without Sichuan's numbing.
+! Hot and sour|Chopped, pickled chilies bring sharpness along with the burn.
+! Smoke|Cured, smoked pork turns up in many stir-fries.
+! Name trouble|Many old US takeouts called Hunan cook American-Chinese food instead.
++ Hunan cuisine|Stir-fried pork with chilies|Everyday Hunan: fresh chilies, garlic and pork.|300211
+* Mao's braised pork|Mao's braised pork|Red-braised pork belly, said to be Mao's favorite.|102332
+* Stinky tofu|Stinky tofu|Fermented, fried, and milder than it smells.|210310
+~ Steamed fish head with chopped chili 330200|Smoked pork stir-fry 300320|Dry pot 300322|Sour beans with pork 230210
+
+@shanghainese-and-jiangnan|chinese|Shanghainese|江浙菜|Gentle, glossy and a little sweet, from the rivers and coast around Shanghai.
+! Red-braising|Soy, rice wine and sugar cook down to a dark glaze.
+! Buns and dumplings|Many of the best ones hold soup.
+! Rice wine|Used for flavor, and for drunken dishes served cold.
++ Xiaolongbao|Soup dumplings|Nip the side, sip the broth, then eat.|001321
++ Shengjian mantou|Shengjian bao|Fluffy pork buns with a crunchy fried bottom.|001320
+* Dongpo pork|Dongpo pork|Hangzhou's thick-cut pork belly, braised until soft.|002332
+* Lion's head (food)|Lion's head|Giant, tender pork meatballs with cabbage.|001321
+* Drunken chicken|Drunken chicken|Cold chicken steeped in rice wine.|000211
+* Cifantuan|Cifantuan|Breakfast to go: sticky rice around a crisp fried cruller.|001210
+~ Scallion oil noodles 001320|Sweet and sour ribs 033220|Hairy crab 010220|West Lake vinegar fish 032200
+
+@beijing-and-shandong|chinese|Beijing and Shandong|京鲁菜|Northern cooking of wheat, bean sauce, scallions and roast meats.
+! Wheat over rice|Noodles, pancakes and buns come first.
+! Salty and savory|Fermented bean and soy sauces lead. Chili is rare.
+! Shandong roots|Much of Beijing's restaurant cooking grew out of Shandong's.
++ Peking duck|Peking duck|Wrap the skin with scallion, cucumber and sweet bean sauce.|002331
++ Jianbing|Jianbing|A breakfast crepe with egg, crunchy cracker and sauce.|101211
+* Zhajiangmian|Zhajiangmian|Thick noodles under fried bean sauce and cucumber.|001320
+* Instant-boiled mutton|Lamb hot pot|Paper-thin lamb swished in plain broth, then sesame sauce.|000231
+* Dezhou braised chicken|Dezhou chicken|A Shandong classic, braised until it falls apart.|001312
+* Tanghulu|Tanghulu|Hawthorn on a stick in a crackling sugar shell.|013000
+~ Scallion sea cucumber 001320|Lamb skewers 200013|Vinegar cabbage 130100|Dumplings 010211
+
+@northeastern|chinese|Dongbei|东北菜|Hearty cold-weather food from China's northeast: big plates, stews, pickles and dumplings.
+! Pickled cabbage|Suan cai gives stews their tang.
+! Big portions|Order fewer dishes than you think.
+! Mixed roots|Shandong, Manchu, Korean and Russian cooking all left a mark.
++ Jiaozi|Dumplings|Pork and pickled cabbage is the one to try.|010211
+* Suan cai|Suan cai|Tangy fermented cabbage, often stewed with pork.|030200
+* Di san xian|Di san xian|Potato, eggplant and pepper in garlicky sauce.|001321
+~ Guo bao rou 033110|Pork and vermicelli stew 000320|Cold noodle salad 220200|Grilled skewers 200012|Pork bone stew 000320
+
+@xian-and-northwestern|chinese|Xi'an|西北菜|Silk Road food: wide noodles, lamb, cumin, chili and vinegar.
+! Noodles as wide as belts|Hand-ripped and slapped on the counter.
+! Cumin and lamb|The region's Hui Muslim cooks shaped many of its dishes.
+! Vinegar|Dark and tangy, on nearly everything.
++ Biangbiang noodles|Biangbiang noodles|Thick, wide noodles sizzled with chili and hot oil.|210212
++ Roujiamo|Roujiamo|Chopped, spiced meat in crisp flatbread.|100213
+* Paomo|Paomo|Torn flatbread soaked in lamb soup.|000212
+* Liangpi|Liangpi|Cold, slippery noodles with chili oil and vinegar.|220211
+* Lanzhou beef noodle soup|Lanzhou beef noodles|Clear broth, pulled noodles, bright red chili oil.|110202
+~ Lamb skewers 300013|Big plate chicken 301213|Spinach noodles 210111
+
+@fuzhou|chinese|Fuzhou|福州菜|Soups, seafood and a light sweet and sour touch, from the coast facing Taiwan. Many New York Chinatown cooks come from here.
+! Soup at every meal|Broths are clear, light and full of seafood.
+! Red yeast rice|Gives pork and chicken a pink color and a winey taste.
+! Pounded meat|Even the dumpling wrappers can be made of pork.
++ Fish ball|Fish balls|Bouncy, and often stuffed with pork.|000310
++ Lychee pork|Lychee pork|Sweet and sour pork cut to look like lychees.|033100
+* Yanpi|Yanpi|Wontons wrapped in thin, pounded pork.|000310
+* Buddha Jumps Over the Wall|Buddha Jumps Over the Wall|A luxury soup of many seafoods, simmered for hours.|000321
+* Guangbing|Guangbing|A chewy, savory little bread with a hole in the middle.|000110
+~ Peanut butter noodles 000230|Red wine chicken 011211|Oyster cake 000210|Hot and sour soup 220200
+
+@hokkien|chinese|Hokkien|闽南菜|Home cooking of southern Fujian that traveled. It shaped street food in Taiwan, Malaysia, Singapore and the Philippines.
+! Rarely named|Few US menus say Hokkien. Look for these dishes at Taiwanese, Malaysian and Singaporean places.
+! Oysters and noodles|Seafood, thin wheat noodles and thick, starchy sauces.
+! Shared roots|Lumpia, popiah and lor bak are cousins.
++ Hokkien mee|Hokkien mee|Noodles with prawns or dark soy. Every city has its own version.|101320
++ Oyster omelette|Oyster omelette|Small oysters in crisp egg and chewy starch.|101210
+* Popiah|Popiah|A fresh, soft roll of stewed vegetables, egg and peanuts.|102211
+* Ngo hiang|Ngo hiang|Five-spice pork rolled in bean curd skin and fried.|001222
+* Misua|Misua|Hair-thin wheat noodles, eaten for luck and long life.|000200
+* Red tortoise cake|Ang ku kueh|Sticky red cakes shaped like a tortoise shell.|003010
+~ Lor mee 011312|Fish balls 000210|Bak kut teh 000212
+
+@teochew|chinese|Teochew|潮州菜|Clean, light and seafood-loving, from the coast of eastern Guangdong.
+! Little oil|Steaming, poaching and braising lead.
+! Dips for everything|Each dish comes with its own small sauce.
+! In disguise|Many Cambodian, Thai and Vietnamese restaurants in the US have Teochew roots.
++ Chai tow kway|Radish cake|Fried daikon and rice cake, crisp at the edges.|101210
++ Lou mei|Braised goose and meats|Simmered in a soy and spice master stock.|001313
+* Oyster omelette|Oyster omelette|Crisper here than in Taiwan, with fish sauce.|101210
+* Teochew porridge|Teochew porridge|Loose rice porridge with many salty side dishes.|010300
+* Kway chap|Kway chap|Broad rice sheets in dark, spiced pork broth.|001312
+~ Cold steamed crab 010100|Beef hot pot 000210|Steamed fish with pickled plum 020201|Pig trotter jelly 010320
+
+@hakka|chinese|Hakka|客家菜|Salty, savory and filling food from a people known for moving around southern China.
+! Preserved greens|Dried mustard greens season the pork.
+! Stuffed tofu|A stand-in for dumplings, the story goes, where wheat was scarce.
+! Not Indo-Chinese|Hakka noodles on Indian menus are a different thing.
++ Yong tau foo|Stuffed tofu|Tofu and vegetables filled with minced meat or fish.|000310
+* Meigan cai|Pork with preserved greens|Steamed pork belly over dried mustard greens.|001331
+* Lei cha|Lei cha|Ground tea, nuts and herbs poured over rice and vegetables.|000113
+* Abacus seeds|Abacus seeds|Chewy taro dumplings stir-fried with mushrooms.|000310
+~ Salt-baked chicken 000211|Rice wine chicken 001212|Braised tofu 000210|Hakka stir-fry 100321
+
+@yunnan|chinese|Yunnan|云南菜|Mushrooms, wild herbs, ham and even cheese, from the mountains by Myanmar, Laos and Vietnam.
+! Many peoples|More ethnic groups than any other province, so more styles.
+! Rice noodles|Mixian show up at any hour.
+! Cheese|Rare in China, normal here.
++ Crossing-the-bridge noodles|Crossing-the-bridge noodles|Scalding broth arrives first, then you add everything else.|000321
+* Mixian (noodle)|Mixian|Round, slippery rice noodles, in soup or tossed.|210211
+* Rubing|Rubing|Firm goat cheese, fried in slices.|000130
+* Erkuai|Erkuai|Pounded rice cake, grilled or stir-fried.|100210
+~ Steam-pot chicken 000211|Dai-style grilled fish 330103|Wild mushroom hot pot 100310|Mint and beef salad 220103|Ham and rice 000320
+
+@guizhou-and-guangxi|chinese|Guizhou and Guangxi|黔桂菜|Hot and sour country, with famous rice noodles and proudly strong smells.
+! Sour and spicy|Guizhou is known for mixing the two.
+! Fermented everything|Bamboo shoots, chilies, tomatoes and beans.
+! The smell|Snail noodles get it from pickled bamboo, not the snails.
++ Luosifen|Luosifen|Rice noodles in spicy snail broth with sour bamboo.|330312
+* Siwawa|Siwawa|Tiny pancakes you fill with shredded vegetables and sour broth.|220101
+* Guangxi cuisine|Guilin rice noodles|Round rice noodles with beef, peanuts and pickles.|210212
+~ Sour soup fish 330202|Chili chicken 310212|Pork intestine noodles 300321|Guilin beer fish 211211
+
+@taiwanese||Taiwanese|台灣菜|Night-market snacks and deep, slow braises. Fujianese roots, with Hakka, Japanese and Indigenous influences.
++ Beef noodle soup|Beef noodle soup|Braised beef and chewy noodles in a dark, spiced broth.|201322
++ Taiwanese fried chicken|Popcorn chicken|Bite-size, crunchy, tossed with fried basil and pepper salt.|100212
++ Gua bao|Gua bao|Braised pork belly in a soft bun with peanut powder.|012331
++ Bubble tea|Bubble tea|Milk tea with chewy tapioca pearls. Invented here in the 1980s.|003020
+* Minced pork rice|Lu rou fan|Soy-braised pork over rice. The everyday favorite.|002332
+* Sanbeiji|Three-cup chicken|Soy, rice wine and sesame oil, with lots of basil.|102323
+* Oyster vermicelli|Oyster vermicelli|Soft, thin noodles in thick, savory soup.|110311
+* Oyster omelette|Oyster omelette|Chewy and saucy, a night-market staple.|102210
+* Danzai noodles|Danzai noodles|A small bowl from Tainan: shrimp broth, pork, one prawn.|001311
+= Savory: soy paste, soy sauce, dried shrimp, fried shallots
+= Sweet: rock sugar, sweet chili sauce
+= Aromatic: basil, five spice, white pepper, rice wine
+= Rich: pork belly, sesame oil, peanut powder
+> Snack your way through. Small dishes are the point.
+> Pour a little black vinegar into oyster vermicelli.
+> At a bento shop, the braised egg and pickled greens matter as much as the pork chop.
+~ Goose rice 000220|Stir-fried water spinach 100210|Meatball in rice dough 102210|Pork chop bento 001211
+
+@japanese||Japanese|日本料理|Clear flavors, careful cutting, and a savory base of dashi, soy and miso.
++ Sushi|Sushi|Vinegared rice with fish, egg or vegetables.|111200
++ Ramen|Ramen|Wheat noodles in a long-simmered broth.|100331
++ Tempura|Tempura|Seafood and vegetables in a light, crisp batter.|001220
++ Tonkatsu|Tonkatsu|Crunchy pork cutlet with a fruity brown sauce.|012220
++ Japanese curry|Curry rice|Mild, thick and a little sweet.|102222
+* Miso soup|Miso soup|Dashi and miso. Simple, and hard to do well.|000300
+* Donburi|Donburi|A rice bowl with beef, egg, eel or pork on top.|002310
+* Okonomiyaki|Okonomiyaki|A griddled cabbage pancake with sauce and mayo.|012320
+* Unadon|Unagi|Eel grilled in a sweet soy glaze, over rice.|003320
+* Kaiseki|Kaiseki|A set of small seasonal courses. The formal side.|011201
+= Savory: dashi (kelp and bonito), soy sauce, miso
+= Sweet: mirin, sugar
+= Sour: rice vinegar, yuzu, pickles
+= Spicy: wasabi, ginger, and shichimi for noodles
+> Slurp your noodles. It's polite, and it cools them.
+> Dip sushi fish side down, and go easy on the soy sauce.
+> Look for places that do one thing, like only udon or only yakitori.
+~ Grilled salted fish 000200|Sashimi 110200|Soba 001300|Pickles 030100|Hot pot 001300|Gyoza 110210|Grilled chicken skewers 001310
+
+@sushi|japanese|Sushi|寿司|It's about the rice: warm, seasoned with vinegar, sugar and salt. The fish is the topping.
+! Rice first|A good shop's rice is loose, warm and lightly sour.
+! Hands are fine|Nigiri was street food.
+! Start light|White fish first, fatty tuna and eel later.
++ Sushi|Nigiri|A slice of fish pressed onto a small ball of rice.|111200
+* Sashimi|Sashimi|Sliced raw fish with no rice, so not quite sushi.|110200
+* Unadon|Eel|Sweet, warm and smoky. A good last bite.|003320
+~ Tuna nigiri 110200|Salmon nigiri 110210|Egg nigiri 002100|Cucumber roll 010100|Mackerel 120210|Salmon roe 110300|California roll 111120
+
+@ramen|japanese|Ramen|ラーメン|Chinese-style noodles that Japan made its own. Broth, seasoning, noodles, fat and toppings all vary by town.
+! Broth and seasoning|Tonkotsu is a broth. Shio, shoyu and miso are seasonings.
+! Eat it fast|The noodles soften in minutes.
+! Regional|Sapporo is known for miso, Kyushu for pork bone.
++ Ramen|Shoyu ramen|Clear and brown, seasoned with soy sauce.|001311
++ Tonkotsu ramen|Tonkotsu ramen|Pork bones boiled until the soup turns creamy.|000331
+* Tsukemen|Tsukemen|Cold noodles dipped in thick, hot broth.|011331
+~ Shio ramen 000310|Miso ramen 101331|Spicy miso ramen 301331
+
+@izakaya-and-yakitori|japanese|Izakaya and yakitori|居酒屋|Japan's answer to the pub: small plates, grilled skewers and drinks.
+! Keep ordering|A few plates at a time, all shared.
+! Salt or tare|Skewers come salted or in sweet soy glaze.
+! The whole chicken|Thigh is easy. Skin, heart and cartilage are the fun part.
++ Yakitori|Yakitori|Chicken skewers over charcoal.|002310
++ Karaage|Karaage|Juicy fried chicken marinated in soy and ginger.|010221
+* Agedashi dofu|Agedashi tofu|Fried tofu in warm dashi.|001310
+* Kushikatsu|Kushikatsu|Breaded, fried skewers. One dip in the sauce only.|012220
+~ Grilled fish 000200|Edamame 000000|Potato salad 010120|Pickled cucumber 020100
+
+@udon-and-soba|japanese|Udon and soba|うどん・そば|Two noodles, two moods. Udon is thick and chewy wheat. Soba is thin, nutty buckwheat.
+! Hot or cold|Cold shows off the noodle, hot shows off the broth.
+! Chew matters|Good udon pushes back a little.
+! Buckwheat|Most soba also has some wheat in it.
++ Udon|Udon|In hot dashi with tempura or sweet fried tofu.|001300
++ Soba|Zaru soba|Chilled on a tray with dipping sauce.|001300
+* Sanuki udon|Sanuki udon|Kagawa's firm, square-edged style.|000300
+~ Curry udon 101322|Beef udon 002310|Cold udon 010200|Tempura soba 001310
+
+@korean||Korean|한식|Fermented, fiery and generous. The table fills with small dishes before you've even ordered.
++ Korean barbecue|Korean barbecue|Meat grilled at your table, wrapped in lettuce.|101331
++ Bibimbap|Bibimbap|Rice, vegetables, egg and chili paste. Mix it all.|201321
++ Korean fried chicken|Fried chicken|Double-fried and thin-crusted, often in sweet chili sauce.|202220
++ Tteokbokki|Tteokbokki|Chewy rice cakes in sweet, spicy red sauce.|303310
++ Japchae|Japchae|Slippery glass noodles with vegetables and sesame.|002221
+* Kimchi-jjigae|Kimchi stew|Well-aged kimchi boiled with pork and tofu.|330320
+* Doenjang-jjigae|Soybean paste stew|Earthy, salty and at the heart of home cooking.|100300
+* Samgyetang|Ginseng chicken soup|A whole young chicken stuffed with rice. Eaten in hot weather.|000212
+* Naengmyeon|Naengmyeon|Icy buckwheat noodles from the north.|021200
+* Pajeon|Scallion pancake|Crisp-edged, dipped in soy and vinegar.|010220
+= Spicy: gochugaru (chili flakes), gochujang (chili paste)
+= Savory: doenjang, soy sauce, salted shrimp, dried anchovy
+= Sour: aged kimchi, rice vinegar
+= Sweet: sugar, pear, rice syrup
+= Rich: sesame oil, pork belly
+> The side dishes, called banchan, are free and usually refilled.
+> Use the metal spoon for rice and soup, chopsticks for the rest.
+> Everyone shares the stew in the middle.
+~ Kimchi 330301|Cucumber salad 220101|Spicy squid 302310|Seaweed soup 000210|Spicy tofu stew 300320|Grilled mackerel 000210
+
+@korean-barbecue|korean|Korean barbecue|고기구이|The grill is the table. You cook, wrap and eat bite by bite.
+! Plain first|Start with unmarinated cuts, then the sweet ones, which stick to the grill.
+! Build a wrap|Lettuce, meat, garlic, ssamjang. One bite.
+! Finish with noodles|Cold noodles or stew close the meal.
++ Galbi|Galbi|Short ribs in soy, sugar and pear.|002331
++ Samgyeopsal|Samgyeopsal|Thick pork belly, no marinade.|000230
+* Bulgogi|Bulgogi|Thin sliced beef, sweet and garlicky.|003321
+~ Spicy pork 302321|Brisket 000230|Lettuce wrap with ssamjang 201311|Kimchi 330301
+
+@tofu-stew-and-soup-houses|korean|Tofu stew and soups|찌개·탕|Bubbling stone pots and long-boiled bone broths. Korea's comfort food.
+! Comes boiling|Crack in the raw egg right away.
+! Season it yourself|Milky bone soups arrive plain, with salt on the side.
+! Rice goes in|Tip it into the bowl near the end.
++ Sundubu-jjigae|Sundubu|Silky tofu in a red, spicy broth.|300320
++ Seolleongtang|Seolleongtang|Ox bone soup boiled until white.|000220
+* Gamjatang|Gamjatang|Spicy pork-spine stew with potatoes and perilla.|300322
+* Haejang-guk|Haejangguk|Literally soup to chase a hangover.|200310
+~ Kimchi stew 330320|Pork and rice soup 100220|Short rib soup 000211
+
+@korean-fried-chicken|korean|Korean fried chicken|치킨|Fried twice for a thin shell that stays crisp, even under sauce.
+! Half and half|Order one plain, one sauced.
+! With beer|The pairing has its own name, chimaek.
+! Pickled radish|The little white cubes cut the grease.
++ Yangnyeom chicken|Yangnyeom|Sticky, sweet and spicy.|303220
++ Korean fried chicken|Huraideu|Plain, salty and crisp.|000221
+* Padak|Padak|Buried in shredded scallions.|011221
+~ Soy garlic chicken 002321|Buldak 302220|Honey butter chicken 003020
+
+@korean-chinese|korean|Korean-Chinese|중화요리|What Chinese cooks in Korea created. It's the classic delivery meal.
+! The big choice|Black bean noodles or spicy seafood noodles. Some places split the bowl.
+! Yellow radish|Pickled, with raw onion, on every table.
+! Look for it|Usually its own restaurant, with Korean and Chinese on the sign.
++ Jajangmyeon|Jajangmyeon|Noodles in sweet, dark black bean sauce.|002320
++ Jjamppong|Jjamppong|Seafood noodles in fiery red broth.|300311
+* Tangsuyuk|Tangsuyuk|Crisp pork in sweet and sour sauce.|033110
+* Kkanpunggi|Kkanpunggi|Garlicky, spicy fried chicken.|212211
+~ Fried rice with black bean 001310|Mapo tofu 201310|Fried dumplings 010120
+
+@vietnamese||Vietnamese|món Việt|Fresh herbs, bright lime and fish sauce. Light on oil, big on contrast.
++ Pho|Pho|Rice noodles in clear, spiced beef broth.|111213
++ Bánh mì|Bánh mì|A crackly baguette with meat, pickles, cilantro and chili.|122222
++ Gỏi cuốn|Summer rolls|Shrimp, pork and herbs in rice paper, with peanut sauce.|011112
++ Bún thịt nướng|Bún thịt nướng|Cool noodles, grilled pork, herbs and fish sauce dressing.|122213
++ Chả giò|Fried spring rolls|Wrap them in lettuce and herbs before you dip.|111222
+* Cơm tấm|Cơm tấm|Broken rice with a grilled pork chop. A Saigon classic.|112211
+* Bún bò Huế|Bún bò Huế|Spicy beef and lemongrass noodle soup.|311313
+* Bánh xèo|Bánh xèo|A sizzling turmeric crepe with shrimp and bean sprouts.|111122
+* Canh chua|Canh chua|Sweet and sour fish soup from the Mekong Delta.|132212
+* Vietnamese iced coffee|Iced coffee|Dark drip coffee over condensed milk.|003020
+= Savory: fish sauce, shrimp paste
+= Sour: lime, tamarind, pickled carrot and daikon
+= Sweet: sugar, caramelized for braises
+= Aromatic: mint, Thai basil, perilla, cilantro, lemongrass, star anise
+= Spicy: fresh chilies, usually added by you
+> Taste the broth first, then add lime and herbs.
+> The herb plate is part of the dish, not a garnish.
+> Wrap, dip, repeat.
+~ Beef in betel leaf 011213|Caramel clay pot fish 103311|Papaya salad 222212|Crab noodle soup 120313|Stir-fried morning glory 000210
+
+@hue-and-central-vietnamese|vietnamese|Huế and Central Vietnam|món Huế|The spicy, intricate middle of the country, from its old royal capital.
+! More chili|The hottest food in Vietnam.
+! Small and many|Tiny steamed cakes, once made for the court.
+! Shrimp paste|Deeper and funkier than the south.
++ Bún bò Huế|Bún bò Huế|Lemongrass, beef and chili in one big bowl.|311313
+* Bánh bèo|Bánh bèo|Steamed rice cakes in tiny dishes with dried shrimp.|111211
+* Mì Quảng|Mì Quảng|Wide turmeric noodles with just a splash of broth.|111312
+* Cao lầu|Cao lầu|Hội An's chewy noodles with pork and greens.|011311
+* Bánh bột lọc|Bánh bột lọc|Clear, chewy dumplings of shrimp and pork.|111310
+* Cơm hến|Cơm hến|Rice with baby mussels, herbs and peanuts.|210313
+~ Lemongrass skewers 111213|Fig salad 121212|Fermented pork roll 210211
+
+@northern-vietnamese|vietnamese|Hanoi and the North|món Bắc|Subtler and less sweet than the south. This is where pho began.
+! Quieter bowls|Fewer herbs and sauces on the side.
+! Dill|Unusual elsewhere in Vietnam, loved here.
+! Less sugar|Northerners find southern food sweet.
++ Bún chả|Bún chả|Grilled pork in warm dipping sauce, with noodles and herbs.|122212
++ Pho|Northern pho|A clearer broth, wider noodles, plenty of scallion.|010212
+* Chả cá Lã Vọng|Chả cá|Turmeric fish sizzled with dill at the table.|111213
+* Bánh cuốn|Bánh cuốn|Thin steamed rice sheets around pork and mushrooms.|011211
+* Egg coffee|Egg coffee|Coffee under a whipped, custardy egg cream.|003030
+~ Bún thang 000211|Snail noodle soup 120212|Sticky rice 000110|Fried spring rolls 011211
+
+@viet-cajun|vietnamese|Viet-Cajun|Viet-Cajun|Made in America: Gulf Coast crawfish boils, finished in garlic butter by Vietnamese cooks.
+! Houston made it famous|Many Vietnamese families settled along the Gulf.
+! Sauce after the boil|Louisiana seasons the water. Here the crawfish get tossed too.
+! Wear the bib|Crawfish season peaks in spring.
++ Crayfish as food|Garlic butter crawfish|Sold by the pound, eaten with your hands.|311133
+~ Lemon pepper shrimp 120022|Cajun crawfish 300113|Snow crab in butter 100130|Fried rice 100210|Oysters 120110
