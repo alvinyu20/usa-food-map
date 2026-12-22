@@ -6,16 +6,19 @@ Writes small CSVs to data/census/:
 Which columns to pull is set in cuisines.json.
 """
 import csv
+import datetime
 import io
 import json
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "census"
-YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else 2024
+YEAR = 0  # set in main()
+META = "https://api.census.gov/data/{y}/acs/acs5/groups/{t}.json"
 SF = ("https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/"
       "data/5YRData/acsdt5y{y}-{t}.dat")
 GAZ = ("https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{y}_Gazetteer/"
@@ -55,13 +58,38 @@ def gazetteer(kind):
         yield r["GEOID"], r["INTPTLAT"], r["INTPTLONG"], r["ALAND"], r.get("NAME", "")
 
 
+def newest_year():
+    for y in range(datetime.date.today().year, 2020, -1):
+        try:
+            get(META.format(y=y, t="B01003"))
+            return y
+        except urllib.error.HTTPError:
+            continue
+    raise SystemExit("No ACS 5-year release found")
+
+
+def actual_column(column, ending):
+    """Column numbers can move between years, so find the column by its label."""
+    table = column.split("_")[0]
+    labels = json.loads(get(META.format(y=YEAR, t=table)))["variables"]
+    hits = [k for k, v in labels.items() if k.endswith("E") and not k.endswith("EA")
+            and v["label"].startswith("Estimate") and v["label"].endswith(ending)]
+    if len(hits) != 1:
+        raise SystemExit(f"{table}: expected one column ending {ending!r}, found {hits}")
+    return hits[0]
+
+
 def main():
+    global YEAR
+    YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else newest_year()
     cuisines = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
-    wanted = ["B01003_001E"]
+    rename = {"B01003_001E": "B01003_001E"}  # column this year -> name used in the CSV
     for c in cuisines:
         for g in c["community"]:
-            wanted += [g["column"], g["column"][:-1] + "M"]
-    wanted = list(dict.fromkeys(wanted))
+            now = actual_column(g["column"], g["label_ends_with"])
+            rename[now] = g["column"]
+            rename[now[:-1] + "M"] = g["column"][:-1] + "M"
+    wanted = list(rename)
     by_table = {}
     for col in wanted:
         by_table.setdefault(col.split("_")[0], []).append(col)
@@ -76,7 +104,7 @@ def main():
         n = 0
         with open(OUT / f"{level}.csv", "w", newline="") as f:
             w = csv.writer(f, lineterminator="\n")
-            w.writerow(["geoid", "lat", "lon", "aland", "name", *wanted])
+            w.writerow(["geoid", "lat", "lon", "aland", "name", *rename.values()])
             for geoid, lat, lon, aland, name in gazetteer(level):
                 row = data[level].get(geoid)
                 if row:

@@ -1,0 +1,8 @@
+pandas
+pyarrow
+numpy
+scipy
+h3
+fsspec
+aiohttp
+requests

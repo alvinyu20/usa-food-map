@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USA World Food Map</title>
+<meta name="description" content="Predictions of where in the US each cuisine is likely to be at its best, from who lives there and what they opened.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23006747'/><path d='M6 15h20a10 10 0 0 1-20 0z' fill='white'/><path d='M12 11c0-3 2-3 2-6M18 11c0-3 2-3 2-6' stroke='white' stroke-width='2' fill='none'/></svg>">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" role="region" aria-label="Map of predicted food areas"></div>
+<main id="panel">
+  <header class="sign">
+    <h1><span class="sign-small">Where to find great</span> <span id="cuisine">food</span></h1>
+    <label id="picker" hidden>Cuisine <select id="cuisine-select"></select></label>
+  </header>
+  <section id="browse" aria-label="Areas">
+    <div class="views" role="group" aria-label="Which areas to show">
+      <button data-view="best" aria-pressed="true">Best bets</button>
+      <button data-view="quiet" aria-pressed="false">Under the radar</button>
+      <button data-view="talked" aria-pressed="false">Written about</button>
+    </div>
+    <p id="view-note"></p>
+    <ol id="list"></ol>
+    <button id="more" class="plain">Show more areas</button>
+  </section>
+  <section id="detail" aria-live="polite" hidden></section>
+  <footer>
+    <button id="how" class="plain">How this works, and how far to trust it</button>
+  </footer>
+</main>
+<div id="legend">
+  <p>Predicted score</p>
+  <div class="ramp"></div>
+  <p class="fine" id="legend-note">Each hexagon shows its best spot.</p>
+</div>
+<dialog id="about"><div id="about-body"></div><button id="about-close">Close</button></dialog>
+<noscript>This map needs JavaScript to run.</noscript>
+<script src="vendor/topojson-client.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

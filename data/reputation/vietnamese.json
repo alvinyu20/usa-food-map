@@ -1,0 +1,38 @@
+{
+  "rule": "Only sources that surfaced from searches with no city in them, so no place gets a head start. One source counts once per area, however many restaurants it names there.",
+  "collected": "2026-12-21",
+  "sources": [
+    {"id": "vietcetera", "publisher": "Vietcetera", "year": 2021, "title": "27 essential Vietnamese restaurants in the US", "url": "https://vietcetera.com/en/vietnam-cuisine-discovery-27-essential-vietnamese-restaurants-in-the-united-states"},
+    {"id": "dailymeal", "publisher": "The Daily Meal", "year": 2016, "title": "America's 10 best pho shops", "url": "https://www.thedailymeal.com/eat/america-s-10-best-pho-shops-slideshow/"},
+    {"id": "mashed", "publisher": "Mashed", "year": 2022, "title": "The absolute best pho in the US", "url": "https://www.mashed.com/760457/the-absolute-best-pho-in-the-us/"},
+    {"id": "forbes", "publisher": "Forbes", "year": 2019, "title": "5 must-visit Little Saigons in America", "url": "https://www.forbes.com/sites/dandao/2019/05/06/5-must-visit-little-saigons-in-america-plus-the-vietnamese-food-to-try-in-each/"},
+    {"id": "foodrepublic", "publisher": "Food Republic", "year": 2015, "title": "Orange County vs. Houston", "url": "https://www.foodrepublic.com/2015/07/01/orange-county-vs-houston-two-vietnamese-food-meccas-in-america-two-very-different-menus/"},
+    {"id": "smithsonian", "publisher": "Smithsonian Magazine", "year": 2016, "title": "Oklahoma City is becoming a hotspot for Vietnamese food", "url": "https://www.smithsonianmag.com/arts-culture/oklahoma-city-becoming-hotspot-vietnamese-food-180958096/"},
+    {"id": "sixfifty", "publisher": "The Six Fifty", "year": null, "title": "How San Jose became America's Vietnamese food mecca", "url": "https://medium.com/thesixfifty/how-san-jose-became-americas-vietnamese-food-mecca-7962955cb1b9"},
+    {"id": "resy", "publisher": "Resy", "year": 2021, "title": "New York has some of the best Vietnamese food in America", "url": "https://blog.resy.com/2021/09/today-new-york-has-some-of-the-best-vietnamese-food-in-america-heres-why/"}
+  ],
+  "mentions": [
+    {"place": "Westminster / Garden Grove, CA", "lat": 33.7592, "lon": -117.9739, "sources": ["vietcetera", "dailymeal", "mashed", "forbes", "foodrepublic"]},
+    {"place": "Houston, TX", "lat": 29.7050, "lon": -95.5400, "sources": ["vietcetera", "dailymeal", "mashed", "forbes", "foodrepublic"]},
+    {"place": "New Orleans, LA", "lat": 29.9300, "lon": -90.0300, "sources": ["vietcetera", "dailymeal", "mashed", "forbes"]},
+    {"place": "New York, NY", "lat": 40.7100, "lon": -73.9600, "sources": ["vietcetera", "dailymeal", "mashed", "resy"]},
+    {"place": "San Jose, CA", "lat": 37.3300, "lon": -121.8600, "sources": ["vietcetera", "dailymeal", "sixfifty"]},
+    {"place": "Seattle, WA", "lat": 47.5970, "lon": -122.3150, "sources": ["vietcetera", "dailymeal", "mashed"]},
+    {"place": "Philadelphia, PA", "lat": 39.9350, "lon": -75.1580, "sources": ["vietcetera", "mashed", "forbes"]},
+    {"place": "Falls Church / Arlington, VA", "lat": 38.8740, "lon": -77.1540, "sources": ["vietcetera", "forbes"]},
+    {"place": "Minneapolis, MN", "lat": 44.9700, "lon": -93.2600, "sources": ["vietcetera", "mashed"]},
+    {"place": "San Francisco, CA", "lat": 37.7750, "lon": -122.4190, "sources": ["dailymeal"]},
+    {"place": "Oklahoma City, OK", "lat": 35.4940, "lon": -97.5330, "sources": ["smithsonian"]},
+    {"place": "Chicago, IL", "lat": 41.9000, "lon": -87.6500, "sources": ["vietcetera"]},
+    {"place": "Portland, OR", "lat": 45.5200, "lon": -122.6500, "sources": ["vietcetera"]},
+    {"place": "Honolulu, HI", "lat": 21.3100, "lon": -157.8600, "sources": ["vietcetera"]},
+    {"place": "Beverly Hills, CA", "lat": 34.0736, "lon": -118.4004, "sources": ["vietcetera"]},
+    {"place": "Palo Alto, CA", "lat": 37.4419, "lon": -122.1430, "sources": ["vietcetera"]},
+    {"place": "Cleveland, OH", "lat": 41.5100, "lon": -81.6700, "sources": ["mashed"]},
+    {"place": "Winter Park, FL", "lat": 28.6000, "lon": -81.3390, "sources": ["mashed"]},
+    {"place": "Austin, TX", "lat": 30.3000, "lon": -97.7300, "sources": ["mashed"]},
+    {"place": "Denver, CO", "lat": 39.7200, "lon": -104.9900, "sources": ["mashed"]},
+    {"place": "Phoenix, AZ", "lat": 33.4800, "lon": -112.0700, "sources": ["mashed"]},
+    {"place": "Conover, NC", "lat": 35.7065, "lon": -81.2187, "sources": ["mashed"]}
+  ]
+}
