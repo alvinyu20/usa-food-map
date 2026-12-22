@@ -1,0 +1,400 @@
+{
+"pages": {
+"Teppanyaki A": {
+"title": "Teppanyaki A",
+"files": [
+"Teppanyaki chef cooking at a hibachi in a Japanese Steakhouse.jpg",
+"Arabesque Restaurant at Shaza Al Madina.jpg",
+"View of the Harem from Arabesque Restaurant at Shaza Al Madina.jpg"
+]
+},
+"Teppanyaki B": {
+"title": "Teppanyaki B",
+"files": []
+},
+"Teppanyaki C": {
+"title": "Teppanyaki C",
+"files": [
+"Benihana, Toronto (5437613197).jpg",
+"Benihana, Toronto (5438219222).jpg",
+"Benihana, Toronto (5437614173).jpg",
+"Ashley Steel (16417677059).jpg"
+]
+},
+"Teppanyaki D": {
+"title": "Teppanyaki D",
+"files": [
+"Flamingonionvolcano1.jpg",
+"Chicken Teppanyaki (鉄板焼き Fresh International Buffet Solaire Resort NorthA.jpg",
+"鉄板焼き (1501543709).jpg",
+"鉄板焼き (1502400412).jpg",
+"Benihana dinner.jpg",
+"蟹肉入り ジャンボ 鉄板焼き餃子 - panoramio.jpg",
+"Sayo Horumon Udon.jpg"
+]
+},
+"Teriyaki A": {
+"title": "Teriyaki A",
+"files": [
+"Chicken Teriyaki Nairobi Kenya May19 R1600852.jpg",
+"Donburi Rice bowl of Chicken Teriyaki with Tomato.jpg",
+"Teriyaki chicken and beef Yakiniku with eggCNE.jpg",
+"Bowl of Teriyaki chicken and beef YakinikuCNE.jpg",
+"Teriyaki chicken and beef Yakiniku green onionsCNE.jpg",
+"Teriyaki chicken and beef Yakiniku pancit styleCNE.jpg",
+"Chicken Teriyaki (with rice and slaw) at Toshi’s Teriyaki Grill, Seattle, Washington.jpg"
+]
+},
+"Teriyaki B": {
+"title": "Teriyaki B",
+"files": [
+"Teriyaki Chicken Sushi Roll and Avocado and Prawn Tempura Sushi Rolls - Sakura Kaiten Sushi.jpg",
+"Chicken Teriyaki, Gyoza, Salad, and Rice 1 2016-10-26.jpg",
+"Chicken Teriyaki with rice and salad - Momotaro AUD14 (3470404176).jpg",
+"Liat Portal for Foodie Disorder - Chicken Liver with Chestnuts and Rice.jpg",
+"Boneless & Rice at ABC Kuninkaantie.jpg",
+"Wontonsaimin.jpg",
+"Curry-Katsu with rice and salad - Momotaro AUD12 (3470404498).jpg"
+]
+}
+},
+"files": {
+"Teppanyaki chef cooking at a hibachi in a Japanese Steakhouse.jpg": {
+"author": "Dustin M. Ramsey",
+"licence": "Attribution",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Teppanyaki_chef_cooking_at_a_hibachi_in_a_Japanese_Steakhouse.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Teppanyaki_chef_cooking_at_a_hibachi_in_a_Japanese_Steakhouse.jpg/960px-Teppanyaki_chef_cooking_at_a_hibachi_in_a_Japanese_Steakhouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "teppanyaki-chef-cooking-at-a-hibachi-in-a-japanese-steakhous",
+"size": [
+637,
+960
+]
+},
+"Arabesque Restaurant at Shaza Al Madina.jpg": {
+"author": "Shazaalmadina",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Arabesque_Restaurant_at_Shaza_Al_Madina.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Arabesque_Restaurant_at_Shaza_Al_Madina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "arabesque-restaurant-at-shaza-al-madina",
+"size": [
+800,
+532
+]
+},
+"View of the Harem from Arabesque Restaurant at Shaza Al Madina.jpg": {
+"author": "Shazaalmadina",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:View_of_the_Harem_from_Arabesque_Restaurant_at_Shaza_Al_Madina.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/View_of_the_Harem_from_Arabesque_Restaurant_at_Shaza_Al_Madina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "view-of-the-harem-from-arabesque-restaurant-at-shaza-al-madi",
+"size": [
+800,
+533
+]
+},
+"Benihana, Toronto (5437613197).jpg": {
+"author": "erik forsberg from Helsingborg, Sweden",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Benihana,_Toronto_(5437613197).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Benihana%2C_Toronto_%285437613197%29.jpg/960px-Benihana%2C_Toronto_%285437613197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "benihana-toronto-5437613197",
+"size": [
+960,
+720
+]
+},
+"Benihana, Toronto (5438219222).jpg": {
+"author": "erik forsberg from Helsingborg, Sweden",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Benihana,_Toronto_(5438219222).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Benihana%2C_Toronto_%285438219222%29.jpg/960px-Benihana%2C_Toronto_%285438219222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "benihana-toronto-5438219222",
+"size": [
+960,
+720
+]
+},
+"Benihana, Toronto (5437614173).jpg": {
+"author": "erik forsberg from Helsingborg, Sweden",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Benihana,_Toronto_(5437614173).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Benihana%2C_Toronto_%285437614173%29.jpg/960px-Benihana%2C_Toronto_%285437614173%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "benihana-toronto-5437614173",
+"size": [
+960,
+720
+]
+},
+"Ashley Steel (16417677059).jpg": {
+"author": "Ashley Steel from San Diego, USA",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Ashley_Steel_(16417677059).jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Ashley_Steel_%2816417677059%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "ashley-steel-16417677059",
+"size": [
+720,
+960
+]
+},
+"Flamingonionvolcano1.jpg": {
+"author": "Kelly Cookson from Lafayette, USA",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Flamingonionvolcano1.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flamingonionvolcano1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "flamingonionvolcano1",
+"size": [
+720,
+960
+]
+},
+"Chicken Teppanyaki (鉄板焼き Fresh International Buffet Solaire Resort NorthA.jpg": {
+"author": "Unknown",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chicken_Teppanyaki_(%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_Fresh_International_Buffet_Solaire_Resort_NorthA.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Chicken_Teppanyaki_%28%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_Fresh_International_Buffet_Solaire_Resort_NorthA.jpg/960px-Chicken_Teppanyaki_%28%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_Fresh_International_Buffet_Solaire_Resort_NorthA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chicken-teppanyaki-fresh-international-buffet-solaire-resort",
+"size": [
+960,
+720
+]
+},
+"鉄板焼き (1501543709).jpg": {
+"author": "ketou-daisuki from Kyoto, japansko",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_(1501543709).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_%281501543709%29.jpg/960px-%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_%281501543709%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "1501543709",
+"size": [
+720,
+960
+]
+},
+"鉄板焼き (1502400412).jpg": {
+"author": "ketou-daisuki from Kyoto, japansko",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_(1502400412).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_%281502400412%29.jpg/960px-%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D_%281502400412%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "1502400412",
+"size": [
+720,
+960
+]
+},
+"Benihana dinner.jpg": {
+"author": "Larry D. Moore",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Benihana_dinner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Benihana_dinner.jpg/960px-Benihana_dinner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "benihana-dinner",
+"size": [
+960,
+867
+]
+},
+"蟹肉入り ジャンボ 鉄板焼き餃子 - panoramio.jpg": {
+"author": "運転太郎",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:%E8%9F%B9%E8%82%89%E5%85%A5%E3%82%8A_%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%9C_%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D%E9%A4%83%E5%AD%90_-_panoramio.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%E8%9F%B9%E8%82%89%E5%85%A5%E3%82%8A_%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%9C_%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D%E9%A4%83%E5%AD%90_-_panoramio.jpg/960px-%E8%9F%B9%E8%82%89%E5%85%A5%E3%82%8A_%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%9C_%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D%E9%A4%83%E5%AD%90_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "panoramio",
+"size": [
+960,
+540
+]
+},
+"Sayo Horumon Udon.jpg": {
+"author": "Tam0031",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sayo_Horumon_Udon.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Sayo_Horumon_Udon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "sayo-horumon-udon",
+"size": [
+800,
+600
+]
+},
+"Chicken Teriyaki Nairobi Kenya May19 R1600852.jpg": {
+"author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg/960px-Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chicken-teriyaki-nairobi-kenya-may19-r1600852",
+"size": [
+960,
+540
+]
+},
+"Donburi Rice bowl of Chicken Teriyaki with Tomato.jpg": {
+"author": "TechnoKittyCat",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Donburi_Rice_bowl_of_Chicken_Teriyaki_with_Tomato.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Donburi_Rice_bowl_of_Chicken_Teriyaki_with_Tomato.jpg/960px-Donburi_Rice_bowl_of_Chicken_Teriyaki_with_Tomato.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "donburi-rice-bowl-of-chicken-teriyaki-with-tomato",
+"size": [
+720,
+960
+]
+},
+"Teriyaki chicken and beef Yakiniku with eggCNE.jpg": {
+"author": "CNEcija12345",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Teriyaki_chicken_and_beef_Yakiniku_with_eggCNE.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Teriyaki_chicken_and_beef_Yakiniku_with_eggCNE.jpg/960px-Teriyaki_chicken_and_beef_Yakiniku_with_eggCNE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "teriyaki-chicken-and-beef-yakiniku-with-eggcne",
+"size": [
+960,
+862
+]
+},
+"Bowl of Teriyaki chicken and beef YakinikuCNE.jpg": {
+"author": "CNEcija12345",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg/960px-Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "bowl-of-teriyaki-chicken-and-beef-yakinikucne",
+"size": [
+960,
+810
+]
+},
+"Teriyaki chicken and beef Yakiniku green onionsCNE.jpg": {
+"author": "CNEcija12345",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Teriyaki_chicken_and_beef_Yakiniku_green_onionsCNE.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Teriyaki_chicken_and_beef_Yakiniku_green_onionsCNE.jpg/960px-Teriyaki_chicken_and_beef_Yakiniku_green_onionsCNE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "teriyaki-chicken-and-beef-yakiniku-green-onionscne",
+"size": [
+960,
+846
+]
+},
+"Teriyaki chicken and beef Yakiniku pancit styleCNE.jpg": {
+"author": "CNEcija12345",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Teriyaki_chicken_and_beef_Yakiniku_pancit_styleCNE.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Teriyaki_chicken_and_beef_Yakiniku_pancit_styleCNE.jpg/960px-Teriyaki_chicken_and_beef_Yakiniku_pancit_styleCNE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "teriyaki-chicken-and-beef-yakiniku-pancit-stylecne",
+"size": [
+960,
+590
+]
+},
+"Chicken Teriyaki (with rice and slaw) at Toshi’s Teriyaki Grill, Seattle, Washington.jpg": {
+"author": "Zheng Zhou",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki_(with_rice_and_slaw)_at_Toshi%E2%80%99s_Teriyaki_Grill,_Seattle,_Washington.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chicken_Teriyaki_%28with_rice_and_slaw%29_at_Toshi%E2%80%99s_Teriyaki_Grill%2C_Seattle%2C_Washington.jpg/960px-Chicken_Teriyaki_%28with_rice_and_slaw%29_at_Toshi%E2%80%99s_Teriyaki_Grill%2C_Seattle%2C_Washington.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chicken-teriyaki-with-rice-and-slaw-at-toshis-teriyaki-grill",
+"size": [
+960,
+720
+]
+},
+"Teriyaki Chicken Sushi Roll and Avocado and Prawn Tempura Sushi Rolls - Sakura Kaiten Sushi.jpg": {
+"author": "Alpha",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Teriyaki_Chicken_Sushi_Roll_and_Avocado_and_Prawn_Tempura_Sushi_Rolls_-_Sakura_Kaiten_Sushi.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Teriyaki_Chicken_Sushi_Roll_and_Avocado_and_Prawn_Tempura_Sushi_Rolls_-_Sakura_Kaiten_Sushi.jpg/960px-Teriyaki_Chicken_Sushi_Roll_and_Avocado_and_Prawn_Tempura_Sushi_Rolls_-_Sakura_Kaiten_Sushi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "teriyaki-chicken-sushi-roll-and-avocado-and-prawn-tempura-su",
+"size": [
+960,
+720
+]
+},
+"Chicken Teriyaki, Gyoza, Salad, and Rice 1 2016-10-26.jpg": {
+"author": "FASTILY",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki,_Gyoza,_Salad,_and_Rice_1_2016-10-26.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Chicken_Teriyaki%2C_Gyoza%2C_Salad%2C_and_Rice_1_2016-10-26.jpg/960px-Chicken_Teriyaki%2C_Gyoza%2C_Salad%2C_and_Rice_1_2016-10-26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chicken-teriyaki-gyoza-salad-and-rice-1-2016-10-26",
+"size": [
+960,
+720
+]
+},
+"Chicken Teriyaki with rice and salad - Momotaro AUD14 (3470404176).jpg": {
+"author": "Alpha from Melbourne, Australia",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki_with_rice_and_salad_-_Momotaro_AUD14_(3470404176).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Chicken_Teriyaki_with_rice_and_salad_-_Momotaro_AUD14_%283470404176%29.jpg/960px-Chicken_Teriyaki_with_rice_and_salad_-_Momotaro_AUD14_%283470404176%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chicken-teriyaki-with-rice-and-salad-momotaro-aud14-34704041",
+"size": [
+960,
+642
+]
+},
+"Liat Portal for Foodie Disorder - Chicken Liver with Chestnuts and Rice.jpg": {
+"author": "HaJunkiyada",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Chicken_Liver_with_Chestnuts_and_Rice.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Liat_Portal_for_Foodie_Disorder_-_Chicken_Liver_with_Chestnuts_and_Rice.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Chicken_Liver_with_Chestnuts_and_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "liat-portal-for-foodie-disorder-chicken-liver-with-chestnuts",
+"size": [
+720,
+960
+]
+},
+"Boneless & Rice at ABC Kuninkaantie.jpg": {
+"author": "JIP",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Boneless_%26_Rice_at_ABC_Kuninkaantie.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Boneless_%26_Rice_at_ABC_Kuninkaantie.jpg/960px-Boneless_%26_Rice_at_ABC_Kuninkaantie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "boneless-rice-at-abc-kuninkaantie",
+"size": [
+960,
+720
+]
+},
+"Wontonsaimin.jpg": {
+"author": "christian razukas from Honolulu, Hawaii",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Wontonsaimin.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Wontonsaimin.jpg/960px-Wontonsaimin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "wontonsaimin",
+"size": [
+960,
+720
+]
+},
+"Curry-Katsu with rice and salad - Momotaro AUD12 (3470404498).jpg": {
+"author": "Alpha from Melbourne, Australia",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Curry-Katsu_with_rice_and_salad_-_Momotaro_AUD12_(3470404498).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Curry-Katsu_with_rice_and_salad_-_Momotaro_AUD12_%283470404498%29.jpg/960px-Curry-Katsu_with_rice_and_salad_-_Momotaro_AUD12_%283470404498%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "curry-katsu-with-rice-and-salad-momotaro-aud12-3470404498",
+"size": [
+960,
+642
+]
+}
+},
+"articles": {}
+}
