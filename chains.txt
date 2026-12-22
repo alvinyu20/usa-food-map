@@ -1,0 +1,148 @@
+# Names to leave out of every cuisine's restaurant count, matched at the start of the name.
+# Lowercase, punctuation as spaces. National chains and supermarket counters only:
+# chains that grew inside a community (Golden Krust, Bonchon, Paradise Biryani) stay in.
+
+# Mexican and Tex-Mex
+chipotle
+banda burrito
+qdoba
+moe s southwest
+el pollo loco
+baja fresh
+taco bell
+bubbakoo
+rubio s
+taco del mar
+taco ?time
+cafe rio
+costa vida
+on the border
+hot head burrito
+taco john
+pancheros
+salsarita
+fuzzy s taco
+taco cabana
+blutaco
+velvet taco
+tijuana flats
+condado
+laredo taco
+del taco
+chuy s
+taco bueno
+torchy
+freebirds
+barberitos
+rosa s cafe
+chili s
+jack in the box
+california tortilla
+# Pizza and Italian
+pizza hut
+wingstreet
+domino s
+little caesars?
+hunt brothers
+casey s
+papa john
+papa murphy
+marco s pizza
+olive garden
+sbarro
+godfather ?s
+round table pizza
+jet s pizza
+mod pizza
+fox s pizza
+hungry howie
+mountain mike
+simple simon
+donatos
+cici s
+cicis
+pizza inn
+blaze pizza
+rosati s
+fazoli
+hangar 54
+carrabba
+california pizza kitchen
+mellow mushroom
+papa gino
+pizza pro
+hot stuff pizza
+vocelli
+peter piper
+noble roman
+ledo pizza
+figaro s pizza
+east of chicago
+pizza patron
+villa (?:pizza|italian)
+maggiano
+bertucci
+buca di beppo
+romano s macaroni
+uno pizzeria
+chuck e cheese
+7 eleven
+# Asian
+panda express
+pf chang
+p f chang
+pei wei
+manchu wok
+zenshi
+snowfox
+bento sushi
+wago
+genji
+sarku
+teriyaki madness
+hibachi express
+yoshinoya
+benihana
+rock n roll sushi
+tokyo joe
+flame broiler
+cupbop
+# Hawaiian and poke
+l l hawaiian
+l and l hawaiian
+ono hawaiian
+mo bettah
+hawaiian bros
+pokeworks
+poke bros
+poke bar
+pokemoto
+aloha poke co
+# Everything else
+la madeleine
+nick the greek
+little greek fresh
+zoes kitchen
+the simple greek
+the great greek
+daphne s
+naf naf
+cava
+fogo de chao
+texas de brazil
+nando s
+pollo tropical
+bahama breeze
+outback
+cracker barrel
+popeyes
+krispy krunchy
+chicken salad chick
+cotton patch
+razzoo
+j gumbo
+the lost cajun
+einstein bros
+auntie anne
+wetzel s
+bennigan

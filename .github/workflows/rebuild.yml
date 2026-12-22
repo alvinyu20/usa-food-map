@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "17 9 1 2 *" # once a year, 1 February, after the yearly Census release
   push:
-    paths: [cuisines.json, "data/reputation/**"]
+    paths: [cuisines.json, chains.txt, "data/reputation/**"]
 permissions:
   contents: write
   pages: write
@@ -24,7 +24,6 @@ jobs:
       - run: python scripts/fetch_restaurants.py work
       - run: python scripts/build_scores.py work/us_food.parquet
       - run: python scripts/test_scores.py
-      - run: python scripts/build_scores.py work/us_food.parquet
       - name: Save changed data and republish
         env:
           GH_TOKEN: ${{ github.token }}

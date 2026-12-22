@@ -1,7 +1,7 @@
 """Turn Census + restaurant data into a predicted score for every part of the US.
 
 Usage: python scripts/build_scores.py work/us_food.parquet
-Run it, then test_scores.py, then this again, so the page shows the latest test results.
+Then run test_scores.py, which adds its results to the maps that have write-ups.
 
 The formula was fixed before it was compared with what food writers praise:
   community = size and local share of the ethnic group nearby (immigrants count double)
@@ -12,9 +12,12 @@ Its parts are then counted in each area, so the map can say which cuisine is beh
 Internet reputation is NOT in the score. It is used to test the score, and shown beside it.
 """
 import json
+import os
 import re
 import sys
 import unicodedata
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import h3
@@ -72,7 +75,13 @@ def matches(c, rest):
                 rest.path.str.contains(f"/{t}/", regex=False) | rest.alts.str.contains(f"|{t}|", regex=False)).to_numpy()
     if c["name_pattern"]:
         hit |= rest.plain.str.contains(c["name_pattern"], regex=True).to_numpy()
-    return hit
+    return hit & ~rest.chain.to_numpy()
+
+
+# National chains and supermarket counters are everywhere, so they say nothing about a place.
+# They still count as places to eat, just not as a sign of any cuisine.
+CHAINS = re.compile(r"^(?:" + "|".join(x.strip() for x in (ROOT / "chains.txt").read_text().splitlines()
+                                       if x.strip() and x[0] != "#") + r")\b")
 
 
 def columns(c, kind=None):
@@ -89,6 +98,7 @@ def load_restaurants(path):
     r = r.sort_values(["confidence", "lat", "lon", "name"], ascending=[False, True, True, True],
                       kind="stable").drop_duplicates(["key", "cell"])
     r["plain"] = [plain(x) for x in r.name]
+    r["chain"] = r.plain.str.replace(r"[^a-z0-9]+", " ", regex=True).str.strip().str.contains(CHAINS)
     r["path"], r["alts"] = "/" + r.hierarchy + "/", "|" + r.alternates.fillna("") + "|"
     r["block"] = [h3.cell_to_parent(x, 8) for x in r.cell]  # ~1 km blocks, for fast totals
     return r.drop(columns=["key", "cell", "status"])
@@ -96,11 +106,13 @@ def load_restaurants(path):
 
 def main():
     cfg = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
-    tracts = pd.read_csv(ROOT / "data/census/tracts.csv", dtype={"geoid": str})
-    tracts = tracts[~tracts.geoid.str.startswith("72")].fillna(0)
+    tracts = pd.read_parquet(ROOT / "data/census/tracts.parquet")
+    tracts = tracts[~tracts.geoid.str.startswith("72")].reset_index(drop=True)
     rest = load_restaurants(sys.argv[1])
     print(len(tracts), "tracts;", len(rest), "restaurants after cleaning")
-    index = []
+    global TRACTS, REST
+    TRACTS, REST = tracts, rest  # shared with the worker processes
+    jobs = []
     for c in cfg:
         parts = c.get("parts", [])
         for p in parts:
@@ -110,11 +122,25 @@ def main():
         for p in parts:
             hit |= p["hit"]
             c["community"] = c["community"] + p.get("community", [])
-        index.append(build(c, tracts, rest, hit, parts))
+        if c.get("pool", True):
+            jobs.append((c, hit, parts))
+        else:  # unrelated cuisines under one heading: no shared map, only their own
+            jobs.append((c, None, parts))
         for p in parts:
             if p.get("map"):
-                index.append(build({**p, "region": c["region"], "parent": c["id"]}, tracts, rest, p["hit"]))
+                jobs.append(({**p, "region": c["region"], "parent": c["id"]}, p["hit"], ()))
+    with ProcessPoolExecutor(min(4, os.cpu_count()), mp_context=get_context("fork")) as pool:
+        index = list(pool.map(run, jobs))
+    keep = {x["id"] for x in index} | {"index", "states-10m", "counties-10m"}
+    for f in (ROOT / "data/map").glob("*.json"):
+        if f.stem not in keep:
+            f.unlink()
     (ROOT / "data/map/index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
+
+
+def run(job):
+    c, hit, parts = job
+    return build(c, TRACTS, REST, hit, parts) if hit is not None else entry(c, [], parts) | {"pool": False}
 
 
 def build(c, tracts, rest, hit, parts=()):
@@ -140,19 +166,23 @@ def build(c, tracts, rest, hit, parts=()):
     S = nearby_sum(xyz(mine.lat, mine.lon), np.ones((len(mine), 1)), at)[:, 0]
     grouped = rest.groupby("block").agg(lat=("lat", "mean"), lon=("lon", "mean"), n=("lat", "size"))
     A = nearby_sum(xyz(grouped.lat, grouped.lon), grouped[["n"]], at)[:, 0]
-    comm = signal(T[:, 0], T[:, 0] / np.maximum(T[:, 1], 5000), 100)
+    comm = signal(T[:, 0], T[:, 0] / np.maximum(T[:, 1], 5000), 100) if people.any() else np.zeros(len(at))
     supp = signal(S, S / np.maximum(A, 40), 1)
-    raw = np.sqrt(comm * supp)
+    raw = supp if c.get("supply_only") else np.sqrt(comm * supp)
     score = 100 * raw / raw.max()
 
     df = pd.DataFrame({"cell": cells, "lat": ll[:, 0], "lon": ll[:, 1], "score": score,
-                       "community": 100 * comm / comm.max(), "supply": 100 * supp / supp.max(),
+                       "community": 100 * comm / max(comm.max(), 1e-9), "supply": 100 * supp / supp.max(),
                        "allrest": A, "pop": T[:, 1]})
     hubs = find_hubs(df, c, mine, tracts, rest, parts)
     (ROOT / "work").mkdir(exist_ok=True)
     df.to_parquet(ROOT / f"work/{c['id']}_cells.parquet")
     out = export(c, df, hubs, parts)
-    # What the cuisine picker needs, so it never has to load every cuisine's full data
+    return entry(c, out, parts)
+
+
+def entry(c, out, parts):
+    """What the cuisine picker needs, so it never has to load every cuisine's full data."""
     return {"id": c["id"], "name": c["name"], "region": c["region"], "dishes": c.get("dishes", []),
             **({"parent": c["parent"]} if "parent" in c else {}),
             **({"parts": [{"id": p["id"], "name": p["name"], "short": p.get("short", p["name"]), "dishes": p["dishes"],
@@ -257,7 +287,7 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
             "score": order.score[i], "community": order.community[i], "supply": order.supply[i],
             "streets": [x for x, n in streets.items() if n >= 3][:2],
             "residents": int(t[group].iloc[q].to_numpy().sum()),
-            "born": int(t[born].iloc[q].to_numpy().sum()) if born else None,
+            "born": int(t[born].iloc[q].to_numpy().sum()) if born else None, "one_signal": bool(c.get("supply_only")),
             "moe": int(np.sqrt((t[margins].iloc[q].clip(lower=0).to_numpy() ** 2).sum())),
             **({"parts": makeup(parts, mine.iloc[r], t.iloc[q], usual)} if parts else {}),
             "population": int(t.B01003_001E.iloc[q].sum()), "restaurants": len(r),
@@ -267,6 +297,8 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
 
 def confidence(h):
     """How much to trust the inputs. Says nothing about how tasty the food is."""
+    if h.pop("one_signal"):
+        return "high" if h["restaurants"] >= 40 else "medium" if h["restaurants"] >= 10 else "low"
     noise = h["moe"] / max(h["residents"], 1)
     gap = abs(h["community"] - h["supply"])
     if noise < 0.15 and h["restaurants"] >= 40 and gap < 15:
@@ -302,12 +334,10 @@ def export(c, df, hubs, parts=()):
     cells = {x[:-6]: round(s) for x, s in zip(shown.cell, shown.score)}  # trailing f's are padding
     src = json.loads((ROOT / "data/census/source.json").read_text())
     rel = Path(sys.argv[1]).with_name("overture_release.txt").read_text().strip()
-    test_file = ROOT / "work/test.json"
     data = {"id": c["id"], "name": c["name"], "born_in": c.get("born_in"), "note": c.get("note"),
+            "supply_only": c.get("supply_only"), "counted": bool(columns(c)),
             "census": src["dataset"], "restaurants": rel,
             "sources": rep["sources"], "collected": rep["collected"], "hubs": out, "cells": cells}
-    if test_file.exists():
-        data["test"] = json.loads(test_file.read_text()).get(c["id"])
     folder = ROOT / "data/map"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{c['id']}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))

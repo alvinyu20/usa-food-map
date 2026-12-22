@@ -1,11 +1,8 @@
 """Download the Census tables the map needs. Uses the public bulk files, so no API key.
 
-Writes small CSVs to data/census/:
-  tracts.csv    one row per census tract: location, population, columns per group
-  counties.csv  same for counties
-Which columns to pull is set in cuisines.json.
+Writes data/census/tracts.parquet: one row per census tract with its location, population and
+the columns for every group. Which columns to pull is set in cuisines.json.
 """
-import csv
 import datetime
 import io
 import json
@@ -14,6 +11,8 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "census"
@@ -24,7 +23,7 @@ SF = ("https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based
       "data/5YRData/acsdt5y{y}-{t}.dat")
 GAZ = ("https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{y}_Gazetteer/"
        "{y}_Gaz_{k}_national.zip")
-LEVELS = {"0500000US": "counties", "1400000US": "tracts"}
+TRACT = "1400000US"
 
 
 def get(url):
@@ -35,28 +34,23 @@ def get(url):
     return data
 
 
-def table_rows(table, columns):
-    """Yield (level, geoid, [values]) from a pipe-delimited ACS table file."""
-    text = io.TextIOWrapper(io.BytesIO(get(SF.format(y=YEAR, t=table.lower()))), "utf-8-sig")
-    reader = csv.reader(text, delimiter="|")
-    head = next(reader)
-    # B02018_019E in the API is B02018_E019 in the bulk files
-    names = [f"{c.split('_')[0]}_{c[-1]}{c.split('_')[1][:-1]}" for c in columns]
-    pos = [head.index(n) for n in names]
-    for row in reader:
-        level = LEVELS.get(row[0][:9])
-        if level:
-            yield level, row[0][9:], [row[p] for p in pos]
+def table(name, columns):
+    """The wanted columns of one ACS table, for every tract. Bulk files call B02018_019E B02018_E019."""
+    bulk = {f"{c.split('_')[0]}_{c[-1]}{c.split('_')[1][:-1]}": c for c in columns}
+    t = pd.read_csv(io.BytesIO(get(SF.format(y=YEAR, t=name.lower()))), sep="|", encoding="utf-8-sig",
+                    usecols=["GEO_ID", *bulk], dtype={"GEO_ID": str})
+    t = t[t.GEO_ID.str.startswith(TRACT)]
+    if t.empty:
+        raise SystemExit(f"{name} has no census tracts in {YEAR}")
+    return t.assign(GEO_ID=t.GEO_ID.str[len(TRACT):]).set_index("GEO_ID").rename(columns=bulk)
 
 
-def gazetteer(kind):
-    z = zipfile.ZipFile(io.BytesIO(get(GAZ.format(y=YEAR, k=kind))))
-    text = z.read(z.namelist()[0]).decode("utf-8-sig").splitlines()
-    sep = "|" if "|" in text[0] else "\t"
-    head = [h.strip() for h in text[0].split(sep)]
-    for line in text[1:]:
-        r = dict(zip(head, [v.strip() for v in line.split(sep)]))
-        yield r["GEOID"], r["INTPTLAT"], r["INTPTLONG"], r["ALAND"], r.get("NAME", "")
+def places():
+    z = zipfile.ZipFile(io.BytesIO(get(GAZ.format(y=YEAR, k="tracts"))))
+    raw = z.read(z.namelist()[0]).decode("utf-8-sig")
+    g = pd.read_csv(io.StringIO(raw), sep="|" if "|" in raw[:200] else "\t", dtype={"GEOID": str})
+    g.columns = g.columns.str.strip()
+    return g.set_index("GEOID")[["INTPTLAT", "INTPTLONG"]].set_axis(["lat", "lon"], axis=1)
 
 
 def newest_year():
@@ -93,31 +87,19 @@ def main():
             rename[now] = g["column"]
             if g["kind"] == "group":  # margins are only shown for the group itself
                 rename[now[:-1] + "M"] = g["column"][:-1] + "M"
-    wanted = list(rename)
     by_table = {}
-    for col in wanted:
+    for col in rename:
         by_table.setdefault(col.split("_")[0], []).append(col)
-
-    data = {"counties": {}, "tracts": {}}
-    for table, cols in by_table.items():
-        for level, geoid, vals in table_rows(table, cols):
-            data[level].setdefault(geoid, {}).update(zip(cols, vals))
-
+    data = places().join([table(t, cols) for t, cols in by_table.items()], how="inner")
+    for col in rename:
+        if col.endswith("M"):
+            # Adding up the margin of every empty tract would make a sum look far less certain than it is
+            data.loc[data[col[:-1] + "E"].fillna(0) == 0, col] = 0
+    counts = data[list(rename)].fillna(0).clip(lower=0).astype("int32").rename(columns=rename)
+    out = pd.concat([data[["lat", "lon"]].astype("float32"), counts], axis=1).rename_axis("geoid").reset_index()
     OUT.mkdir(parents=True, exist_ok=True)
-    for level in data:
-        n = 0
-        with open(OUT / f"{level}.csv", "w", newline="") as f:
-            w = csv.writer(f, lineterminator="\n")
-            w.writerow(["geoid", "lat", "lon", "aland", "name", *rename.values()])
-            for geoid, lat, lon, aland, name in gazetteer(level):
-                row = data[level].get(geoid)
-                if row:
-                    # Zeros are left blank to keep the file small. So are their margins: adding up the
-                    # margin of every empty tract would make a sum look far less certain than it is
-                    vals = ["" if row.get(c[:-1] + "E") in ("0", "", None) else row[c] for c in wanted]
-                    w.writerow([geoid, lat, lon, aland, name, *vals])
-                    n += 1
-        print(level, n, "rows written;", len(data[level]), "in ACS")
+    out.to_parquet(OUT / "tracts.parquet", compression="zstd", compression_level=19, index=False)
+    print(len(out), "tracts,", len(rename), "columns")
     (OUT / "source.json").write_text(json.dumps(
         {"dataset": f"American Community Survey 5-year, {YEAR - 4}-{YEAR}", "year": YEAR}, indent=1))
 

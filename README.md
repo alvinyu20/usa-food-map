@@ -26,8 +26,7 @@ pip install -r requirements.txt
 python scripts/fetch_census.py
 python scripts/fetch_restaurants.py work        # about 8 minutes
 python scripts/build_scores.py work/us_food.parquet
-python scripts/test_scores.py
-python scripts/build_scores.py work/us_food.parquet   # adds the test results to the page
+python scripts/test_scores.py                         # adds its results to the pages it can test
 python -m http.server
 ```
 

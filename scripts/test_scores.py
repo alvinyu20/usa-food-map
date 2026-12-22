@@ -54,7 +54,6 @@ def size_controlled(df, m, k=50):
 
 
 def main():
-    result = {}
     for c in json.loads((ROOT / "cuisines.json").read_text())["cuisines"]:
         if not (ROOT / f"data/reputation/{c['id']}.json").exists():
             print(c["name"], "| no write-ups collected yet, skipping")
@@ -84,9 +83,11 @@ def main():
         print(m[["place", "n", "rank"]].to_string(index=False))
         size = size_controlled(df, m)
         print(json.dumps(size, indent=1))
-        result[c["id"]] = {"size_controlled": size, "places": len(m), "strong": int((m.n >= 2).sum()),
-                           "rows": rows, "missed": m[m["rank"] == 999].place.tolist()}
-    (ROOT / "work/test.json").write_text(json.dumps(result, indent=1))
+        test = {"size_controlled": size, "places": len(m), "strong": int((m.n >= 2).sum()),
+                "rows": rows, "missed": m[m["rank"] == 999].place.tolist()}
+        page = ROOT / f"data/map/{c['id']}.json"
+        page.write_text(json.dumps(json.loads(page.read_text()) | {"test": test}, ensure_ascii=False,
+                                   separators=(",", ":")))
 
 
 if __name__ == "__main__":

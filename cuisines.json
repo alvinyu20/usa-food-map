@@ -470,7 +470,7 @@
     "thai_restaurant"
    ],
    "name_pattern": "\\bthai\\b|bangkok",
-   "note": "People born in Thailand are not counted extra, because many are Hmong and Karen refugees from its camps.",
+   "supply_only": "Thai restaurants spread far beyond Thai communities, helped by a Thai government program that trained chefs and lent money. So this map is scored on restaurants alone.",
    "parts": [
     {
      "id": "isan-and-northern-thai",
@@ -525,56 +525,21 @@
    "name_pattern": "filipin|pinoy|manila|\\blumpia"
   },
   {
-   "id": "southeast-asian",
-   "name": "Southeast Asian",
+   "id": "malaysian-singaporean-and-indonesian",
+   "name": "Malaysian, Singaporean and Indonesian",
    "region": "Southeast Asia",
    "dishes": [
-    "satay",
     "laksa",
+    "satay",
     "nasi goreng",
-    "tea leaf salad"
+    "roti canai",
+    "Hainanese chicken rice"
    ],
    "born_in": "one of these countries",
-   "community": [
-    {
-     "column": "B05006_072E",
-     "label_ends_with": "!!Laos",
-     "kind": "born"
-    }
-   ],
-   "restaurant_tags": [
-    "=southeast_asian_restaurant"
-   ],
+   "community": [],
+   "restaurant_tags": [],
    "name_pattern": "",
-   "note": "Vietnamese, Thai and Filipino have their own maps.",
    "parts": [
-    {
-     "id": "indonesian",
-     "name": "Indonesian",
-     "dishes": [
-      "rendang",
-      "nasi goreng",
-      "satay"
-     ],
-     "community": [
-      {
-       "column": "B02018_013E",
-       "label_ends_with": "!!Indonesian",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_071E",
-       "label_ends_with": "!!Indonesia",
-       "kind": "born"
-      }
-     ],
-     "born_in": "Indonesia",
-     "restaurant_tags": [
-      "indonesian_restaurant"
-     ],
-     "name_pattern": "indonesia|\\bpadang\\b|jakarta|\\bnasi\\b",
-     "map": true
-    },
     {
      "id": "malaysian",
      "name": "Malaysian",
@@ -628,6 +593,56 @@
      "name_pattern": "singapore|hainan(?:ese)? chicken"
     },
     {
+     "id": "indonesian",
+     "name": "Indonesian",
+     "dishes": [
+      "rendang",
+      "nasi goreng",
+      "satay"
+     ],
+     "community": [
+      {
+       "column": "B02018_013E",
+       "label_ends_with": "!!Indonesian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_071E",
+       "label_ends_with": "!!Indonesia",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Indonesia",
+     "restaurant_tags": [
+      "indonesian_restaurant"
+     ],
+     "name_pattern": "indonesia|\\bpadang\\b|jakarta|\\bnasi\\b",
+     "map": true
+    }
+   ]
+  },
+  {
+   "id": "burmese-cambodian-and-lao",
+   "name": "Burmese, Cambodian and Lao",
+   "region": "Southeast Asia",
+   "dishes": [
+    "tea leaf salad",
+    "amok",
+    "sticky rice",
+    "larb"
+   ],
+   "born_in": "one of these countries",
+   "community": [
+    {
+     "column": "B05006_072E",
+     "label_ends_with": "!!Laos",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "parts": [
+    {
      "id": "burmese",
      "name": "Burmese",
      "dishes": [
@@ -651,27 +666,6 @@
       "burmese_restaurant"
      ],
      "name_pattern": "burmese|\\bburma\\b|myanmar|yangon|mandalay|rangoon",
-     "map": true
-    },
-    {
-     "id": "lao",
-     "name": "Lao",
-     "dishes": [
-      "larb",
-      "sticky rice",
-      "papaya salad"
-     ],
-     "community": [
-      {
-       "column": "B02018_014E",
-       "label_ends_with": "!!Laotian",
-       "kind": "group"
-      }
-     ],
-     "restaurant_tags": [
-      "laotian_restaurant"
-     ],
-     "name_pattern": "\\blao\\b|laos|laotian|vientiane",
      "map": true
     },
     {
@@ -699,6 +693,27 @@
       "cambodian_restaurant"
      ],
      "name_pattern": "cambodia|khmer|phnom|angkor",
+     "map": true
+    },
+    {
+     "id": "lao",
+     "name": "Lao",
+     "dishes": [
+      "larb",
+      "sticky rice",
+      "papaya salad"
+     ],
+     "community": [
+      {
+       "column": "B02018_014E",
+       "label_ends_with": "!!Laotian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "laotian_restaurant"
+     ],
+     "name_pattern": "\\blao\\b|laos|laotian|vientiane",
      "map": true
     },
     {
@@ -1042,6 +1057,2898 @@
       "indo_chinese_restaurant"
      ],
      "name_pattern": "indo[ -]?chinese|indian chinese|manchurian|chinese.*(?:halal|desi)|tangra"
+    }
+   ]
+  },
+  {
+   "id": "central-asian",
+   "name": "Central Asian",
+   "region": "Central Asia",
+   "dishes": [
+    "plov",
+    "hand-pulled noodles",
+    "dumplings",
+    "lamb kebabs"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "parts": [
+    {
+     "id": "afghan",
+     "name": "Afghan",
+     "dishes": [
+      "mantu",
+      "kabuli pulao",
+      "bolani"
+     ],
+     "born_in": "Afghanistan",
+     "community": [
+      {
+       "column": "B02018_029E",
+       "label_ends_with": "!!Afghan",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_057E",
+       "label_ends_with": "!!Afghanistan",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "afghani_restaurant"
+     ],
+     "name_pattern": "afghan|kabul|kabob.*(?:afghan)|\\bbolani",
+     "map": true
+    },
+    {
+     "id": "uzbek",
+     "name": "Uzbek",
+     "dishes": [
+      "plov",
+      "samsa",
+      "lagman"
+     ],
+     "born_in": "Uzbekistan",
+     "community": [
+      {
+       "column": "B02018_031E",
+       "label_ends_with": "!!Uzbek",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_066E",
+       "label_ends_with": "!!Uzbekistan",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "uzbek_restaurant"
+     ],
+     "name_pattern": "uzbek|samarkand|tashkent|bukhara|\\bplov",
+     "map": true
+    },
+    {
+     "id": "uyghur",
+     "name": "Uyghur",
+     "dishes": [
+      "hand-pulled laghman",
+      "lamb kebabs",
+      "big plate chicken"
+     ],
+     "restaurant_tags": [
+      "xinjiang_restaurant"
+     ],
+     "name_pattern": "uyghur|uighur|uygur|xinjiang"
+    },
+    {
+     "id": "kazakh-and-kyrgyz",
+     "name": "Kazakh and Kyrgyz",
+     "dishes": [
+      "beshbarmak",
+      "kuurdak"
+     ],
+     "born_in": "Kazakhstan",
+     "community": [
+      {
+       "column": "B02018_030E",
+       "label_ends_with": "!!Kazakh",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_062E",
+       "label_ends_with": "!!Kazakhstan",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "kazakh|kyrgyz|bishkek|almaty|nomad.*(?:kazakh|kyrgyz)"
+    },
+    {
+     "id": "mongolian",
+     "name": "Mongolian",
+     "dishes": [
+      "buuz",
+      "khuushuur",
+      "tsuivan"
+     ],
+     "community": [
+      {
+       "column": "B02018_006E",
+       "label_ends_with": "!!Mongolian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": ""
+    }
+   ]
+  },
+  {
+   "id": "middle-eastern",
+   "name": "Middle Eastern",
+   "region": "Middle East",
+   "dishes": [
+    "hummus",
+    "falafel",
+    "kebabs",
+    "shawarma"
+   ],
+   "born_in": "one of these countries",
+   "community": [
+    {
+     "column": "B02024_037E",
+     "label_ends_with": "!!Arab",
+     "kind": "group"
+    }
+   ],
+   "restaurant_tags": [
+    "=middle_eastern_restaurant",
+    "falafel_restaurant"
+   ],
+   "name_pattern": "",
+   "note": "Includes North Africa and the southern Caucasus. Places tagged only Mediterranean are not counted.",
+   "parts": [
+    {
+     "id": "lebanese",
+     "name": "Lebanese",
+     "dishes": [
+      "tabbouleh",
+      "kibbeh",
+      "shawarma"
+     ],
+     "born_in": "Lebanon",
+     "community": [
+      {
+       "column": "B02024_045E",
+       "label_ends_with": "!!Lebanese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_087E",
+       "label_ends_with": "!!Lebanon",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "lebanese_restaurant"
+     ],
+     "name_pattern": "leban|beirut",
+     "map": true
+    },
+    {
+     "id": "syrian",
+     "name": "Syrian",
+     "dishes": [
+      "muhammara",
+      "shawarma",
+      "kibbeh"
+     ],
+     "born_in": "Syria",
+     "community": [
+      {
+       "column": "B02024_048E",
+       "label_ends_with": "!!Syrian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_089E",
+       "label_ends_with": "!!Syria",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "syrian_restaurant"
+     ],
+     "name_pattern": "syria|damascus|aleppo|halab|\\bsham\\b",
+     "map": true
+    },
+    {
+     "id": "palestinian",
+     "name": "Palestinian",
+     "dishes": [
+      "musakhan",
+      "maqluba",
+      "knafeh"
+     ],
+     "community": [
+      {
+       "column": "B02024_047E",
+       "label_ends_with": "!!Palestinian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "palestin|jerusalem|nablus|ramallah|al ?quds",
+     "map": true
+    },
+    {
+     "id": "jordanian",
+     "name": "Jordanian",
+     "dishes": [
+      "mansaf",
+      "zarb"
+     ],
+     "born_in": "Jordan",
+     "community": [
+      {
+       "column": "B02024_044E",
+       "label_ends_with": "!!Jordanian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_085E",
+       "label_ends_with": "!!Jordan",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "jordanian|\\bamman\\b|mansaf"
+    },
+    {
+     "id": "iraqi",
+     "name": "Iraqi",
+     "dishes": [
+      "masgouf",
+      "quzi",
+      "samoon"
+     ],
+     "born_in": "Iraq",
+     "community": [
+      {
+       "column": "B02024_042E",
+       "label_ends_with": "!!Iraqi",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_083E",
+       "label_ends_with": "!!Iraq",
+       "kind": "born"
+      },
+      {
+       "column": "B02024_038E",
+       "label_ends_with": "!!Assyrian",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_039E",
+       "label_ends_with": "!!Chaldean",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "iraq|baghdad|mosul|basra"
+    },
+    {
+     "id": "yemeni",
+     "name": "Yemeni",
+     "dishes": [
+      "saltah",
+      "fahsa",
+      "mandi"
+     ],
+     "born_in": "Yemen",
+     "community": [
+      {
+       "column": "B02024_049E",
+       "label_ends_with": "!!Yemeni",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_092E",
+       "label_ends_with": "!!Yemen",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "yemen|\\bsana'?a\\b|\\bmandi\\b|haraz|\\baden\\b",
+     "map": true
+    },
+    {
+     "id": "gulf-and-saudi",
+     "name": "Gulf and Saudi",
+     "dishes": [
+      "kabsa",
+      "machboos"
+     ],
+     "community": [
+      {
+       "column": "B05006_088E",
+       "label_ends_with": "!!Saudi Arabia",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_086E",
+       "label_ends_with": "!!Kuwait",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_091E",
+       "label_ends_with": "!!United Arab Emirates",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "arabian_restaurant"
+     ],
+     "name_pattern": "saudi|kabsa|riyadh|kuwait|qatar|arabian"
+    },
+    {
+     "id": "persian",
+     "name": "Persian (Iranian)",
+     "short": "Persian",
+     "dishes": [
+      "ghormeh sabzi",
+      "tahdig",
+      "kebabs"
+     ],
+     "born_in": "Iran",
+     "community": [
+      {
+       "column": "B02024_041E",
+       "label_ends_with": "!!Iranian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_061E",
+       "label_ends_with": "!!Iran",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "persian_restaurant"
+     ],
+     "name_pattern": "persia|\\biran|tehran|shiraz",
+     "map": true
+    },
+    {
+     "id": "turkish",
+     "name": "Turkish",
+     "dishes": [
+      "iskender",
+      "lahmacun",
+      "pide"
+     ],
+     "born_in": "Turkey",
+     "community": [
+      {
+       "column": "B02024_033E",
+       "label_ends_with": "!!Turkish",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_090E",
+       "label_ends_with": "!!Turkey",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "turkish_restaurant"
+     ],
+     "name_pattern": "turkish|istanbul|anatolia|\\bdoner|bosphorus|ankara|antalya",
+     "map": true
+    },
+    {
+     "id": "kurdish",
+     "name": "Kurdish",
+     "dishes": [
+      "dolma",
+      "kubba",
+      "tashreeb"
+     ],
+     "restaurant_tags": [
+      "kurdish_restaurant"
+     ],
+     "name_pattern": "\\bkurd(?:ish|istan)|\\berbil\\b"
+    },
+    {
+     "id": "israeli",
+     "name": "Israeli",
+     "dishes": [
+      "sabich",
+      "shakshuka",
+      "hummus"
+     ],
+     "born_in": "Israel",
+     "community": [
+      {
+       "column": "B02024_043E",
+       "label_ends_with": "!!Israeli",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_084E",
+       "label_ends_with": "!!Israel",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "israeli_restaurant"
+     ],
+     "name_pattern": "israeli\\b|tel aviv|\\btlv\\b|sabich|shakshuka",
+     "map": true
+    },
+    {
+     "id": "egyptian",
+     "name": "Egyptian",
+     "dishes": [
+      "koshari",
+      "ful",
+      "molokhia"
+     ],
+     "born_in": "Egypt",
+     "community": [
+      {
+       "column": "B02024_040E",
+       "label_ends_with": "!!Egyptian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_112E",
+       "label_ends_with": "!!Egypt",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "egyptian_restaurant"
+     ],
+     "name_pattern": "egypt|cairo|koshar|alexandria\\b.*(?:egypt)",
+     "map": true
+    },
+    {
+     "id": "moroccan",
+     "name": "Moroccan",
+     "dishes": [
+      "tagine",
+      "couscous",
+      "pastilla"
+     ],
+     "born_in": "Morocco",
+     "community": [
+      {
+       "column": "B02024_046E",
+       "label_ends_with": "!!Moroccan",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_113E",
+       "label_ends_with": "!!Morocco",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "moroccan_restaurant"
+     ],
+     "name_pattern": "morocc|marrakes|casablanca|\\btagine",
+     "map": true
+    },
+    {
+     "id": "algerian-and-tunisian",
+     "name": "Algerian and Tunisian",
+     "dishes": [
+      "couscous",
+      "brik",
+      "chorba"
+     ],
+     "community": [
+      {
+       "column": "B05006_111E",
+       "label_ends_with": "!!Algeria",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "algeria|tunisia|\\btunis\\b|\\balger"
+    },
+    {
+     "id": "armenian",
+     "name": "Armenian",
+     "dishes": [
+      "khorovats",
+      "lahmajun",
+      "basturma"
+     ],
+     "born_in": "Armenia",
+     "community": [
+      {
+       "column": "B02024_003E",
+       "label_ends_with": "!!Armenian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_080E",
+       "label_ends_with": "!!Armenia",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "armenian_restaurant"
+     ],
+     "name_pattern": "armenia|yerevan|lahmaj|ararat",
+     "map": true
+    },
+    {
+     "id": "azerbaijani",
+     "name": "Azerbaijani",
+     "dishes": [
+      "plov",
+      "qutab",
+      "dolma"
+     ],
+     "community": [
+      {
+       "column": "B05006_081E",
+       "label_ends_with": "!!Azerbaijan",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "azerbaijani_restaurant"
+     ],
+     "name_pattern": "azerbaijan|\\bbaku\\b"
+    }
+   ]
+  },
+  {
+   "id": "ethiopian-and-eritrean",
+   "name": "Ethiopian and Eritrean",
+   "region": "Africa",
+   "dishes": [
+    "injera",
+    "doro wat",
+    "coffee ceremony"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "parts": [
+    {
+     "id": "ethiopian",
+     "name": "Ethiopian",
+     "dishes": [
+      "injera",
+      "doro wat",
+      "kitfo"
+     ],
+     "born_in": "Ethiopia",
+     "community": [
+      {
+       "column": "B02023_006E",
+       "label_ends_with": "!!Ethiopian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_098E",
+       "label_ends_with": "!!Ethiopia",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "ethiopian_restaurant"
+     ],
+     "name_pattern": "ethiopia|habesha|\\baddis\\b|injera|abyssinia|lalibela",
+     "map": true
+    },
+    {
+     "id": "eritrean",
+     "name": "Eritrean",
+     "dishes": [
+      "zigni",
+      "injera",
+      "seafood"
+     ],
+     "born_in": "Eritrea",
+     "community": [
+      {
+       "column": "B02023_005E",
+       "label_ends_with": "!!Eritrean",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_097E",
+       "label_ends_with": "!!Eritrea",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "eritrea|asmara|massawa"
+    }
+   ]
+  },
+  {
+   "id": "other-african",
+   "name": "Other African",
+   "region": "Africa",
+   "dishes": [
+    "jollof rice",
+    "peanut stew",
+    "suya"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [
+    "=african_restaurant",
+    "=west_african_restaurant",
+    "=east_african_restaurant"
+   ],
+   "name_pattern": "",
+   "note": "Many places are tagged only African, so they count for the category but not for one country.",
+   "parts": [
+    {
+     "id": "somali",
+     "name": "Somali",
+     "dishes": [
+      "bariis",
+      "suqaar",
+      "sambusa"
+     ],
+     "born_in": "Somalia",
+     "community": [
+      {
+       "column": "B02023_012E",
+       "label_ends_with": "!!Somali",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_100E",
+       "label_ends_with": "!!Somalia",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "somali|mogadishu|hargeisa"
+    },
+    {
+     "id": "sudanese",
+     "name": "Sudanese",
+     "dishes": [
+      "ful",
+      "mullah",
+      "kisra"
+     ],
+     "born_in": "Sudan",
+     "community": [
+      {
+       "column": "B02023_013E",
+       "label_ends_with": "!!Sudanese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_114E",
+       "label_ends_with": "!!Sudan",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "sudan|khartoum|\\bnile\\b.*(?:sudan)"
+    },
+    {
+     "id": "kenyan-and-east-african",
+     "name": "Kenyan and East African",
+     "dishes": [
+      "nyama choma",
+      "ugali",
+      "pilau"
+     ],
+     "born_in": "Kenya",
+     "community": [
+      {
+       "column": "B02023_008E",
+       "label_ends_with": "!!Kenyan",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_099E",
+       "label_ends_with": "!!Kenya",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "kenya|nairobi|swahili|east africa|tanzania|uganda|zanzibar"
+    },
+    {
+     "id": "nigerian",
+     "name": "Nigerian",
+     "dishes": [
+      "jollof rice",
+      "egusi",
+      "suya"
+     ],
+     "born_in": "Nigeria",
+     "community": [
+      {
+       "column": "B02023_010E",
+       "label_ends_with": "!!Nigerian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_124E",
+       "label_ends_with": "!!Nigeria",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "nigerian_restaurant"
+     ],
+     "name_pattern": "nigeria|\\blagos\\b(?! azul)|naija|\\bsuya\\b|jollof|\\bbuka\\b|\\babuja",
+     "map": true
+    },
+    {
+     "id": "ghanaian",
+     "name": "Ghanaian",
+     "dishes": [
+      "waakye",
+      "banku",
+      "kelewele"
+     ],
+     "born_in": "Ghana",
+     "community": [
+      {
+       "column": "B02023_007E",
+       "label_ends_with": "!!Ghanaian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_121E",
+       "label_ends_with": "!!Ghana",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "ghana|accra|kumasi|waakye|banku"
+    },
+    {
+     "id": "senegalese-and-gambian",
+     "name": "Senegalese and Gambian",
+     "dishes": [
+      "thieboudienne",
+      "yassa",
+      "mafe"
+     ],
+     "born_in": "Senegal",
+     "community": [
+      {
+       "column": "B04006_080E",
+       "label_ends_with": "!!Senegalese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_125E",
+       "label_ends_with": "!!Senegal",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "senegalese_restaurant"
+     ],
+     "name_pattern": "senegal|dakar|teranga|gambia|thiebou|\\byassa"
+    },
+    {
+     "id": "ivorian-guinean-and-malian",
+     "name": "Ivorian, Guinean and Malian",
+     "dishes": [
+      "attieke",
+      "sauce feuille",
+      "alloco"
+     ],
+     "community": [
+      {
+       "column": "B05006_122E",
+       "label_ends_with": "!!Ivory Coast",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "ivoir|ivory coast|abidjan|guinea\\b|conakry|bamako|attieke"
+    },
+    {
+     "id": "liberian-and-sierra-leonean",
+     "name": "Liberian and Sierra Leonean",
+     "dishes": [
+      "cassava leaf",
+      "pepper soup"
+     ],
+     "community": [
+      {
+       "column": "B02023_009E",
+       "label_ends_with": "!!Liberian",
+       "kind": "group"
+      },
+      {
+       "column": "B02023_011E",
+       "label_ends_with": "!!Sierra Leonean",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "liberia|monrovia|sierra leone|freetown"
+    },
+    {
+     "id": "cameroonian",
+     "name": "Cameroonian",
+     "dishes": [
+      "ndole",
+      "achu",
+      "poulet DG"
+     ],
+     "born_in": "Cameroon",
+     "community": [
+      {
+       "column": "B02023_003E",
+       "label_ends_with": "!!Cameroonian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_106E",
+       "label_ends_with": "!!Cameroon",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "cameroon|douala|yaounde|\\bndole\\b"
+    },
+    {
+     "id": "congolese",
+     "name": "Congolese",
+     "dishes": [
+      "pondu",
+      "moambe chicken",
+      "fufu"
+     ],
+     "born_in": "DR Congo",
+     "community": [
+      {
+       "column": "B02023_004E",
+       "label_ends_with": "!!Congolese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_108E",
+       "label_ends_with": "!!Democratic Republic of Congo (Zaire)",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "congo\\b|congolese|kinshasa"
+    },
+    {
+     "id": "cape-verdean",
+     "name": "Cape Verdean",
+     "dishes": [
+      "cachupa",
+      "pastel"
+     ],
+     "born_in": "Cape Verde",
+     "community": [
+      {
+       "column": "B04006_074E",
+       "label_ends_with": "!!Cape Verdean",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_120E",
+       "label_ends_with": "!!Cabo Verde",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "cape verde|cabo verde|cachupa"
+    },
+    {
+     "id": "south-african",
+     "name": "South African",
+     "dishes": [
+      "bobotie",
+      "biltong",
+      "bunny chow"
+     ],
+     "born_in": "South Africa",
+     "community": [
+      {
+       "column": "B04006_083E",
+       "label_ends_with": "!!South African",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_117E",
+       "label_ends_with": "!!South Africa",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "south_african_restaurant"
+     ],
+     "name_pattern": "south africa|\\bbraai|biltong|cape town|peri[ -]?peri"
+    }
+   ]
+  },
+  {
+   "id": "italian",
+   "name": "Italian",
+   "region": "Europe",
+   "dishes": [
+    "pasta",
+    "risotto",
+    "ragu"
+   ],
+   "born_in": "Italy",
+   "community": [
+    {
+     "column": "B02024_019E",
+     "label_ends_with": "!!Italian",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_023E",
+     "label_ends_with": "!!Italy",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "italian_restaurant"
+   ],
+   "name_pattern": "",
+   "note": "Italian restaurants include pizzerias.",
+   "parts": [
+    {
+     "id": "neapolitan-pizza",
+     "name": "Neapolitan pizza",
+     "short": "Neapolitan",
+     "dishes": [
+      "margherita",
+      "marinara"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "napol|neapolitan|naples.*pizz|vera pizza"
+    },
+    {
+     "id": "sicilian",
+     "name": "Sicilian",
+     "dishes": [
+      "arancini",
+      "caponata",
+      "cannoli"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "sicil|palermo|catania|arancin"
+    },
+    {
+     "id": "roman",
+     "name": "Roman",
+     "dishes": [
+      "cacio e pepe",
+      "carbonara"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\broma\\b|roman\\b.*(?:pizza|kitchen)|trastevere|cacio"
+    },
+    {
+     "id": "northern-italian",
+     "name": "Northern Italian",
+     "dishes": [
+      "risotto",
+      "polenta",
+      "tortellini"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "northern italian|bologna|emilia|tuscan|toscana|firenze|milano|piemont|veneto"
+    },
+    {
+     "id": "italian-american-red-sauce",
+     "name": "Italian-American red sauce",
+     "short": "red sauce",
+     "dishes": [
+      "chicken parm",
+      "Sunday gravy"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "red sauce|sunday (?:gravy|sauce)|parm\\b"
+    }
+   ]
+  },
+  {
+   "id": "greek",
+   "name": "Greek",
+   "region": "Europe",
+   "dishes": [
+    "moussaka",
+    "souvlaki",
+    "gyros"
+   ],
+   "born_in": "Greece",
+   "community": [
+    {
+     "column": "B02024_016E",
+     "label_ends_with": "!!Greek",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_022E",
+     "label_ends_with": "!!Greece",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "greek_restaurant"
+   ],
+   "name_pattern": "greek|\\bgyro|athens|souvlak|opa\\b"
+  },
+  {
+   "id": "french",
+   "name": "French",
+   "region": "Europe",
+   "dishes": [
+    "steak frites",
+    "coq au vin",
+    "croissants"
+   ],
+   "born_in": "France",
+   "community": [
+    {
+     "column": "B02024_014E",
+     "label_ends_with": "!!French",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_016E",
+     "label_ends_with": "!!France",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "french_restaurant"
+   ],
+   "name_pattern": "french (?:bistro|bakery|cafe)|\\bparis\\b|brasserie|creperie|\\bprovence|lyon",
+   "supply_only": "French food in the US is more about chefs than communities, so this map is scored on restaurants alone."
+  },
+  {
+   "id": "spanish-and-portuguese",
+   "name": "Spanish and Portuguese",
+   "region": "Europe",
+   "dishes": [
+    "tapas",
+    "paella",
+    "piri-piri chicken"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [
+    "=iberian_restaurant"
+   ],
+   "name_pattern": "",
+   "note": "Many tapas bars are filed as bars, so they are not counted.",
+   "parts": [
+    {
+     "id": "spanish",
+     "name": "Spanish",
+     "dishes": [
+      "paella",
+      "tapas",
+      "jamon"
+     ],
+     "born_in": "Spain",
+     "community": [
+      {
+       "column": "B03001_028E",
+       "label_ends_with": "!!Spaniard",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_026E",
+       "label_ends_with": "!!Spain",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "spanish_restaurant"
+     ],
+     "name_pattern": "\\btapas|paella|barcelona|madrid|\\bspain\\b|sevilla",
+     "map": true
+    },
+    {
+     "id": "basque",
+     "name": "Basque",
+     "dishes": [
+      "pintxos",
+      "chorizo",
+      "lamb stew"
+     ],
+     "community": [
+      {
+       "column": "B04006_020E",
+       "label_ends_with": "!!Basque",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "basque_restaurant"
+     ],
+     "name_pattern": "\\bbasque\\b|pintxo|euskadi"
+    },
+    {
+     "id": "portuguese",
+     "name": "Portuguese",
+     "dishes": [
+      "bacalhau",
+      "caldo verde",
+      "piri-piri chicken"
+     ],
+     "born_in": "Portugal",
+     "community": [
+      {
+       "column": "B02024_023E",
+       "label_ends_with": "!!Portuguese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_024E",
+       "label_ends_with": "!!Portugal",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "portuguese_restaurant"
+     ],
+     "name_pattern": "portug|lisbo|\\bporto\\b|bacalha",
+     "map": true
+    }
+   ]
+  },
+  {
+   "id": "british-german-and-nordic",
+   "name": "British, German and Nordic",
+   "region": "Europe",
+   "dishes": [
+    "fish and chips",
+    "bratwurst",
+    "swedish meatballs"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "note": "German and Irish ancestry is common almost everywhere, so community says less here than on other maps. Most Irish and British food is in pubs, which are not counted.",
+   "parts": [
+    {
+     "id": "german",
+     "name": "German",
+     "dishes": [
+      "schnitzel",
+      "sausages",
+      "pretzels"
+     ],
+     "born_in": "Germany",
+     "community": [
+      {
+       "column": "B02024_015E",
+       "label_ends_with": "!!German",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_017E",
+       "label_ends_with": "!!Germany",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "german_restaurant"
+     ],
+     "name_pattern": "german\\b|bavaria|schnitzel|biergarten|munich",
+     "map": true
+    },
+    {
+     "id": "british",
+     "name": "British",
+     "dishes": [
+      "fish and chips",
+      "pies",
+      "Sunday roast"
+     ],
+     "community": [
+      {
+       "column": "B05006_008E",
+       "label_ends_with": "!!United Kingdom (inc. Crown Dependencies):",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "british_restaurant",
+      "scottish_restaurant"
+     ],
+     "name_pattern": "british|english pub|meat pie|\\bpasty|pasties",
+     "map": true
+    },
+    {
+     "id": "irish",
+     "name": "Irish",
+     "dishes": [
+      "stew",
+      "boxty",
+      "soda bread"
+     ],
+     "born_in": "Ireland",
+     "community": [
+      {
+       "column": "B02024_018E",
+       "label_ends_with": "!!Irish",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_005E",
+       "label_ends_with": "!!Ireland",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "irish_restaurant"
+     ],
+     "name_pattern": "\\birish|galway",
+     "map": true
+    },
+    {
+     "id": "scandinavian-and-finnish",
+     "name": "Scandinavian and Finnish",
+     "dishes": [
+      "smorrebrod",
+      "meatballs",
+      "lefse"
+     ],
+     "community": [
+      {
+       "column": "B02024_031E",
+       "label_ends_with": "!!Swedish",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_021E",
+       "label_ends_with": "!!Norwegian",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_010E",
+       "label_ends_with": "!!Danish",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_013E",
+       "label_ends_with": "!!Finnish",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "scandinavian_restaurant"
+     ],
+     "name_pattern": "scandina|swedish|danish\\b|norwegian|nordic|finnish|smorre|aebleskiver",
+     "map": true
+    },
+    {
+     "id": "austrian-and-swiss",
+     "name": "Austrian and Swiss",
+     "dishes": [
+      "tafelspitz",
+      "raclette",
+      "rosti"
+     ],
+     "community": [
+      {
+       "column": "B02024_004E",
+       "label_ends_with": "!!Austrian",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_032E",
+       "label_ends_with": "!!Swiss",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "austrian_restaurant",
+      "swiss_restaurant"
+     ],
+     "name_pattern": "austria|vienna (?:cafe|coffee|bakery|restaurant)|swiss (?:house|chalet|restaurant)",
+     "map": true
+    },
+    {
+     "id": "dutch-and-belgian",
+     "name": "Dutch and Belgian",
+     "dishes": [
+      "pannenkoeken",
+      "moules frites",
+      "waffles"
+     ],
+     "community": [
+      {
+       "column": "B02024_011E",
+       "label_ends_with": "!!Dutch",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_005E",
+       "label_ends_with": "!!Belgian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "dutch_restaurant",
+      "belgian_restaurant"
+     ],
+     "name_pattern": "belgi(?:um|an)\\b|dutch pancake|pannenkoek|holland house",
+     "map": true
+    }
+   ]
+  },
+  {
+   "id": "eastern-european",
+   "name": "Eastern European",
+   "region": "Europe",
+   "dishes": [
+    "pierogi",
+    "borscht",
+    "stuffed cabbage"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [
+    "=eastern_european_restaurant"
+   ],
+   "name_pattern": "",
+   "parts": [
+    {
+     "id": "polish",
+     "name": "Polish",
+     "dishes": [
+      "pierogi",
+      "bigos",
+      "kielbasa"
+     ],
+     "born_in": "Poland",
+     "community": [
+      {
+       "column": "B02024_022E",
+       "label_ends_with": "!!Polish",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_040E",
+       "label_ends_with": "!!Poland",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "polish_restaurant"
+     ],
+     "name_pattern": "polish|polska|pierog|krakow|warsaw",
+     "map": true
+    },
+    {
+     "id": "ukrainian",
+     "name": "Ukrainian",
+     "dishes": [
+      "borscht",
+      "varenyky"
+     ],
+     "born_in": "Ukraine",
+     "community": [
+      {
+       "column": "B02024_034E",
+       "label_ends_with": "!!Ukrainian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_044E",
+       "label_ends_with": "!!Ukraine",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "ukrainian_restaurant"
+     ],
+     "name_pattern": "ukrain|kyiv|kiev|lviv",
+     "map": true
+    },
+    {
+     "id": "russian",
+     "name": "Russian",
+     "dishes": [
+      "pelmeni",
+      "shashlik",
+      "blini"
+     ],
+     "born_in": "Russia",
+     "community": [
+      {
+       "column": "B02024_025E",
+       "label_ends_with": "!!Russian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_042E",
+       "label_ends_with": "!!Russia",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "russian_restaurant"
+     ],
+     "name_pattern": "\\brussian|moscow\\b(?!.*(?:pa|id)\\b)|pelmeni|\\bblini|st\\.? petersburg.*russ",
+     "map": true
+    },
+    {
+     "id": "hungarian",
+     "name": "Hungarian",
+     "dishes": [
+      "goulash",
+      "langos",
+      "chimney cake"
+     ],
+     "born_in": "Hungary",
+     "community": [
+      {
+       "column": "B02024_017E",
+       "label_ends_with": "!!Hungarian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_035E",
+       "label_ends_with": "!!Hungary",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "hungarian_restaurant"
+     ],
+     "name_pattern": "hungarian|budapest|goulash|\\blangos\\b|chimney cake"
+    },
+    {
+     "id": "czech-and-slovak",
+     "name": "Czech and Slovak",
+     "dishes": [
+      "svickova",
+      "kolaches"
+     ],
+     "born_in": "Czechia or Slovakia",
+     "community": [
+      {
+       "column": "B02024_009E",
+       "label_ends_with": "!!Czech",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_030E",
+       "label_ends_with": "!!Slovak",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_034E",
+       "label_ends_with": "!!Czechoslovakia (includes Czech Republic and Slovakia)",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "czech_restaurant",
+      "slovakian_restaurant"
+     ],
+     "name_pattern": "czech|kolach|slovak|bohemian (?:cafe|restaurant)|prague",
+     "map": true
+    },
+    {
+     "id": "romanian-and-moldovan",
+     "name": "Romanian and Moldovan",
+     "dishes": [
+      "mici",
+      "sarmale",
+      "mamaliga"
+     ],
+     "born_in": "Romania or Moldova",
+     "community": [
+      {
+       "column": "B02024_024E",
+       "label_ends_with": "!!Romanian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_041E",
+       "label_ends_with": "!!Romania",
+       "kind": "born"
+      },
+      {
+       "column": "B05006_038E",
+       "label_ends_with": "!!Moldova",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "romanian_restaurant"
+     ],
+     "name_pattern": "\\bromania|moldova|bucharest|transylvania"
+    },
+    {
+     "id": "bulgarian-and-macedonian",
+     "name": "Bulgarian and Macedonian",
+     "dishes": [
+      "banitsa",
+      "kebapche",
+      "ajvar"
+     ],
+     "community": [
+      {
+       "column": "B05006_032E",
+       "label_ends_with": "!!Bulgaria",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_039E",
+       "label_ends_with": "!!North Macedonia (Macedonia)",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "bulgarian_restaurant"
+     ],
+     "name_pattern": "bulgaria|macedonia|\\bsofia\\b.*(?:grill|bulg)"
+    },
+    {
+     "id": "bosnian",
+     "name": "Bosnian",
+     "dishes": [
+      "cevapi",
+      "burek"
+     ],
+     "born_in": "Bosnia",
+     "community": [
+      {
+       "column": "B02024_006E",
+       "label_ends_with": "!!Bosnian and Herzegovinian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_031E",
+       "label_ends_with": "!!Bosnia and Herzegovina",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "bosnian_restaurant"
+     ],
+     "name_pattern": "bosnia|sarajevo|cevap|\\bburek"
+    },
+    {
+     "id": "serbian-and-croatian",
+     "name": "Serbian and Croatian",
+     "dishes": [
+      "cevapi",
+      "sarma",
+      "black risotto"
+     ],
+     "community": [
+      {
+       "column": "B02024_029E",
+       "label_ends_with": "!!Serbian",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_008E",
+       "label_ends_with": "!!Croatian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "serbian_restaurant",
+      "croatian_restaurant"
+     ],
+     "name_pattern": "serbia|croatia|belgrade|zagreb|dalmati|balkan"
+    },
+    {
+     "id": "albanian-and-kosovar",
+     "name": "Albanian and Kosovar",
+     "dishes": [
+      "byrek",
+      "tave kosi",
+      "qofte"
+     ],
+     "born_in": "Albania",
+     "community": [
+      {
+       "column": "B02024_002E",
+       "label_ends_with": "!!Albanian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_029E",
+       "label_ends_with": "!!Albania",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "albanian_restaurant"
+     ],
+     "name_pattern": "albania|tirana|kosov|byrek|illyria"
+    },
+    {
+     "id": "lithuanian-and-latvian",
+     "name": "Lithuanian and Latvian",
+     "dishes": [
+      "cepelinai",
+      "cold beet soup"
+     ],
+     "community": [
+      {
+       "column": "B02024_020E",
+       "label_ends_with": "!!Lithuanian",
+       "kind": "group"
+      },
+      {
+       "column": "B04006_052E",
+       "label_ends_with": "!!Latvian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "lithuan|latvian|vilnius|\\briga\\b"
+    },
+    {
+     "id": "georgian",
+     "name": "Georgian",
+     "dishes": [
+      "khachapuri",
+      "khinkali"
+     ],
+     "community": [
+      {
+       "column": "B05006_082E",
+       "label_ends_with": "!!Georgia",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "georgian_restaurant"
+     ],
+     "name_pattern": "khachapuri|khinkal|tbilisi|georgian (?:cuisine|restaurant|bakery|house|kitchen)",
+     "map": true
+    }
+   ]
+  },
+  {
+   "id": "jewish-deli",
+   "name": "Jewish deli",
+   "region": "Europe",
+   "dishes": [
+    "pastrami",
+    "matzo ball soup",
+    "bagels"
+   ],
+   "community": [],
+   "restaurant_tags": [
+    "jewish_restaurant"
+   ],
+   "name_pattern": "jewish|kosher deli|\\blox\\b|knish|appetizing",
+   "supply_only": "The Census does not ask about religion, so this map is scored on restaurants alone."
+  },
+  {
+   "id": "mexican",
+   "name": "Mexican",
+   "region": "Latin America and the Caribbean",
+   "dishes": [
+    "tacos",
+    "mole",
+    "pozole"
+   ],
+   "born_in": "Mexico",
+   "community": [
+    {
+     "column": "B03001_004E",
+     "label_ends_with": "!!Mexican",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_160E",
+     "label_ends_with": "!!Mexico",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "mexican_restaurant",
+    "taco_restaurant"
+   ],
+   "name_pattern": "",
+   "note": "The Census does not say which Mexican state people come from, so regional styles rely on restaurant names.",
+   "parts": [
+    {
+     "id": "oaxacan",
+     "name": "Oaxacan",
+     "dishes": [
+      "mole negro",
+      "tlayudas",
+      "memelas"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "oaxac|tlayuda|\\bmole\\b"
+    },
+    {
+     "id": "pueblan",
+     "name": "Pueblan",
+     "dishes": [
+      "cemitas",
+      "mole poblano",
+      "tacos arabes"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "puebla|poblan|cemita|chinantla"
+    },
+    {
+     "id": "jaliscan",
+     "name": "Jaliscan",
+     "dishes": [
+      "birria",
+      "tortas ahogadas",
+      "carne en su jugo"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "jalisc|birri|guadalajara|tapatio|ahogada|tlaquepaque"
+    },
+    {
+     "id": "michoacan",
+     "name": "Michoacan",
+     "dishes": [
+      "carnitas",
+      "corundas",
+      "uchepos"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "michoac|carnitas|morelia|uruapan|patzcuaro"
+    },
+    {
+     "id": "sinaloan-and-mariscos",
+     "name": "Sinaloan and mariscos",
+     "short": "mariscos",
+     "dishes": [
+      "aguachile",
+      "zarandeado fish",
+      "seafood towers"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "sinalo|mariscos|culiacan|mazatlan|aguachile"
+    },
+    {
+     "id": "sonoran",
+     "name": "Sonoran",
+     "dishes": [
+      "flour tortillas",
+      "carne asada",
+      "Sonoran hot dogs"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "sonora|hermosillo"
+    },
+    {
+     "id": "yucatecan",
+     "name": "Yucatecan",
+     "dishes": [
+      "cochinita pibil",
+      "panuchos",
+      "papadzules"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "yucat|merida|cochinita|chichen|\\bmayan?\\b"
+    },
+    {
+     "id": "guerrero",
+     "name": "Guerrero",
+     "dishes": [
+      "pozole verde",
+      "relleno de puerco"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "guerrer|acapulco|pozole"
+    },
+    {
+     "id": "veracruz",
+     "name": "Veracruz",
+     "dishes": [
+      "huachinango",
+      "picadas",
+      "arroz a la tumbada"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "veracruz|jarocho"
+    },
+    {
+     "id": "mexico-city",
+     "name": "Mexico City",
+     "dishes": [
+      "al pastor",
+      "tlacoyos",
+      "huaraches"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bcdmx|\\bd\\.?f\\.? |chilang|mexico city|huarache|tlacoyo|al pastor"
+    },
+    {
+     "id": "northern-and-norteno",
+     "name": "Northern and Norteno",
+     "short": "Norteno",
+     "dishes": [
+      "cabrito",
+      "machaca",
+      "burritos"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "norteno|monterrey|nuevo leon|chihuahua|durango|regio\\b|cabrito"
+    },
+    {
+     "id": "baja",
+     "name": "Baja",
+     "dishes": [
+      "fish tacos",
+      "clams",
+      "Baja Med"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bbaja\\b|ensenada|tijuana"
+    },
+    {
+     "id": "tex-mex",
+     "name": "Tex-Mex",
+     "dishes": [
+      "enchiladas",
+      "fajitas",
+      "queso"
+     ],
+     "restaurant_tags": [
+      "texmex_restaurant"
+     ],
+     "name_pattern": "tex[ -]?mex|fajita"
+    },
+    {
+     "id": "new-mexican",
+     "name": "New Mexican",
+     "dishes": [
+      "green chile stew",
+      "sopaipillas",
+      "carne adovada"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "new mexic|sopaipilla|hatch.*chil|green chil"
+    }
+   ]
+  },
+  {
+   "id": "central-american",
+   "name": "Central American",
+   "region": "Latin America and the Caribbean",
+   "dishes": [
+    "pupusas",
+    "tamales",
+    "fried plantains"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [
+    "=central_american_restaurant"
+   ],
+   "name_pattern": "",
+   "parts": [
+    {
+     "id": "salvadoran",
+     "name": "Salvadoran",
+     "dishes": [
+      "pupusas",
+      "yuca con chicharron"
+     ],
+     "born_in": "El Salvador",
+     "community": [
+      {
+       "column": "B03001_014E",
+       "label_ends_with": "!!Salvadoran",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_157E",
+       "label_ends_with": "!!El Salvador",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "salvadoran_restaurant"
+     ],
+     "name_pattern": "salvador|pupus|cuscatl",
+     "map": true
+    },
+    {
+     "id": "guatemalan",
+     "name": "Guatemalan",
+     "dishes": [
+      "pepian",
+      "kak'ik",
+      "shucos"
+     ],
+     "born_in": "Guatemala",
+     "community": [
+      {
+       "column": "B03001_010E",
+       "label_ends_with": "!!Guatemalan",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_158E",
+       "label_ends_with": "!!Guatemala",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "guatemalan_restaurant"
+     ],
+     "name_pattern": "guatemal|\\bchapin|quetzal|antigua\\b",
+     "map": true
+    },
+    {
+     "id": "honduran",
+     "name": "Honduran",
+     "dishes": [
+      "baleadas",
+      "sopa de caracol"
+     ],
+     "born_in": "Honduras",
+     "community": [
+      {
+       "column": "B03001_011E",
+       "label_ends_with": "!!Honduran",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_159E",
+       "label_ends_with": "!!Honduras",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "honduran_restaurant"
+     ],
+     "name_pattern": "hondur|baleada|catracho|tegucigalpa",
+     "map": true
+    },
+    {
+     "id": "nicaraguan",
+     "name": "Nicaraguan",
+     "dishes": [
+      "vigoron",
+      "nacatamales",
+      "fritanga"
+     ],
+     "born_in": "Nicaragua",
+     "community": [
+      {
+       "column": "B03001_012E",
+       "label_ends_with": "!!Nicaraguan",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_161E",
+       "label_ends_with": "!!Nicaragua",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "nicaraguan_restaurant"
+     ],
+     "name_pattern": "nicarag|fritanga|managua|\\bnica\\b",
+     "map": true
+    },
+    {
+     "id": "costa-rican-and-panamanian",
+     "name": "Costa Rican and Panamanian",
+     "dishes": [
+      "gallo pinto",
+      "casado",
+      "sancocho"
+     ],
+     "community": [
+      {
+       "column": "B03001_009E",
+       "label_ends_with": "!!Costa Rican",
+       "kind": "group"
+      },
+      {
+       "column": "B03001_013E",
+       "label_ends_with": "!!Panamanian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "costa_rican_restaurant",
+      "panamanian_restaurant"
+     ],
+     "name_pattern": "costa ?ric|panamanian|panamena"
+    },
+    {
+     "id": "belizean",
+     "name": "Belizean",
+     "dishes": [
+      "rice and beans",
+      "hudut",
+      "fry jacks"
+     ],
+     "born_in": "Belize",
+     "community": [
+      {
+       "column": "B04006_097E",
+       "label_ends_with": "!!Belizean",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_155E",
+       "label_ends_with": "!!Belize",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "belizean_restaurant"
+     ],
+     "name_pattern": "beliz"
+    }
+   ]
+  },
+  {
+   "id": "peruvian",
+   "name": "Peruvian",
+   "region": "Latin America and the Caribbean",
+   "dishes": [
+    "ceviche",
+    "lomo saltado",
+    "aji de gallina"
+   ],
+   "born_in": "Peru",
+   "community": [
+    {
+     "column": "B03001_023E",
+     "label_ends_with": "!!Peruvian",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_172E",
+     "label_ends_with": "!!Peru",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "peruvian_restaurant"
+   ],
+   "name_pattern": "\\bperu|\\blima\\b|ceviche|machu|\\binca\\b",
+   "parts": [
+    {
+     "id": "pollo-a-la-brasa",
+     "name": "Pollo a la brasa",
+     "short": "rotisserie chicken",
+     "dishes": [
+      "rotisserie chicken",
+      "green sauce"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "pollo a la brasa|\\bbrasa|peruvian chicken|charcoal chicken"
+    },
+    {
+     "id": "chifa-and-nikkei",
+     "name": "Chifa and Nikkei",
+     "dishes": [
+      "arroz chaufa",
+      "tiradito"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "chifa|nikkei"
+    }
+   ]
+  },
+  {
+   "id": "brazilian",
+   "name": "Brazilian",
+   "region": "Latin America and the Caribbean",
+   "dishes": [
+    "feijoada",
+    "picanha",
+    "pao de queijo"
+   ],
+   "born_in": "Brazil",
+   "community": [
+    {
+     "column": "B04006_022E",
+     "label_ends_with": "!!Brazilian",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_167E",
+     "label_ends_with": "!!Brazil",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "brazilian_restaurant"
+   ],
+   "name_pattern": "bra[sz]il|churrasc|rodizio|pao de queijo|\\bminas\\b",
+   "parts": [
+    {
+     "id": "brazilian-home-style",
+     "name": "Brazilian home-style (not steakhouse)",
+     "short": "home-style",
+     "dishes": [
+      "feijoada",
+      "moqueca",
+      "comida por quilo"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "mineir|padaria|baiana|comida brasileira|por quilo|\\bminas\\b"
+    }
+   ]
+  },
+  {
+   "id": "other-south-american",
+   "name": "Other South American",
+   "region": "Latin America and the Caribbean",
+   "dishes": [
+    "empanadas",
+    "arepas",
+    "grilled steak"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [
+    "=south_american_restaurant"
+   ],
+   "name_pattern": "",
+   "parts": [
+    {
+     "id": "colombian",
+     "name": "Colombian",
+     "dishes": [
+      "bandeja paisa",
+      "arepas",
+      "ajiaco"
+     ],
+     "born_in": "Colombia",
+     "community": [
+      {
+       "column": "B03001_020E",
+       "label_ends_with": "!!Colombian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_169E",
+       "label_ends_with": "!!Colombia",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "colombian_restaurant"
+     ],
+     "name_pattern": "colombia|\\bpaisas?\\b|bogota|medellin",
+     "map": true
+    },
+    {
+     "id": "venezuelan",
+     "name": "Venezuelan",
+     "dishes": [
+      "arepas",
+      "pabellon",
+      "cachapas"
+     ],
+     "born_in": "Venezuela",
+     "community": [
+      {
+       "column": "B03001_025E",
+       "label_ends_with": "!!Venezuelan",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_174E",
+       "label_ends_with": "!!Venezuela",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "venezuelan_restaurant"
+     ],
+     "name_pattern": "venezuel|arepa|caracas|cachapa|tequeno",
+     "map": true
+    },
+    {
+     "id": "ecuadorian",
+     "name": "Ecuadorian",
+     "dishes": [
+      "encebollado",
+      "llapingachos",
+      "hornado"
+     ],
+     "born_in": "Ecuador",
+     "community": [
+      {
+       "column": "B03001_021E",
+       "label_ends_with": "!!Ecuadorian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_170E",
+       "label_ends_with": "!!Ecuador",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "ecuadorian_restaurant"
+     ],
+     "name_pattern": "ecuador|\\bquito\\b|guayaquil|encebollado|ambato|cuenca",
+     "map": true
+    },
+    {
+     "id": "bolivian",
+     "name": "Bolivian",
+     "dishes": [
+      "saltenas",
+      "silpancho",
+      "pique macho"
+     ],
+     "born_in": "Bolivia",
+     "community": [
+      {
+       "column": "B03001_018E",
+       "label_ends_with": "!!Bolivian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_166E",
+       "label_ends_with": "!!Bolivia",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "bolivian_restaurant"
+     ],
+     "name_pattern": "bolivia|saltena|cochabamba"
+    },
+    {
+     "id": "argentine",
+     "name": "Argentine",
+     "dishes": [
+      "asado",
+      "empanadas",
+      "milanesa"
+     ],
+     "born_in": "Argentina",
+     "community": [
+      {
+       "column": "B03001_017E",
+       "label_ends_with": "!!Argentinean",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_165E",
+       "label_ends_with": "!!Argentina",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "argentine_restaurant"
+     ],
+     "name_pattern": "argentin|buenos aires|\\bgaucho",
+     "map": true
+    },
+    {
+     "id": "uruguayan-and-paraguayan",
+     "name": "Uruguayan and Paraguayan",
+     "dishes": [
+      "chivito",
+      "sopa paraguaya"
+     ],
+     "community": [
+      {
+       "column": "B03001_024E",
+       "label_ends_with": "!!Uruguayan",
+       "kind": "group"
+      },
+      {
+       "column": "B03001_022E",
+       "label_ends_with": "!!Paraguayan",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "uruguayan_restaurant"
+     ],
+     "name_pattern": "urugua|\\bparaguay|chivito"
+    },
+    {
+     "id": "chilean",
+     "name": "Chilean",
+     "dishes": [
+      "pastel de choclo",
+      "completos"
+     ],
+     "born_in": "Chile",
+     "community": [
+      {
+       "column": "B03001_019E",
+       "label_ends_with": "!!Chilean",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_168E",
+       "label_ends_with": "!!Chile",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "chilean_restaurant"
+     ],
+     "name_pattern": "\\bchilean|santiago.*chil|completo"
+    }
+   ]
+  },
+  {
+   "id": "cuban-puerto-rican-and-dominican",
+   "name": "Cuban, Puerto Rican and Dominican",
+   "region": "Latin America and the Caribbean",
+   "dishes": [
+    "cuban sandwiches",
+    "mofongo",
+    "ropa vieja"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "parts": [
+    {
+     "id": "cuban",
+     "name": "Cuban",
+     "dishes": [
+      "ropa vieja",
+      "Cuban sandwich",
+      "lechon"
+     ],
+     "born_in": "Cuba",
+     "community": [
+      {
+       "column": "B03001_006E",
+       "label_ends_with": "!!Cuban",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_143E",
+       "label_ends_with": "!!Cuba",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "cuban_restaurant"
+     ],
+     "name_pattern": "\\bcuba|havana|habana",
+     "map": true
+    },
+    {
+     "id": "puerto-rican",
+     "name": "Puerto Rican",
+     "dishes": [
+      "mofongo",
+      "pernil",
+      "pasteles"
+     ],
+     "community": [
+      {
+       "column": "B03001_005E",
+       "label_ends_with": "!!Puerto Rican",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "puerto_rican_restaurant"
+     ],
+     "name_pattern": "puerto ric|boricua|mofongo|borinquen",
+     "map": true
+    },
+    {
+     "id": "dominican",
+     "name": "Dominican",
+     "dishes": [
+      "la bandera",
+      "mangu",
+      "sancocho"
+     ],
+     "born_in": "the Dominican Republic",
+     "community": [
+      {
+       "column": "B03001_007E",
+       "label_ends_with": "!!Dominican (Dominican Republic)",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_145E",
+       "label_ends_with": "!!Dominican Republic",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "dominican_restaurant"
+     ],
+     "name_pattern": "dominican|quisqueya|\\bmangu\\b|santo domingo",
+     "map": true
+    }
+   ]
+  },
+  {
+   "id": "jamaican-haitian-and-trinidadian",
+   "name": "Jamaican, Haitian and Trinidadian",
+   "region": "Latin America and the Caribbean",
+   "dishes": [
+    "jerk chicken",
+    "griot",
+    "roti",
+    "doubles"
+   ],
+   "born_in": "one of these countries",
+   "community": [
+    {
+     "column": "B02023_019E",
+     "label_ends_with": "!!West Indian",
+     "kind": "group"
+    }
+   ],
+   "restaurant_tags": [
+    "=caribbean_restaurant"
+   ],
+   "name_pattern": "",
+   "note": "Places tagged only Caribbean are counted here, though some are Cuban or Puerto Rican.",
+   "parts": [
+    {
+     "id": "jamaican",
+     "name": "Jamaican",
+     "dishes": [
+      "jerk chicken",
+      "oxtail",
+      "patties"
+     ],
+     "born_in": "Jamaica",
+     "community": [
+      {
+       "column": "B02023_017E",
+       "label_ends_with": "!!Jamaican",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_148E",
+       "label_ends_with": "!!Jamaica",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "jamaican_restaurant"
+     ],
+     "name_pattern": "jamaica|\\bjerk\\b(?!y)|\\boxtail",
+     "map": true
+    },
+    {
+     "id": "haitian",
+     "name": "Haitian",
+     "dishes": [
+      "griot",
+      "diri djon djon",
+      "legume"
+     ],
+     "born_in": "Haiti",
+     "community": [
+      {
+       "column": "B02023_016E",
+       "label_ends_with": "!!Haitian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_147E",
+       "label_ends_with": "!!Haiti",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "haitian_restaurant"
+     ],
+     "name_pattern": "haiti|\\bkreyol|\\bgriot|\\blakay|port[ -]au[ -]prince",
+     "map": true
+    },
+    {
+     "id": "trinidadian",
+     "name": "Trinidadian",
+     "dishes": [
+      "doubles",
+      "roti",
+      "pelau"
+     ],
+     "born_in": "Trinidad and Tobago",
+     "community": [
+      {
+       "column": "B02023_018E",
+       "label_ends_with": "!!Trinidadian and Tobagonian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_151E",
+       "label_ends_with": "!!Trinidad and Tobago",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "trinidadian_restaurant"
+     ],
+     "name_pattern": "trinidad|\\btrini\\b|\\bdoubles\\b|roti (?:shop|hut)",
+     "map": true
+    },
+    {
+     "id": "guyanese-and-surinamese",
+     "name": "Guyanese and Surinamese",
+     "dishes": [
+      "pepperpot",
+      "cook-up rice",
+      "roti"
+     ],
+     "born_in": "Guyana",
+     "community": [
+      {
+       "column": "B04006_045E",
+       "label_ends_with": "!!Guyanese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_171E",
+       "label_ends_with": "!!Guyana",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "guyan|surinam|demerara|georgetown.*guy"
+    },
+    {
+     "id": "bajan-and-eastern-caribbean",
+     "name": "Bajan and Eastern Caribbean",
+     "dishes": [
+      "flying fish and cou-cou",
+      "saltfish"
+     ],
+     "born_in": "Barbados",
+     "community": [
+      {
+       "column": "B02023_015E",
+       "label_ends_with": "!!Barbadian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_142E",
+       "label_ends_with": "!!Barbados",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "barbad|\\bbajan|st\\.? lucia|grenada|dominica\\b|antigua.*carib|virgin island|west indian",
+     "map": true
+    },
+    {
+     "id": "bahamian",
+     "name": "Bahamian",
+     "dishes": [
+      "conch fritters",
+      "guava duff"
+     ],
+     "born_in": "the Bahamas",
+     "community": [
+      {
+       "column": "B02023_014E",
+       "label_ends_with": "!!Bahamian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_141E",
+       "label_ends_with": "!!Bahamas",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "bahama|\\bconch\\b|nassau.*(?:grill|baham)"
+    }
+   ]
+  },
+  {
+   "id": "hawaiian-and-pacific",
+   "name": "Hawaiian and Pacific",
+   "region": "United States and Pacific",
+   "dishes": [
+    "poke",
+    "kalua pork",
+    "plate lunch"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "note": "Poke shops are counted, so mainland scores lean on them.",
+   "parts": [
+    {
+     "id": "hawaiian",
+     "name": "Hawaiian",
+     "dishes": [
+      "poke",
+      "kalua pork",
+      "plate lunch"
+     ],
+     "restaurant_tags": [
+      "hawaiian_restaurant",
+      "poke_restaurant"
+     ],
+     "name_pattern": "hawaii|\\bpoke\\b|\\baloha|\\bluau",
+     "map": true,
+     "community": [
+      {
+       "column": "B02019_002E",
+       "label_ends_with": "!!Native Hawaiian",
+       "kind": "group"
+      }
+     ]
+    },
+    {
+     "id": "traditional-hawaiian",
+     "name": "Traditional Hawaiian",
+     "short": "traditional",
+     "dishes": [
+      "laulau",
+      "poi",
+      "lomi salmon"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\blau ?lau|\\bpoi\\b|kalua|\\bono\\b.*hawaii"
+    },
+    {
+     "id": "samoan-and-tongan",
+     "name": "Samoan and Tongan",
+     "dishes": [
+      "palusami",
+      "lu sipi",
+      "kava"
+     ],
+     "community": [
+      {
+       "column": "B02019_003E",
+       "label_ends_with": "!!Samoan",
+       "kind": "group"
+      },
+      {
+       "column": "B02019_004E",
+       "label_ends_with": "!!Tongan",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "samoa|\\btonga|polynesian"
+    },
+    {
+     "id": "chamorro",
+     "name": "Chamorro (Guam)",
+     "short": "Chamorro",
+     "dishes": [
+      "red rice",
+      "kelaguen",
+      "finadene"
+     ],
+     "community": [
+      {
+       "column": "B02019_006E",
+       "label_ends_with": "!!Chamorro",
+       "kind": "group"
+      },
+      {
+       "column": "B02019_008E",
+       "label_ends_with": "!!Guamanian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bguam\\b|chamorr"
+    },
+    {
+     "id": "fijian",
+     "name": "Fijian",
+     "dishes": [
+      "Indo-Fijian curry",
+      "lovo"
+     ],
+     "born_in": "Fiji",
+     "community": [
+      {
+       "column": "B02019_011E",
+       "label_ends_with": "!!Fijian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_134E",
+       "label_ends_with": "!!Fiji",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bfiji(?:an)?\\b"
+    },
+    {
+     "id": "marshallese-and-micronesian",
+     "name": "Marshallese and Micronesian",
+     "dishes": [
+      "breadfruit",
+      "coconut fish"
+     ],
+     "community": [
+      {
+       "column": "B02019_009E",
+       "label_ends_with": "!!Marshallese",
+       "kind": "group"
+      },
+      {
+       "column": "B02019_007E",
+       "label_ends_with": "!!Chuukese",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "marshall ?es|micronesia|chuukese"
+    },
+    {
+     "id": "australian-and-new-zealand",
+     "name": "Australian and New Zealand",
+     "dishes": [
+      "meat pies",
+      "flat whites"
+     ],
+     "community": [
+      {
+       "column": "B05006_131E",
+       "label_ends_with": "!!Australia and New Zealand Subregion:",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "australian_restaurant"
+     ],
+     "name_pattern": "\\baussie|australia|new zealand|\\bkiwi\\b.*(?:pie|cafe)"
+    }
+   ]
+  },
+  {
+   "id": "american-regional",
+   "name": "American regional",
+   "region": "United States and Pacific",
+   "dishes": [
+    "fried chicken",
+    "gumbo",
+    "collard greens"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "pool": false,
+   "parts": [
+    {
+     "id": "soul-food",
+     "name": "Soul food",
+     "dishes": [
+      "fried chicken",
+      "collards",
+      "mac and cheese"
+     ],
+     "community": [
+      {
+       "column": "B02023_002E",
+       "label_ends_with": "!!African American",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "soul_food",
+      "southern_american_restaurant"
+     ],
+     "name_pattern": "soul food|southern (?:kitchen|cooking|cuisine)",
+     "map": true
+    },
+    {
+     "id": "cajun-and-creole",
+     "name": "Cajun and Creole",
+     "dishes": [
+      "gumbo",
+      "jambalaya",
+      "etouffee"
+     ],
+     "community": [
+      {
+       "column": "B02024_052E",
+       "label_ends_with": "!!Cajun",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "cajun_and_creole_restaurant"
+     ],
+     "name_pattern": "cajun|creole|gumbo|crawfish|etouffee",
+     "map": true
+    },
+    {
+     "id": "native-american",
+     "name": "Native American",
+     "dishes": [
+      "fry bread",
+      "bison",
+      "wild rice"
+     ],
+     "community": [
+      {
+       "column": "B02021_002E",
+       "label_ends_with": "!!American Indian tribes, specified:",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "native american|frybread|fry bread|indigenous|\\bnavajo|\\bpueblo\\b.*(?:kitchen|cafe)",
+     "map": true
+    },
+    {
+     "id": "pennsylvania-dutch",
+     "name": "Pennsylvania Dutch",
+     "dishes": [
+      "chicken pot pie",
+      "scrapple",
+      "shoofly pie"
+     ],
+     "community": [
+      {
+       "column": "B02024_055E",
+       "label_ends_with": "!!Pennsylvania German",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "amish|pennsylvania dutch|\\bpa dutch|mennonite",
+     "map": true
+    },
+    {
+     "id": "quebecois-and-french-canadian",
+     "name": "Quebecois and French Canadian",
+     "dishes": [
+      "poutine",
+      "tourtiere"
+     ],
+     "community": [
+      {
+       "column": "B02024_054E",
+       "label_ends_with": "!!French Canadian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "poutinerie_restaurant",
+      "canadian_restaurant"
+     ],
+     "name_pattern": "poutine|quebec|montreal",
+     "map": true
     }
    ]
   }
