@@ -1,0 +1,3407 @@
+{
+"info": {
+"Aguachile": [
+{
+"src": "es:Aguachile",
+"title": "Aguachile",
+"image": "Aguachiles.jpg",
+"images": [
+"Aguachile- local yellowtail, watermelon, avocado, serrano, macadamia (15624470148).jpg",
+"Aguachile en Molcajete.jpg",
+"Aguachiles.jpg"
+]
+}
+],
+"Arroz con pato": [
+{
+"src": "es:Arroz con pato",
+"title": "Arroz con pato",
+"image": "Arroz_con_pato_a_la_chiclayana.JPG",
+"images": [
+"Arroz con pato (Lima).JPG",
+"Arroz con pato a la chiclayana.JPG"
+]
+}
+],
+"Carne en su jugo": [
+{
+"src": "es:Carne en su jugo",
+"title": "Carne en su jugo",
+"image": "Carne_En_Su_Jugo_.jpg",
+"images": [
+"Carne En Su Jugo .jpg"
+]
+}
+],
+"Chalupa (food)": [
+{
+"src": "es:Chalupa",
+"title": "Chalupa",
+"image": "PortAuChoix_ReconstructedChalupa.JPG",
+"images": [
+"PortAuChoix ReconstructedChalupa.JPG"
+]
+},
+{
+"src": "es:Chalupas",
+"title": "Chalupa (desambiguación)",
+"image": null,
+"images": []
+},
+{
+"src": "en:Chalupa",
+"title": "Chalupa",
+"image": "Chalupas_(food).jpg",
+"images": [
+"Chalupas (food).jpg"
+]
+}
+],
+"Chifrijo": [
+{
+"src": "es:Chifrijo",
+"title": "Chifrijo",
+"image": "Chifrijo.jpg",
+"images": [
+"Chifrijo.jpg"
+]
+}
+],
+"Chilpachole": [
+{
+"src": "es:Chilpachole",
+"title": "Chilpachole",
+"image": "Chilpachole_de_mariscos.jpg",
+"images": [
+"Chilpachole de mariscos.jpg"
+]
+}
+],
+"Chuchito": [
+{
+"src": "es:Chuchito",
+"title": "Chuchito",
+"image": "Chuchito-comida-guatemala.jpg",
+"images": [
+"Chuchito-comida-guatemala.jpg"
+]
+}
+],
+"Moros y cristianos": [
+{
+"src": "es:Moros y cristianos (gastronomía)",
+"title": "Moros y cristianos (gastronomía)",
+"image": "Ropa_viecha_2.jpg",
+"images": [
+"Arroz Congrí.jpg",
+"Cuban cuisine.jpg",
+"Ropa viecha 2.jpg"
+]
+},
+{
+"src": "en:Platillo Moros y Cristianos",
+"title": "Moros y Cristianos (dish)",
+"image": "Ropa_viecha_2.jpg",
+"images": [
+"Arroz-con-Pollo.jpg",
+"Moros y cristianos, gastronomia cubana.jpg",
+"Moros y cristianos Cuba.jpg",
+"Ropa viecha 2.jpg"
+]
+}
+],
+"Lechona": [
+{
+"src": "es:Lechona",
+"title": "Lechona",
+"image": "LEchona_(Spain).JPG",
+"images": [
+"LEchona (Spain).JPG",
+"Plato Lechona.jpg"
+]
+},
+{
+"src": "en:Lechona",
+"title": "Suckling pig",
+"image": "Cochinillos-Mercado_de_la_Cebada.jpg",
+"images": [
+"Cochinillo Asado Segoviano.jpg",
+"Cochinillo asado-Madrid.jpg",
+"Cochinillos-Mercado de la Cebada.jpg",
+"Dictionary-porcellus-etc.png",
+"Ganzes Spanferkel.jpg",
+"HK YTM Jordan Road n Canton Road 青葉海鮮酒家 Holly Seafood Restaurant diner food 堂剪乳豬 roasted baby suckling pig June 2025 R12S 01.jpg",
+"LA PORCHETTA DI FINE ESTATE - 05.jpg",
+"Madrid - Mercado de la Cebada4.jpg",
+"Mijo peče odojak - panoramio.jpg",
+"Philippine Food.jpg",
+"Porcetto sardo 3.jpg",
+"Roast Suckling Pig (2505471024).jpg",
+"Shaoruzhu.jpg",
+"St John Restaurant, Smithfield, London (4410621202).jpg",
+"Traditional Filipino cuisine.jpg"
+]
+}
+],
+"Cemita": [
+{
+"src": "es:Cemita",
+"title": "Cemita",
+"image": null,
+"images": []
+},
+{
+"src": "es:Cemita poblana",
+"title": "Cemita poblana",
+"image": "Cemita_poblana.jpg",
+"images": [
+"CemitaRollsPuebla.JPG",
+"Cemita poblana.jpg"
+]
+}
+],
+"Flan": [
+{
+"src": "en:Crème caramel",
+"title": "Crème caramel",
+"image": "Cremecaramel.jpg",
+"images": [
+"Abade de Priscos.JPG",
+"CremeCaramelPrd.jpg",
+"Creme Caramel India.JPG",
+"Cremecaramel.jpg",
+"Crème Caramel (Caramel Custard).jpg",
+"Flan - Vic.jpg",
+"Flan con dulce de leche.jpg",
+"Flan con nata.jpg",
+"Flan napolitano.png",
+"Japanese Caramel Custard Pudding, Purin, Flan.jpg",
+"Leche flan Filipinas.jpg",
+"Ly bánh lăng (flan) ở Việt Nam.jpg",
+"Philippine Food.jpg",
+"Puding karamel 20230521 172754.jpg",
+"Rožata-zg.jpg"
+]
+},
+{
+"src": "es:Flan",
+"title": "Flan",
+"image": "Crème_caramel_2.jpg",
+"images": [
+"Crema Volteada Peru.jpg",
+"Crème caramel 2.jpg",
+"Flan casero de postre.jpg",
+"Flan con dulce de leche 2.jpg",
+"Flan de café de postre (Castellón, España).jpg",
+"Flan de carajillo cremat (Castellón).jpg",
+"Flan de huevo y café.jpg",
+"Flan de turron.jpg",
+"Flan de turrón.jpg",
+"Flan napolitano.png",
+"La leche asada.jpg",
+"Leche flan.jpg",
+"Postre dulce, flan con caramelo.jpg",
+"Quesillo de Venezuela 2.jpg",
+"Rožata-zg.jpg"
+]
+}
+],
+"Jocon": [
+{
+"src": "es:Jocón",
+"title": "Jocón",
+"image": "Honduras_location_map.svg",
+"images": []
+}
+],
+"Picada (Mexican food)": [
+{
+"src": "es:Picadas",
+"title": "Picada",
+"image": null,
+"images": []
+},
+{
+"src": "es:Picada",
+"title": "Picada",
+"image": null,
+"images": []
+}
+],
+"Pollo con tajadas": [
+{
+"src": "es:Pollo chuco",
+"title": "Pollo chuco",
+"image": "Pollo_chuco_1.jpg",
+"images": [
+"Pollo chuco 1.jpg"
+]
+}
+],
+"Quesadilla (Salvadoran cuisine)": [
+{
+"src": "es:Quesadilla salvadoreña",
+"title": "Quesadilla salvadoreña",
+"image": null,
+"images": []
+},
+{
+"src": "en:Quesadilla Salvadoreña",
+"title": "Quesadilla Salvadoreña",
+"image": null,
+"images": []
+}
+],
+"Quesillo (Nicaragua)": [
+{
+"src": "es:Quesillo",
+"title": "Quesillo",
+"image": "Quesillo_con_dulce_de_cayote,_nueces_y_miel_de_caña_(Postre_típico_de_Salta).jpg",
+"images": [
+"01 Queso Mexicano Oaxaca.jpg",
+"Quesillo con dulce de cayote, nueces y miel de caña (Postre típico de Salta).jpg",
+"Quesillo de Oaxaca.png",
+"Quesillo de Venezuela 2.jpg",
+"Sweet \"Quesillo\" - Quesillo.jpg",
+"Truly traditional cream cheese.jpg"
+]
+}
+],
+"Sopa de maní": [
+{
+"src": "es:Sopa de maní",
+"title": "Sopa de maní",
+"image": null,
+"images": []
+}
+],
+"Sopa tarasca": [
+{
+"src": "es:Sopa tarasca",
+"title": "Sopa tarasca",
+"image": "Sopatarasca.png",
+"images": [
+"Sopatarasca.png"
+]
+}
+],
+"Taco árabe": [
+{
+"src": "es:Taco árabe",
+"title": "Taco árabe",
+"image": "Tacos_árabes_en_Puebla_(México).jpg",
+"images": [
+"Tacos árabes en Puebla (México).jpg"
+]
+},
+{
+"src": "es:Tacos árabes",
+"title": "Taco árabe",
+"image": "Tacos_árabes_en_Puebla_(México).jpg",
+"images": [
+"Tacos árabes en Puebla (México).jpg"
+]
+}
+],
+"Taco gobernador": [
+{
+"src": "es:Taco gobernador",
+"title": "Taco gobernador",
+"image": "Taco_Gobernador.jpg",
+"images": [
+"Taco Gobernador.jpg"
+]
+},
+{
+"src": "es:Tacos gobernador",
+"title": "Taco gobernador",
+"image": "Taco_Gobernador.jpg",
+"images": [
+"Taco Gobernador.jpg"
+]
+}
+],
+"Tortilla de harina": [
+{
+"src": "es:Tortilla de harina",
+"title": "Tortilla de harina de trigo",
+"image": "NCI_flour_tortillas.jpg",
+"images": [
+"NCI flour tortillas.jpg"
+]
+},
+{
+"src": "en:Wheat tortilla",
+"title": "Flour tortilla",
+"image": "NCI_flour_tortillas.jpg",
+"images": [
+"Afghan bread.jpg",
+"Balboa 20 bg 120603.jpg",
+"NCI flour tortillas.jpg",
+"Pea-soup-with-tortilla.jpg",
+"Principales zonas agrícolas en la Nueva España.jpg",
+"Producción Trigo en México siglo xix (Wheat Production Mexico 19th century).jpg",
+"Tortilla machine (Xochimilco).JPG",
+"Tortillas salvadoreñas.jpg"
+]
+},
+{
+"src": "en:Flour tortilla",
+"title": "Flour tortilla",
+"image": "NCI_flour_tortillas.jpg",
+"images": [
+"Afghan bread.jpg",
+"Balboa 20 bg 120603.jpg",
+"NCI flour tortillas.jpg",
+"Pea-soup-with-tortilla.jpg",
+"Principales zonas agrícolas en la Nueva España.jpg",
+"Producción Trigo en México siglo xix (Wheat Production Mexico 19th century).jpg",
+"Tortilla machine (Xochimilco).JPG",
+"Tortillas salvadoreñas.jpg"
+]
+}
+],
+"Yuca con chicharrón": [
+{
+"src": "es:Yuca con chicharrón",
+"title": "Yuca con chicharrón",
+"image": null,
+"images": []
+},
+{
+"src": "en:Vigorón",
+"title": "Vigorón",
+"image": "VIGORON.JPG",
+"images": [
+"VIGORON.JPG",
+"Vigoron de doña Luisa Cisneros Lacayo.jpg"
+]
+}
+],
+"Sopa de caracol": [
+{
+"src": "es:Sopa de caracol",
+"title": "Sopa de caracol",
+"image": null,
+"images": []
+}
+],
+"Bolón de verde": [
+{
+"src": "es:Bolón de verde",
+"title": "Fufú de plátano verde",
+"image": "Tacacho_con_cecina_y_chorizo_(Lima).JPG",
+"images": [
+"Bolon verde.jpg",
+"Cabezadegatocol.jpg",
+"Mangu dominicano --Contenido- -Lonjas de salami fritas -Lonjas de queso blanco -Mangu o puré de plátano verde -Mantequilla --Este es un plato típico en el desayuno dominicano --República Dominicana - 2013-10-08 14-28.jpg",
+"Mofongo.jpg",
+"Proceso de preparación de los balones de verde.png",
+"Tacacho con cecina y chorizo (Lima).JPG",
+"Tacacho y cecina.jpg"
+]
+}
+],
+"Shuco": [
+{
+"src": "es:Shuco",
+"title": "Atol shuco",
+"image": "Atole_agrio.jpg",
+"images": [
+"Atole agrio.jpg"
+]
+}
+],
+"La bandera": [
+{
+"src": "en:Dominican Republic cuisine",
+"title": "Dominican Republic cuisine",
+"image": "Chimichurri_burger.jpg",
+"images": [
+"Chimichurri burger.jpg",
+"Habichuela con dulce.png",
+"Mamajuana.jpg",
+"Mangú with Veggie Meat.JPG",
+"Modongo soup.jpg",
+"Mofongo.jpg",
+"Yaniqueques 2012.jpg"
+]
+}
+],
+"Peruvian green sauce": [
+{
+"src": "es:Ají verde",
+"title": "Capsicum baccatum var. pendulum",
+"image": "Ají_amarillo.jpg",
+"images": [
+"AjiMochica.jpg",
+"Aji Arequipa (Pérou).jpg",
+"Aji amarillo expo.jpg",
+"Ají amarillo.jpg",
+"Huancaina con aceituna.jpg"
+]
+},
+{
+"src": "en:Green sauce",
+"title": "Green sauce",
+"image": "Hernani_-_merluza_en_salsa_verde.jpg",
+"images": [
+"Grie Soss 3.jpg",
+"Gruene sosse verpackt 20080402.jpg",
+"Gruenne sauce zutaten in frankfurt.JPG",
+"Grüne Soße, Rüdesheim.jpg",
+"Hernani - merluza en salsa verde.jpg",
+"Italian salsa verde.jpg"
+]
+}
+],
+"Tutu de feijão": [
+{
+"src": "pt:Tutu de feijão",
+"title": "Tutu de feijão",
+"image": "Feijoada_01.jpg",
+"images": [
+"Crystal Clear app demo.png",
+"Farm-Fresh cutlery.png",
+"Feijoada 01.jpg",
+"Tutu de feijão.JPG"
+]
+},
+{
+"src": "pt:Tutu à mineira",
+"title": "Tutu de feijão",
+"image": "Feijoada_01.jpg",
+"images": [
+"Crystal Clear app demo.png",
+"Farm-Fresh cutlery.png",
+"Feijoada 01.jpg",
+"Tutu de feijão.JPG"
+]
+}
+],
+"Poulet DG": [
+{
+"src": "fr:Poulet DG",
+"title": "Poulet DG",
+"image": "Poulet_D.G_du_Chef_Alex_Bella_Ola.jpeg",
+"images": [
+"POULET DG.jpg",
+"Poulet D.G du Chef Alex Bella Ola.jpeg",
+"Poulet DG.JPG",
+"Poulet DG servi à Paris (1).jpg"
+]
+}
+],
+"Liboke": [
+{
+"src": "fr:Liboke",
+"title": "Liboke",
+"image": "Haumania_liebrechtsiana_-_leaf_pouch_for_liboké.jpg",
+"images": [
+"Haumania liebrechtsiana - leaf pouch for liboké.jpg",
+"Liboke entrouvert 01.JPG",
+"Liboke entrouvert 02.JPG",
+"Liboke entrouvert 03.JPG",
+"Maboke.jpg",
+"Maboké de capitaine avec les bananes frites.jpg",
+"Maboké ya djombo.jpg"
+]
+}
+],
+"Chikwanga": [
+{
+"src": "fr:Chikwangue",
+"title": "Chikwangue",
+"image": "Cassava_Bread_-_cassava_cooked_in_leaf_wrap_(Kwanga,_Chikwangue).jpg",
+"images": [
+"Cassava Bread - cassava cooked in leaf wrap (Kwanga, Chikwangue).jpg",
+"Chikwangue - cooked cassava, showing detail of popular leaves for wrapping.jpg",
+"Girl selling Cassava Bread (Kwanga) in Basankusu.jpg",
+"Miondo.jpg"
+]
+},
+{
+"src": "en:Kwanga",
+"title": "Kwanga language",
+"image": null,
+"images": []
+},
+{
+"src": "en:Chikwangue",
+"title": "Chikwangue",
+"image": "Cassava_Bread_-_cassava_cooked_in_leaf_wrap_(Kwanga,_Chikwangue).jpg",
+"images": [
+"Cassava Bread - cassava cooked in leaf wrap (Kwanga, Chikwangue).jpg"
+]
+}
+],
+"Saka-saka": [
+{
+"src": "fr:Pondu",
+"title": "Saka saka",
+"image": "Saka-saka_-_pounded_and_cooked_cassava_leaves.jpg",
+"images": [
+"Moambe - noix de palme sauce with chicken.jpg",
+"Saka-saka - cassava leaves in mortar and pestle.jpg",
+"Saka-saka - pounded and cooked cassava leaves.jpg",
+"Stamp of Congo, Republic (Brazzaville) - 1967 - Colnect 482630 - Woman pounding saka saka.jpeg"
+]
+},
+{
+"src": "fr:Saka-saka",
+"title": "Saka saka",
+"image": "Saka-saka_-_pounded_and_cooked_cassava_leaves.jpg",
+"images": [
+"Moambe - noix de palme sauce with chicken.jpg",
+"Saka-saka - cassava leaves in mortar and pestle.jpg",
+"Saka-saka - pounded and cooked cassava leaves.jpg",
+"Stamp of Congo, Republic (Brazzaville) - 1967 - Colnect 482630 - Woman pounding saka saka.jpeg"
+]
+},
+{
+"src": "en:Cassava-based dishes",
+"title": "Cassava-based dishes",
+"image": "Cassava_on_the_Sawla_market.jpg",
+"images": [
+"Cassava Bread - cassava cooked in leaf wrap (Kwanga, Chikwangue).jpg",
+"Cassava and matooke for steaming.JPG",
+"Cassava cake (Philippines).jpg",
+"Cassava on the Sawla market.jpg",
+"Central African woman pounding cassava root into fufu.jpg",
+"Fried cassava in Indonesia.jpg",
+"Friedmanioc.jpg",
+"Kerala Kappa Kuzhachathu.jpg",
+"Making fufu Democratic Republic Congo.jpg",
+"Rape à Manioc MHNT ETH 2010 24 93.jpg",
+"Tapioca with fish.jpg",
+"കപ്പ ബിരിയാണി.jpg"
+]
+},
+{
+"src": "fr:Saka saka",
+"title": "Saka saka",
+"image": "Saka-saka_-_pounded_and_cooked_cassava_leaves.jpg",
+"images": [
+"Moambe - noix de palme sauce with chicken.jpg",
+"Saka-saka - cassava leaves in mortar and pestle.jpg",
+"Saka-saka - pounded and cooked cassava leaves.jpg",
+"Stamp of Congo, Republic (Brazzaville) - 1967 - Colnect 482630 - Woman pounding saka saka.jpeg"
+]
+}
+],
+"Poulet à la moambe": [
+{
+"src": "fr:Moambe",
+"title": "Moambe",
+"image": "Chicken_moambe_with_French_fries_(14792587921).jpg",
+"images": [
+"Chicken moambe with French fries (14792587921).jpg"
+]
+}
+],
+"Garba (food)": [
+{
+"src": "fr:Garba",
+"title": "Garba (plat ivoirien)",
+"image": "Le_garba.jpg",
+"images": [
+"Condiments clé du Gargba ivoirien 02.jpg",
+"L'attiéké au garbadrum à Yamoussoukro.jpg",
+"Le garba.jpg"
+]
+}
+],
+"Tigadeguena": [
+{
+"src": "fr:Mafé",
+"title": "Mafé",
+"image": "Mafé_sénégalais.jpg",
+"images": [
+"Maafé.jpg",
+"Mafé-boeuf-du-Sénégal.jpg",
+"Mafé au bœuf dans un restaurant africain à Lyon (2019).jpg",
+"Mafé au poulet pané.jpg",
+"Mafé de poisson.jpg",
+"Mafé sénégalais.jpg",
+"Peanuts (1).png"
+]
+}
+],
+"Achu": [
+{
+"src": "fr:Achu",
+"title": "Achu",
+"image": "Taro_sauce_jaune_avec_peau_de_boeuf.jpg",
+"images": [
+"Taro sauce jaune avec peau de boeuf.jpg"
+]
+},
+{
+"src": "en:Achu soup",
+"title": "Achu (soup)",
+"image": "Taro_sauce_jaune_avec_peau_de_boeuf.jpg",
+"images": [
+"Ndolè à la viande, morue et crevettes.jpg",
+"Taro sauce jaune avec peau de boeuf.jpg"
+]
+}
+],
+"Diri ak djon djon": [
+{
+"src": "en:Diri djondjon",
+"title": "Diri djondjon",
+"image": null,
+"images": [
+"Haitian Patties.jpg"
+]
+}
+],
+"Légume": [
+{
+"src": "en:Haitian cuisine",
+"title": "Haitian cuisine",
+"image": "Ayiti&DR_2007_085.jpg",
+"images": [
+"Avocado.jpeg",
+"Ayiti&DR 2007 085.jpg",
+"Griot haïtien (42675563925).jpg",
+"Haitian Patties.jpg",
+"Haitian Pikliz.jpg",
+"Joumou01.jpg",
+"Manihot esculenta - cross section 2.jpg",
+"Poul an Sòs.jpg",
+"Tostones.JPG"
+]
+}
+],
+"Attaya": [
+{
+"src": "de:Attaya",
+"title": "Ataya",
+"image": "Ataya.jpg",
+"images": [
+"Ataya.jpg"
+]
+}
+],
+"Crni rižot": [
+{
+"src": "en:Arròs negre",
+"title": "Arròs negre",
+"image": "14-08-04-barcelona-RalfR-41.jpg",
+"images": [
+"14-08-04-barcelona-RalfR-41.jpg",
+"Romesco.jpg"
+]
+}
+],
+"Escovitch fish": [
+{
+"src": "en:Escabeche",
+"title": "Escabeche",
+"image": "Trucha_en_escabeche.jpg",
+"images": [
+"Escoveitch fish Jamaica.jpg",
+"Philippine Food.jpg",
+"Plato de Escabeche.jpg",
+"Tilapiajf.JPG",
+"Trucha en escabeche.jpg"
+]
+},
+{
+"src": "en:Escovitch",
+"title": "Escabeche",
+"image": "Trucha_en_escabeche.jpg",
+"images": [
+"Escoveitch fish Jamaica.jpg",
+"Philippine Food.jpg",
+"Plato de Escabeche.jpg",
+"Tilapiajf.JPG",
+"Trucha en escabeche.jpg"
+]
+}
+],
+"Kokoda (dish)": [
+{
+"src": "en:Kokoda (food)",
+"title": "'Ota 'ika",
+"image": "Poisson_cru_au_lait_de_coco.jpg",
+"images": [
+"Ika mata.jpg",
+"Kokodafood.jpg",
+"Poisson cru au lait de coco.jpg",
+"Poisson cru à la tahitienne.jpg"
+]
+},
+{
+"src": "en:Kokoda (disambiguation)",
+"title": "Kokoda (disambiguation)",
+"image": null,
+"images": []
+},
+{
+"src": "en:'Ota 'ika",
+"title": "'Ota 'ika",
+"image": "Poisson_cru_au_lait_de_coco.jpg",
+"images": [
+"Ika mata.jpg",
+"Kokodafood.jpg",
+"Poisson cru au lait de coco.jpg",
+"Poisson cru à la tahitienne.jpg"
+]
+}
+],
+"Oka iʻa": [
+{
+"src": "en:Poisson cru",
+"title": "'Ota 'ika",
+"image": "Poisson_cru_au_lait_de_coco.jpg",
+"images": [
+"Ika mata.jpg",
+"Kokodafood.jpg",
+"Poisson cru au lait de coco.jpg",
+"Poisson cru à la tahitienne.jpg"
+]
+}
+],
+"Tashrib": [
+{
+"src": "en:Tharid",
+"title": "Tharid",
+"image": "Tharid._(cropped).JPG",
+"images": [
+"Acorda09 (cropped).jpg",
+"Iraqi Tashrib Guṣ 02.jpg",
+"LambTharid1.jpg",
+"LambTharid2.jpg",
+"Tharid. (cropped).JPG"
+]
+},
+{
+"src": "ar:تشريب",
+"title": "تشريب",
+"image": null,
+"images": [
+"Iraqi Tashrib Guṣ 01.jpg",
+"Iraqi Tashrib Guṣ 02.jpg",
+"Red Iraqi Tashrib.jpg",
+"Tishreeb Bagilla.JPG"
+]
+}
+],
+"Pilau (food)": [
+{
+"src": "sw:Pilau",
+"title": "Pilau",
+"image": "BengaliPulao.JPG",
+"images": [
+"BengaliPulao.JPG",
+"Plov122.jpg",
+"Punjabi pullao.JPG",
+"Tajik plov.jpg"
+]
+}
+],
+"Nan (bread)": [
+{
+"src": "zh:馕",
+"title": "馕",
+"image": "Stuffed_Tandoori_Naan.jpg",
+"images": [
+"Annapurna Naan.jpg",
+"Bread market Dushanbe.JPG",
+"Iranian Bread 1.JPG",
+"KashgarNaan.jpg",
+"Naan in Afghanistan.jpg",
+"Naan in Hong Kong.jpg",
+"Stuffed Tandoori Naan.jpg",
+"Weißbrot-1.jpg",
+"Work dough.jpg",
+"玫瑰馅馕饼.jpg"
+]
+},
+{
+"src": "en:Tandyr nan",
+"title": "Tandyr nan",
+"image": "Taj_Lepeshki.jpg",
+"images": [
+"Afghan bread.jpg",
+"KashgarNaan.jpg",
+"Naan in Samarkand.jpg",
+"Pitir nan.JPG",
+"Pitir nan2.jpg",
+"Taj Lepeshki.jpg",
+"Tamdyr6.jpg",
+"Tokach nan.JPG",
+"Uyghur chon nan.JPG",
+"Патир-нон-01.jpg",
+"Тандырные лепёшки на рынке (2).jpg"
+]
+},
+{
+"src": "en:Tandoor bread",
+"title": "Tandoor bread",
+"image": "Az_Tandoor_e-citizen.jpg",
+"images": [
+"Afghan bread.jpg",
+"Az Tandoor e-citizen.jpg",
+"Fresh made bread 05.jpg",
+"KhubzBakery.jpg",
+"Shoti.jpg",
+"Tandoor bread 1.jpg",
+"Tandoor bread 2.jpg",
+"Tandoori-roti.jpg",
+"Tandoorindian.jpg",
+"Tone.JPG",
+"Tonis puri baking in an oven.jpg",
+"Traditional georgian bread (tonis puri).jpg",
+"Traditional lavash bread making.jpg",
+"Թոնրի հաց.jpg"
+]
+}
+],
+"Polu": [
+{
+"src": "en:Uyghur cuisine",
+"title": "Uyghur cuisine",
+"image": null,
+"images": [
+"Bean soup with tomatoes and red peppers.jpeg",
+"Dapanji urumqi.jpg",
+"Katmer.JPG",
+"Kumys-bottle.jpg",
+"Mutton bbq.jpg",
+"Orient sweets (special halva) Samarkand, Siyab.jpg",
+"Polu.jpg",
+"Traditional Uyghur dining room inside Jiang Lai in Toshima, Tokyo.jpg",
+"Urumqi Kvass.jpg",
+"Uyghur Lagman.jpg",
+"Uyghur nan.jpg",
+"Uyghur samsa.jpg",
+"Xian Great Mosque 07 (5458567815).jpg"
+]
+},
+{
+"src": "zh:抓饭",
+"title": "抓饭",
+"image": "Polu.jpg",
+"images": [
+"Arroz enjoyado - Morasa Poló.JPG",
+"Loobia Polo.jpg",
+"Polu.jpg",
+"Samarkand Zigir-pilaf.jpg",
+"Tajik plov.jpg"
+]
+}
+],
+"Bariis": [
+{
+"src": "en:Bariis iskukaris",
+"title": "Bariis iskukaris",
+"image": "Somalicamelmeat.jpg",
+"images": [
+"Djiboutian rice (bariis) and fish (kalluun), Liver (beerka) with vegetable also (Sabaayad) pancakes.jpg",
+"SOMALI FAVORITE MAIN FOOD.jpg",
+"Somalicamelmeat.jpg"
+]
+},
+{
+"src": "so:Bariis",
+"title": "Bariis",
+"image": "White,_Brown,_Red_&_Wild_rice.jpg",
+"images": [
+"Ambositra 04.jpg",
+"Good Food Display - NCI Visuals Online.jpg",
+"RiceYield.png",
+"Rice p1160004.jpg",
+"White, Brown, Red & Wild rice.jpg"
+]
+},
+{
+"src": "en:Somali cuisine",
+"title": "Somali cuisine",
+"image": "LocationGreaterSomaliRegion.svg",
+"images": [
+"2013 07 11 Ramadan H.jpg (9268731784) (cropped).jpg",
+"BaastoSuugo.jpg",
+"Banadir3.jpg",
+"Dabqaad.jpg",
+"Digir Guduud Azuki Beans.jpg",
+"Djiboutian rice (bariis) and fish (kalluun), Liver (beerka) with vegetable also (Sabaayad) pancakes.jpg",
+"Fahfah.jpg",
+"Galley cambuulo - Corn white hominy grits.jpg",
+"Gashaato.JPG",
+"Halwo 003.jpg",
+"Hilib.jpg",
+"Lahooh Sana'ani (cropped).jpg",
+"Malawaax.jpg",
+"Mashmash.jpg"
+]
+}
+],
+"Suqaar": [
+{
+"src": "en:Suqaar",
+"title": "Suqaar",
+"image": null,
+"images": []
+}
+],
+"Klepe": [
+{
+"src": "sr:Клепе",
+"title": "Клепе",
+"image": "Chateau_comte_du_Forez_Cleppé.jpg",
+"images": [
+"Chateau comte du Forez Cleppé.jpg"
+]
+},
+{
+"src": "sh:Klepe",
+"title": "Cleppé",
+"image": null,
+"images": []
+}
+],
+"Green chile stew": [
+{
+"src": "en:Green chili stew",
+"title": "Chili con carne",
+"image": "Bowl_of_chili.jpg",
+"images": [
+"Bowl of Chili No Beans.jpg",
+"Bowl of chili.jpg",
+"ChiliOnAustrianTrain.jpg",
+"ChiliSinCarne.jpg",
+"Chili Cheese Burger (4017851109).jpg",
+"Chili cheese fries (25145052653).jpg",
+"Chili ingredients.jpg",
+"Chili mac.jpg",
+"Chili with garnishes and tortilla chips.jpg",
+"Coney Island hot dog from American Coney Island in Detroit.jpg",
+"Frito Pie as Seen Today.jpg",
+"Pot-o-chili.jpg"
+]
+},
+{
+"src": "en:Chile verde",
+"title": "Chili con carne",
+"image": "Bowl_of_chili.jpg",
+"images": [
+"Bowl of Chili No Beans.jpg",
+"Bowl of chili.jpg",
+"ChiliOnAustrianTrain.jpg",
+"ChiliSinCarne.jpg",
+"Chili Cheese Burger (4017851109).jpg",
+"Chili cheese fries (25145052653).jpg",
+"Chili ingredients.jpg",
+"Chili mac.jpg",
+"Chili with garnishes and tortilla chips.jpg",
+"Coney Island hot dog from American Coney Island in Detroit.jpg",
+"Frito Pie as Seen Today.jpg",
+"Pot-o-chili.jpg"
+]
+},
+{
+"src": "en:New Mexican cuisine",
+"title": "New Mexican cuisine",
+"image": "Motherhood_and_apple_pie.jpg",
+"images": [
+"Cactus fries.jpg",
+"Chili con queso (cropped).jpg",
+"DriedBlueCorn.JPG",
+"Fresh batch of Biscochitos, Albuquerque NM.jpg",
+"Frito pie at Five & Dime General Store (Santa Fe, New Mexico) 001.jpg",
+"Hatch green chiles (14849503130).jpg",
+"Horno (305406541).jpg",
+"Motherhood and apple pie.jpg",
+"New Mexican breakfast burrito.jpg",
+"Newmexicochiles.jpg",
+"Piñon for sale (33959780571).jpg",
+"Red Chile Blue Corn Chicken Enchilada - Restaurant in Santa Fe New Mexico.jpg",
+"Ristras (3109338714).jpg",
+"Sopapillas.jpg"
+]
+}
+],
+"Zarb": [
+{
+"src": "en:Jordanian cuisine",
+"title": "Jordanian cuisine",
+"image": "Ajlun_Breakfast.jpg",
+"images": [
+"Ajlun Breakfast.jpg",
+"Bowl of falafel.jpg",
+"Freekeh with roasted vegetables.jpg",
+"Mujaddara.jpg",
+"Tabouleh 1.JPG",
+"صاجية الدجاج.jpg",
+"مكمورة.jpg"
+]
+}
+],
+"Pepperpot": [
+{
+"src": "en:Guyanese pepperpot",
+"title": "Guyanese pepperpot",
+"image": "Pepperpot_(16135006279).jpg",
+"images": [
+"Pepperpot (16135006279).jpg"
+]
+},
+{
+"src": "en:Guyana Pepperpot",
+"title": "Guyanese pepperpot",
+"image": "Pepperpot_(16135006279).jpg",
+"images": [
+"Pepperpot (16135006279).jpg"
+]
+},
+{
+"src": "de:Pepperpot",
+"title": "Pepperpot",
+"image": "Pepperpot_(16135006279).jpg",
+"images": [
+"Pepperpot (16135006279).jpg"
+]
+}
+],
+"Pudding and souse": [
+{
+"src": "en:Souse",
+"title": "Souse",
+"image": null,
+"images": []
+}
+],
+"Stew chicken": [
+{
+"src": "en:Belizean cuisine",
+"title": "Belizean cuisine",
+"image": null,
+"images": [
+"Belize mealUploaded on August 4, 2007 by Jimmcclarty.jpg",
+"Fry JackUploaded on August 4, 2007 by Jimmcclarty.jpg",
+"Garifuna Hudutu by Ted Obermayer.jpg",
+"Mestizo foodUploaded on August 4, 2007 by Jimmcclarty.jpg"
+]
+},
+{
+"src": "en:Brown stew chicken",
+"title": "Brown stew chicken",
+"image": "Brown_stew_and_jerk_chicken.jpg",
+"images": [
+"Brown stew and jerk chicken.jpg",
+"Tourment.JPG"
+]
+}
+],
+"Cook-up rice": [
+{
+"src": "en:Guyanese cuisine",
+"title": "Culture of Guyana",
+"image": null,
+"images": [
+"Providence Stadium outside.jpg"
+]
+}
+],
+"Conch salad": [
+{
+"src": "en:Bahamian cuisine",
+"title": "Bahamian cuisine",
+"image": null,
+"images": [
+"Conch salad 2022 3.jpg",
+"Relief Map of Caribbean.png"
+]
+}
+],
+"Cracked conch": [
+{
+"src": "en:Conch",
+"title": "Conch",
+"image": "Queen_Conch_(Lobatus_gigas).jpg",
+"images": [
+"- conch pearl.png",
+"Conch drawing.jpg",
+"Conch fritters Mango Festival 2011.jpg",
+"Hindu priest blowing conch during punja.jpg",
+"Large eastern conch.jpg",
+"MET 244331.jpg",
+"Melongena corona 2.jpg",
+"Queen Conch (Lobatus gigas).jpg"
+]
+}
+],
+"Poi": [
+{
+"src": "en:Poi (food)",
+"title": "Poi",
+"image": null,
+"images": []
+}
+],
+"Cassava leaf soup": [
+{
+"src": "en:Liberian cuisine",
+"title": "Liberian cuisine",
+"image": "Beachside_Barbeque_(6831739276).jpg",
+"images": [
+"Beachside Barbeque (6831739276).jpg"
+]
+},
+{
+"src": "en:Sierra Leonean cuisine",
+"title": "Sierra Leonean cuisine",
+"image": null,
+"images": [
+"Manihot esculenta dsc07325.jpg",
+"Stir-Fried-Okra-2008.jpg"
+]
+}
+],
+"Palm butter": [
+{
+"src": "en:Palm nut soup",
+"title": "Palm nut soup",
+"image": "Palm_nut_soup_close_up_02.jpg",
+"images": [
+"Akan Ghanaian Palm Nut Soup.jpg",
+"Eating Banga (Pam Seed) Rice..jpg",
+"Eba served with Fresh fish banga soup in a clay pot.jpg",
+"Fufu with palm nut soup, snail and tilapia.JPG",
+"Palm nut soup.jpg",
+"Palm nut soup close up.jpg",
+"Palm nut soup close up 02.jpg",
+"Palm nut soup on fire.jpg",
+"Palm nut soup with fish.jpg",
+"Soup Bowl (cropped).jpg"
+]
+},
+{
+"src": "en:Banga soup",
+"title": "Palm nut soup",
+"image": "Palm_nut_soup_close_up_02.jpg",
+"images": [
+"Akan Ghanaian Palm Nut Soup.jpg",
+"Eating Banga (Pam Seed) Rice..jpg",
+"Eba served with Fresh fish banga soup in a clay pot.jpg",
+"Fufu with palm nut soup, snail and tilapia.JPG",
+"Palm nut soup.jpg",
+"Palm nut soup close up.jpg",
+"Palm nut soup close up 02.jpg",
+"Palm nut soup on fire.jpg",
+"Palm nut soup with fish.jpg",
+"Soup Bowl (cropped).jpg"
+]
+}
+],
+"Picon punch": [
+{
+"src": "en:Picon",
+"title": "Picon",
+"image": null,
+"images": []
+},
+{
+"src": "fr:Picon",
+"title": "Picon",
+"image": "BouteillePicon21.JPG",
+"images": [
+"BouteillePicon21.JPG"
+]
+}
+],
+"Borani": [
+{
+"src": "en:Bonjan salad",
+"title": "Eggplant salads and appetizers",
+"image": "Baba_ganoush_closeup.jpg",
+"images": [
+"AubergineCaviar2.jpg",
+"Baba ganoush and pita.jpg",
+"Baba ganoush closeup.jpg",
+"Baingan Ka Bharta.JPG",
+"Bonjon or Bonjorn.jpg",
+"Caviar d'Aubergine.JPG",
+"Eggplant caviar with pomegranate.jpg",
+"Eggplant salad.JPG"
+]
+}
+],
+"Candied sweet potatoes": [
+{
+"src": "en:Candied yams",
+"title": "Candied sweet potatoes",
+"image": "CamoteTenancingo.JPG",
+"images": [
+"3395San Antonio Valley Street Foods 06.jpg",
+"Basi digua 2009 03.jpg",
+"CamoteTenancingo.JPG",
+"CandiedCamotesMX.JPG",
+"Daigaku-imo 001.jpg"
+]
+},
+{
+"src": "en:Sweet potato casserole",
+"title": "Sweet potato",
+"image": "Ipomoea_batatas_006.JPG",
+"images": [
+"A seller peeling a sweet potato.jpg",
+"Camote tops (talbos ng kamote).jpg",
+"Camotemuseolarco.jpg",
+"Genasu gadde (Kannada ಗೆಣಸು ಗಡ್ಡೆ) (49108875711).jpg",
+"Goguma-mattang.jpg",
+"Gungoguma (roasted sweet potatoes) 2.jpg",
+"Gungoguma drum can (sweet potato roaster) 2.jpg",
+"HK KTD 觀塘區 Kwun Tong Sau Mau Ping 安泰邨 On Tai Estate shop 名舫酒家 Famous Restaurant food Sweet potato soup January 2022 Px3 03.jpg",
+"Ipomoea batatas 006.JPG",
+"Japchae 3.jpg",
+"Jjin-goguma.jpg",
+"Leiden University Library - Seikei Zusetsu vol. 20, page 014 - 度奴久和宇藷 - Ipomoea batatas (L.) Lam. - 赤藷, 白藷 - idem., 1804.jpg",
+"Papes de moniato (País Valencià, 1951).jpg",
+"Shochu 001.jpg",
+"Sweet from Sweet Potato.jpg",
+"Sweet potato and wild relatives.png",
+"Sweet potato flaky pastry.jpg",
+"Sweet potato flower.jpg",
+"Sweet potato seeds.jpg",
+"Sweet potato sprouting slips.jpg",
+"Sweetpotato harvest in Nash County, North Carolina.jpg",
+"Veggie burger flickr user bandita creative commons.jpg",
+"茨城名産の干し芋.jpg"
+]
+}
+],
+"Lovo (food)": [
+{
+"src": "en:Fijian cuisine",
+"title": "Fijian cuisine",
+"image": "Kokodafood.jpg",
+"images": [
+"Kokodafood.jpg",
+"Local Market with taro and coconuts (14050766628).jpg",
+"Lovo.jpg"
+]
+},
+{
+"src": "en:Lovo",
+"title": "Earth oven",
+"image": "Samoa_umu.JPG",
+"images": [
+"Ad-hoc earth oven in Zhuhai dllu.jpg",
+"Lovo.jpg",
+"Pig on the Samoan Umu.jpg",
+"Preparing Hawaiian imu, to cook pig overnight, on Oahu, Hawaii.jpg",
+"Samoa umu.JPG"
+]
+}
+],
+"Lū sipi": [
+{
+"src": "en:Tongan cuisine",
+"title": "Culture of Tonga",
+"image": "Kailao.jpg",
+"images": [
+"France vs Tonga 2011 RWC (5).jpg",
+"Kailao.jpg",
+"Neckrest (kali) LACMA M.2008.66.15.jpg",
+"Saione.jpg",
+"Supi, Solomon Islands war club 1.jpg",
+"Tapa.jpg",
+"Tongan church missionaries wearing traditional ta'ovala.jpg",
+"Tupenu01.JPG",
+"Tupenu02.JPG"
+]
+}
+],
+"Kadon pika": [
+{
+"src": "en:Chamorro cuisine",
+"title": "Chamorro people",
+"image": "Chamorro_performers_(cropped).jpg",
+"images": [
+"Ancient Chamorro Society - Pellion - .jpg",
+"Chamorro fishing for the village - Pellion - 1819.jpg",
+"Chamorro girls in 1930s.JPG",
+"Chamorro performers (cropped).jpg",
+"Chamorro red rice.png",
+"Chamorrohaus Rekonstruktion.jpg",
+"First flag on Guam - 1944.jpg",
+"Flickr - Official U.S. Navy Imagery - Island dancers perform for the submarine tender USS Frank Cable..jpg",
+"Group of Chamorros on Guam, 1944-1947 (cropped).jpg",
+"Hunter from Marianas 2 - Boxer Codex (1590).jpg",
+"Ladrones - Hunter from Marianas -Boxer Codex (1590).jpg",
+"Latte stones in Hagatna.jpg",
+"Peter A. Gumataotao (2).jpg",
+"Pia Mia March 18, 2014 (cropped).jpg",
+"Reception of the Manila Galleon by the Chamorro in the Ladrones Islands, ca. 1590.jpg",
+"Saint Joseph Church in Inarajan, Guam (cropped).jpg"
+]
+}
+],
+"Latiya": [
+{
+"src": "en:Natilla",
+"title": "Manjar blanco",
+"image": "Menjablanc_de_Reus.jpg",
+"images": [
+"Bowl of \"Manjar Blanco\".JPG",
+"Menjablanc de Reus.jpg",
+"Menjablanc de Reus (8).jpg"
+]
+}
+],
+"Sapasui": [
+{
+"src": "en:Samoan cuisine",
+"title": "Culture of Samoa",
+"image": null,
+"images": [
+"Church 2, Matavai village, Savaii, Samoa.JPG",
+"Pig on the Samoan Umu.jpg",
+"Pisupo and supoketi.jpg",
+"Piula Theological College, Upolu island, Samoa, 2009.jpg",
+"Samoa fire dance - siva afi.jpg",
+"Samoan Siva Tau.jpg",
+"Seumanutafa's house Apia 1896.jpg",
+"Traditional Samoan Tattoo - back.jpg"
+]
+},
+{
+"src": "en:Sapasui",
+"title": "Chop suey",
+"image": "Chopsueywithrice.jpg",
+"images": [
+"Chinatown c. 1943 s2-079-011 (12092923395).jpg",
+"Chop Suey restaurant.jpg",
+"Chop suey (Philippines).jpg",
+"Chopsueywithrice.jpg"
+]
+}
+],
+"Pastelito": [
+{
+"src": "en:Honduran cuisine",
+"title": "Honduran cuisine",
+"image": "PinchosAmericanos.jpg",
+"images": [
+"Baleada.jpg",
+"CRI 07 2018 0119.jpg",
+"Chuleta con tajadas a la Hondureña.jpg",
+"Honduran breakfast.jpg",
+"PinchosAmericanos.jpg",
+"Sopa de Caracol.jpg",
+"Vasija Lenca del periodo Clásico.jpg"
+]
+},
+{
+"src": "es:Pastelitos",
+"title": "Pastelitos criollos",
+"image": "Pastelitos_criollos_argentinos.jpg",
+"images": [
+"Pastelitos criollos argentinos.jpg"
+]
+}
+],
+"Kebab karaz": [
+{
+"src": "en:Syrian cuisine",
+"title": "Syrian cuisine",
+"image": "Food_in_Israel.jpg",
+"images": [
+"Arak Al Hayat from Syria.jpg",
+"Bakdash Icecream (2789962718).jpg",
+"Baking bread in Syria.png",
+"Food in Israel.jpg",
+"Gate of the Great Mosque, Damascus.jpg",
+"Kebab khashkhash.jpg",
+"Kebbeh.JPG",
+"Kousa Mahshi.jpg",
+"Pastry counter - Syrian restaurant LCCN2014698959.jpg",
+"Shawarma Sandwich.jpg",
+"Syrian apricot paste 01.jpg",
+"Syrianstylebreakfast.jpg",
+"بائع الناعم.jpg",
+"حلاوة الجبن.jpg"
+]
+}
+],
+"Rice ball": [
+{
+"src": "en:Marshallese cuisine",
+"title": "Marshallese cuisine",
+"image": "Marshall_Islands_PICT0650_(4776527309).jpg",
+"images": [
+"Marshall Islands PICT0409 (4745369944).jpg",
+"Marshall Islands PICT0650 (4776527309).jpg",
+"大洋.png"
+]
+},
+{
+"src": "en:Cuisine of the Marshall Islands",
+"title": "Marshallese cuisine",
+"image": "Marshall_Islands_PICT0650_(4776527309).jpg",
+"images": [
+"Marshall Islands PICT0409 (4745369944).jpg",
+"Marshall Islands PICT0650 (4776527309).jpg",
+"大洋.png"
+]
+}
+],
+"Tibs": [
+{
+"src": "en:Tibs",
+"title": "Ethiopian cuisine",
+"image": "Injera_with_eight_kinds_of_stew.jpg",
+"images": [
+"BerbereOtherIngredients.JPG",
+"Ethcofcerm.jpg",
+"Ethiopian Coca Cola bottle.JPG",
+"Ethiopian cuisine fusion.jpg",
+"Ethiopian food.jpg",
+"Ethiopian vegetarian food plate at a restaurant, Paris, December 2024.jpg",
+"Ethiopian wat.jpg",
+"Gomen besiga.jpg",
+"Injera with eight kinds of stew.jpg",
+"Kita herb bread.jpg",
+"Kitcha fit fit.png",
+"Kitfo.jpg"
+]
+}
+],
+"Kālua": [
+{
+"src": "en:Kalua pig",
+"title": "Kālua",
+"image": "Roasted_puaa.jpg",
+"images": [
+"Preparing Hawaiian imu, to cook pig overnight, on Oahu, Hawaii.jpg",
+"Roasted puaa.jpg"
+]
+},
+{
+"src": "de:Kalua",
+"title": "Kālua",
+"image": "Hawaii-Imu.jpg",
+"images": [
+"Hawaii-Imu.jpg"
+]
+}
+],
+"Dagga": [
+{
+"src": "en:Palestinian cuisine",
+"title": "Palestinian cuisine",
+"image": "Palestinianbreakfastfalafel.jpg",
+"images": [
+"12 breads from Arbeit und Sitte in Palaestina by Gustaf Dalman (1936).jpg",
+"Coffeepalestine1.jpg",
+"Fattoush.jpg",
+"Ghyu (359).JPEG",
+"Hummuswithpinenuts.jpg",
+"Jerusalem 07-2012 (7550207064).jpg",
+"Jerusalem cafe du rue 1858.jpg",
+"Kinafa.jpg",
+"Lch (20).JPEG",
+"Mansaf1.jpg",
+"Maqluba.jpg",
+"Musakhan.jpg",
+"Nabulsi cheese sold in brine.jpg",
+"Palestine breakfast.jpg",
+"Palestinian women grinding coffee beans.jpg",
+"Palestinianbreakfastfalafel.jpg",
+"PikiWiki Israel 30487 Economy of Israel.jpg",
+"Qedra (1).jpg",
+"Sfiha2.jpg",
+"Sumaghiyyeh.jpg",
+"Tabun of Palestine - 1935.jpg",
+"Village oven.JPG",
+"البرباره.jpg",
+"جبنة نابلسية.jpg",
+"عادات فلسطينية.jpg",
+"مائدة طعام فلسطينية.jpg"
+]
+}
+],
+"Eritrea": [
+{
+"src": "en:Eritrean cuisine",
+"title": "Eritrean cuisine",
+"image": "Eritrean_Injera_with_stews.jpg",
+"images": [
+"Eritrean Injera with stews.jpg",
+"Ga'at food.jpg",
+"Kitcha fit fit.png",
+"Macchina Gaggia.jpg",
+"Sweet Asmara Caffe (8351473807).jpg"
+]
+}
+],
+"Barbados": [
+{
+"src": "en:Barbadian cuisine",
+"title": "Barbadian cuisine",
+"image": null,
+"images": [
+"Cerveceria Banks 2007 001.jpg",
+"Flying Fish.png",
+"Pasta salad closeup.JPG",
+"Roti wrap made with curry goat and potatoes 01.jpg"
+]
+}
+],
+"Salvador": [
+{
+"src": "en:Salvadoran cuisine",
+"title": "Salvadoran cuisine",
+"image": "Desayuno_Salvadoreño.png",
+"images": [
+"2010.05.13.083117 Fernaldia pandurata - loroco Guatemala City.jpg",
+"Alguashte.PNG",
+"Desayuno Salvadoreño.png",
+"Empanadas de platano.jpg",
+"Gusiquil by mimamor.png",
+"Manihot esculenta - cross section 2.jpg",
+"Mariscada - Puerto El triunfo.jpg",
+"Palestinian Salvadoran Hummus and Pita bread.png",
+"Pasteles de picadillo.jpg",
+"Pupusas El Salvador Centro America.JPG",
+"Refresco de ensalada.png",
+"Salvadoran Chorizo.jpg",
+"Salvadorean style chorizo.JPG",
+"Sopa de pata.jpg",
+"Tamales Salvadoreños 3.jpg",
+"Tortillas salvadoreñas.jpg",
+"Yucca - ‘Daga española’ (7625319272).jpg"
+]
+}
+],
+"Nicaragua": [
+{
+"src": "en:Nicaraguan cuisine",
+"title": "Nicaraguan cuisine",
+"image": "VIGORON.JPG",
+"images": [
+"ArrozalaValenciana.jpg",
+"Bandera de nicaragua nic.jpg",
+"Chicha with Pipeño.jpg",
+"Costa Rican Gallo Pinto.jpg",
+"TresLechesCake.jpg",
+"VIGORON.JPG",
+"YellowCorn.jpg"
+]
+}
+],
+"Bolivia": [
+{
+"src": "en:Bolivian cuisine",
+"title": "Bolivian cuisine",
+"image": "Disfruta_un_buen_Pique_Macho.jpg",
+"images": [
+"Bolivian cuisine menu.jpg",
+"Disfruta un buen Pique Macho.jpg",
+"Salteñas de Bolivia.jpg",
+"Tamales al horno del departamento de Santa Cruz - Bolivia..jpg"
+]
+}
+],
+"Cameroon": [
+{
+"src": "en:Cameroonian cuisine",
+"title": "Cameroonian cuisine",
+"image": "Ndolé_camerounais.JPG",
+"images": [
+"Mbongo tchobi et banae plantin malxé.jpg",
+"Ndolè à la viande, morue et crevettes.jpg",
+"Ndolé camerounais.JPG",
+"Plats traditionnels lors d'une cérémonie.jpg",
+"YellowCorn.jpg"
+]
+}
+],
+"Congo": [
+{
+"src": "en:Cuisine of the Democratic Republic of the Congo",
+"title": "Congolese cuisine",
+"image": null,
+"images": [
+"African red devil peppers.jpg",
+"Mangoes from DRC, these are available all year round.jpg"
+]
+},
+{
+"src": "en:Congolese cuisine",
+"title": "Congolese cuisine",
+"image": null,
+"images": [
+"African red devil peppers.jpg",
+"Mangoes from DRC, these are available all year round.jpg"
+]
+}
+],
+"Verde": [
+{
+"src": "en:Cape Verdean cuisine",
+"title": "Cape Verdean cuisine",
+"image": "Cachupa_2.jpg",
+"images": [
+"Cachupa 2.jpg",
+"Chamuças en Afrique portugaise.JPG",
+"Cuscus, mel i quejo di terra.jpg",
+"Grogue, uma bebida de Cabo Verde 03092007.jpg",
+"São Filipe-Plat de poulet.jpg"
+]
+}
+],
+"Mali": [
+{
+"src": "en:Malian cuisine",
+"title": "Malian cuisine",
+"image": "Jollof_rice_with_vegetable.jpg",
+"images": [
+"Groundnut Stew( Abom ).jpg",
+"Jollof rice with vegetable.jpg",
+"Mafe.malien.jpg",
+"Malian Tea2.JPG",
+"Photo de formation 068 (5349042460).jpg",
+"Qualite & Fruilema IMGP4630 (5348423333).jpg"
+]
+}
+],
+"Kenya": [
+{
+"src": "en:Kenyan cuisine",
+"title": "Culture of Kenya",
+"image": "ACK_Mombasa_Memorial_Cathedral,_2025_(01).jpg",
+"images": [
+"ACK Mombasa Memorial Cathedral, 2025 (01).jpg",
+"BMJ Muriithi DSC 2483.JPG",
+"COLLECTIE TROPENMUSEUM Dubbelvellige cilindrische trom tweede gebruik TMnr 4261-109.jpg",
+"Ethnic Masai kids (7513143756).jpg",
+"Fashion Calabash.jpg",
+"Jomo Kenyatta Statue and KICC.jpg",
+"Kenya dancing (10706364576).jpg",
+"Kenyan breakfast.jpg",
+"Kenyan breakfast 2.jpg",
+"Kenyan swahili dish.jpg",
+"Lizah - Wildebeest Crossing the Mara River.jpg",
+"Maasai Tribe Kenya.jpg",
+"Masai woman in Nairobi.jpg",
+"Raila and the media.jpg",
+"Serapino Antao, Goan athlete who scored for Kenya, mural in Panjim.jpg",
+"TS-ONSET-small2.jpg",
+"Tanzania Food Ugali and Mlenda.jpg",
+"Tinga Tinga Tales.webp",
+"Visiting Kenya National Museum (123).jpg"
+]
+}
+],
+"Hawaii": [
+{
+"src": "en:Hawaiian cuisine",
+"title": "Cuisine of Hawaii",
+"image": "Hawaiian-dishes-01.jpg",
+"images": [
+"Ahi limu poke.jpg",
+"Bali Hai seared ahi.jpg",
+"Colocasia esculenta P1190432.jpg",
+"Hawaiian-dishes-01.jpg",
+"Hilo Ice Shave.JPG",
+"Kalo Loi Harvest.jpg",
+"Loco Moco.jpg",
+"Motherhood and apple pie.jpg",
+"Native Hawaiian man pounding taro into poi with two children by his sides., c. 1890s.jpg",
+"Oahu Prison inmates eating poi (PP-61-5-016).jpg",
+"Owoce Ananas.jpg",
+"Owoce Kuruba.jpg",
+"Owoce Liczi.jpg",
+"Pandanus tectorius fruit.jpg",
+"Poke bowl Maui Hawaii (45689701672).jpg",
+"Projet bière logo v2.png",
+"Royal Hawaiian Hotel.jpg",
+"SPAM musubi.jpg",
+"Spam musubi dllu.jpg",
+"Starr 020803-0119 Aleurites moluccana.jpg",
+"Tako Poke.jpg",
+"Wontonsaimin.jpg"
+]
+},
+{
+"src": "en:Native cuisine of Hawaii",
+"title": "Native cuisine of Hawaii",
+"image": "Poi_pounder_(pohaku_ku'i_poi),_Hawaiian,_18th_century_or_earlier,_lava_rock,_HMA,_6201.1.JPG",
+"images": [
+"Bowl of poi.jpg",
+"Breadfruit 1.jpg",
+"Hawaiian Poe Manufacturer (1899).jpg",
+"Hawaiian fisherman (PP-22-8-001).jpg",
+"Hawaiian men pounding poi, c. 1890.jpg",
+"Hawaiian poi dealer, photograph by Menzies Dickson.jpg",
+"Hawaiians eating Poi, photograph by Menzies Dickson.jpg",
+"Native Hawaiian man pounding taro into poi with two children by his sides., c. 1890s.jpg",
+"Palau taro patch soil management.jpg",
+"Poi pounder (pohaku ku'i poi), Hawaiian, 18th century or earlier, lava rock, HMA, 6201.1.JPG",
+"USMC-101120-M-2339L-058.jpg"
+]
+}
+],
+"Kurd": [
+{
+"src": "en:Kurdish cuisine",
+"title": "Kurdish cuisine",
+"image": "Xwarin-shingal1.jpg",
+"images": [
+"Glass of Tea.jpg",
+"Otlu peynir from Van.jpg",
+"Traditional Kurdish bread, a crusty white loaf that is baked on a round hot iron.jpg",
+"Urdă.png",
+"Xwarin-shingal1.jpg"
+]
+}
+],
+"Iraq": [
+{
+"src": "en:Iraqi cuisine",
+"title": "Iraqi cuisine",
+"image": "Babylon_relief.jpg",
+"images": [
+"Babylon relief.jpg",
+"DriedfruitS.jpg",
+"Iraqi Qoozi .jpg",
+"Iraqi food-Baklava and others.jpg",
+"Iraqi samoon bread - Flickr - Al Jazeera English.jpg",
+"Iraqi tea-Al-Shahbander cafe.jpg",
+"Kebab Amed 2010.JPG",
+"Kleicha (كليجة).jpg",
+"Lahmacun.jpg",
+"Masgouf.jpg",
+"MosulDolma.jpg",
+"Tepsi-Baytinijan.jpg",
+"البردة بلاو.jpg"
+]
+}
+],
+"Haiti": [
+{
+"src": "en:Haitian cuisine",
+"title": "Haitian cuisine",
+"image": "Ayiti&DR_2007_085.jpg",
+"images": [
+"Avocado.jpeg",
+"Ayiti&DR 2007 085.jpg",
+"Griot haïtien (42675563925).jpg",
+"Haitian Patties.jpg",
+"Haitian Pikliz.jpg",
+"Joumou01.jpg",
+"Manihot esculenta - cross section 2.jpg",
+"Poul an Sòs.jpg",
+"Tostones.JPG"
+]
+}
+],
+"Guyana": [
+{
+"src": "en:Guyanese cuisine",
+"title": "Culture of Guyana",
+"image": null,
+"images": [
+"Providence Stadium outside.jpg"
+]
+}
+],
+"Baja": [
+{
+"src": "en:Fish taco",
+"title": "Taco",
+"image": "001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
+"images": [
+"001 Tacos de carnitas, carne asada y al pastor.jpg",
+"01 Tacos al Pastor.jpg",
+"A variety of tacos from Chilangos Mexican Grill in Plantation, Florida.jpg",
+"Barbacoa taco.jpg",
+"BreakfastTaco.jpg",
+"Carnitas.jpg",
+"Frybread pop-up - November 2023 - Sarah Stierch 04.jpg",
+"Huna Fish Taco.jpg",
+"La Ranchera Serving Side.jpg",
+"NCI Visuals Food Taco.jpg",
+"Picture of crispy taco from taqueria in sacramento, ca.jpg",
+"Puffy taco.jpg",
+"Taco al pastor-1.jpg",
+"Taco ingredients.jpg",
+"Tacos.jpg",
+"Tacos at restaurant Chalupa.jpg",
+"Tacos de Pescado.jpg",
+"Tacos de suadero.jpg",
+"White Duck Taco.jpg"
+]
+}
+],
+"Yemen": [
+{
+"src": "en:Yemeni cuisine",
+"title": "Yemeni cuisine",
+"image": "Rras_2013-07-06_09-35.jpg",
+"images": [
+"Dance of Hadhramaut.jpg",
+"Fahsa.jpg",
+"Fatut.jpg",
+"Jachnun.jpg",
+"LahohS.jpg",
+"LambTharid1.jpg",
+"LocationYemen.PNG",
+"Machboos.JPG",
+"Mandi.PNG",
+"Rras 2013-07-06 09-35.jpg"
+]
+}
+]
+},
+"files": {
+"'Shiro'.JPG": {
+"author": "Maheder",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:%27Shiro%27.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/%27Shiro%27.JPG/960px-%27Shiro%27.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "shiro",
+"size": [
+960,
+624
+]
+},
+"001 Tacos de carnitas, carne asada y al pastor.jpg": {
+"author": "Larry Miller",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/960px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "001-tacos-de-carnitas-carne-asada-y-al-pastor",
+"size": [
+960,
+720
+]
+},
+"100320 atol de elote guatemala.JPG": {
+"author": "Luisfi",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:100320_atol_de_elote_guatemala.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/100320_atol_de_elote_guatemala.JPG/960px-100320_atol_de_elote_guatemala.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "100320-atol-de-elote-guatemala",
+"size": [
+960,
+633
+]
+},
+"14-08-04-barcelona-RalfR-41.jpg": {
+"author": "Ralf Roletschek",
+"licence": "GFDL 1.2",
+"licence_url": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+"source": "https://commons.wikimedia.org/wiki/File:14-08-04-barcelona-RalfR-41.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/14-08-04-barcelona-RalfR-41.jpg/960px-14-08-04-barcelona-RalfR-41.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+"ACK Mombasa Memorial Cathedral, 2025 (01).jpg": {
+"author": "Bahnfrend",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:ACK_Mombasa_Memorial_Cathedral,_2025_(01).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/ACK_Mombasa_Memorial_Cathedral%2C_2025_%2801%29.jpg/960px-ACK_Mombasa_Memorial_Cathedral%2C_2025_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ack-mombasa-memorial-cathedral-2025-01",
+"size": [
+960,
+640
+]
+},
+"Aguachiles.jpg": {
+"author": "Daisygarcia28",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Aguachiles.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Aguachiles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "aguachiles",
+"size": [
+555,
+531
+]
+},
+"Ajlun Breakfast.jpg": {
+"author": "Smart Viral at English Wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Ajlun_Breakfast.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Ajlun_Breakfast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "ajlun-breakfast",
+"size": [
+720,
+960
+]
+},
+"Ají amarillo.jpg": {
+"author": "Soderomekvatorn",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Aj%C3%AD_amarillo.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Aj%C3%AD_amarillo.jpg/960px-Aj%C3%AD_amarillo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "aji-amarillo",
+"size": [
+721,
+960
+]
+},
+"Arroz con pato a la chiclayana.JPG": {
+"author": "Dtarazona",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Arroz_con_pato_a_la_chiclayana.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Arroz_con_pato_a_la_chiclayana.JPG/960px-Arroz_con_pato_a_la_chiclayana.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "arroz-con-pato-a-la-chiclayana",
+"size": [
+960,
+720
+]
+},
+"Ataya.jpg": {
+"author": "kevinzim",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Ataya.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Ataya.jpg/960px-Ataya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ataya",
+"size": [
+677,
+960
+]
+},
+"Atole agrio.jpg": {
+"author": "Marden Nolasco",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Atole_agrio.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Atole_agrio.jpg/960px-Atole_agrio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "atole-agrio",
+"size": [
+960,
+540
+]
+},
+"Aussie meat pie (cropped).jpg": {
+"author": "Finbar.concaig",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Aussie_meat_pie_(cropped).jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Aussie_meat_pie_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "aussie-meat-pie-cropped",
+"size": [
+759,
+520
+]
+},
+"Ayiti&DR 2007 085.jpg": {
+"author": "Coolsarahs at English Wikipedia",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Ayiti%26DR_2007_085.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Ayiti%26DR_2007_085.jpg/960px-Ayiti%26DR_2007_085.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ayiti-dr-2007-085",
+"size": [
+960,
+630
+]
+},
+"Az Tandoor e-citizen.jpg": {
+"author": "Moonsun1981",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Az_Tandoor_e-citizen.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Az_Tandoor_e-citizen.jpg/960px-Az_Tandoor_e-citizen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "az-tandoor-e-citizen",
+"size": [
+960,
+803
+]
+},
+"Baba ganoush closeup.jpg": {
+"author": "avlxyz",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Baba_ganoush_closeup.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Baba_ganoush_closeup.jpg/960px-Baba_ganoush_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "baba-ganoush-closeup",
+"size": [
+960,
+643
+]
+},
+"Babylon relief.jpg": {
+"author": "Unknown",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Babylon_relief.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Babylon_relief.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "babylon-relief",
+"size": [
+251,
+345
+]
+},
+"Bacalhoada.jpg": {
+"author": "No machine-readable author provided. Glum~commonswiki assumed (based on copyright claims).",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Bacalhoada.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Bacalhoada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "bacalhoada",
+"size": [
+640,
+480
+]
+},
+"Beachside Barbeque (6831739276).jpg": {
+"author": "David Stanley from Nanaimo, Canada",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Beachside_Barbeque_(6831739276).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Beachside_Barbeque_%286831739276%29.jpg/960px-Beachside_Barbeque_%286831739276%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "beachside-barbeque-6831739276",
+"size": [
+960,
+720
+]
+},
+"BengaliPulao.JPG": {
+"author": "Maccess Corporation",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:BengaliPulao.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/BengaliPulao.JPG/960px-BengaliPulao.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "bengalipulao",
+"size": [
+641,
+960
+]
+},
+"Boudin Balls.jpg": {
+"author": "Sphilbrick",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Boudin_Balls.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Boudin_Balls.jpg/960px-Boudin_Balls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "boudin-balls",
+"size": [
+960,
+913
+]
+},
+"BouteillePicon21.JPG": {
+"author": "No machine-readable author provided. Killman12 assumed (based on copyright claims).",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:BouteillePicon21.JPG",
+"url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/BouteillePicon21.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "bouteillepicon21",
+"size": [
+470,
+960
+]
+},
+"Bowl of chili.jpg": {
+"author": "Carstor",
+"licence": "CC BY-SA 2.5",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bowl_of_chili.jpg/960px-Bowl_of_chili.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "bowl-of-chili",
+"size": [
+960,
+720
+]
+},
+"Braai Boerewors.JPG": {
+"author": "Conrad88 at English Wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Braai_Boerewors.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Braai_Boerewors.JPG/960px-Braai_Boerewors.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "braai-boerewors",
+"size": [
+960,
+720
+]
+},
+"BreakfastTaco.jpg": {
+"author": "Paxsimius",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:BreakfastTaco.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/BreakfastTaco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "breakfasttaco",
+"size": [
+792,
+792
+]
+},
+"Brown stew and jerk chicken.jpg": {
+"author": "Carl",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Brown_stew_and_jerk_chicken.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Brown_stew_and_jerk_chicken.jpg/960px-Brown_stew_and_jerk_chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "brown-stew-and-jerk-chicken",
+"size": [
+960,
+720
+]
+},
+"Cachapas from Venezuela.jpg": {
+"author": "Wilfredo Rodríguez (Wilfredor)",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cachapas_from_Venezuela.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Cachapas_from_Venezuela.jpg/960px-Cachapas_from_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cachapas-from-venezuela",
+"size": [
+960,
+444
+]
+},
+"Cachupa 2.jpg": {
+"author": "Xandu",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Cachupa_2.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Cachupa_2.jpg/960px-Cachupa_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cachupa-2",
+"size": [
+960,
+720
+]
+},
+"CamoteTenancingo.JPG": {
+"author": "AlejandroLinaresGarcia",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:CamoteTenancingo.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/CamoteTenancingo.JPG/960px-CamoteTenancingo.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "camotetenancingo",
+"size": [
+960,
+638
+]
+},
+"Carne En Su Jugo .jpg": {
+"author": "Pablo Villaseñor",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Carne_En_Su_Jugo_.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Carne_En_Su_Jugo_.jpg/960px-Carne_En_Su_Jugo_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "carne-en-su-jugo",
+"size": [
+960,
+640
+]
+},
+"Cassava Bread - cassava cooked in leaf wrap (Kwanga, Chikwangue).jpg": {
+"author": "T.K. Naliaka",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cassava_Bread_-_cassava_cooked_in_leaf_wrap_(Kwanga,_Chikwangue).jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Cassava_Bread_-_cassava_cooked_in_leaf_wrap_%28Kwanga%2C_Chikwangue%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "cassava-bread-cassava-cooked-in-leaf-wrap-kwanga-chikwangue",
+"size": [
+924,
+818
+]
+},
+"Cassava on the Sawla market.jpg": {
+"author": "CIAT c/o:Neil Palmer",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cassava_on_the_Sawla_market.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Cassava_on_the_Sawla_market.jpg/960px-Cassava_on_the_Sawla_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cassava-on-the-sawla-market",
+"size": [
+960,
+639
+]
+},
+"Cemita poblana.jpg": {
+"author": "Wotancito",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cemita_poblana.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Cemita_poblana.jpg/960px-Cemita_poblana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cemita-poblana",
+"size": [
+960,
+960
+]
+},
+"Chalupas (food).jpg": {
+"author": "alex lines",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chalupas_(food).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Chalupas_%28food%29.jpg/960px-Chalupas_%28food%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chalupas-food",
+"size": [
+720,
+960
+]
+},
+"Chamorro performers (cropped).jpg": {
+"author": "Marilyn Sourgose",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chamorro_performers_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Chamorro_performers_%28cropped%29.jpg/960px-Chamorro_performers_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chamorro-performers-cropped",
+"size": [
+926,
+960
+]
+},
+"Chateau comte du Forez Cleppé.jpg": {
+"author": "Frédérique Défrade",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chateau_comte_du_Forez_Clepp%C3%A9.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Chateau_comte_du_Forez_Clepp%C3%A9.jpg/960px-Chateau_comte_du_Forez_Clepp%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chateau-comte-du-forez-cleppe",
+"size": [
+960,
+897
+]
+},
+"Chicken moambe with French fries (14792587921).jpg": {
+"author": "Fan Majie 範瑪姐",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chicken_moambe_with_French_fries_(14792587921).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Chicken_moambe_with_French_fries_%2814792587921%29.jpg/960px-Chicken_moambe_with_French_fries_%2814792587921%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chicken-moambe-with-french-fries-14792587921",
+"size": [
+960,
+636
+]
+},
+"Chifrijo.jpg": {
+"author": "Roberto Rodríguez",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chifrijo.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Chifrijo.jpg/960px-Chifrijo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chifrijo",
+"size": [
+960,
+720
+]
+},
+"Chilpachole de mariscos.jpg": {
+"author": "Koffermejia",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chilpachole_de_mariscos.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chilpachole_de_mariscos.jpg/960px-Chilpachole_de_mariscos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chilpachole-de-mariscos",
+"size": [
+718,
+960
+]
+},
+"Chimichurri burger.jpg": {
+"author": "LittleT889",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chimichurri_burger.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Chimichurri_burger.jpg/960px-Chimichurri_burger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chimichurri-burger",
+"size": [
+960,
+720
+]
+},
+"Chopsueywithrice.jpg": {
+"author": "Eli Hodapp from Naperville, United States",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chopsueywithrice.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Chopsueywithrice.jpg/960px-Chopsueywithrice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chopsueywithrice",
+"size": [
+960,
+720
+]
+},
+"Chuchito-comida-guatemala.jpg": {
+"author": "Alefarfan",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chuchito-comida-guatemala.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Chuchito-comida-guatemala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "chuchito-comida-guatemala",
+"size": [
+450,
+299
+]
+},
+"Cochinillos-Mercado de la Cebada.jpg": {
+"author": "Tamorlan",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cochinillos-Mercado_de_la_Cebada.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Cochinillos-Mercado_de_la_Cebada.jpg/960px-Cochinillos-Mercado_de_la_Cebada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cochinillos-mercado-de-la-cebada",
+"size": [
+960,
+640
+]
+},
+"Coffee ceremony.jpg": {
+"author": "Hans van der Splinter",
+"licence": "CC BY-SA 2.5",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Coffee_ceremony.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Coffee_ceremony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "coffee-ceremony",
+"size": [
+420,
+280
+]
+},
+"Collard greens on a stovetop.jpg": {
+"author": "Nolabob",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Collard_greens_on_a_stovetop.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Collard_greens_on_a_stovetop.jpg/960px-Collard_greens_on_a_stovetop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "collard-greens-on-a-stovetop",
+"size": [
+960,
+720
+]
+},
+"Conch fritters Mango Festival 2011.jpg": {
+"author": "Bob B. Brown",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Conch_fritters_Mango_Festival_2011.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Conch_fritters_Mango_Festival_2011.jpg/960px-Conch_fritters_Mango_Festival_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "conch-fritters-mango-festival-2011",
+"size": [
+960,
+643
+]
+},
+"Cremecaramel.jpg": {
+"author": "Popo le Chien",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cremecaramel.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Cremecaramel.jpg/960px-Cremecaramel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cremecaramel",
+"size": [
+960,
+540
+]
+},
+"Crème caramel 2.jpg": {
+"author": "Amanda Coutinho",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_caramel_2.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Cr%C3%A8me_caramel_2.jpg/960px-Cr%C3%A8me_caramel_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "creme-caramel-2",
+"size": [
+720,
+960
+]
+},
+"Desayuno Salvadoreño.png": {
+"author": "Nimman",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Desayuno_Salvadore%C3%B1o.png",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Desayuno_Salvadore%C3%B1o.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "desayuno-salvadoreno",
+"size": [
+737,
+762
+]
+},
+"Disfruta un buen Pique Macho.jpg": {
+"author": "Jocelyn Abigail Vera",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Disfruta_un_buen_Pique_Macho.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Disfruta_un_buen_Pique_Macho.jpg/960px-Disfruta_un_buen_Pique_Macho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "disfruta-un-buen-pique-macho",
+"size": [
+960,
+720
+]
+},
+"Eritrean Injera with stews.jpg": {
+"author": "John Beso",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Eritrean_Injera_with_stews.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Eritrean_Injera_with_stews.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "eritrean-injera-with-stews",
+"size": [
+539,
+338
+]
+},
+"Ethiopian wat.jpg": {
+"author": "stu_spivack",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Ethiopian_wat.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Ethiopian_wat.jpg/960px-Ethiopian_wat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ethiopian-wat",
+"size": [
+960,
+638
+]
+},
+"Feijoada 01.jpg": {
+"author": "Unknown",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Feijoada_01.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Feijoada_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "feijoada-01",
+"size": [
+342,
+268
+]
+},
+"Flame-grilled PERi-PERi chicken.jpg": {
+"author": "Banej",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Flame-grilled_PERi-PERi_chicken.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Flame-grilled_PERi-PERi_chicken.jpg/960px-Flame-grilled_PERi-PERi_chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "flame-grilled-peri-peri-chicken",
+"size": [
+960,
+720
+]
+},
+"Food in Israel.jpg": {
+"author": "young shanahan",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Food_in_Israel.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Food_in_Israel.jpg/960px-Food_in_Israel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "food-in-israel",
+"size": [
+960,
+651
+]
+},
+"Fried plantains.jpg": {
+"author": "Dmitri Lytov",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Fried_plantains.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Fried_plantains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "fried-plantains",
+"size": [
+648,
+486
+]
+},
+"Grilled tilapia with banku.jpg": {
+"author": "sshreeves",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Grilled_tilapia_with_banku.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Grilled_tilapia_with_banku.jpg/960px-Grilled_tilapia_with_banku.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "grilled-tilapia-with-banku",
+"size": [
+960,
+717
+]
+},
+"Half Sour vs Kosher Dill.jpg": {
+"author": "Ll1324",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Half_Sour_vs_Kosher_Dill.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Half_Sour_vs_Kosher_Dill.jpg/960px-Half_Sour_vs_Kosher_Dill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "half-sour-vs-kosher-dill",
+"size": [
+960,
+848
+]
+},
+"Haumania liebrechtsiana - leaf pouch for liboké.jpg": {
+"author": "T.K. Naliaka",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Haumania_liebrechtsiana_-_leaf_pouch_for_libok%C3%A9.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Haumania_liebrechtsiana_-_leaf_pouch_for_libok%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "haumania-liebrechtsiana-leaf-pouch-for-liboke",
+"size": [
+777,
+781
+]
+},
+"Hawaii-Imu.jpg": {
+"author": "/ Zeichner: --Gerdbru 13:48, 26. Apr 2005 (CEST)",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Hawaii-Imu.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Hawaii-Imu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "hawaii-imu",
+"size": [
+567,
+567
+]
+},
+"Hawaiian-dishes-01.jpg": {
+"author": "takaokun",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hawaiian-dishes-01.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hawaiian-dishes-01.jpg/960px-Hawaiian-dishes-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "hawaiian-dishes-01",
+"size": [
+960,
+720
+]
+},
+"Hernani - merluza en salsa verde.jpg": {
+"author": "Zarateman",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Hernani_-_merluza_en_salsa_verde.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Hernani_-_merluza_en_salsa_verde.jpg/960px-Hernani_-_merluza_en_salsa_verde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "hernani-merluza-en-salsa-verde",
+"size": [
+960,
+789
+]
+},
+"Honduras location map.svg": {
+"author": "Addicted04",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Honduras_location_map.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Honduras_location_map.svg/960px-Honduras_location_map.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "honduras-location-map",
+"size": [
+960,
+596
+]
+},
+"Huna Fish Taco.jpg": {
+"author": "CK Golf Solutions",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Huna_Fish_Taco.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Huna_Fish_Taco.jpg/960px-Huna_Fish_Taco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "huna-fish-taco",
+"size": [
+960,
+720
+]
+},
+"Injera with eight kinds of stew.jpg": {
+"author": "Artem.G",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Injera_with_eight_kinds_of_stew.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Injera_with_eight_kinds_of_stew.jpg/960px-Injera_with_eight_kinds_of_stew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "injera-with-eight-kinds-of-stew",
+"size": [
+960,
+941
+]
+},
+"Ipomoea batatas 006.JPG": {
+"author": "Llez",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ipomoea_batatas_006.JPG/960px-Ipomoea_batatas_006.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ipomoea-batatas-006",
+"size": [
+960,
+721
+]
+},
+"Jamaican Oxtail and Butter Beans.jpg": {
+"author": "Sumit Surai",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Jamaican_Oxtail_and_Butter_Beans.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Jamaican_Oxtail_and_Butter_Beans.jpg/960px-Jamaican_Oxtail_and_Butter_Beans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "jamaican-oxtail-and-butter-beans",
+"size": [
+960,
+749
+]
+},
+"Jollof rice with vegetable.jpg": {
+"author": "Segun Famisa",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Jollof_rice_with_vegetable.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Jollof_rice_with_vegetable.jpg/960px-Jollof_rice_with_vegetable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "jollof-rice-with-vegetable",
+"size": [
+960,
+720
+]
+},
+"Kailao.jpg": {
+"author": "The original uploader was Tauʻolunga at English Wikipedia.",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Kailao.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Kailao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "kailao",
+"size": [
+766,
+390
+]
+},
+"Kelewele.jpg": {
+"author": "Waakye,_Kelewele_&_Fried_Yaw.jpg: Mac-Jordan Degadjor derivative work: Tbom824 (talk)",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kelewele.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Kelewele.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "kelewele",
+"size": [
+264,
+226
+]
+},
+"Kissraa.jpg": {
+"author": "Evon2023",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kissraa.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Kissraa.jpg/960px-Kissraa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kissraa",
+"size": [
+960,
+633
+]
+},
+"Kokodafood.jpg": {
+"author": "yuko_ppp2501",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kokodafood.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Kokodafood.jpg/960px-Kokodafood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kokodafood",
+"size": [
+960,
+720
+]
+},
+"LEchona (Spain).JPG": {
+"author": "Tamorlan",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:LEchona_(Spain).JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/LEchona_%28Spain%29.JPG/960px-LEchona_%28Spain%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "lechona-spain",
+"size": [
+960,
+640
+]
+},
+"LatkeFry.JPG": {
+"author": "Jonathunder",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:LatkeFry.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/LatkeFry.JPG/960px-LatkeFry.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "latkefry",
+"size": [
+960,
+514
+]
+},
+"Laufoiti.jpg": {
+"author": "Chedlund808",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Laufoiti.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Laufoiti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "laufoiti",
+"size": [
+718,
+624
+]
+},
+"Laulau unwrapped with coconut cream and onions.jpg": {
+"author": "Chedlund808",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Laulau_unwrapped_with_coconut_cream_and_onions.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Laulau_unwrapped_with_coconut_cream_and_onions.jpg/960px-Laulau_unwrapped_with_coconut_cream_and_onions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "laulau-unwrapped-with-coconut-cream-and-onions",
+"size": [
+960,
+582
+]
+},
+"Le garba.jpg": {
+"author": "Cyriac Gbogou",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Le_garba.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Le_garba.jpg/960px-Le_garba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "le-garba",
+"size": [
+960,
+720
+]
+},
+"LocationGreaterSomaliRegion.svg": {
+"author": "JoeJohnson2",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:LocationGreaterSomaliRegion.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/LocationGreaterSomaliRegion.svg/960px-LocationGreaterSomaliRegion.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "locationgreatersomaliregion",
+"size": [
+960,
+480
+]
+},
+"Mafé sénégalais.jpg": {
+"author": "Ob picture",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Maf%C3%A9_s%C3%A9n%C3%A9galais.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Maf%C3%A9_s%C3%A9n%C3%A9galais.jpg/960px-Maf%C3%A9_s%C3%A9n%C3%A9galais.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "mafe-senegalais",
+"size": [
+720,
+960
+]
+},
+"Marshall Islands PICT0650 (4776527309).jpg": {
+"author": "Christopher Johnson from Tokyo, Japan",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Marshall_Islands_PICT0650_(4776527309).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Marshall_Islands_PICT0650_%284776527309%29.jpg/960px-Marshall_Islands_PICT0650_%284776527309%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "marshall-islands-pict0650-4776527309",
+"size": [
+960,
+720
+]
+},
+"Menjablanc de Reus.jpg": {
+"author": "Xavier Dengra",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Menjablanc_de_Reus.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Menjablanc_de_Reus.jpg/960px-Menjablanc_de_Reus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "menjablanc-de-reus",
+"size": [
+960,
+720
+]
+},
+"Mole in Puebla.JPG": {
+"author": "Elelicht",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Mole_in_Puebla.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Mole_in_Puebla.JPG/960px-Mole_in_Puebla.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "mole-in-puebla",
+"size": [
+960,
+664
+]
+},
+"Motherhood and apple pie.jpg": {
+"author": "Scott Bauer, USDA ARS",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Motherhood_and_apple_pie.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Motherhood_and_apple_pie.jpg/960px-Motherhood_and_apple_pie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "motherhood-and-apple-pie",
+"size": [
+960,
+641
+]
+},
+"NCI flour tortillas.jpg": {
+"author": "Unknown",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:NCI_flour_tortillas.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/NCI_flour_tortillas.jpg/960px-NCI_flour_tortillas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "nci-flour-tortillas",
+"size": [
+960,
+780
+]
+},
+"Ndolé camerounais.JPG": {
+"author": "PRA",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Ndol%C3%A9_camerounais.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Ndol%C3%A9_camerounais.JPG/960px-Ndol%C3%A9_camerounais.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ndole-camerounais",
+"size": [
+960,
+720
+]
+},
+"Paczki.jpg": {
+"author": "Rmhermen",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Paczki.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Paczki.jpg/960px-Paczki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "paczki",
+"size": [
+960,
+815
+]
+},
+"Palestinianbreakfastfalafel.jpg": {
+"author": "Peteravivangel",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Palestinianbreakfastfalafel.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Palestinianbreakfastfalafel.jpg/960px-Palestinianbreakfastfalafel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "palestinianbreakfastfalafel",
+"size": [
+960,
+720
+]
+},
+"Palm nut soup close up 02.jpg": {
+"author": "Nkansahrexford",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Palm_nut_soup_close_up_02.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Palm_nut_soup_close_up_02.jpg/960px-Palm_nut_soup_close_up_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "palm-nut-soup-close-up-02",
+"size": [
+720,
+960
+]
+},
+"Pastelitos criollos argentinos.jpg": {
+"author": "El rrienseolava",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Pastelitos_criollos_argentinos.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Pastelitos_criollos_argentinos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "pastelitos-criollos-argentinos",
+"size": [
+694,
+600
+]
+},
+"Pepperpot (16135006279).jpg": {
+"author": "Simon Abrams from Brooklyn, USA",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Pepperpot_(16135006279).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Pepperpot_%2816135006279%29.jpg/960px-Pepperpot_%2816135006279%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "pepperpot-16135006279",
+"size": [
+768,
+960
+]
+},
+"Pickled cucumber.jpg": {
+"author": "Mariuszjbie",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Pickled_cucumber.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Pickled_cucumber.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "pickled-cucumber",
+"size": [
+842,
+960
+]
+},
+"PinchosAmericanos.jpg": {
+"author": "Elisart from Caracas, Venezuela",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:PinchosAmericanos.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/1/11/PinchosAmericanos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "pinchosamericanos",
+"size": [
+800,
+600
+]
+},
+"Poi pounder (pohaku ku'i poi), Hawaiian, 18th century or earlier, lava rock, HMA, 6201.1.JPG": {
+"author": "Hiart",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Poi_pounder_(pohaku_ku%27i_poi),_Hawaiian,_18th_century_or_earlier,_lava_rock,_HMA,_6201.1.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Poi_pounder_%28pohaku_ku%27i_poi%29%2C_Hawaiian%2C_18th_century_or_earlier%2C_lava_rock%2C_HMA%2C_6201.1.JPG/960px-Poi_pounder_%28pohaku_ku%27i_poi%29%2C_Hawaiian%2C_18th_century_or_earlier%2C_lava_rock%2C_HMA%2C_6201.1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "poi-pounder-pohaku-ku-i-poi-hawaiian-18th-century-or-earlier",
+"size": [
+960,
+709
+]
+},
+"Poisson cru au lait de coco.jpg": {
+"author": "Eric Chan",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Poisson_cru_au_lait_de_coco.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Poisson_cru_au_lait_de_coco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "poisson-cru-au-lait-de-coco",
+"size": [
+640,
+426
+]
+},
+"Pollo chuco 1.jpg": {
+"author": "Jvaspad",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Pollo_chuco_1.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Pollo_chuco_1.jpg/960px-Pollo_chuco_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "pollo-chuco-1",
+"size": [
+960,
+674
+]
+},
+"Polu.jpg": {
+"author": "Mizu basyo at Japanese Wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Polu.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Polu.jpg/960px-Polu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "polu",
+"size": [
+960,
+640
+]
+},
+"PortAuChoix ReconstructedChalupa.JPG": {
+"author": "Magicpiano",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:PortAuChoix_ReconstructedChalupa.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/PortAuChoix_ReconstructedChalupa.JPG/960px-PortAuChoix_ReconstructedChalupa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "portauchoix-reconstructedchalupa",
+"size": [
+960,
+723
+]
+},
+"Postna sarma (vegetarian sarma, Cuisine of Serbia).jpg": {
+"author": "Petar Milošević",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Postna_sarma_(vegetarian_sarma,_Cuisine_of_Serbia).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Postna_sarma_%28vegetarian_sarma%2C_Cuisine_of_Serbia%29.jpg/960px-Postna_sarma_%28vegetarian_sarma%2C_Cuisine_of_Serbia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "postna-sarma-vegetarian-sarma-cuisine-of-serbia",
+"size": [
+960,
+695
+]
+},
+"Poulet D.G du Chef Alex Bella Ola.jpeg": {
+"author": "MarieroseNN",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Poulet_D.G_du_Chef_Alex_Bella_Ola.jpeg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Poulet_D.G_du_Chef_Alex_Bella_Ola.jpeg/960px-Poulet_D.G_du_Chef_Alex_Bella_Ola.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "poulet-d-g-du-chef-alex-bella-ola",
+"size": [
+832,
+960
+]
+},
+"Provoleta argentina.jpg": {
+"author": "Horacio Cambeiro",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Provoleta_argentina.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Provoleta_argentina.jpg/960px-Provoleta_argentina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "provoleta-argentina",
+"size": [
+960,
+540
+]
+},
+"Puffy taco.jpg": {
+"author": "y6y6y6",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Puffy_taco.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Puffy_taco.jpg/960px-Puffy_taco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "puffy-taco",
+"size": [
+960,
+720
+]
+},
+"Queen Conch (Lobatus gigas).jpg": {
+"author": "Daniel Neal from Sacramento, CA, US",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Queen_Conch_(Lobatus_gigas).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Queen_Conch_%28Lobatus_gigas%29.jpg/960px-Queen_Conch_%28Lobatus_gigas%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "queen-conch-lobatus-gigas",
+"size": [
+960,
+768
+]
+},
+"Quesillo con dulce de cayote, nueces y miel de caña (Postre típico de Salta).jpg": {
+"author": "Romina Edith Domini",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Quesillo_con_dulce_de_cayote,_nueces_y_miel_de_ca%C3%B1a_(Postre_t%C3%ADpico_de_Salta).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Quesillo_con_dulce_de_cayote%2C_nueces_y_miel_de_ca%C3%B1a_%28Postre_t%C3%ADpico_de_Salta%29.jpg/960px-Quesillo_con_dulce_de_cayote%2C_nueces_y_miel_de_ca%C3%B1a_%28Postre_t%C3%ADpico_de_Salta%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "quesillo-con-dulce-de-cayote-nueces-y-miel-de-cana-postre-ti",
+"size": [
+960,
+673
+]
+},
+"Red Thieboudienne.JPG": {
+"author": "Dbilakovic",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Red_Thieboudienne.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Red_Thieboudienne.JPG/960px-Red_Thieboudienne.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "red-thieboudienne",
+"size": [
+640,
+960
+]
+},
+"Roasted puaa.jpg": {
+"author": "Adam",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Roasted_puaa.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Roasted_puaa.jpg/960px-Roasted_puaa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "roasted-puaa",
+"size": [
+960,
+960
+]
+},
+"Ropa viecha 2.jpg": {
+"author": "Sarang",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Ropa_viecha_2.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ropa_viecha_2.jpg/960px-Ropa_viecha_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ropa-viecha-2",
+"size": [
+960,
+577
+]
+},
+"Rras 2013-07-06 09-35.jpg": {
+"author": "User:عيسى المغربي",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Rras_2013-07-06_09-35.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Rras_2013-07-06_09-35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "rras-2013-07-06-09-35",
+"size": [
+709,
+747
+]
+},
+"Saka-saka - pounded and cooked cassava leaves.jpg": {
+"author": "T.K. Naliaka",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Saka-saka_-_pounded_and_cooked_cassava_leaves.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Saka-saka_-_pounded_and_cooked_cassava_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "saka-saka-pounded-and-cooked-cassava-leaves",
+"size": [
+851,
+791
+]
+},
+"Samoa umu.JPG": {
+"author": "Unknown",
+"licence": "CC BY 2.5",
+"licence_url": "https://creativecommons.org/licenses/by/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Samoa_umu.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Samoa_umu.JPG/960px-Samoa_umu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "samoa-umu",
+"size": [
+960,
+691
+]
+},
+"Sarmale with polenta and sour cream.jpg": {
+"author": "Alucard 7.33",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sarmale_with_polenta_and_sour_cream.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Sarmale_with_polenta_and_sour_cream.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "sarmale-with-polenta-and-sour-cream",
+"size": [
+565,
+640
+]
+},
+"Smoked Boudin Blanc.jpg": {
+"author": "Nsaum75",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Smoked_Boudin_Blanc.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Smoked_Boudin_Blanc.jpg/960px-Smoked_Boudin_Blanc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "smoked-boudin-blanc",
+"size": [
+960,
+381
+]
+},
+"Somalicamelmeat.jpg": {
+"author": "Richard Faulder",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Somalicamelmeat.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Somalicamelmeat.jpg/960px-Somalicamelmeat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "somalicamelmeat",
+"size": [
+960,
+717
+]
+},
+"Sopatarasca.png": {
+"author": "TexMexlover",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sopatarasca.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Sopatarasca.png/960px-Sopatarasca.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "sopatarasca",
+"size": [
+960,
+831
+]
+},
+"Stuffed Tandoori Naan.jpg": {
+"author": "Lillottama",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Stuffed_Tandoori_Naan.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Stuffed_Tandoori_Naan.jpg/960px-Stuffed_Tandoori_Naan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "stuffed-tandoori-naan",
+"size": [
+960,
+960
+]
+},
+"Tacacho con cecina y chorizo (Lima).JPG": {
+"author": "Dtarazona",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Tacacho_con_cecina_y_chorizo_(Lima).JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Tacacho_con_cecina_y_chorizo_%28Lima%29.JPG/960px-Tacacho_con_cecina_y_chorizo_%28Lima%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tacacho-con-cecina-y-chorizo-lima",
+"size": [
+960,
+720
+]
+},
+"Taco Gobernador.jpg": {
+"author": "Pequeño mar",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Taco_Gobernador.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Taco_Gobernador.jpg/960px-Taco_Gobernador.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "taco-gobernador",
+"size": [
+720,
+960
+]
+},
+"Tacos árabes en Puebla (México).jpg": {
+"author": "Jícara y Molinillo",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Tacos_%C3%A1rabes_en_Puebla_(M%C3%A9xico).jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Tacos_%C3%A1rabes_en_Puebla_%28M%C3%A9xico%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "tacos-arabes-en-puebla-mexico",
+"size": [
+960,
+720
+]
+},
+"Tagliatelle ragù bolognese 01.jpg": {
+"author": "https://www.flickr.com/photos/wordridden/",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Tagliatelle_rag%C3%B9_bolognese_01.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Tagliatelle_rag%C3%B9_bolognese_01.jpg/960px-Tagliatelle_rag%C3%B9_bolognese_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tagliatelle-ragu-bolognese-01",
+"size": [
+960,
+720
+]
+},
+"Taj Lepeshki.jpg": {
+"author": "Zlerman",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Taj_Lepeshki.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Taj_Lepeshki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "taj-lepeshki",
+"size": [
+889,
+332
+]
+},
+"Taro sauce jaune avec peau de boeuf.jpg": {
+"author": "Minette Lontsie",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Taro_sauce_jaune_avec_peau_de_boeuf.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taro_sauce_jaune_avec_peau_de_boeuf.jpg/960px-Taro_sauce_jaune_avec_peau_de_boeuf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "taro-sauce-jaune-avec-peau-de-boeuf",
+"size": [
+960,
+640
+]
+},
+"Tharid. (cropped).JPG": {
+"author": "Miansari66",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Tharid._(cropped).JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Tharid._%28cropped%29.JPG/960px-Tharid._%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tharid-cropped",
+"size": [
+960,
+957
+]
+},
+"TortaFrita.jpg": {
+"author": "Jerowiki",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:TortaFrita.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/TortaFrita.jpg/960px-TortaFrita.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tortafrita",
+"size": [
+960,
+720
+]
+},
+"Tortellini in brodo Bologna.jpg": {
+"author": "Nick.mon",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Tortellini_in_brodo_Bologna.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Tortellini_in_brodo_Bologna.jpg/960px-Tortellini_in_brodo_Bologna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tortellini-in-brodo-bologna",
+"size": [
+960,
+960
+]
+},
+"Trucha en escabeche.jpg": {
+"author": "Tamorlan",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Trucha_en_escabeche.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Trucha_en_escabeche.jpg/960px-Trucha_en_escabeche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "trucha-en-escabeche",
+"size": [
+960,
+640
+]
+},
+"Un plat d'alloco Fried Plantains.JPG": {
+"author": "Afrofoodie",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Un_plat_d%27alloco_Fried_Plantains.JPG",
+"url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Un_plat_d%27alloco_Fried_Plantains.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "un-plat-d-alloco-fried-plantains",
+"size": [
+720,
+480
+]
+},
+"VIGORON.JPG": {
+"author": "Nicaraguan food",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:VIGORON.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/VIGORON.JPG/960px-VIGORON.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "vigoron",
+"size": [
+960,
+720
+]
+},
+"Vegemiteontoast large.jpg": {
+"author": "Tristanb",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Vegemiteontoast_large.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Vegemiteontoast_large.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "vegemiteontoast-large",
+"size": [
+460,
+521
+]
+},
+"White, Brown, Red & Wild rice.jpg": {
+"author": "Earth100",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:White,_Brown,_Red_%26_Wild_rice.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/White%2C_Brown%2C_Red_%26_Wild_rice.jpg/960px-White%2C_Brown%2C_Red_%26_Wild_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "white-brown-red-wild-rice",
+"size": [
+960,
+720
+]
+},
+"Xwarin-shingal1.jpg": {
+"author": "Bablekan at Kurdish Wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Xwarin-shingal1.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Xwarin-shingal1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "xwarin-shingal1",
+"size": [
+402,
+599
+]
+},
+"Żurek w chlebku.JPG": {
+"author": "MOs810",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:%C5%BBurek_w_chlebku.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/%C5%BBurek_w_chlebku.JPG/960px-%C5%BBurek_w_chlebku.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "zurek-w-chlebku",
+"size": [
+960,
+638
+]
+}
+}
+}
