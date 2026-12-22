@@ -1,0 +1,6 @@
+src=open("cand/fetch.py").read().split("T=json.load")[0]; exec(src)
+J=json.load(open("cand/cities.json"))["cities"]; T=json.load(open("cand/p3towns.json"))
+files=sorted({v["banner"] for v in list(J.values())+list(T.values()) if v.get("banner")}); print(len(files))
+body=open("cand/fetch.py").read(); a=body.index("meta={}\nfor i in range(0,len(files),40)"); b=body.index('json.dump({"pages":out')
+exec(body[a:b].replace("cand/img","cand/ban").replace("iiurlwidth=960","iiurlwidth=1920").replace("(960,960)","(1920,1920)"))
+json.dump(meta,open("cand/ban.json","w"),ensure_ascii=False,indent=0)
