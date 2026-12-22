@@ -250,7 +250,10 @@ def main():
             if "also_in" in p:  # only on its own map, so it doesn't swamp the category's
                 p = {**p, "hit": matches(p, rest)}
             q, use = alone(p, c, own), p["hit"]
-            if p["hit"].sum() < (SOME if c.get("group") and columns(q) and not q.get("wider") else FEW):
+            if "loose_pattern" in p:  # any seafood boil can be Viet-Cajun, and it likely is in a Vietnamese neighborhood
+                use = p["hit"] | rest.name.fillna("").str.contains(p["loose_pattern"], case=False, regex=True).to_numpy()
+                q["kin"] = ["=people"]
+            elif p["hit"].sum() < (SOME if c.get("group") and columns(q) and not q.get("wider") else FEW):
                 if columns(q) and not q.get("wider"):
                     # Restaurants that already belong to a sister cuisine aren't up for grabs
                     taken = np.logical_or.reduce([x["hit"] for x in parts if x is not p] or [np.zeros(len(rest), bool)])
@@ -354,7 +357,9 @@ def build(c, tracts, rest, hit, parts=()):
     if "kin" in c:
         # Many places are only filed as Eastern European. Around Bevo Mill in St. Louis, that mostly means Bosnian,
         # so each one counts by how much of the area's Eastern European community comes from this one country
-        here = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[tracts[columns(c, "group")].sum(axis=1), tracts[c["kin"]].sum(axis=1)], xyz(mine.lat, mine.lon), np.full(len(mine), 6.0))
+        # A community that is 5% of everyone nearby counts as a neighborhood of its own
+        wider = tracts["B01003_001E"] * .05 if c["kin"] == ["=people"] else tracts[c["kin"]].sum(axis=1)
+        here = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[tracts[columns(c, "group")].sum(axis=1), wider], xyz(mine.lat, mine.lon), np.full(len(mine), 6.0))
         mine["w"] = np.where(mine.named, 1.0, LIKELY * np.clip(here[:, 0] / np.maximum(here[:, 1], 50), 0, 1))
     for p in parts:
         mine[p["id"]] = p["hit"][hit]

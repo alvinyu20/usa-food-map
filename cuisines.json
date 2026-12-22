@@ -3992,7 +3992,7 @@
       "seafood boil"
      ],
      "restaurant_tags": [],
-     "name_pattern": "(?:viet|asian).*cajun|cajun.*(?:viet|asian)|boiling crab|crawfish.*(?:pho|viet)|(?:pho|viet).*crawfish",
+     "name_pattern": "(?:viet|asian).*cajun|cajun.*(?:viet|asian)|boiling crab|crawfish.*(?:pho|viet)|(?:pho|viet).*crawfish|\\bla crawfish|crawfish cafe|crawfish (?:&|and|n) noodle|kickin'? crab|hot n juicy", "loose_pattern": "\\bcrawfish\\b|(?:juicy|cajun|red|king|laughing) (?:crab|seafood)|(?:crab|seafood|cajun|shrimp).*\\bboil|\\bboil(?:ing)?\\b.*(?:crab|seafood|cajun|shrimp)",
      "community": [
       {
        "column": "B02018_019E",
