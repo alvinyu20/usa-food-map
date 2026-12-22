@@ -46,7 +46,7 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
         "ecuadorian": "Encebollado", "argentine": "Empanada", "cuban-puerto-rican-and-dominican": "Mofongo", "cuban": "Ropa vieja",
         "puerto-rican": "Mofongo", "dominican": "Mangú", "jamaican-haitian-and-trinidadian": "Jerk (cooking)", "jamaican": "Jerk (cooking)",
         "haitian": "Griot (food)", "trinidadian": "Doubles (food)", "bajan-and-eastern-caribbean": "Cou-cou", "hawaiian-and-pacific": "Poke (dish)",
-        "hawaiian": "Poke (dish)", "american-regional": "Barbecue in the United States", "soul-food": "Mac and cheese", "cajun-and-creole": "Gumbo",
+        "hawaiian": "Poke (dish)", "american-regional": "Spare ribs", "soul-food": "Mac and cheese", "cajun-and-creole": "Gumbo",
         "kurdish": "Dolma", "iraqi": "Masgouf", "jordanian": "Mansaf", "gulf-and-saudi": "Kabsa",
         "uyghur": "Dapanji", "mongolian": "Buuz", "kazakh-and-kyrgyz": "Beshbarmak", "azerbaijani": "Qutab",
         "algerian-and-tunisian": "Chorba", "eritrean": "Zigni", "somali": "Sambusa", "sudanese": "Ful medames",
@@ -67,7 +67,7 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
         "gangwon": "Makguksu", "jeolla": "Jeonju bibimbap", "gyeongsang": "Dwaeji-gukbap", "jeju": "Galchi-jorim", "north-korean": "Mandu-guk",
         "southern-vietnamese": "Bánh xèo", "central-thai": "Green curry", "peruvian-coast": "Tacu tacu", "andean": "Rocoto relleno",
         "peruvian-amazon": "Tacacho", "bahian": "Bobó de camarão", "mineiro": "Feijão tropeiro", "southern-brazilian": "Picanha",
-        "brazilian-amazon": "Tacacá", "barbecue": "Spare ribs",
+        "brazilian-amazon": "Tacacá", "barbecue": "Brisket (beef)",
         }
 # Which script to show a dish name in
 LANG = {"chinese": "zh", "taiwanese": "zh", "japanese": "ja", "korean": "ko", "thai": "th", "burmese": "my", "cambodian": "km",
@@ -161,7 +161,7 @@ def photo(wiki, name, cls="", size="dishes", eager=False):
 
 
 def page(i):
-    p, m, sub = PAGES[i], map_for(i), kids(i)
+    p, m, sub = PAGES[i], map_for(i), sorted(kids(i), key=lambda s: s["id"] in DISH)
     up = PAGES.get(p["parent"])
     top = read(f"data/map/{i}.json")["hubs"][:5] if m == i else []
     map_name = INDEX[m]["name"] if m else ""

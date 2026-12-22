@@ -8445,5 +8445,61 @@
   "licence": "CC BY-SA 2.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Galbi-03.jpg"
+ },
+ "Brisket (beef)": {
+  "native": {},
+  "img": "smoked-brisket-with-smoke-ring",
+  "author": "Johnsparks75",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Smoked_Brisket_with_smoke_ring.jpg"
+ },
+ "Edomae sushi": {
+  "native": {
+   "ja": "江戸前寿司"
+  },
+  "img": "east-west-sushi-01",
+  "author": "East West - Sushi, Grill, Lounge",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:East_West_sushi_01.jpg"
+ },
+ "Kongnamul-gukbap": {
+  "native": {
+   "ko": "콩나물국밥"
+  },
+  "img": "kongnamul-gukbap-20230408-002",
+  "author": "Mobius6",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kongnamul_gukbap_20230408_002.jpg"
+ },
+ "Seco (food)": {
+  "native": {},
+  "img": "seco-de-cabrito",
+  "author": "Dtarazona",
+  "licence": "Public domain",
+  "licence_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Seco_de_Cabrito.JPG"
+ },
+ "Abai-sundae": {
+  "native": {
+   "ko": "아바이순대"
+  },
+  "img": "korean-food-sundae-01",
+  "author": "s nak",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Korean_food-Sundae-01.jpg"
+ },
+ "Chodang sundubu": {
+  "native": {
+   "ko": "초당순두부"
+  },
+  "img": "sundubu-2",
+  "author": "그린피쉬",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sundubu_2.jpg"
  }
 }
