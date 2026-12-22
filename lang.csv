@@ -225,6 +225,7 @@ ANC1P,Pennsylvania German,229364
 POBP,Ghana,228878
 ANC1P,Czechoslovakian,225890
 ANC1P,Anglo,222847
+MIX,Punjabi speakers born in India,221681
 ANC1P,Afro American,217333
 LANP,Yiddish,215376
 POBP,Argentina,213157
@@ -289,6 +290,7 @@ POBP,Syria,122150
 LANP,Igbo,121835
 ANC1P,Indonesian,120772
 ANC1P,Bosnian and Herzegovinian,119851
+MIX,Chinese speakers born in Southeast Asia,118019
 POBP,Albania,117950
 ANC1P,Arabic,114971
 POBP,Africa,113701
@@ -355,6 +357,7 @@ POBP,Scotland,67706
 POBP,Democratic Republic of the Congo,67388
 ANC1P,Mexican Indian,67186
 POBP,Asia,66970
+MIX,Bengali speakers born in India,66506
 ANC1P,East Indian,65596
 POBP,Sudan,65520
 LANP,Other languages of Asia,65276
