@@ -1,7 +1,7 @@
 """Download the Census tables the map needs. Uses the public bulk files, so no API key.
 
 Writes small CSVs to data/census/:
-  tracts.csv    one row per census tract: location, population, one pair of columns per group
+  tracts.csv    one row per census tract: location, population, columns per group
   counties.csv  same for counties
 Which columns to pull is set in cuisines.json.
 """
@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "census"
 YEAR = 0  # set in main()
+labels_seen = {}
 META = "https://api.census.gov/data/{y}/acs/acs5/groups/{t}.json"
 SF = ("https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/"
       "data/5YRData/acsdt5y{y}-{t}.dat")
@@ -71,7 +72,9 @@ def newest_year():
 def actual_column(column, ending):
     """Column numbers can move between years, so find the column by its label."""
     table = column.split("_")[0]
-    labels = json.loads(get(META.format(y=YEAR, t=table)))["variables"]
+    if table not in labels_seen:
+        labels_seen[table] = json.loads(get(META.format(y=YEAR, t=table)))["variables"]
+    labels = labels_seen[table]
     hits = [k for k, v in labels.items() if k.endswith("E") and not k.endswith("EA")
             and v["label"].startswith("Estimate") and v["label"].endswith(ending)]
     if len(hits) != 1:
@@ -85,10 +88,11 @@ def main():
     cuisines = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
     rename = {"B01003_001E": "B01003_001E"}  # column this year -> name used in the CSV
     for c in cuisines:
-        for g in c["community"]:
+        for g in [g for x in (c, *c.get("parts", [])) for g in x.get("community", [])]:
             now = actual_column(g["column"], g["label_ends_with"])
             rename[now] = g["column"]
-            rename[now[:-1] + "M"] = g["column"][:-1] + "M"
+            if g["kind"] == "group":  # margins are only shown for the group itself
+                rename[now[:-1] + "M"] = g["column"][:-1] + "M"
     wanted = list(rename)
     by_table = {}
     for col in wanted:
@@ -108,7 +112,10 @@ def main():
             for geoid, lat, lon, aland, name in gazetteer(level):
                 row = data[level].get(geoid)
                 if row:
-                    w.writerow([geoid, lat, lon, aland, name, *[row.get(c, "") for c in wanted]])
+                    # Zeros are left blank to keep the file small. So are their margins: adding up the
+                    # margin of every empty tract would make a sum look far less certain than it is
+                    vals = ["" if row.get(c[:-1] + "E") in ("0", "", None) else row[c] for c in wanted]
+                    w.writerow([geoid, lat, lon, aland, name, *vals])
                     n += 1
         print(level, n, "rows written;", len(data[level]), "in ACS")
     (OUT / "source.json").write_text(json.dumps(

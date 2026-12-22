@@ -7,11 +7,14 @@ The formula was fixed before it was compared with what food writers praise:
   community = size and local share of the ethnic group nearby (immigrants count double)
   supply    = number and local share of that cuisine's restaurants nearby
   score     = geometric mean of the two, scaled so the top area in the US is 100
+A grouped category (Southeast Asian) pools everyone in it and all of its restaurants into one score.
+Its parts are then counted in each area, so the map can say which cuisine is behind it.
 Internet reputation is NOT in the score. It is used to test the score, and shown beside it.
 """
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import h3
@@ -55,6 +58,27 @@ def signal(size, share, floor):
     return SIZE_W * s / s.max() + (1 - SIZE_W) * r / r[size > floor].max()
 
 
+def plain(s):
+    """Lowercase without accents, so name patterns only need one spelling."""
+    s = unicodedata.normalize("NFD", s.lower().replace("đ", "d").replace("’", "'"))
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def matches(c, rest):
+    """Restaurants of one cuisine, by Overture tag or by name. A tag starting with = must match exactly."""
+    hit = np.zeros(len(rest), bool)
+    for t in c["restaurant_tags"]:
+        hit |= (rest.path.str.endswith(f"/{t[1:]}/") if t[0] == "=" else
+                rest.path.str.contains(f"/{t}/", regex=False) | rest.alts.str.contains(f"|{t}|", regex=False)).to_numpy()
+    if c["name_pattern"]:
+        hit |= rest.plain.str.contains(c["name_pattern"], regex=True).to_numpy()
+    return hit
+
+
+def columns(c, kind=None):
+    return [g["column"] for g in c.get("community", []) if kind in (None, g["kind"])]
+
+
 def load_restaurants(path):
     r = pd.read_parquet(path, columns=["name", "lat", "lon", "hierarchy", "alternates",
                                        "confidence", "status", "locality", "region", "street"])
@@ -64,6 +88,8 @@ def load_restaurants(path):
     r["cell"] = [h3.latlng_to_cell(a, b, 9) for a, b in zip(r.lat, r.lon)]
     r = r.sort_values(["confidence", "lat", "lon", "name"], ascending=[False, True, True, True],
                       kind="stable").drop_duplicates(["key", "cell"])
+    r["plain"] = [plain(x) for x in r.name]
+    r["path"], r["alts"] = "/" + r.hierarchy + "/", "|" + r.alternates.fillna("") + "|"
     r["block"] = [h3.cell_to_parent(x, 8) for x in r.cell]  # ~1 km blocks, for fast totals
     return r.drop(columns=["key", "cell", "status"])
 
@@ -74,17 +100,32 @@ def main():
     tracts = tracts[~tracts.geoid.str.startswith("72")].fillna(0)
     rest = load_restaurants(sys.argv[1])
     print(len(tracts), "tracts;", len(rest), "restaurants after cleaning")
-    index = [build(c, tracts, rest) for c in cfg]
+    index = []
+    for c in cfg:
+        parts = c.get("parts", [])
+        for p in parts:
+            p["hit"] = matches(p, rest)
+        hit = matches(c, rest)
+        # Styles (ramen, Sichuan) sit inside the category already. Groups (Lao, Pakistani) add to it
+        for p in parts:
+            hit |= p["hit"]
+            c["community"] = c["community"] + p.get("community", [])
+        index.append(build(c, tracts, rest, hit, parts))
+        for p in parts:
+            if p.get("map"):
+                index.append(build({**p, "region": c["region"], "parent": c["id"]}, tracts, rest, p["hit"]))
     (ROOT / "data/map/index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
 
 
-def build(c, tracts, rest):
-    tag = rest.hierarchy.str.contains("|".join(c["restaurant_tags"])) | \
-          rest.alternates.str.contains("|".join(c["restaurant_tags"]))
-    named = rest.name.str.lower().str.contains(c["name_pattern"], regex=True)
-    mine = rest[tag | named].copy()
-    print(c["name"], "restaurants:", len(mine), f"({int((named & ~tag).sum())} found by name only)")
-    people = sum(tracts[g["column"]] for g in c["community"]).to_numpy(float)
+def build(c, tracts, rest, hit, parts=()):
+    mine = rest[hit].copy()
+    for p in parts:
+        mine[p["id"]] = p["hit"][hit]
+    group, born = columns(c, "group"), columns(c, "born")
+    # A cuisine with no birthplace count uses its group twice, so the scale stays the same
+    weights = tracts[group].sum(axis=1), tracts[born or group].sum(axis=1)
+    people = (weights[0] + weights[1]).to_numpy(float)
+    print(c["name"], "restaurants:", len(mine), "| people:", int(weights[0].sum()), flush=True)
 
     # Candidate cells: anywhere within reach of a tract with some community, or a restaurant
     seeds = tracts[people > 0]
@@ -94,9 +135,8 @@ def build(c, tracts, rest):
     ll = np.array([h3.cell_to_latlng(x) for x in cells])
     at = xyz(ll[:, 0], ll[:, 1])
 
-    first = c["community"][0]["column"]
     T = nearby_sum(xyz(tracts.lat, tracts.lon),
-                   np.c_[people, tracts.B01003_001E, tracts[first]], at)
+                   np.c_[people, tracts.B01003_001E], at)
     S = nearby_sum(xyz(mine.lat, mine.lon), np.ones((len(mine), 1)), at)[:, 0]
     grouped = rest.groupby("block").agg(lat=("lat", "mean"), lon=("lon", "mean"), n=("lat", "size"))
     A = nearby_sum(xyz(grouped.lat, grouped.lon), grouped[["n"]], at)[:, 0]
@@ -108,13 +148,43 @@ def build(c, tracts, rest):
     df = pd.DataFrame({"cell": cells, "lat": ll[:, 0], "lon": ll[:, 1], "score": score,
                        "community": 100 * comm / comm.max(), "supply": 100 * supp / supp.max(),
                        "allrest": A, "pop": T[:, 1]})
-    hubs = find_hubs(df, c, mine, tracts, rest)
+    hubs = find_hubs(df, c, mine, tracts, rest, parts)
     (ROOT / "work").mkdir(exist_ok=True)
     df.to_parquet(ROOT / f"work/{c['id']}_cells.parquet")
-    out = export(c, df, hubs)
+    out = export(c, df, hubs, parts)
     # What the cuisine picker needs, so it never has to load every cuisine's full data
     return {"id": c["id"], "name": c["name"], "region": c["region"], "dishes": c.get("dishes", []),
+            **({"parent": c["parent"]} if "parent" in c else {}),
+            **({"parts": [{"id": p["id"], "name": p["name"], "dishes": p["dishes"], "map": p.get("map", False)}
+                          for p in parts]} if parts else {}),
             "top": [f"{h['name']}, {h['state']}" for h in out[:3]], "areas": len(out)}
+
+
+def makeup(parts, core, local, usual):
+    """What each part of a category adds up to near one pin.
+
+    Groups come with a share: the average of their share of people and of identified restaurants.
+    Styles have no population count, so they only get restaurants and how that compares with the US.
+    """
+    rows, n = [], len(core)
+    for p in parts:
+        r = int(core[p["id"]].sum())
+        g = columns(p, "group")
+        row = {"id": p["id"], "restaurants": r}
+        if g:
+            row["residents"] = int(local[g].to_numpy().sum())
+            row["people"] = row["residents"] + int(local[columns(p, "born") or g].to_numpy().sum())
+        elif r and usual[p["id"]]:
+            row["times"] = round(r / n / usual[p["id"]], 1)
+        rows.append(row)
+    groups = [x for x in rows if "people" in x]
+    people, places = sum(x["people"] for x in groups), sum(x["restaurants"] for x in groups)
+    for x in groups:
+        halves = [x["people"] / people] if people else []
+        halves += [x["restaurants"] / places] if places else []
+        x["share"] = round(float(np.mean(halves)), 2) if halves else 0
+        del x["people"]
+    return [x for x in rows if x["restaurants"] or x.get("residents")]
 
 
 STREET = re.compile(r"^\s*\d+[\w-]*\s+(?:[NSEW]\.?\s+|North |South |East |West )?(.+?)"
@@ -135,7 +205,7 @@ def street_name(text):
     return " ".join(words + [SHORT.get(kind, kind.capitalize())])
 
 
-def find_hubs(df, c, mine, tracts, rest, limit=160):
+def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
     """Top areas, best first, at least HUB_GAP apart. Each is pinned on its densest food corridor."""
     order = df[df.score >= 25].sort_values(["score", "cell"], ascending=[False, True]).reset_index(drop=True)
     pts = xyz(order.lat, order.lon)
@@ -147,7 +217,9 @@ def find_hubs(df, c, mine, tracts, rest, limit=160):
     ttree = cKDTree(xyz(t.lat, t.lon))
     blocks = rest.groupby("block").agg(lat=("lat", "mean"), lon=("lon", "mean"), n=("lat", "size"))
     btree, bn = cKDTree(xyz(blocks.lat, blocks.lon)), blocks.n.to_numpy()
-    first, second = (g["column"] for g in c["community"][:2])
+    group, born = columns(c, "group"), columns(c, "born")
+    margins = [x[:-1] + "M" for x in group]
+    usual = {p["id"]: mine[p["id"]].mean() for p in parts}
     hubs, pins = [], []
     for i in range(len(order)):
         if taken[i] or len(hubs) >= limit:
@@ -157,8 +229,9 @@ def find_hubs(df, c, mine, tracts, rest, limit=160):
         if len(near) < 3:
             continue
         near = np.array(near)
-        gaps = np.linalg.norm(mx[near][:, None] - mx[near][None], axis=2)
-        dense = np.exp(-0.5 * (gaps / 1.2) ** 2).sum(1)
+        local = cKDTree(mx[near])
+        gaps = local.sparse_distance_matrix(local, 6.0, output_type="coo_matrix")
+        dense = np.bincount(gaps.row, np.exp(-0.5 * (gaps.data / 1.2) ** 2), len(near))
         # Favour streets where this cuisine stands out, not just busy dining districts
         around = np.array([bn[q].sum() for q in btree.query_ball_point(mx[near], 1.5)])
         peak = near[(dense / np.sqrt(np.maximum(around, 80))).argmax()]
@@ -177,8 +250,10 @@ def find_hubs(df, c, mine, tracts, rest, limit=160):
             "name": name, "state": state, "lat": mine.lat[peak], "lon": mine.lon[peak],
             "score": order.score[i], "community": order.community[i], "supply": order.supply[i],
             "streets": [x for x, n in streets.items() if n >= 3][:2],
-            "residents": int(t[first].iloc[q].sum()), "born": int(t[second].iloc[q].sum()),
-            "moe": int(np.sqrt((t[first[:-1] + "M"].iloc[q].clip(lower=0) ** 2).sum())),
+            "residents": int(t[group].iloc[q].to_numpy().sum()),
+            "born": int(t[born].iloc[q].to_numpy().sum()) if born else None,
+            "moe": int(np.sqrt((t[margins].iloc[q].clip(lower=0).to_numpy() ** 2).sum())),
+            **({"parts": makeup(parts, mine.iloc[r], t.iloc[q], usual)} if parts else {}),
             "population": int(t.B01003_001E.iloc[q].sum()), "restaurants": len(r),
             "all_restaurants": int(bn[btree.query_ball_point(mx[peak], 10)].sum())})
     return pd.DataFrame(hubs)
@@ -195,7 +270,7 @@ def confidence(h):
     return "medium"
 
 
-def export(c, df, hubs):
+def export(c, df, hubs, parts=()):
     rep_file = ROOT / f"data/reputation/{c['id']}.json"
     rep = json.loads(rep_file.read_text()) if rep_file.exists() else \
         {"sources": [], "mentions": [], "collected": None}
@@ -222,7 +297,8 @@ def export(c, df, hubs):
     src = json.loads((ROOT / "data/census/source.json").read_text())
     rel = Path(sys.argv[1]).with_name("overture_release.txt").read_text().strip()
     test_file = ROOT / "work/test.json"
-    data = {"id": c["id"], "name": c["name"], "born_in": c["born_in"], "census": src["dataset"], "restaurants": rel,
+    data = {"id": c["id"], "name": c["name"], "born_in": c.get("born_in"), "note": c.get("note"),
+            "census": src["dataset"], "restaurants": rel,
             "sources": rep["sources"], "collected": rep["collected"], "hubs": out, "cells": cells}
     if test_file.exists():
         data["test"] = json.loads(test_file.read_text()).get(c["id"])

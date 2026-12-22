@@ -1,35 +1,1027 @@
 {
-  "cuisines": [
+ "cuisines": [
+  {
+   "id": "chinese",
+   "name": "Chinese",
+   "region": "East Asia",
+   "dishes": [
+    "dumplings",
+    "roast duck",
+    "mapo tofu",
+    "fried rice"
+   ],
+   "born_in": "China or Hong Kong",
+   "community": [
     {
-      "id": "vietnamese",
-      "name": "Vietnamese",
-      "region": "Southeast Asia",
-      "dishes": [
-        "pho",
-        "banh mi",
-        "bun bo hue",
-        "bun cha",
-        "com tam",
-        "goi cuon",
-        "Viet-Cajun crawfish"
-      ],
-      "born_in": "Vietnam",
-      "community": [
-        {
-          "column": "B02018_019E",
-          "label_ends_with": "!!Vietnamese",
-          "label": "Vietnamese residents, alone or in combination"
-        },
-        {
-          "column": "B05006_077E",
-          "label_ends_with": "!!Vietnam",
-          "label": "Residents born in Vietnam"
-        }
-      ],
-      "restaurant_tags": [
-        "vietnamese_restaurant"
-      ],
-      "name_pattern": "\\bph[oở]\\b|b[aá]nh m[iì]|\\bviet|b[uú]n b[oò]"
+     "column": "B02018_002E",
+     "label_ends_with": "!!Chinese, except Taiwanese",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_050E",
+     "label_ends_with": "!!China, excluding Hong Kong and Taiwan",
+     "kind": "born"
+    },
+    {
+     "column": "B05006_051E",
+     "label_ends_with": "!!Hong Kong",
+     "kind": "born"
     }
-  ]
+   ],
+   "restaurant_tags": [
+    "chinese_restaurant"
+   ],
+   "name_pattern": "",
+   "note": "Many old takeout shops use names like Hunan and Szechuan, so those two are often overcounted.",
+   "parts": [
+    {
+     "id": "cantonese-and-hong-kong",
+     "name": "Cantonese and Hong Kong",
+     "dishes": [
+      "dim sum",
+      "roast goose",
+      "wonton noodles",
+      "claypot rice"
+     ],
+     "restaurant_tags": [
+      "cantonese_restaurant",
+      "dim_sum_restaurant"
+     ],
+     "name_pattern": "cantonese|canton\\b|dim sum|hong kong|\\bhk\\b|cha chaan|siu mei|congee"
+    },
+    {
+     "id": "sichuan",
+     "name": "Sichuan",
+     "dishes": [
+      "mapo tofu",
+      "hot pot",
+      "dan dan noodles"
+     ],
+     "restaurant_tags": [
+      "sichuan_restaurant"
+     ],
+     "name_pattern": "sichuan|szechuan|szechwan|chengdu|chongqing|sze ?chuan"
+    },
+    {
+     "id": "hunan",
+     "name": "Hunan",
+     "dishes": [
+      "steamed fish head with chili",
+      "smoked pork"
+     ],
+     "restaurant_tags": [
+      "hunan_restaurant"
+     ],
+     "name_pattern": "hunan\\b|changsha|xiang cai"
+    },
+    {
+     "id": "shanghainese-and-jiangnan",
+     "name": "Shanghainese and Jiangnan",
+     "dishes": [
+      "soup dumplings",
+      "red-braised pork",
+      "drunken chicken"
+     ],
+     "restaurant_tags": [
+      "shanghainese_restaurant"
+     ],
+     "name_pattern": "shanghai|jiangnan|suzhou|hangzhou|ningbo|xiao ?long ?bao|soup dumpling"
+    },
+    {
+     "id": "beijing-and-shandong",
+     "name": "Beijing and Shandong",
+     "dishes": [
+      "Peking duck",
+      "zhajiang noodles",
+      "jianbing"
+     ],
+     "restaurant_tags": [
+      "beijing_restaurant"
+     ],
+     "name_pattern": "beijing|peking duck|shandong|jianbing|qingdao|tianjin"
+    },
+    {
+     "id": "northeastern",
+     "name": "Northeastern (Dongbei)",
+     "dishes": [
+      "guo bao rou",
+      "pickled cabbage stew",
+      "dumplings"
+     ],
+     "restaurant_tags": [
+      "dongbei_restaurant"
+     ],
+     "name_pattern": "dongbei|harbin|manchuria|northeast(?:ern)? chinese"
+    },
+    {
+     "id": "xian-and-northwestern",
+     "name": "Xi'an and Northwestern",
+     "dishes": [
+      "biang biang noodles",
+      "lamb paomo",
+      "Lanzhou beef noodles"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "xi ?'?an\\b|shaanxi|biang|lanzhou"
+    },
+    {
+     "id": "fuzhou",
+     "name": "Fuzhou",
+     "dishes": [
+      "fish balls",
+      "peanut noodles",
+      "lychee pork"
+     ],
+     "restaurant_tags": [
+      "fujian_restaurant"
+     ],
+     "name_pattern": "fuzhou|foo ?chow|fu zhou|shaxian|sha xian"
+    },
+    {
+     "id": "hokkien",
+     "name": "Hokkien (Minnan)",
+     "dishes": [
+      "popiah",
+      "oyster omelette",
+      "ang ku kueh"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "hokkien|minnan|xiamen|\\bamoy|quanzhou|popiah"
+    },
+    {
+     "id": "teochew",
+     "name": "Teochew (Chaozhou)",
+     "dishes": [
+      "braised goose",
+      "oyster omelette",
+      "beef hot pot"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "teo ?chew|chiu ?chow|chao ?zhou|chao ?shan|trieu chau"
+    },
+    {
+     "id": "hakka",
+     "name": "Hakka",
+     "dishes": [
+      "salt-baked chicken",
+      "stuffed tofu",
+      "lei cha"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "hakka"
+    },
+    {
+     "id": "yunnan",
+     "name": "Yunnan",
+     "dishes": [
+      "crossing-the-bridge noodles",
+      "mushroom dishes"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "yunnan|yun nan|kunming|dian xi|cross(?:ing)? (?:the )?bridge"
+    },
+    {
+     "id": "guizhou-and-guangxi",
+     "name": "Guizhou and Guangxi",
+     "dishes": [
+      "sour fish soup",
+      "Guilin and Liuzhou rice noodles"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "guizhou|guilin|liuzhou|luosifen|guangxi"
+    }
+   ]
+  },
+  {
+   "id": "taiwanese",
+   "name": "Taiwanese",
+   "region": "East Asia",
+   "dishes": [
+    "beef noodle soup",
+    "popcorn chicken",
+    "lu rou fan"
+   ],
+   "born_in": "Taiwan",
+   "community": [
+    {
+     "column": "B02018_008E",
+     "label_ends_with": "!!Taiwanese",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_052E",
+     "label_ends_with": "!!Taiwan",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "taiwanese_restaurant"
+   ],
+   "name_pattern": "taiwan|taipei|formosa"
+  },
+  {
+   "id": "japanese",
+   "name": "Japanese",
+   "region": "East Asia",
+   "dishes": [
+    "sushi",
+    "ramen",
+    "tempura"
+   ],
+   "born_in": "Japan",
+   "community": [
+    {
+     "column": "B02018_004E",
+     "label_ends_with": "!!Japanese",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_053E",
+     "label_ends_with": "!!Japan",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "japanese_restaurant"
+   ],
+   "name_pattern": "",
+   "parts": [
+    {
+     "id": "sushi",
+     "name": "Sushi",
+     "dishes": [
+      "nigiri",
+      "omakase"
+     ],
+     "restaurant_tags": [
+      "sushi_restaurant"
+     ],
+     "name_pattern": "sushi|omakase"
+    },
+    {
+     "id": "ramen",
+     "name": "Ramen",
+     "dishes": [
+      "tonkotsu",
+      "shoyu",
+      "tsukemen"
+     ],
+     "restaurant_tags": [
+      "ramen_restaurant"
+     ],
+     "name_pattern": "ramen"
+    },
+    {
+     "id": "izakaya-and-yakitori",
+     "name": "Izakaya and yakitori",
+     "dishes": [
+      "skewers",
+      "karaage",
+      "small plates"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "izakaya|yakitori|kushi(?:yaki|katsu)|robata"
+    },
+    {
+     "id": "udon-and-soba",
+     "name": "Udon and soba",
+     "dishes": [
+      "udon",
+      "soba",
+      "tempura"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\budon\\b|\\bsoba\\b"
+    }
+   ]
+  },
+  {
+   "id": "korean",
+   "name": "Korean",
+   "region": "East Asia",
+   "dishes": [
+    "Korean BBQ",
+    "kimchi jjigae",
+    "bibimbap",
+    "japchae"
+   ],
+   "born_in": "Korea",
+   "community": [
+    {
+     "column": "B02018_005E",
+     "label_ends_with": "!!Korean",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_054E",
+     "label_ends_with": "!!Korea",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "korean_restaurant"
+   ],
+   "name_pattern": "korea|seoul",
+   "parts": [
+    {
+     "id": "korean-barbecue",
+     "name": "Korean barbecue",
+     "dishes": [
+      "galbi",
+      "samgyeopsal",
+      "bulgogi"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "(?:korean|k) ?-?(?:bbq|barbe?cue)|\\bkbbq|galbi|kalbi"
+    },
+    {
+     "id": "tofu-stew-and-soup-houses",
+     "name": "Tofu stew and soup houses",
+     "dishes": [
+      "sundubu",
+      "seolleongtang",
+      "gukbap"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "tofu house|soon ?tofu|sundubu|soondubu|\\bbcd\\b|seolleongtang|sul ?lung ?tang|gukbap"
+    },
+    {
+     "id": "korean-fried-chicken",
+     "name": "Korean fried chicken",
+     "dishes": [
+      "yangnyeom chicken",
+      "soy garlic wings"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "bonchon|bb\\.?q chicken|pelicana|kyochon|korean (?:fried )?chicken|\\bchimaek"
+    },
+    {
+     "id": "korean-chinese",
+     "name": "Korean-Chinese",
+     "dishes": [
+      "jajangmyeon",
+      "jjamppong",
+      "tangsuyuk"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "jja ?jang|jajang|jjam ?p?bong|jjamppong|zzajang"
+    }
+   ]
+  },
+  {
+   "id": "vietnamese",
+   "name": "Vietnamese",
+   "region": "Southeast Asia",
+   "dishes": [
+    "pho",
+    "banh mi",
+    "bun bo hue",
+    "bun cha",
+    "com tam",
+    "goi cuon",
+    "Viet-Cajun crawfish"
+   ],
+   "born_in": "Vietnam",
+   "community": [
+    {
+     "column": "B02018_019E",
+     "label_ends_with": "!!Vietnamese",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_077E",
+     "label_ends_with": "!!Vietnam",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "vietnamese_restaurant"
+   ],
+   "name_pattern": "\\bpho\\b|banh mi|\\bviet|bun bo",
+   "parts": [
+    {
+     "id": "hue-and-central-vietnamese",
+     "name": "Hue and Central Vietnamese",
+     "dishes": [
+      "bun bo hue",
+      "banh beo",
+      "mi quang"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bhue\\b|bun bo|\\bmi quang|da nang|hoi an|banh beo|quang ngai"
+    },
+    {
+     "id": "northern-vietnamese",
+     "name": "Northern Vietnamese (Hanoi)",
+     "dishes": [
+      "bun cha",
+      "pho bac",
+      "cha ca"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "ha ?noi|bun cha|pho bac\\b|\\bcha ca\\b"
+    },
+    {
+     "id": "viet-cajun",
+     "name": "Viet-Cajun",
+     "dishes": [
+      "garlic butter crawfish",
+      "seafood boil"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "(?:viet|asian).*cajun|cajun.*(?:viet|asian)|boiling crab|crawfish.*(?:pho|viet)|(?:pho|viet).*crawfish"
+    }
+   ]
+  },
+  {
+   "id": "thai",
+   "name": "Thai",
+   "region": "Southeast Asia",
+   "dishes": [
+    "pad thai",
+    "green curry",
+    "boat noodles"
+   ],
+   "born_in": "Thailand",
+   "community": [
+    {
+     "column": "B02018_018E",
+     "label_ends_with": "!!Thai",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_076E",
+     "label_ends_with": "!!Thailand",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "thai_restaurant"
+   ],
+   "name_pattern": "\\bthai\\b|bangkok",
+   "parts": [
+    {
+     "id": "isan-and-northern-thai",
+     "name": "Isan and Northern Thai",
+     "dishes": [
+      "som tam",
+      "larb",
+      "khao soi"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bis+[ae]*r?n\\b|som ?tum|som ?tam|khao soi|chiang ?mai|\\blanna\\b|larb"
+    },
+    {
+     "id": "southern-thai",
+     "name": "Southern Thai",
+     "dishes": [
+      "khua kling",
+      "turmeric curry"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "southern thai|phuket|hat ?yai|songkhla|krabi"
+    }
+   ]
+  },
+  {
+   "id": "filipino",
+   "name": "Filipino",
+   "region": "Southeast Asia",
+   "dishes": [
+    "adobo",
+    "sisig",
+    "lechon",
+    "pancit"
+   ],
+   "born_in": "the Philippines",
+   "community": [
+    {
+     "column": "B02018_012E",
+     "label_ends_with": "!!Filipino",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_074E",
+     "label_ends_with": "!!Philippines",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "filipino_restaurant"
+   ],
+   "name_pattern": "filipin|pinoy|manila|\\blumpia"
+  },
+  {
+   "id": "southeast-asian",
+   "name": "Southeast Asian",
+   "region": "Southeast Asia",
+   "dishes": [
+    "satay",
+    "laksa",
+    "nasi goreng",
+    "tea leaf salad"
+   ],
+   "born_in": "one of these countries",
+   "community": [
+    {
+     "column": "B05006_072E",
+     "label_ends_with": "!!Laos",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "=southeast_asian_restaurant"
+   ],
+   "name_pattern": "",
+   "note": "Vietnamese, Thai and Filipino have their own maps.",
+   "parts": [
+    {
+     "id": "indonesian",
+     "name": "Indonesian",
+     "dishes": [
+      "rendang",
+      "nasi goreng",
+      "satay"
+     ],
+     "community": [
+      {
+       "column": "B02018_013E",
+       "label_ends_with": "!!Indonesian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_071E",
+       "label_ends_with": "!!Indonesia",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Indonesia",
+     "restaurant_tags": [
+      "indonesian_restaurant"
+     ],
+     "name_pattern": "indonesia|\\bpadang\\b|jakarta|\\bnasi\\b",
+     "map": true
+    },
+    {
+     "id": "malaysian",
+     "name": "Malaysian",
+     "dishes": [
+      "laksa",
+      "roti canai",
+      "nasi lemak"
+     ],
+     "community": [
+      {
+       "column": "B02018_015E",
+       "label_ends_with": "!!Malaysian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_073E",
+       "label_ends_with": "!!Malaysia",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Malaysia",
+     "restaurant_tags": [
+      "malaysian_restaurant"
+     ],
+     "name_pattern": "malaysia|penang|\\blaksa\\b|kuala",
+     "map": true
+    },
+    {
+     "id": "singaporean",
+     "name": "Singaporean",
+     "dishes": [
+      "Hainanese chicken rice",
+      "chili crab"
+     ],
+     "community": [
+      {
+       "column": "B02018_017E",
+       "label_ends_with": "!!Singaporean",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_075E",
+       "label_ends_with": "!!Singapore",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Singapore",
+     "restaurant_tags": [
+      "singaporean_restaurant"
+     ],
+     "name_pattern": "singapore|hainan(?:ese)? chicken"
+    },
+    {
+     "id": "burmese",
+     "name": "Burmese",
+     "dishes": [
+      "tea leaf salad",
+      "mohinga"
+     ],
+     "community": [
+      {
+       "column": "B02018_010E",
+       "label_ends_with": "!!Burmese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_069E",
+       "label_ends_with": "!!Burma (Myanmar)",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Myanmar",
+     "restaurant_tags": [
+      "burmese_restaurant"
+     ],
+     "name_pattern": "burmese|\\bburma\\b|myanmar|yangon|mandalay|rangoon",
+     "map": true
+    },
+    {
+     "id": "lao",
+     "name": "Lao",
+     "dishes": [
+      "larb",
+      "sticky rice",
+      "papaya salad"
+     ],
+     "community": [
+      {
+       "column": "B02018_014E",
+       "label_ends_with": "!!Laotian",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "laotian_restaurant"
+     ],
+     "name_pattern": "\\blao\\b|laos|laotian|vientiane",
+     "map": true
+    },
+    {
+     "id": "cambodian",
+     "name": "Cambodian",
+     "dishes": [
+      "amok",
+      "lok lak",
+      "num pang"
+     ],
+     "community": [
+      {
+       "column": "B02018_011E",
+       "label_ends_with": "!!Cambodian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_070E",
+       "label_ends_with": "!!Cambodia",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Cambodia",
+     "restaurant_tags": [
+      "cambodian_restaurant"
+     ],
+     "name_pattern": "cambodia|khmer|phnom|angkor",
+     "map": true
+    },
+    {
+     "id": "hmong",
+     "name": "Hmong",
+     "dishes": [
+      "purple sticky rice",
+      "boiled pork and greens",
+      "pepper sauce"
+     ],
+     "community": [
+      {
+       "column": "B02018_003E",
+       "label_ends_with": "!!Hmong",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "hmong"
+    }
+   ]
+  },
+  {
+   "id": "indian-and-south-asian",
+   "name": "Indian and South Asian",
+   "region": "South Asia",
+   "dishes": [
+    "curry",
+    "naan",
+    "biryani",
+    "chaat"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [
+    "=south_asian_restaurant"
+   ],
+   "name_pattern": "",
+   "parts": [
+    {
+     "id": "indian",
+     "name": "Indian",
+     "dishes": [
+      "curries",
+      "dosas",
+      "biryani",
+      "chaat"
+     ],
+     "community": [
+      {
+       "column": "B02018_021E",
+       "label_ends_with": "!!Asian Indian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_060E",
+       "label_ends_with": "!!India",
+       "kind": "born"
+      }
+     ],
+     "born_in": "India",
+     "restaurant_tags": [
+      "indian_restaurant"
+     ],
+     "name_pattern": "\\bindia|tandoor|curry house",
+     "map": true
+    },
+    {
+     "id": "pakistani",
+     "name": "Pakistani",
+     "dishes": [
+      "nihari",
+      "karahi",
+      "haleem"
+     ],
+     "community": [
+      {
+       "column": "B02018_025E",
+       "label_ends_with": "!!Pakistani",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_064E",
+       "label_ends_with": "!!Pakistan",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Pakistan",
+     "restaurant_tags": [
+      "pakistani_restaurant"
+     ],
+     "name_pattern": "pakistan|karachi|lahore|\\bnihari|karahi",
+     "map": true
+    },
+    {
+     "id": "bangladeshi",
+     "name": "Bangladeshi",
+     "dishes": [
+      "kacchi biryani",
+      "bhorta",
+      "hilsa"
+     ],
+     "community": [
+      {
+       "column": "B02018_022E",
+       "label_ends_with": "!!Bangladeshi",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_058E",
+       "label_ends_with": "!!Bangladesh",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Bangladesh",
+     "restaurant_tags": [
+      "bangladeshi_restaurant"
+     ],
+     "name_pattern": "bangla|dhaka|sylhet",
+     "map": true
+    },
+    {
+     "id": "nepali",
+     "name": "Nepali",
+     "dishes": [
+      "momo",
+      "dal bhat",
+      "thukpa"
+     ],
+     "community": [
+      {
+       "column": "B02018_024E",
+       "label_ends_with": "!!Nepalese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_063E",
+       "label_ends_with": "!!Nepal",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Nepal",
+     "restaurant_tags": [
+      "nepalese_restaurant",
+      "=himalayan_restaurant"
+     ],
+     "name_pattern": "nepal|himalaya|kathmandu|everest|sherpa|\\bmomo\\b",
+     "map": true
+    },
+    {
+     "id": "sri-lankan",
+     "name": "Sri Lankan",
+     "dishes": [
+      "hoppers",
+      "kottu",
+      "lamprais"
+     ],
+     "community": [
+      {
+       "column": "B02018_027E",
+       "label_ends_with": "!!Sri Lankan",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_065E",
+       "label_ends_with": "!!Sri Lanka",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Sri Lanka",
+     "restaurant_tags": [
+      "sri_lankan_restaurant"
+     ],
+     "name_pattern": "sri ?lanka|\\bceylon\\b|\\bkottu"
+    },
+    {
+     "id": "bhutanese",
+     "name": "Bhutanese",
+     "dishes": [
+      "ema datshi",
+      "red rice"
+     ],
+     "community": [
+      {
+       "column": "B02018_023E",
+       "label_ends_with": "!!Bhutanese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_059E",
+       "label_ends_with": "!!Bhutan",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Bhutan",
+     "restaurant_tags": [],
+     "name_pattern": "bhutan|druk\\b"
+    },
+    {
+     "id": "tibetan",
+     "name": "Tibetan",
+     "dishes": [
+      "momo",
+      "thenthuk",
+      "tsampa"
+     ],
+     "restaurant_tags": [
+      "tibetan_restaurant"
+     ],
+     "name_pattern": "tibet|lhasa"
+    },
+    {
+     "id": "punjabi-and-north-indian",
+     "name": "Punjabi and North Indian",
+     "dishes": [
+      "butter chicken",
+      "chole bhature",
+      "tandoori breads"
+     ],
+     "restaurant_tags": [
+      "north_indian_restaurant"
+     ],
+     "name_pattern": "punjab|amritsar|\\bdhaba|chandigarh|delhi|tandoor"
+    },
+    {
+     "id": "mughlai-and-awadhi",
+     "name": "Mughlai and Awadhi",
+     "dishes": [
+      "korma",
+      "nihari",
+      "kebabs"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "mughal|mughlai|moghul|lucknow|awadh|nawab"
+    },
+    {
+     "id": "gujarati",
+     "name": "Gujarati",
+     "dishes": [
+      "thali",
+      "dhokla",
+      "undhiyu"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "gujarat|surati|kathiawad|rajwadi|dhokla|swaminarayan|ahmedabad"
+    },
+    {
+     "id": "mumbai-and-maharashtrian",
+     "name": "Mumbai and Maharashtrian",
+     "dishes": [
+      "vada pav",
+      "pav bhaji",
+      "misal"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "mumbai|bombay|maratha|marathi|vada ?pav|pune\\b"
+    },
+    {
+     "id": "tamil-and-chettinad",
+     "name": "Tamil and Chettinad",
+     "dishes": [
+      "dosa",
+      "idli",
+      "Chettinad chicken"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "chettinad|madras|tamil|madurai|\\bdosa|idli|anjappar|saravana"
+    },
+    {
+     "id": "telugu-andhra-and-hyderabadi",
+     "name": "Telugu, Andhra and Hyderabadi",
+     "dishes": [
+      "Hyderabadi biryani",
+      "gongura",
+      "spicy curries"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "hyderabad|andhra|telugu|telangana|vijayawada|guntur|bawarchi|paradise biryani"
+    },
+    {
+     "id": "kerala",
+     "name": "Kerala (Malayali)",
+     "dishes": [
+      "appam",
+      "fish curry",
+      "beef fry"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "kerala|malabar|\\bcochin\\b|kumarakom|malayal|\\bthattukada"
+    },
+    {
+     "id": "karnataka-and-udupi",
+     "name": "Karnataka and Udupi",
+     "dishes": [
+      "Mysore masala dosa",
+      "bisi bele bath"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "udupi|mysore|bangalore|bengaluru|karnataka|mangalore"
+    },
+    {
+     "id": "bengali",
+     "name": "Bengali (Kolkata)",
+     "dishes": [
+      "kathi rolls",
+      "mustard fish",
+      "mishti"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "kolkata|calcutta|bengal|kathi|kati roll"
+    },
+    {
+     "id": "goan-and-konkani",
+     "name": "Goan and Konkani",
+     "dishes": [
+      "vindaloo",
+      "fish curry rice",
+      "xacuti"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bgoan?\\b|konkan|vindaloo"
+    },
+    {
+     "id": "indo-chinese",
+     "name": "Indo-Chinese",
+     "dishes": [
+      "gobi manchurian",
+      "hakka noodles",
+      "chili chicken"
+     ],
+     "restaurant_tags": [
+      "indo_chinese_restaurant"
+     ],
+     "name_pattern": "indo[ -]?chinese|indian chinese|manchurian|chinese.*(?:halal|desi)|tangra"
+    }
+   ]
+  }
+ ]
 }
