@@ -149,7 +149,7 @@
 * Birria|Birria tacos|Tijuana-style, dipped in broth and griddled.|210233
 ~ Grilled octopus 110212|Shrimp tacos 120121|Tuna tostada 121201|Carne asada tacos 110221|Lobster with beans 100121
 
-@tex-mex|american-regional|Tex-Mex|Tex-Mex|Tejano home cooking that conquered America. Cumin, chili gravy and yellow cheese.
+@tex-mex|american|Tex-Mex|Tex-Mex|Tejano home cooking that conquered America. Cumin, chili gravy and yellow cheese.
 ! Older than the border|Tejanos were cooking here before Texas was a state.
 ! Chili gravy|The brown-red sauce that defines the enchilada.
 ! Breakfast tacos|Flour tortillas, eggs and an argument between Austin and San Antonio.
@@ -161,7 +161,7 @@
 * Puffy taco|Puffy tacos|Fried until they balloon, from San Antonio.|100121
 ~ Cheese enchiladas with chili gravy 200232|Refried beans 000121|Tamales 100121|Carne guisada 100222|Salsa 220001
 
-@new-mexican|american-regional|New Mexican|New Mexican|Red or green? That's the state question, and it's about chili.
+@new-mexican|american|New Mexican|New Mexican|Red or green? That's the state question, and it's about chili.
 ! Hatch and Chimayo|Local chilies with names like wine regions.
 ! Pueblo and Spanish|Corn, beans, squash and lamb over 400 years.
 ! Christmas|The way to order both sauces.
@@ -267,6 +267,9 @@
 * Anticucho|Anticuchos|Grilled beef heart skewers.|210223
 * Arroz con pato|Arroz con pato|Duck with cilantro rice and beer.|110223
 * Picarones|Picarones|Squash and sweet potato doughnuts in syrup.|003022
+* Tacu tacu|Tacu tacu|Last night's rice and beans, fried crisp.|100121
+* Rocoto relleno|Rocoto relleno|Arequipa's stuffed hot pepper with melted cheese.|300231
+* Pachamanca|Pachamanca|Meat, potatoes and beans cooked underground on hot stones.|100223
 = Spicy: aji amarillo, rocoto
 = Sour: lime, vinegar
 = Umami: soy sauce, seafood, slow-cooked onions
@@ -276,15 +279,6 @@
 > Eat ceviche at lunch, as Peruvians traditionally do.
 > Drink chicha morada, made from purple corn.
 ~ Seafood rice 210212|Chicken soup with cilantro 100212|Fried seafood 120110|Tacu tacu 100121|Green sauce 310022|Fried rice 100311
-
-@pollo-a-la-brasa|peruvian|Pollo a la brasa|Pollo a la brasa|Charcoal chicken in a dark spice rub, and the green sauce everybody asks about.
-! Born near Lima|Created in the 1950s by Swiss hoteliers.
-! The green sauce|Creamy, herbal and hotter than it looks.
-! DC's favorite|Virginia and Maryland are full of these places.
-+ Pollo a la brasa|Rotisserie chicken|Soy, garlic and cumin under crisp skin.|110322
-* Peruvian green sauce|Green sauce|Chili, cilantro, garlic and mayo or cheese.|310022
-* Anticucho|Anticuchos|Skewers from the same fire.|210223
-~ Fries 000020|Fried yuca 000010|Yellow chili sauce 210020|Chicken soup 000111|Salad with lime 020001
 
 @chifa-and-nikkei|peruvian|Chifa and Nikkei|Chifa y nikkei|Peru's Chinese and Japanese kitchens. Both are over a century old.
 ! Chifa|Cantonese cooks met Peruvian ingredients. Lima has thousands of these restaurants.
@@ -555,51 +549,39 @@
 * Guava duff|Guava duff|Steamed dough rolled with guava and butter sauce.|003021
 ~ Peas and rice 000112|Chicken souse 230112|Baked macaroni 100130|Fried snapper 210110|Stew fish 110212
 
-@hawaiian-and-pacific||Hawaiian and Pacific||Raw fish, roast pork, taro and coconut, plus the plantation-era mix that gave Hawaii its plate lunch.
-+ Poke (dish)|Poke|Cubed raw fish with soy, sesame or sea salt.|101310
-+ Plate lunch|Plate lunch|Two scoops rice, macaroni salad and a main.|011220
-+ Kālua|Kalua pork|Smoky shredded pork.|000321
-+ Spam musubi|Spam musubi|Grilled Spam on rice with seaweed.|002310
-+ Loco moco|Loco moco|Burger patty, egg and gravy on rice.|000320
-* Laulau|Laulau|Pork and fish steamed in taro leaves.|000221
-* Palusami|Palusami|Taro leaves baked with coconut cream.|000131
-* Kelaguen|Kelaguen|Chamorro chicken with lemon and coconut.|230112
-* Shave ice|Shave ice|Fine snow with syrup, not a snow cone.|003000
+@pacific||Pacific Islander||Coconut, taro, roast pork and fresh fish from Samoa, Tonga, Guam, Fiji and the Marshall Islands.
++ Palusami|Palusami|Taro leaves baked with coconut cream.|000131
++ Kelaguen|Kelaguen|Chamorro chicken with lemon and coconut.|230112
+* Kokoda (dish)|Kokoda|Raw fish in lime and coconut milk.|120121
+* Lū sipi|Lu sipi|Tongan lamb in taro leaf.|000231
+* Oka iʻa|Oka|Raw fish in coconut and lime.|120121
+* Breadfruit|Breadfruit|Starchy, like potato and fresh bread.|001000
+= Sweet: coconut, tropical fruit
+= Umami: soy sauce, roast pork, corned beef
 = Spicy: chili pepper water, Guam's donne' peppers
 = Sour: lemon, vinegar, finadene sauce
-= Sweet: teriyaki, coconut, pineapple
-= Umami: soy sauce, smoked pork, Spam
-= Rich: coconut cream, macaroni salad
-> Plate lunch is a takeout habit. Eat it at the beach or in the car.
-> Look for poke at the fish counter, not only in bowls.
-> Las Vegas is called the ninth island for a reason.
-~ Teriyaki beef 003311|Garlic shrimp 100122|Macaroni salad 011020|Lomi salmon 020201|Taro greens 000121|Short ribs 002321
-
-@hawaiian|hawaiian-and-pacific|Hawaiian|Local food|What Hawaii eats every day: Japanese, Chinese, Filipino, Korean, Portuguese and Native Hawaiian food on one plate.
+= Rich: coconut cream, pork
+> Church fairs and cultural festivals are the best place to try island food.
+> Island grocery stores often sell hot food at the back.
+~ Taro greens 000121|Roast pork 000221|Banana in coconut cream 002020|Corned beef with greens 000330|Grilled fish 010101
+@hawaiian|american|Hawaiian|Local food|What Hawaii eats every day: Japanese, Chinese, Filipino, Korean, Portuguese and Native Hawaiian food on one plate.
 ! Plantation roots|Workers from many countries shared their lunches.
 ! Two scoops|Rice, always. Macaroni salad, almost always.
-! Local grocery stores|Often the best poke in town.
+! Older than the plate lunch|Taro, kalua pig and laulau are Native Hawaiian food.
 + Poke (dish)|Poke|Ahi with soy, onion and sesame.|101310
 + Plate lunch|Plate lunch|Chicken katsu, short ribs or kalua pork.|011220
 + Loco moco|Loco moco|Rice, burger, egg, gravy.|000320
 * Spam musubi|Spam musubi|The snack at every corner store.|002310
 * Saimin|Saimin|Hawaii's own noodle soup.|000310
 * Malasada|Malasadas|Portuguese doughnuts without a hole.|003010
-~ Garlic shrimp 100122|Teriyaki beef 003311|Huli huli chicken 012311|Macaroni salad 011020|Kimchi 330301|Manapua 002210
-
-@traditional-hawaiian|hawaiian-and-pacific|Native Hawaiian|ʻAi Hawaiʻi|Taro, pork, fish and seaweed, cooked in an underground oven. Older than the plate lunch by centuries.
-! Imu|Hot stones, banana leaves and hours of patience.
-! Kalo|Taro is family in Hawaiian tradition, not just a crop.
-! Salt and seaweed|The original way to season fish.
-+ Kālua|Kalua pork|Whole pig, smoked underground.|000321
-+ Laulau|Laulau|Pork wrapped in taro leaf.|000221
+* Kālua|Kalua pork|Whole pig, smoked underground.|000321
+* Laulau|Laulau|Pork wrapped in taro leaf.|000221
 * Poi|Poi|Pounded taro, fresh or slightly sour.|010000
 * Lomi salmon|Lomi salmon|Salted salmon with tomato and onion.|020201
 * Haupia|Haupia|Coconut pudding cut in squares.|002020
-* Squid lūʻau|Squid luau|Taro leaves and squid in coconut milk.|001221
-~ Chicken long rice 000211|Dried beef 000310|Poke with seaweed 000300|Sweet potato 002000
+~ Garlic shrimp 100122|Teriyaki beef 003311|Huli huli chicken 012311|Macaroni salad 011020|Kimchi 330301|Manapua 002210
 
-@samoan-and-tongan|hawaiian-and-pacific|Samoan and Tongan|Mea'ai Samoa|Coconut cream, taro and roast meat from the earth oven, usually after church.
+@samoan-and-tongan|pacific|Samoan and Tongan|Mea'ai Samoa|Coconut cream, taro and roast meat from the earth oven, usually after church.
 ! Umu|An above-ground oven of hot stones.
 ! Sunday lunch|The big meal of the week.
 ! Where to look|Utah, Southern California, Tacoma and the Bay Area.
@@ -611,7 +593,7 @@
 * Kava|Kava|Earthy root drink, shared in ceremony.|000001
 ~ Roast pork 000221|Taro in coconut cream 001020|Corned beef with greens 000330|Banana in coconut cream 002020|Grilled chicken 000211
 
-@chamorro|hawaiian-and-pacific|Chamorro|Nengkånno' Chamoru|Food from Guam and the Marianas: red rice, barbecue and lemony chopped meat.
+@chamorro|pacific|Chamorro|Nengkånno' Chamoru|Food from Guam and the Marianas: red rice, barbecue and lemony chopped meat.
 ! Fiesta table|Red rice at one end, desserts at the other.
 ! Finadene|Soy, lemon or vinegar, onion and hot pepper.
 ! Spanish and Filipino traces|Three centuries of trade and rule.
@@ -622,7 +604,7 @@
 * Latiya|Latiya|Cake under vanilla custard and cinnamon.|003021
 ~ Barbecue ribs 012311|Shrimp fritters 000120|Spinach in coconut 010121|Flour tortillas 001020|Eggplant in coconut 120121
 
-@fijian|hawaiian-and-pacific|Fijian|Kakana vaka-Viti|Indigenous earth-oven food beside Indo-Fijian curry. Coconut meets cumin.
+@fijian|pacific|Fijian|Kakana vaka-Viti|Indigenous earth-oven food beside Indo-Fijian curry. Coconut meets cumin.
 ! Two traditions|Indian workers arrived under British rule and stayed.
 ! Lovo|Meat, taro and fish cooked underground.
 ! Where to look|Sacramento, Modesto and the Bay Area.
@@ -632,7 +614,7 @@
 * Roti|Roti|Soft and rolled around curry.|000010
 ~ Lamb curry 300123|Duck curry 300123|Taro leaves in coconut 000131|Tamarind chutney 232001|Dal soup 110013|Fried fish 110110
 
-@marshallese-and-micronesian|hawaiian-and-pacific|Marshallese and Micronesian||Coconut, breadfruit, pandanus and fish from the smallest islands on this map.
+@marshallese-and-micronesian|pacific|Marshallese and Micronesian||Coconut, breadfruit, pandanus and fish from the smallest islands on this map.
 ! Springdale|The Arkansas city with the biggest Marshallese community on the mainland.
 ! Mostly at home|Few restaurants exist. Look for church events and markets.
 ! Breadfruit|Roasted whole, or fermented to last.
@@ -641,7 +623,7 @@
 * Pandanus tectorius|Pandanus|A fibrous, sweet fruit.|002001
 ~ Grilled fish 010200|Raw fish with lime 030200|Fish in coconut milk 010221|Fried chicken 000120|Banana pancakes 002010|Taro 000000
 
-@australian-and-new-zealand|hawaiian-and-pacific|Australian and New Zealand||Meat pies, excellent coffee and relaxed brunch.
+@australian-and-new-zealand||Australian and New Zealand||Meat pies, excellent coffee and relaxed brunch.
 ! Flat white|Both countries claim it.
 ! Bakery culture|Hot pies and sausage rolls for lunch.
 ! Hangi|Maori earth-oven cooking in New Zealand.
@@ -653,7 +635,7 @@
 * Vegemite|Vegemite|Salty yeast spread. Use very little, with butter.|000300
 ~ Fish and chips 010120|Avocado toast 010021|Grilled lamb 000222|Chicken parma 010231|Barbecue shrimp 010112|Beetroot burger 021221
 
-@american-regional||American||Food invented here. Smoke, spice and Sunday cooking from the people who shaped it: Black, Cajun, Tejano, Pueblo and many more.
+@american||American||Food invented here. Smoke, spice and Sunday cooking from the people who shaped it: Black, Cajun, Tejano, Pueblo and many more.
 + Fried chicken|Fried chicken|Seasoned, dredged and fried in a skillet.|100121
 + Gumbo|Gumbo|Louisiana's dark, thick stew over rice.|200322
 + Barbecue in the United States|Barbecue|Low heat, wood smoke, long hours.|112221
@@ -672,7 +654,7 @@
 > Barbecue places close when the meat runs out, so go early.
 ~ Catfish 100120|Red beans and rice 100221|Cornbread 001010|Pulled pork 022221|Potato salad 011020|Black-eyed peas 000211
 
-@soul-food|american-regional|Soul food|Soul food|African American cooking, carried from the South to every big city. Slow greens, crisp chicken and cornbread.
+@soul-food|american|Soul food|Soul food|African American cooking, carried from the South to every big city. Slow greens, crisp chicken and cornbread.
 ! African roots|Okra, black-eyed peas, yams and rice traditions crossed with enslaved people.
 ! Great Migration|Families took the food to Chicago, Detroit, Harlem and Oakland.
 ! Sunday dinner|After church, with everyone.
@@ -685,7 +667,7 @@
 * Sweet potato pie|Sweet potato pie|The Thanksgiving pie.|003022
 ~ Smothered pork chops 100321|Fried catfish 100120|Black-eyed peas 000211|Oxtails 000321|Red rice 100111|Hot water cornbread 000010
 
-@cajun-and-creole|american-regional|Cajun and Creole|Cuisine louisianaise|Roux, peppers, sausage and seafood. Louisiana's two great kitchens, cooked side by side.
+@cajun-and-creole|american|Cajun and Creole|Cuisine louisianaise|Roux, peppers, sausage and seafood. Louisiana's two great kitchens, cooked side by side.
 ! Cajun or Creole|Cajun is country cooking. Creole is New Orleans, with more tomato and butter.
 ! The trinity|Onion, celery and green pepper.
 ! Many hands|French, Spanish, West African and Choctaw cooks shaped it.

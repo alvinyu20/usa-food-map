@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOWN_KM = 9
 STEADY_PLACES, STEADY_PEOPLE = 150, 20000   # small places are pulled toward the national average by this much
 # Too many old takeout shops and pizzerias use these names for them to mean anything here
-NOISY = {"hunan", "roman", "sicilian", "northern-italian", "american-regional"}
+NOISY = {"hunan", "roman", "sicilian", "northern-italian", "american", "italian-american"}
 SMALL = {"kurdish", "bosnian", "jordanian", "palestinian", "chamorro"}  # few restaurants anywhere, so three together mean something
 REGION = {s: r for r, l in {
     "Northeast": "CT ME MA NH RI VT NJ NY PA", "Midwest": "IL IN MI OH WI IA KS MN MO NE ND SD",
@@ -39,6 +39,8 @@ def main():
     county, info = dict(zip(metros.county, metros.cbsa)), metros.drop_duplicates("cbsa").set_index("cbsa")
     tracts = pd.read_parquet(ROOT / "data/census/tracts.parquet")
     tracts = tracts[tracts.lat.notna() & ~tracts.geoid.str.startswith("72")].reset_index(drop=True)
+    config = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
+    tracts = B.add_people(tracts, config)
     tracts["metro"] = tracts.geoid.str[:5].map(county)
     tx = B.xyz(tracts.lat, tracts.lon)
     ttree = cKDTree(tx)
@@ -50,7 +52,6 @@ def main():
     pop = tracts.B01003_001E.to_numpy(float)
 
     # One row per cuisine: which restaurants, how many people, where it ranks
-    config = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
     index = {c["id"]: c for c in json.loads((ROOT / "data/map/index.json").read_text())}
     ids, root, hits, people, one = [], {}, {}, {}, {}
     for top in config:
@@ -63,14 +64,17 @@ def main():
         hits[top["id"]] = whole
         for c in (top, *parts):
             cols = B.columns(c, "group") + ([x for p in parts for x in B.columns(p, "group")] if c is top else [])
+            if f"L_{c['id']}" in tracts:
+                cols = [f"L_{c['id']}"]
             people[c["id"]] = tracts[list(dict.fromkeys(cols))].sum(axis=1).to_numpy(float) if cols else None
             root[c["id"]], one[c["id"]] = top["id"], bool(c.get("supply_only"))
             ids.append(c["id"])
-    broad = [c["id"] for c in config if c.get("pool", True)] + [p["id"] for c in config if not c.get("pool", True) for p in c["parts"]]
+    broad = [c["id"] for c in config if c["id"] != "american"] + [p["id"] for c in config if c["id"] == "american" for p in c["parts"]]
+    guess = {i for i, x in index.items() if x.get("est")}  # too few restaurants to rank a city by
     hubs = pd.DataFrame([{"c": i, "rank": h["rank"], "name": h["name"], "state": h["state"], "lat": h["lat"], "lon": h["lon"],
                           "n": h["restaurants"], "hub": h["id"],
                           "lean": {p["id"]: p["restaurants"] * np.log2(1 + p["times"]) for p in h.get("parts", []) if p["restaurants"] >= 3 and p["times"] >= 1.1}}
-                         for i, x in index.items() if x.get("pool") is not False
+                         for i, x in index.items() if i not in guess
                          for h in json.loads((ROOT / f"data/map/{i}.json").read_text())["hubs"]])
     hx = B.xyz(hubs.lat, hubs.lon)
     hubs["metro"] = tracts.metro.to_numpy()[ttree.query(hx)[1]]
@@ -153,7 +157,8 @@ def main():
             if k >= 30 and t:
                 names[f"{t}, {s}"] = i
     taken = {c["id"] for c in cities}
-    big = hubs[(hubs.n >= 4) & ((hubs["rank"] <= 3) | hubs.metro.isna() & (hubs["rank"] <= 10))].sort_values(["rank", "n"], ascending=[True, False])
+    firm = [i for i, x in index.items() if not x.get("wider")]  # a town needs its own community or restaurants, not a wider one
+    big = hubs[hubs.c.isin(firm) & (hubs.n >= 4) & ((hubs["rank"] <= 3) | hubs.metro.isna() & (hubs["rank"] <= 10))].sort_values(["rank", "n"], ascending=[True, False])
     for h in big.itertuples():
         i = slug(f"{h.name}-{h.state}")
         if i in taken or (pd.notna(h.metro) and h.name == info.name[h.metro]):
@@ -179,7 +184,7 @@ def main():
     for s in dict.fromkeys(REGION.values()):
         _, _, strong = view(np.flatnonzero(where == s), np.flatnonzero(code == s), hubs[hubs.state.map(REGION) == s])
         picked = []
-        for i in sorted((i for i in strong if i not in NOISY and i in index), key=lambda i: -strong[i]):
+        for i in sorted((i for i in strong if i not in NOISY and (not index[i].get("wider") or i == "sonoran") and (people[i] is not None or i not in guess)), key=lambda i: -strong[i]):
             if not any(root[i] == root[j] for j in picked):
                 picked.append(i)
         regions[s] = picked[:4]

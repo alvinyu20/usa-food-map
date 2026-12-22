@@ -21,6 +21,9 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python scripts/fetch_census.py
+      # The language counts are a big download, so only the yearly run and manual runs refresh them
+      - if: github.event_name != 'push'
+        run: python scripts/fetch_languages.py
       - run: python scripts/fetch_restaurants.py work
       - run: python scripts/build_scores.py work/us_food.parquet
       - run: python scripts/test_scores.py

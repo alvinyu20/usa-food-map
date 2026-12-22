@@ -48,7 +48,11 @@
       "cantonese_restaurant",
       "dim_sum_restaurant"
      ],
-     "name_pattern": "cantonese|canton\\b|dim sum|hong kong|\\bhk\\b|cha chaan|siu mei|congee"
+     "name_pattern": "cantonese|canton\\b|dim sum|hong kong|\\bhk\\b|cha chaan|siu mei|congee",
+     "speaks": [
+      "Cantonese"
+     ],
+     "who": "Cantonese speakers"
     },
     {
      "id": "sichuan",
@@ -105,7 +109,7 @@
     },
     {
      "id": "northeastern",
-     "name": "Northeastern (Dongbei)",
+     "name": "Dongbei (Northeastern)",
      "dishes": [
       "guo bao rou",
       "pickled cabbage stew",
@@ -152,7 +156,11 @@
      ],
      "short": "Hokkien",
      "restaurant_tags": [],
-     "name_pattern": "hokkien|minnan|xiamen|\\bamoy|quanzhou|popiah"
+     "name_pattern": "hokkien|minnan|xiamen|\\bamoy|quanzhou|popiah",
+     "speaks": [
+      "Min Nan Chinese"
+     ],
+     "who": "Hokkien (Min Nan) speakers"
     },
     {
      "id": "teochew",
@@ -164,7 +172,11 @@
      ],
      "short": "Teochew",
      "restaurant_tags": [],
-     "name_pattern": "teo ?chew|chiu ?chow|chao ?zhou|chao ?shan|trieu chau"
+     "name_pattern": "teo ?chew|chiu ?chow|chao ?zhou|chao ?shan|trieu chau",
+     "mix": [
+      "Chinese speakers born in Southeast Asia"
+     ],
+     "who": "Chinese speakers born in Southeast Asia"
     },
     {
      "id": "hakka",
@@ -234,6 +246,8 @@
    "dishes": [
     "sushi",
     "ramen",
+    "udon",
+    "yakitori",
     "tempura"
    ],
    "born_in": "Japan",
@@ -255,59 +269,18 @@
    "name_pattern": "",
    "parts": [
     {
-     "id": "sushi",
-     "name": "Sushi",
+     "id": "okinawan",
+     "name": "Okinawan",
      "dishes": [
-      "nigiri",
-      "omakase"
+      "goya champuru",
+      "Okinawa soba",
+      "rafute"
      ],
-     "short": "sushi",
-     "restaurant_tags": [
-      "sushi_restaurant"
-     ],
-     "name_pattern": "sushi|omakase",
-     "by": "dish"
-    },
-    {
-     "id": "ramen",
-     "name": "Ramen",
-     "dishes": [
-      "tonkotsu",
-      "shoyu",
-      "tsukemen"
-     ],
-     "short": "ramen",
-     "restaurant_tags": [
-      "ramen_restaurant"
-     ],
-     "name_pattern": "ramen",
-     "by": "dish"
-    },
-    {
-     "id": "izakaya-and-yakitori",
-     "name": "Izakaya and yakitori",
-     "dishes": [
-      "skewers",
-      "karaage",
-      "small plates"
-     ],
-     "short": "izakaya",
      "restaurant_tags": [],
-     "name_pattern": "izakaya|yakitori|kushi(?:yaki|katsu)|robata",
-     "by": "dish"
-    },
-    {
-     "id": "udon-and-soba",
-     "name": "Udon and soba",
-     "dishes": [
-      "udon",
-      "soba",
-      "tempura"
-     ],
-     "short": "udon",
-     "restaurant_tags": [],
-     "name_pattern": "\\budon\\b|\\bsoba\\b",
-     "by": "dish"
+     "name_pattern": "okinawan|okinawa soba|\\bhabuya|champuru|\\bshisa\\b.*(?:izakaya|soba)",
+     "ancestry": [
+      "Okinawan"
+     ]
     }
    ]
   },
@@ -319,7 +292,9 @@
     "Korean BBQ",
     "kimchi jjigae",
     "bibimbap",
-    "japchae"
+    "fried chicken",
+    "sundubu",
+    "jajangmyeon"
    ],
    "born_in": "Korea",
    "community": [
@@ -337,58 +312,7 @@
    "restaurant_tags": [
     "korean_restaurant"
    ],
-   "name_pattern": "korea|seoul",
-   "parts": [
-    {
-     "id": "korean-barbecue",
-     "name": "Korean barbecue",
-     "dishes": [
-      "galbi",
-      "samgyeopsal",
-      "bulgogi"
-     ],
-     "short": "barbecue",
-     "restaurant_tags": [],
-     "name_pattern": "(?:korean|k) ?-?(?:bbq|barbe?cue)|\\bkbbq|galbi|kalbi",
-     "by": "dish"
-    },
-    {
-     "id": "tofu-stew-and-soup-houses",
-     "name": "Tofu stew and soup houses",
-     "dishes": [
-      "sundubu",
-      "seolleongtang",
-      "gukbap"
-     ],
-     "short": "tofu stew",
-     "restaurant_tags": [],
-     "name_pattern": "tofu house|soon ?tofu|sundubu|soondubu|\\bbcd\\b|seolleongtang|sul ?lung ?tang|gukbap",
-     "by": "dish"
-    },
-    {
-     "id": "korean-fried-chicken",
-     "name": "Korean fried chicken",
-     "dishes": [
-      "yangnyeom chicken",
-      "soy garlic wings"
-     ],
-     "short": "fried chicken",
-     "restaurant_tags": [],
-     "name_pattern": "bonchon|bb\\.?q chicken|pelicana|kyochon|korean (?:fried )?chicken|\\bchimaek",
-     "by": "dish"
-    },
-    {
-     "id": "korean-chinese",
-     "name": "Korean-Chinese",
-     "dishes": [
-      "jajangmyeon",
-      "jjamppong",
-      "tangsuyuk"
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "jja ?jang|jajang|jjam ?p?bong|jjamppong|zzajang"
-    }
-   ]
+   "name_pattern": "korea|seoul"
   },
   {
    "id": "vietnamese",
@@ -446,14 +370,16 @@
      "name_pattern": "ha ?noi|bun cha|pho bac\\b|\\bcha ca\\b"
     },
     {
-     "id": "viet-cajun",
-     "name": "Viet-Cajun",
+     "id": "southern-vietnamese",
+     "name": "Saigon and the South",
      "dishes": [
-      "garlic butter crawfish",
-      "seafood boil"
+      "com tam",
+      "hu tieu",
+      "banh xeo"
      ],
      "restaurant_tags": [],
-     "name_pattern": "(?:viet|asian).*cajun|cajun.*(?:viet|asian)|boiling crab|crawfish.*(?:pho|viet)|(?:pho|viet).*crawfish"
+     "name_pattern": "saigon|sai gon|\\bcom tam|hu tieu|mien nam|can tho\\b|my tho\\b|vung tau",
+     "short": "Saigon"
     }
    ]
   },
@@ -480,16 +406,26 @@
    "supply_only": "Thai restaurants spread far beyond Thai communities, helped by a Thai government program that trained chefs and lent money. So this map is scored on restaurants alone.",
    "parts": [
     {
-     "id": "isan-and-northern-thai",
-     "name": "Isan and Northern Thai",
+     "id": "isan",
+     "name": "Isan",
      "dishes": [
       "som tam",
       "larb",
-      "khao soi"
+      "gai yang"
      ],
-     "short": "Isan",
      "restaurant_tags": [],
-     "name_pattern": "\\bis+[ae]*r?n\\b|som ?tum|som ?tam|khao soi|chiang ?mai|\\blanna\\b|larb"
+     "name_pattern": "\\bis[as]+a*r?n\\b|\\bisaan|\\be-?san\\b|som ?tum|som ?tam|larb|\\bzaap|\\bsaap\\b"
+    },
+    {
+     "id": "northern-thai",
+     "name": "Northern Thai",
+     "dishes": [
+      "khao soi",
+      "sai ua",
+      "hang le curry"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "khao ?soi|kao ?soi|chiang ?mai|\\blanna\\b|northern thai|chiang ?rai"
     },
     {
      "id": "southern-thai",
@@ -529,7 +465,39 @@
    "restaurant_tags": [
     "filipino_restaurant"
    ],
-   "name_pattern": "filipin|pinoy|manila|\\blumpia"
+   "name_pattern": "filipin|pinoy|manila|\\blumpia",
+   "parts": [
+    {
+     "id": "ilocano",
+     "name": "Ilocano",
+     "dishes": [
+      "bagnet",
+      "pinakbet",
+      "dinengdeng"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "ilocan|ilokan|ilocos|\\bvigan\\b|bagnet|pinakbet|laoag",
+     "speaks": [
+      "Ilocano"
+     ],
+     "who": "Ilocano speakers"
+    },
+    {
+     "id": "visayan",
+     "name": "Visayan",
+     "dishes": [
+      "chicken inasal",
+      "La Paz batchoy",
+      "kinilaw"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "visaya|bisaya|\\bcebu|iloilo|bacolod|batchoy|\\binasal|ilongg",
+     "speaks": [
+      "Cebuano"
+     ],
+     "who": "Cebuano speakers"
+    }
+   ]
   },
   {
    "id": "malaysian-singaporean-and-indonesian",
@@ -571,8 +539,7 @@
      "restaurant_tags": [
       "malaysian_restaurant"
      ],
-     "name_pattern": "malaysia|penang|\\blaksa\\b|kuala",
-     "map": true
+     "name_pattern": "malaysia|penang|\\blaksa\\b|kuala"
     },
     {
      "id": "singaporean",
@@ -623,10 +590,10 @@
      "restaurant_tags": [
       "indonesian_restaurant"
      ],
-     "name_pattern": "indonesia|\\bpadang\\b|jakarta|\\bnasi\\b",
-     "map": true
+     "name_pattern": "indonesia|\\bpadang\\b|jakarta|\\bnasi\\b"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "burmese-cambodian-and-lao",
@@ -672,8 +639,7 @@
      "restaurant_tags": [
       "burmese_restaurant"
      ],
-     "name_pattern": "burmese|\\bburma\\b|myanmar|yangon|mandalay|rangoon",
-     "map": true
+     "name_pattern": "burmese|\\bburma\\b|myanmar|yangon|mandalay|rangoon"
     },
     {
      "id": "cambodian",
@@ -699,8 +665,7 @@
      "restaurant_tags": [
       "cambodian_restaurant"
      ],
-     "name_pattern": "cambodia|khmer|phnom|angkor",
-     "map": true
+     "name_pattern": "cambodia|khmer|phnom|angkor"
     },
     {
      "id": "lao",
@@ -720,8 +685,7 @@
      "restaurant_tags": [
       "laotian_restaurant"
      ],
-     "name_pattern": "\\blao\\b|laos|laotian|vientiane",
-     "map": true
+     "name_pattern": "\\blao\\b|laos|laotian|vientiane"
     },
     {
      "id": "hmong",
@@ -741,7 +705,8 @@
      "restaurant_tags": [],
      "name_pattern": "hmong"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "indian-and-south-asian",
@@ -785,8 +750,7 @@
      "restaurant_tags": [
       "indian_restaurant"
      ],
-     "name_pattern": "\\bindia|tandoor|curry house",
-     "map": true
+     "name_pattern": "\\bindia|tandoor|curry house"
     },
     {
      "id": "pakistani",
@@ -812,8 +776,7 @@
      "restaurant_tags": [
       "pakistani_restaurant"
      ],
-     "name_pattern": "pakistan|karachi|lahore|\\bnihari|karahi",
-     "map": true
+     "name_pattern": "pakistan|karachi|lahore|\\bnihari|karahi"
     },
     {
      "id": "bangladeshi",
@@ -839,8 +802,7 @@
      "restaurant_tags": [
       "bangladeshi_restaurant"
      ],
-     "name_pattern": "bangla|dhaka|sylhet",
-     "map": true
+     "name_pattern": "bangla|dhaka|sylhet"
     },
     {
      "id": "nepali",
@@ -867,8 +829,7 @@
       "nepalese_restaurant",
       "=himalayan_restaurant"
      ],
-     "name_pattern": "nepal|himalaya|kathmandu|everest|sherpa|\\bmomo\\b",
-     "map": true
+     "name_pattern": "nepal|himalaya|kathmandu|everest|sherpa|\\bmomo\\b"
     },
     {
      "id": "sri-lankan",
@@ -930,7 +891,11 @@
      "restaurant_tags": [
       "tibetan_restaurant"
      ],
-     "name_pattern": "tibet|lhasa"
+     "name_pattern": "tibet|lhasa",
+     "speaks": [
+      "Tibetan"
+     ],
+     "who": "Tibetan speakers"
     },
     {
      "id": "punjabi-and-north-indian",
@@ -944,7 +909,11 @@
      "restaurant_tags": [
       "north_indian_restaurant"
      ],
-     "name_pattern": "punjab|amritsar|\\bdhaba|chandigarh|delhi|tandoor"
+     "name_pattern": "punjab|amritsar|\\bdhaba|chandigarh|delhi|tandoor",
+     "mix": [
+      "Punjabi speakers born in India"
+     ],
+     "who": "Punjabi speakers born in India"
     },
     {
      "id": "mughlai-and-awadhi",
@@ -956,7 +925,8 @@
      ],
      "short": "Mughlai",
      "restaurant_tags": [],
-     "name_pattern": "mughal|mughlai|moghul|lucknow|awadh|nawab"
+     "name_pattern": "mughal|mughlai|moghul|lucknow|awadh|nawab",
+     "people_of": "indian"
     },
     {
      "id": "gujarati",
@@ -967,7 +937,11 @@
       "undhiyu"
      ],
      "restaurant_tags": [],
-     "name_pattern": "gujarat|surati|kathiawad|rajwadi|dhokla|swaminarayan|ahmedabad"
+     "name_pattern": "gujarat|surati|kathiawad|rajwadi|dhokla|swaminarayan|ahmedabad",
+     "speaks": [
+      "Gujarati"
+     ],
+     "who": "Gujarati speakers"
     },
     {
      "id": "mumbai-and-maharashtrian",
@@ -979,7 +953,11 @@
      ],
      "short": "Mumbai",
      "restaurant_tags": [],
-     "name_pattern": "mumbai|bombay|maratha|marathi|vada ?pav|pune\\b"
+     "name_pattern": "mumbai|bombay|maratha|marathi|vada ?pav|pune\\b",
+     "speaks": [
+      "Marathi"
+     ],
+     "who": "Marathi speakers"
     },
     {
      "id": "tamil-and-chettinad",
@@ -991,7 +969,11 @@
      ],
      "short": "Tamil",
      "restaurant_tags": [],
-     "name_pattern": "chettinad|madras|tamil|madurai|\\bdosa|idli|anjappar|saravana"
+     "name_pattern": "chettinad|madras|tamil|madurai|\\bdosa|idli|anjappar|saravana",
+     "speaks": [
+      "Tamil"
+     ],
+     "who": "Tamil speakers"
     },
     {
      "id": "telugu-andhra-and-hyderabadi",
@@ -1003,7 +985,11 @@
      ],
      "short": "Telugu",
      "restaurant_tags": [],
-     "name_pattern": "hyderabad|andhra|telugu|telangana|vijayawada|guntur|bawarchi|paradise biryani"
+     "name_pattern": "hyderabad|andhra|telugu|telangana|vijayawada|guntur|bawarchi|paradise biryani",
+     "speaks": [
+      "Telugu"
+     ],
+     "who": "Telugu speakers"
     },
     {
      "id": "kerala",
@@ -1015,7 +1001,11 @@
      ],
      "short": "Kerala",
      "restaurant_tags": [],
-     "name_pattern": "kerala|malabar|\\bcochin\\b|kumarakom|malayal|\\bthattukada"
+     "name_pattern": "kerala|malabar|\\bcochin\\b|kumarakom|malayal|\\bthattukada",
+     "speaks": [
+      "Malayalam"
+     ],
+     "who": "Malayalam speakers"
     },
     {
      "id": "karnataka-and-udupi",
@@ -1026,7 +1016,11 @@
      ],
      "short": "Karnataka",
      "restaurant_tags": [],
-     "name_pattern": "udupi|mysore|bangalore|bengaluru|karnataka|mangalore"
+     "name_pattern": "udupi|mysore|bangalore|bengaluru|karnataka|mangalore",
+     "speaks": [
+      "Kannada"
+     ],
+     "who": "Kannada speakers"
     },
     {
      "id": "bengali",
@@ -1038,7 +1032,11 @@
      ],
      "short": "Bengali",
      "restaurant_tags": [],
-     "name_pattern": "kolkata|calcutta|bengal|kathi|kati roll"
+     "name_pattern": "kolkata|calcutta|bengal|kathi|kati roll",
+     "mix": [
+      "Bengali speakers born in India"
+     ],
+     "who": "Bengali speakers born in India"
     },
     {
      "id": "goan-and-konkani",
@@ -1050,7 +1048,11 @@
      ],
      "short": "Goan",
      "restaurant_tags": [],
-     "name_pattern": "\\bgoan?\\b|konkan|vindaloo"
+     "name_pattern": "\\bgoan?\\b|konkan|vindaloo",
+     "speaks": [
+      "Konkani"
+     ],
+     "who": "Konkani speakers"
     },
     {
      "id": "indo-chinese",
@@ -1063,9 +1065,11 @@
      "restaurant_tags": [
       "indo_chinese_restaurant"
      ],
-     "name_pattern": "indo[ -]?chinese|indian chinese|manchurian|chinese.*(?:halal|desi)|tangra"
+     "name_pattern": "indo[ -]?chinese|indian chinese|manchurian|chinese.*(?:halal|desi)|tangra",
+     "people_of": "indian"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "central-asian",
@@ -1106,8 +1110,7 @@
      "restaurant_tags": [
       "afghani_restaurant"
      ],
-     "name_pattern": "afghan|kabul|kabob.*(?:afghan)|\\bbolani",
-     "map": true
+     "name_pattern": "afghan|kabul|kabob.*(?:afghan)|\\bbolani"
     },
     {
      "id": "uzbek",
@@ -1133,8 +1136,7 @@
      "restaurant_tags": [
       "uzbek_restaurant"
      ],
-     "name_pattern": "uzbek|samarkand|tashkent|bukhara|\\bplov",
-     "map": true
+     "name_pattern": "uzbek|samarkand|tashkent|bukhara|\\bplov"
     },
     {
      "id": "uyghur",
@@ -1147,7 +1149,8 @@
      "restaurant_tags": [
       "xinjiang_restaurant"
      ],
-     "name_pattern": "uyghur|uighur|uygur|xinjiang"
+     "name_pattern": "uyghur|uighur|uygur|xinjiang",
+     "supply_only": "The Census doesn't count Uyghurs separately, so this map is scored on restaurants alone."
     },
     {
      "id": "kazakh-and-kyrgyz",
@@ -1190,7 +1193,8 @@
      "restaurant_tags": [],
      "name_pattern": ""
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "middle-eastern",
@@ -1241,8 +1245,7 @@
      "restaurant_tags": [
       "lebanese_restaurant"
      ],
-     "name_pattern": "leban|beirut",
-     "map": true
+     "name_pattern": "leban|beirut"
     },
     {
      "id": "syrian",
@@ -1268,8 +1271,7 @@
      "restaurant_tags": [
       "syrian_restaurant"
      ],
-     "name_pattern": "syria|damascus|aleppo|halab|\\bsham\\b",
-     "map": true
+     "name_pattern": "syria|damascus|aleppo|halab|\\bsham\\b"
     },
     {
      "id": "palestinian",
@@ -1287,8 +1289,7 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "palestin|jerusalem|nablus|ramallah|al ?quds",
-     "map": true
+     "name_pattern": "palestin|jerusalem|nablus|ramallah|al ?quds"
     },
     {
      "id": "jordanian",
@@ -1369,8 +1370,7 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "yemen|\\bsana'?a\\b|\\bmandi\\b|haraz|\\baden\\b",
-     "map": true
+     "name_pattern": "yemen|\\bsana'?a\\b|\\bmandi\\b|haraz|\\baden\\b"
     },
     {
      "id": "gulf-and-saudi",
@@ -1426,8 +1426,7 @@
      "restaurant_tags": [
       "persian_restaurant"
      ],
-     "name_pattern": "persia|\\biran|tehran|shiraz",
-     "map": true
+     "name_pattern": "persia|\\biran|tehran|shiraz"
     },
     {
      "id": "turkish",
@@ -1453,8 +1452,7 @@
      "restaurant_tags": [
       "turkish_restaurant"
      ],
-     "name_pattern": "turkish|istanbul|anatolia|\\bdoner|bosphorus|ankara|antalya",
-     "map": true
+     "name_pattern": "turkish|istanbul|anatolia|\\bdoner|bosphorus|ankara|antalya"
     },
     {
      "id": "kurdish",
@@ -1467,7 +1465,11 @@
      "restaurant_tags": [
       "kurdish_restaurant"
      ],
-     "name_pattern": "\\bkurd(?:ish|istan)|\\berbil\\b"
+     "name_pattern": "\\bkurd(?:ish|istan)|\\berbil\\b",
+     "speaks": [
+      "Kurdish"
+     ],
+     "who": "Kurdish speakers"
     },
     {
      "id": "israeli",
@@ -1493,8 +1495,7 @@
      "restaurant_tags": [
       "israeli_restaurant"
      ],
-     "name_pattern": "israeli\\b|tel aviv|\\btlv\\b|sabich|shakshuka",
-     "map": true
+     "name_pattern": "israeli\\b|tel aviv|\\btlv\\b|sabich|shakshuka"
     },
     {
      "id": "egyptian",
@@ -1520,8 +1521,7 @@
      "restaurant_tags": [
       "egyptian_restaurant"
      ],
-     "name_pattern": "egypt|cairo|koshar|alexandria\\b.*(?:egypt)",
-     "map": true
+     "name_pattern": "egypt|cairo|koshar|alexandria\\b.*(?:egypt)"
     },
     {
      "id": "moroccan",
@@ -1547,8 +1547,7 @@
      "restaurant_tags": [
       "moroccan_restaurant"
      ],
-     "name_pattern": "morocc|marrakes|casablanca|\\btagine",
-     "map": true
+     "name_pattern": "morocc|marrakes|casablanca|\\btagine"
     },
     {
      "id": "algerian-and-tunisian",
@@ -1592,8 +1591,7 @@
      "restaurant_tags": [
       "armenian_restaurant"
      ],
-     "name_pattern": "armenia|yerevan|lahmaj|ararat",
-     "map": true
+     "name_pattern": "armenia|yerevan|lahmaj|ararat"
     },
     {
      "id": "azerbaijani",
@@ -1615,7 +1613,8 @@
      ],
      "name_pattern": "azerbaijan|\\bbaku\\b"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "ethiopian-and-eritrean",
@@ -1655,8 +1654,7 @@
      "restaurant_tags": [
       "ethiopian_restaurant"
      ],
-     "name_pattern": "ethiopia|habesha|\\baddis\\b|injera|abyssinia|lalibela",
-     "map": true
+     "name_pattern": "ethiopia|habesha|\\baddis\\b|injera|abyssinia|lalibela"
     },
     {
      "id": "eritrean",
@@ -1682,7 +1680,8 @@
      "restaurant_tags": [],
      "name_pattern": "eritrea|asmara|massawa"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "other-african",
@@ -1799,8 +1798,7 @@
      "restaurant_tags": [
       "nigerian_restaurant"
      ],
-     "name_pattern": "nigeria|\\blagos\\b(?! azul)|naija|\\bsuya\\b|jollof|\\bbuka\\b|\\babuja",
-     "map": true
+     "name_pattern": "nigeria|\\blagos\\b(?! azul)|naija|\\bsuya\\b|jollof|\\bbuka\\b|\\babuja"
     },
     {
      "id": "ghanaian",
@@ -1989,7 +1987,8 @@
      ],
      "name_pattern": "south africa|\\bbraai|biltong|cape town|peri[ -]?peri"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "italian",
@@ -2029,7 +2028,7 @@
       "sfogliatella"
      ],
      "restaurant_tags": [],
-     "name_pattern": "napol|neapolitan|naples.*pizz|vera pizza"
+     "name_pattern": "\\bnapol(?:i|et|itan)|neapolitan|naples.*pizz|vera pizza"
     },
     {
      "id": "sicilian",
@@ -2040,17 +2039,11 @@
       "cannoli"
      ],
      "restaurant_tags": [],
-     "name_pattern": "sicil|palermo|catania|arancin"
-    },
-    {
-     "id": "roman",
-     "name": "Roman",
-     "dishes": [
-      "cacio e pepe",
-      "carbonara"
+     "name_pattern": "sicil|palermo|catania|arancin",
+     "ancestry": [
+      "Sicilian"
      ],
-     "restaurant_tags": [],
-     "name_pattern": "\\broma\\b|roman\\b.*(?:pizza|kitchen)|trastevere|cacio"
+     "who": "People of Sicilian ancestry"
     },
     {
      "id": "northern-italian",
@@ -2062,17 +2055,6 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "northern italian|bologna|emilia|tuscan|toscana|firenze|milano|piemont|veneto"
-    },
-    {
-     "id": "italian-american-red-sauce",
-     "name": "Italian-American red sauce",
-     "short": "red sauce",
-     "dishes": [
-      "chicken parm",
-      "Sunday gravy"
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "red sauce|sunday (?:gravy|sauce)|parm\\b"
     }
    ]
   },
@@ -2172,8 +2154,7 @@
      "restaurant_tags": [
       "spanish_restaurant"
      ],
-     "name_pattern": "\\btapas|paella|barcelona|madrid|\\bspain\\b|sevilla",
-     "map": true
+     "name_pattern": "\\btapas|paella|barcelona|madrid|\\bspain\\b|sevilla"
     },
     {
      "id": "basque",
@@ -2219,10 +2200,10 @@
      "restaurant_tags": [
       "portuguese_restaurant"
      ],
-     "name_pattern": "portug|lisbo|\\bporto\\b|bacalha",
-     "map": true
+     "name_pattern": "portug|lisbo|\\bporto\\b|bacalha"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "british-german-and-nordic",
@@ -2264,7 +2245,6 @@
       "german_restaurant"
      ],
      "name_pattern": "german\\b|bavaria|schnitzel|biergarten|munich",
-     "map": true,
      "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
@@ -2287,7 +2267,6 @@
       "scottish_restaurant"
      ],
      "name_pattern": "british|english pub|meat pie|\\bpasty|pasties",
-     "map": true,
      "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
@@ -2315,7 +2294,6 @@
       "irish_restaurant"
      ],
      "name_pattern": "\\birish",
-     "map": true,
      "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
@@ -2352,7 +2330,6 @@
       "scandinavian_restaurant"
      ],
      "name_pattern": "scandina|swedish|danish\\b|norwegian|nordic|finnish|smorre|aebleskiver",
-     "map": true,
      "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
@@ -2408,7 +2385,8 @@
      "name_pattern": "belgi(?:um|an)\\b|dutch pancake|pannenkoek|holland house"
     }
    ],
-   "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
+   "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone.",
+   "group": true
   },
   {
    "id": "eastern-european",
@@ -2450,8 +2428,7 @@
      "restaurant_tags": [
       "polish_restaurant"
      ],
-     "name_pattern": "polish|polska|pierog|krakow|warsaw",
-     "map": true
+     "name_pattern": "polish|polska|pierog|krakow|warsaw"
     },
     {
      "id": "ukrainian",
@@ -2476,8 +2453,7 @@
      "restaurant_tags": [
       "ukrainian_restaurant"
      ],
-     "name_pattern": "ukrain|kyiv|kiev|lviv",
-     "map": true
+     "name_pattern": "ukrain|kyiv|kiev|lviv"
     },
     {
      "id": "russian",
@@ -2503,8 +2479,7 @@
      "restaurant_tags": [
       "russian_restaurant"
      ],
-     "name_pattern": "\\brussian|(?:cafe|restaurant) moscow|pelmeni|\\bblini|st\\.? petersburg.*russ",
-     "map": true
+     "name_pattern": "\\brussian|(?:cafe|restaurant) moscow|pelmeni|\\bblini|st\\.? petersburg.*russ"
     },
     {
      "id": "hungarian",
@@ -2561,8 +2536,7 @@
       "czech_restaurant",
       "slovakian_restaurant"
      ],
-     "name_pattern": "czech|kolach|slovak|bohemian (?:cafe|restaurant)|prague",
-     "map": true
+     "name_pattern": "czech|kolach|slovak|bohemian (?:cafe|restaurant)|prague"
     },
     {
      "id": "romanian-and-moldovan",
@@ -2736,27 +2710,10 @@
      "restaurant_tags": [
       "georgian_restaurant"
      ],
-     "name_pattern": "khachapuri|khinkal|tbilisi|georgian (?:cuisine|restaurant|bakery|house|kitchen)",
-     "map": true
+     "name_pattern": "khachapuri|khinkal|tbilisi|georgian (?:cuisine|restaurant|bakery|house|kitchen)"
     }
-   ]
-  },
-  {
-   "id": "jewish-deli",
-   "name": "Jewish deli",
-   "region": "Europe",
-   "dishes": [
-    "pastrami",
-    "matzo ball soup",
-    "bagels"
    ],
-   "community": [],
-   "restaurant_tags": [
-    "jewish_restaurant"
-   ],
-   "name_pattern": "jewish|kosher|\\blox\\b.*(?:bagel|deli)|bagels?.*\\blox\\b|knish|matzo|pastrami",
-   "supply_only": "The Census does not ask about religion, so this map is scored on restaurants alone.",
-   "note": "Kosher restaurants of every kind are counted too, because few places are tagged as Jewish delis."
+   "group": true
   },
   {
    "id": "mexican",
@@ -2961,8 +2918,7 @@
      "restaurant_tags": [
       "salvadoran_restaurant"
      ],
-     "name_pattern": "salvador|pupus|cuscatl",
-     "map": true
+     "name_pattern": "salvador|pupus|cuscatl"
     },
     {
      "id": "guatemalan",
@@ -2988,8 +2944,7 @@
      "restaurant_tags": [
       "guatemalan_restaurant"
      ],
-     "name_pattern": "guatemal|\\bchapin|quetzal|antigua\\b",
-     "map": true
+     "name_pattern": "guatemal|\\bchapin|quetzal|antigua\\b"
     },
     {
      "id": "honduran",
@@ -3014,8 +2969,7 @@
      "restaurant_tags": [
       "honduran_restaurant"
      ],
-     "name_pattern": "hondur|baleada|catracho|tegucigalpa",
-     "map": true
+     "name_pattern": "hondur|baleada|catracho|tegucigalpa"
     },
     {
      "id": "nicaraguan",
@@ -3041,8 +2995,7 @@
      "restaurant_tags": [
       "nicaraguan_restaurant"
      ],
-     "name_pattern": "nicarag|fritanga|managua|\\bnica\\b",
-     "map": true
+     "name_pattern": "nicarag|fritanga|managua|\\bnica\\b"
     },
     {
      "id": "costa-rican-and-panamanian",
@@ -3096,7 +3049,8 @@
      ],
      "name_pattern": "beliz"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "peruvian",
@@ -3125,18 +3079,6 @@
    ],
    "name_pattern": "\\bperu|\\blima\\b|ceviche|machu|\\binca\\b",
    "parts": [
-    {
-     "id": "pollo-a-la-brasa",
-     "name": "Pollo a la brasa",
-     "short": "rotisserie chicken",
-     "dishes": [
-      "rotisserie chicken",
-      "green sauce"
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "pollo a la brasa|\\bbrasa|peruvian chicken|charcoal chicken",
-     "by": "dish"
-    },
     {
      "id": "chifa-and-nikkei",
      "name": "Chifa and Nikkei",
@@ -3201,18 +3143,6 @@
      "restaurant_tags": [],
      "name_pattern": "churrasc|gauch|rodizio|brazilian (?:steak|grill|bbq|barb)",
      "not": "mexic|argentin|puerto|cuba|colomb|uruguay"
-    },
-    {
-     "id": "bahian",
-     "name": "Bahian and Northeastern",
-     "short": "Bahian",
-     "dishes": [
-      "moqueca",
-      "acaraje",
-      "carne de sol"
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "\\bbaian|moqueca|acaraje|nordestin"
     }
    ]
   },
@@ -3256,8 +3186,7 @@
      "restaurant_tags": [
       "colombian_restaurant"
      ],
-     "name_pattern": "colombia|\\bpaisas?\\b|bogota|medellin",
-     "map": true
+     "name_pattern": "colombia|\\bpaisas?\\b|bogota|medellin"
     },
     {
      "id": "venezuelan",
@@ -3283,8 +3212,7 @@
      "restaurant_tags": [
       "venezuelan_restaurant"
      ],
-     "name_pattern": "venezuel|arepa|caracas|cachapa|tequeno",
-     "map": true
+     "name_pattern": "venezuel|arepa|caracas|cachapa|tequeno"
     },
     {
      "id": "ecuadorian",
@@ -3310,8 +3238,7 @@
      "restaurant_tags": [
       "ecuadorian_restaurant"
      ],
-     "name_pattern": "ecuador|\\bquito\\b|guayaquil|encebollado|ambato|cuenca",
-     "map": true
+     "name_pattern": "ecuador|\\bquito\\b|guayaquil|encebollado|ambato|cuenca"
     },
     {
      "id": "bolivian",
@@ -3363,8 +3290,7 @@
      "restaurant_tags": [
       "argentine_restaurant"
      ],
-     "name_pattern": "argentin|buenos aires|\\bgaucho",
-     "map": true
+     "name_pattern": "argentin|buenos aires|\\bgaucho"
     },
     {
      "id": "uruguayan-and-paraguayan",
@@ -3415,7 +3341,8 @@
      ],
      "name_pattern": "\\bchilean|santiago.*chil|completo"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "cuban-puerto-rican-and-dominican",
@@ -3455,8 +3382,7 @@
      "restaurant_tags": [
       "cuban_restaurant"
      ],
-     "name_pattern": "\\bcuba|havana|habana",
-     "map": true
+     "name_pattern": "\\bcuba|havana|habana"
     },
     {
      "id": "puerto-rican",
@@ -3476,8 +3402,7 @@
      "restaurant_tags": [
       "puerto_rican_restaurant"
      ],
-     "name_pattern": "puerto ric|boricua|mofongo|borinquen",
-     "map": true
+     "name_pattern": "puerto ric|boricua|mofongo|borinquen"
     },
     {
      "id": "dominican",
@@ -3503,10 +3428,10 @@
      "restaurant_tags": [
       "dominican_restaurant"
      ],
-     "name_pattern": "dominican|quisqueya|\\bmangu\\b|santo domingo",
-     "map": true
+     "name_pattern": "dominican|quisqueya|\\bmangu\\b|santo domingo"
     }
-   ]
+   ],
+   "group": true
   },
   {
    "id": "jamaican-haitian-and-trinidadian",
@@ -3556,8 +3481,7 @@
      "restaurant_tags": [
       "jamaican_restaurant"
      ],
-     "name_pattern": "jamaica|\\bjerk\\b(?!y)|\\boxtail",
-     "map": true
+     "name_pattern": "jamaica|\\bjerk\\b(?!y)|\\boxtail"
     },
     {
      "id": "haitian",
@@ -3583,8 +3507,7 @@
      "restaurant_tags": [
       "haitian_restaurant"
      ],
-     "name_pattern": "haiti|\\bkreyol|\\bgriot|\\blakay|port[ -]au[ -]prince",
-     "map": true
+     "name_pattern": "haiti|\\bkreyol|\\bgriot|\\blakay|port[ -]au[ -]prince"
     },
     {
      "id": "trinidadian",
@@ -3610,8 +3533,7 @@
      "restaurant_tags": [
       "trinidadian_restaurant"
      ],
-     "name_pattern": "trinidad|\\btrini\\b|\\bdoubles\\b|roti (?:shop|hut)",
-     "map": true
+     "name_pattern": "trinidad|\\btrini\\b|\\bdoubles\\b|roti (?:shop|hut)"
     },
     {
      "id": "guyanese-and-surinamese",
@@ -3658,8 +3580,7 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "barbad|\\bbajan|st\\.? lucia|grenada|dominica\\b|antigua.*carib|virgin island|west indian",
-     "map": true
+     "name_pattern": "barbad|\\bbajan|st\\.? lucia|grenada|dominica\\b|antigua.*carib|virgin island|west indian"
     },
     {
      "id": "bahamian",
@@ -3684,57 +3605,23 @@
      "restaurant_tags": [],
      "name_pattern": "bahama|\\bconch\\b|nassau.*(?:grill|baham)"
     }
-   ]
+   ],
+   "group": true
   },
   {
-   "id": "hawaiian-and-pacific",
-   "name": "Hawaiian and Pacific",
+   "id": "pacific",
+   "name": "Pacific Islander",
    "region": "United States and Pacific",
    "dishes": [
-    "poke",
-    "kalua pork",
-    "plate lunch"
+    "palusami",
+    "kelaguen",
+    "kokoda"
    ],
    "born_in": "one of these countries",
    "community": [],
    "restaurant_tags": [],
    "name_pattern": "",
-   "note": "Poke shops are counted, so mainland scores lean on them.",
    "parts": [
-    {
-     "id": "hawaiian",
-     "name": "Hawaiian",
-     "dishes": [
-      "poke",
-      "kalua pork",
-      "plate lunch"
-     ],
-     "restaurant_tags": [
-      "hawaiian_restaurant",
-      "poke_restaurant"
-     ],
-     "name_pattern": "hawaii|\\bpoke\\b|\\baloha|\\bluau",
-     "map": true,
-     "community": [
-      {
-       "column": "B02019_002E",
-       "label_ends_with": "!!Native Hawaiian",
-       "kind": "group"
-      }
-     ]
-    },
-    {
-     "id": "traditional-hawaiian",
-     "name": "Traditional Hawaiian",
-     "short": "traditional",
-     "dishes": [
-      "laulau",
-      "poi",
-      "lomi salmon"
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "\\blau ?lau|\\bpoi\\b|kalua|\\bono\\b.*hawaii"
-    },
     {
      "id": "samoan-and-tongan",
      "name": "Samoan and Tongan",
@@ -3826,30 +3713,33 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "marshall ?es|micronesia|chuukese"
-    },
-    {
-     "id": "australian-and-new-zealand",
-     "name": "Australian and New Zealand",
-     "dishes": [
-      "meat pies",
-      "flat whites"
-     ],
-     "community": [
-      {
-       "column": "B05006_131E",
-       "label_ends_with": "!!Australia and New Zealand Subregion:",
-       "kind": "group"
-      }
-     ],
-     "restaurant_tags": [
-      "australian_restaurant"
-     ],
-     "name_pattern": "\\baussie|australia|new zealand|\\bkiwi\\b.*(?:pie|cafe)"
     }
-   ]
+   ],
+   "group": true
   },
   {
-   "id": "american-regional",
+   "id": "australian-and-new-zealand",
+   "name": "Australian and New Zealand",
+   "region": "United States and Pacific",
+   "dishes": [
+    "meat pies",
+    "flat whites"
+   ],
+   "born_in": "Australia or New Zealand",
+   "community": [
+    {
+     "column": "B05006_131E",
+     "label_ends_with": "!!Australia and New Zealand Subregion:",
+     "kind": "group"
+    }
+   ],
+   "restaurant_tags": [
+    "australian_restaurant"
+   ],
+   "name_pattern": "\\baussie|australia|new zealand|\\bkiwi\\b.*(?:pie|cafe)"
+  },
+  {
+   "id": "american",
    "name": "American",
    "region": "United States and Pacific",
    "dishes": [
@@ -3857,11 +3747,9 @@
     "fried chicken",
     "gumbo"
    ],
-   "born_in": "one of these countries",
    "community": [],
    "restaurant_tags": [],
    "name_pattern": "",
-   "pool": false,
    "parts": [
     {
      "id": "barbecue",
@@ -3875,7 +3763,6 @@
      "restaurant_tags": [],
      "name_pattern": "\\bb\\W{0,3}b\\W{0,3}q|bar ?-?b ?-?(?:q|que)|barb[ei](?:cue|que)|\\bbarb\\b|smoke ?(?:house|shack|pit|stack)|smok(?:in|ed)\\b.*(?:meat|rib|pig|hog|bone|brisket|butt)|\\bbrisket|\\brib (?:shack|house|joint|crib)|pit ?(?:master|stop b)|\\bwhole hog\\b",
      "not": "[぀-鿿가-힯]|korea|\\bk ?-?bbq|hawai|\\bl ?& ?l\\b|chin(?:a|ese)|mongol|\\bgogi|galbi|kalbi|\\bgen\\b|japan|yakiniku|\\basian|viet|thai|filipin|pinoy|brazil|churrasc|argentin|mexic|\\btaco|\\bal pastor|halal|kabob|kebab|kabab|teriyaki|sushi|hot ?pot|noodle|skewer|beijing|peking|szechuan|sichuan|xi ?an|hunan|bb\\W?q chicken|chicken bb\\W?q|grill(?:ed)? chicken|shaokao|\\bsoon|sundae|seoul|tofu|hibachi|bulgogi|armenian|persian|turkish|peruvian|jerk|caribbean|jamaica|\\bstore\\b|\\bsuppl|\\bsauce|crawfish|crab|dallas bbq",
-     "map": true,
      "supply_only": "Barbecue doesn't follow one community, so this map is scored on restaurants alone.",
      "not_tags": [
       "korean",
@@ -3920,8 +3807,7 @@
       "soul_food",
       "southern_american_restaurant"
      ],
-     "name_pattern": "soul food|southern (?:kitchen|cooking|cuisine)",
-     "map": true
+     "name_pattern": "soul food|southern (?:kitchen|cooking|cuisine)"
     },
     {
      "id": "cajun-and-creole",
@@ -3941,8 +3827,7 @@
      "restaurant_tags": [
       "cajun_and_creole_restaurant"
      ],
-     "name_pattern": "cajun|creole|gumbo|crawfish|etouffee",
-     "map": true
+     "name_pattern": "cajun|creole|gumbo|crawfish|etouffee"
     },
     {
      "id": "tex-mex",
@@ -3956,7 +3841,6 @@
       "texmex_restaurant"
      ],
      "name_pattern": "tex[ -]?mex|fajita",
-     "map": true,
      "community": [],
      "supply_only": "The Census doesn't count Tejanos separately, so this map is scored on restaurants alone."
     },
@@ -3970,12 +3854,95 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "new mexic(?:o|an)\\b|sopaipilla|\\bhatch\\b.*chil|green chil[ei]",
-     "map": true,
      "community": [],
      "supply_only": "The Census doesn't count New Mexican cooks separately, so this map is scored on restaurant names alone.",
      "not": "india|thai|curry|asian|chin|cheba|coffee|roaster|pi[nñ]on|brew|bagel|deli\\b"
+    },
+    {
+     "id": "italian-american",
+     "name": "Italian American",
+     "dishes": [
+      "chicken parm",
+      "Sunday gravy",
+      "baked ziti"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "pizzeria|red sauce|sunday (?:gravy|sauce)|\\bparm\\b|pork store|italian (?:deli|market|specialt)|salumeria|hoagie|tomato pie|\\bapizza|clam ?(?:bar|house)|(?:ristorante|restaurant) (?:&|and) pizz",
+     "community": [
+      {
+       "column": "B02024_019E",
+       "label_ends_with": "!!Italian",
+       "kind": "group"
+      }
+     ],
+     "who": "People of Italian ancestry",
+     "note": "Counts pizzerias, Italian delis, hoagie shops and red-sauce places, because few restaurants say Italian American."
+    },
+    {
+     "id": "jewish-deli",
+     "name": "Jewish deli",
+     "dishes": [
+      "pastrami",
+      "matzo ball soup",
+      "bagels"
+     ],
+     "community": [],
+     "restaurant_tags": [
+      "jewish_restaurant"
+     ],
+     "name_pattern": "jewish|kosher|\\blox\\b.*(?:bagel|deli)|bagels?.*\\blox\\b|knish|matzo|pastrami",
+     "supply_only": "The Census does not ask about religion, so this map is scored on restaurants alone.",
+     "note": "Kosher restaurants of every kind are counted too, because few places are tagged as Jewish delis."
+    },
+    {
+     "id": "hawaiian",
+     "name": "Hawaiian",
+     "dishes": [
+      "poke",
+      "plate lunch",
+      "kalua pork",
+      "laulau"
+     ],
+     "restaurant_tags": [
+      "hawaiian_restaurant",
+      "poke_restaurant"
+     ],
+     "name_pattern": "hawaii|\\bpoke\\b|\\baloha|\\bluau",
+     "community": [
+      {
+       "column": "B02019_002E",
+       "label_ends_with": "!!Native Hawaiian",
+       "kind": "group"
+      }
+     ]
+    },
+    {
+     "id": "viet-cajun",
+     "name": "Viet-Cajun",
+     "dishes": [
+      "garlic butter crawfish",
+      "seafood boil"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "(?:viet|asian).*cajun|cajun.*(?:viet|asian)|boiling crab|crawfish.*(?:pho|viet)|(?:pho|viet).*crawfish",
+     "community": [
+      {
+       "column": "B02018_019E",
+       "label_ends_with": "!!Vietnamese",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_077E",
+       "label_ends_with": "!!Vietnam",
+       "kind": "born"
+      }
+     ],
+     "born_in": "Vietnam",
+     "who": "Vietnamese residents"
     }
-   ]
+   ],
+   "supply_only": "American food isn't tied to one community, so this map counts restaurants for all nine styles below together.",
+   "group": true
   }
  ]
 }

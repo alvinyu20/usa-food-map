@@ -10,8 +10,10 @@ The map scores areas, not restaurants. A high score means a large community and 
 
 - **Community:** how many people of that ethnic group live nearby, and their share of the population. People born in the home country count double.
 - **Supply:** how many restaurants of that cuisine are nearby, and their share of all places to eat.
-- **Grouped categories:** everyone in the group and all of its restaurants are pooled into one score. Each area then shows each cuisine's part in it: the average of its share of people and of restaurants. Styles with no Census count (Sichuan, ramen) are compared by restaurants only.
+- **Grouped categories:** everyone in the group and all of its restaurants are pooled into one score. Each area then shows each cuisine's part in it: the average of its share of people and of restaurants. Regional styles (Sichuan, Oaxacan) are compared by restaurants only.
 - **Chains:** national chains and supermarket counters (`chains.txt`) are left out of every cuisine's count.
+- **Regional cuisines** use the closest count of people available: languages spoken at home, ancestry, or speakers born in one place (`speaks`, `ancestry` and `mix` in `cuisines.json`, from `scripts/fetch_languages.py`). Those are for areas of about 100,000 people, shared out by where the wider community lives. With none of these, a map uses the wider community and says so.
+- **Estimates:** when fewer than 60 US restaurants name a cuisine, its map also leans on the wider cuisine's restaurants and is marked as an estimate.
 - **Restaurants only:** Thai, French, Jewish deli, barbecue, Tex-Mex, New Mexican, and German, British and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
 - **Barbecue** counts restaurant names only (the data's barbecue tag includes Korean and Chinese grills), leaves out chains with about 35 or more locations, and gives share more weight (`size_weight`) so small barbecue towns can rank.
 - **Scale:** Italian, Mexican and soul food are nearly everywhere, so their scale is stretched to keep the best areas visible.
@@ -28,6 +30,7 @@ It finds the well-known Vietnamese hubs. It does **not** beat simply picking the
 ```
 pip install -r requirements.txt
 python scripts/fetch_census.py
+python scripts/fetch_languages.py               # a 2 GB download, not kept
 python scripts/fetch_restaurants.py work        # about 8 minutes
 python scripts/build_scores.py work/us_food.parquet
 python scripts/test_scores.py                         # adds its results to the pages it can test
@@ -41,7 +44,7 @@ No API keys needed. The site is `index.html`, `style.css`, `app.js`, `explore.js
 ## Add a cuisine
 
 1. Add an entry to `cuisines.json`: region, well-known dishes (people can search by these), the Census columns (`group`, and `born` for people born there), Overture restaurant tags (a leading `=` means that tag only), and a name pattern. Patterns are matched in lowercase without accents.
-   A category can list `parts`. Give a part `"map": true` for a map of its own.
+   A category can list `parts`, and each gets a map of its own.
 2. Optional: add `data/reputation/<id>.json` with national write-ups. Search without naming a city, so no place gets a head start. Without it, the write-up views stay hidden for that cuisine.
 3. Push. The "Rebuild map data" action does the rest.
 
@@ -58,7 +61,7 @@ No API keys needed. The site is `index.html`, `style.css`, `app.js`, `explore.js
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
 - `scripts/build_site.py` makes the guides, `data/explore.json`, the credits and the small US map. It needs only numpy.
 - Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, and `#cuisines/uyghur` jumps to one cuisine on the home page.
-- Subcuisines are places (Sichuan, Jeolla), and dishes such as sushi or Korean barbecue go in their own row, marked `"by": "dish"` in `cuisines.json`. American food is the exception and is split by style. Add a guide in `data/pages/` and it appears on the home page.
+- Every category and subcuisine has its own map. A subcuisine stays only if a real US community or real restaurants stand behind it, so Japanese and Korean food aren't split by region (Okinawan is the exception). Dishes such as sushi are covered in their cuisine's guide. Anything created in the US sits under American.
 - The Cities side goes by region, then metro areas of 500,000 people or more, then everywhere else. Towns inside a big metro area are listed under it. The region maps are in `data/regions.json`.
 - On a phone each tab is a short overview. `#cuisines/chinese` and `#cities/west` open one part of it.
 

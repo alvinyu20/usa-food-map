@@ -26,15 +26,15 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
         "malaysian-singaporean-and-indonesian": "Nasi lemak", "burmese-cambodian-and-lao": "Lahpet",
         "indian-and-south-asian": "Thali", "pakistani": "Nihari", "nepali": "Nepalese cuisine", "sri-lankan": "Lamprais",
         "bangladeshi": "Kala bhuna", "filipino": "Philippine adobo", "beijing-and-shandong": "Zhajiangmian",
-        "cantonese-and-hong-kong": "Har gow", "izakaya-and-yakitori": "Karaage", "korean-barbecue": "Galbi",
+        "cantonese-and-hong-kong": "Har gow",
         "viet-cajun": "Crayfish as food", "northeastern": "Di san xian", "hmong": "Larb", "kerala": "Sadhya",
-        "hakka": "Abacus seeds", "teochew": "Kway chap", "isan-and-northern-thai": "Green papaya salad", "lao": "Khao poon",
+        "hakka": "Abacus seeds", "teochew": "Kway chap", "isan": "Green papaya salad", "lao": "Khao poon",
         "central-asian": "Kabuli palaw", "afghan": "Kabuli palaw", "uzbek": "Samsa (food)", "indian": "Tandoori chicken", "middle-eastern": "Hummus",
         "lebanese": "Tabbouleh", "syrian": "Muhammara", "palestinian": "Maqluba", "yemeni": "Saltah",
         "persian": "Ghormeh sabzi", "turkish": "Lahmacun", "israeli": "Shakshouka", "egyptian": "Koshary",
         "moroccan": "Tajine", "armenian": "Khorovats", "ethiopian-and-eritrean": "Injera", "ethiopian": "Doro wat",
         "other-african": "Jollof rice", "nigerian": "Jollof rice", "senegalese-and-gambian": "Yassa (food)", "ghanaian": "Waakye",
-        "italian": "Lasagna", "neapolitan": "Neapolitan pizza", "roman": "Carbonara", "greek": "Greek salad",
+        "italian": "Lasagna", "neapolitan": "Neapolitan pizza", "greek": "Greek salad",
         "french": "Steak frites", "spanish-and-portuguese": "Paella", "spanish": "Paella", "portuguese": "Pastel de nata",
         "british-german-and-nordic": "Fish and chips", "german": "Bratwurst", "british": "Fish and chips", "irish": "Irish stew",
         "scandinavian-and-finnish": "Gravlax", "austrian-and-swiss": "Wiener schnitzel", "eastern-european": "Borscht", "polish": "Pierogi",
@@ -45,29 +45,29 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
         "brazilian": "Feijoada", "other-south-american": "Bandeja paisa", "colombian": "Bandeja paisa", "venezuelan": "Pabellón criollo",
         "ecuadorian": "Encebollado", "argentine": "Empanada", "cuban-puerto-rican-and-dominican": "Mofongo", "cuban": "Ropa vieja",
         "puerto-rican": "Mofongo", "dominican": "Mangú", "jamaican-haitian-and-trinidadian": "Jerk (cooking)", "jamaican": "Jerk (cooking)",
-        "haitian": "Griot (food)", "trinidadian": "Doubles (food)", "bajan-and-eastern-caribbean": "Cou-cou", "hawaiian-and-pacific": "Poke (dish)",
-        "hawaiian": "Poke (dish)", "american-regional": "Spare ribs", "soul-food": "Mac and cheese", "cajun-and-creole": "Gumbo",
+        "haitian": "Griot (food)", "trinidadian": "Doubles (food)", "bajan-and-eastern-caribbean": "Cou-cou", "pacific": "Kokoda (dish)",
+        "hawaiian": "Poke (dish)", "american": "Spare ribs", "soul-food": "Mac and cheese", "cajun-and-creole": "Gumbo",
         "kurdish": "Dolma", "iraqi": "Masgouf", "jordanian": "Mansaf", "gulf-and-saudi": "Kabsa",
         "uyghur": "Dapanji", "mongolian": "Buuz", "kazakh-and-kyrgyz": "Beshbarmak", "azerbaijani": "Qutab",
         "algerian-and-tunisian": "Chorba", "eritrean": "Zigni", "somali": "Sambusa", "sudanese": "Ful medames",
         "kenyan-and-east-african": "Ugali", "ivorian-guinean-and-malian": "Attiéké", "liberian-and-sierra-leonean": "Groundnut stew", "cameroonian": "Ndolé",
         "congolese": "Saka-saka", "cape-verdean": "Cachupa", "south-african": "Bobotie", "sicilian": "Arancini",
-        "northern-italian": "Risotto", "italian-american-red-sauce": "Spaghetti and meatballs", "basque": "Basque cheesecake", "dutch-and-belgian": "Moules-frites",
+        "northern-italian": "Risotto", "italian-american": "Spaghetti and meatballs", "basque": "Basque cheesecake", "dutch-and-belgian": "Moules-frites",
         "romanian-and-moldovan": "Mititei", "bulgarian-and-macedonian": "Shopska salad", "bosnian": "Ćevapi", "serbian-and-croatian": "Pljeskavica",
         "albanian-and-kosovar": "Tavë kosi", "lithuanian-and-latvian": "Šaltibarščiai", "pueblan": "Mole poblano", "jaliscan": "Birria",
         "michoacan": "Carnitas", "sinaloan-and-mariscos": "Taco gobernador", "sonoran": "Sonoran hot dog", "yucatecan": "Papadzul",
         "veracruz": "Huachinango a la Veracruzana", "mexico-city": "Chilaquiles", "northern-and-norteno": "Burrito", "baja": "Fish taco",
-        "tex-mex": "Fajita", "new-mexican": "Carne adovada", "belizean": "Rice and beans", "pollo-a-la-brasa": "Pollo a la brasa",
+        "tex-mex": "Fajita", "new-mexican": "Carne adovada", "belizean": "Rice and beans",
         "chifa-and-nikkei": "Arroz chaufa", "bolivian": "Silpancho", "uruguayan-and-paraguayan": "Chivito (sandwich)",
-        "chilean": "Pastel de choclo", "guyanese-and-surinamese": "Pepperpot", "bahamian": "Conch fritter", "traditional-hawaiian": "Laulau",
+        "chilean": "Pastel de choclo", "guyanese-and-surinamese": "Pepperpot", "bahamian": "Conch fritter",
         "samoan-and-tongan": "Oka iʻa", "chamorro": "Kelaguen", "fijian": "Kokoda (dish)", "marshallese-and-micronesian": "Breadfruit",
         "australian-and-new-zealand": "Meat pie (Australia and New Zealand)",
-        "hokkaido": "Kaisendon", "tohoku": "Gyūtan", "tokyo": "Edomae sushi", "nagoya": "Misokatsu", "kyoto": "Obanzai", "osaka": "Takoyaki",
-        "hiroshima-and-shikoku": "Hiroshima-style okonomiyaki", "kyushu": "Champon", "okinawan": "Okinawa soba", "seoul-and-gyeonggi": "Sinseollo",
-        "gangwon": "Makguksu", "jeolla": "Jeonju bibimbap", "gyeongsang": "Dwaeji-gukbap", "jeju": "Galchi-jorim", "north-korean": "Mandu-guk",
-        "southern-vietnamese": "Bánh xèo", "central-thai": "Green curry", "peruvian-coast": "Tacu tacu", "andean": "Rocoto relleno",
-        "peruvian-amazon": "Tacacho", "bahian": "Bobó de camarão", "mineiro": "Feijão tropeiro", "southern-brazilian": "Picanha",
-        "brazilian-amazon": "Tacacá", "barbecue": "Brisket (beef)",
+       
+        "okinawan": "Okinawa soba",
+       
+        "southern-vietnamese": "Bánh xèo",
+        "mineiro": "Feijão tropeiro", "southern-brazilian": "Picanha",
+        "barbecue": "Brisket (beef)",
         }
 # Which script to show a dish name in
 LANG = {"chinese": "zh", "taiwanese": "zh", "japanese": "ja", "korean": "ko", "thai": "th", "burmese": "my", "cambodian": "km",
@@ -87,8 +87,6 @@ CRAVINGS = {
     "Sweet": "Tanghulu|Bubble tea|Red tortoise cake|Vietnamese iced coffee|Egg coffee|Mango sticky rice|Halo-halo|Cendol|Kaya toast|Masala chai|Pitha|Puran poli|Mysore pak|Rasgulla|Mishti doi|Bebinca|Knafeh|Pastel de nata|Kolach (cake)|Croissant|Baklava|Baursak|Loukoumades|Tiramisu|Cannoli|Crêpe|Churro|Basque cheesecake|Sticky toffee pudding|Cinnamon roll|Apple strudel|Belgian waffle|Pannenkoek|Stroopwafel|Pączki|Kürtőskalács|Papanași|Tufahija|Churchkhela|Mandazi|Melktert|Uchepo|Sopaipilla|Biscochito|Picarones|Brigadeiro|Alfajor|Torta frita|Flan|Tembleque|Habichuelas con dulce|Guava duff|Shave ice|Malasada|Haupia|Pavlova (dessert)|Lamington|Beignet|Sweet potato pie|Candied sweet potatoes|Yatsuhashi|Momiji manjū|Sata andagi|Ssiat hotteok|Omegi-tteok|Suspiro de limeña|Romeu e Julieta|Açaí na tigela|Sfogliatella|Banana pudding",
 }
 INDEX = {c["id"]: c for c in read("data/map/index.json")}
-DISH = {p["id"] for c in INDEX.values() for p in c.get("parts", []) if p.get("by") == "dish"}  # a dish, not a place
-KNOWN = read("data/cuisine-cities.json")
 PHOTOS = read("data/pages/photos.json")
 PAGES = guides.load()
 TASTE = guides.profiles(PAGES)
@@ -102,24 +100,6 @@ def dishes(i):
 
 def hero(i):
     return next((w for w in [HERO.get(i), *(d["wiki"] for d in dishes(i))] if w and img(w)), None)
-
-
-def map_for(i):
-    """The most specific map that covers this cuisine."""
-    if i in INDEX and INDEX[i].get("pool") is not False:
-        return i
-    if i in PAGES and PAGES[i]["parent"]:
-        return map_for(PAGES[i]["parent"])
-    return next((c["id"] for c in INDEX.values() if any(p["id"] == i for p in c.get("parts", []))), None)
-
-
-def styled(i):
-    """Whether enough areas lean toward this style for the map to be narrowed to it (same rule as lean() in app.js)."""
-    m = map_for(i)
-    if not m or m == i:
-        return False
-    hubs = read(f"data/map/{m}.json")["hubs"]
-    return sum(any(p["id"] == i and p["restaurants"] >= 3 and p["times"] >= 1.1 for p in h.get("parts", [])) for h in hubs) >= 3
 
 
 def native(i, wiki):
@@ -161,10 +141,9 @@ def photo(wiki, name, cls="", size="dishes", eager=False):
 
 
 def page(i):
-    p, m, sub = PAGES[i], map_for(i), sorted(kids(i), key=lambda s: s["id"] in DISH)
+    p, sub = PAGES[i], kids(i)
     up = PAGES.get(p["parent"])
-    top = read(f"data/map/{i}.json")["hubs"][:5] if m == i else []
-    map_name = INDEX[m]["name"] if m else ""
+    top = read(f"data/map/{i}.json")["hubs"][:5]
     h = hero(i)
     tabs = [i, *(s["id"] for s in sub)]
     taste = "".join(f'<div class="taste" id="taste-{t}"{"" if t == i else " hidden"}>'
@@ -175,12 +154,8 @@ def page(i):
     rows = "".join(f'<article>{photo(d["wiki"], d["name"]) or "<span class=blank></span>"}<div><h3>{e(d["name"])} {native(i, d["wiki"])}</h3><p>{e(d["line"])}</p></div></article>' for d in p["deeper"])
     points = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in p["points"])
     row = lambda some: '<div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in some if hero(s["id"])) + "</div>"
-    places, kinds = [s for s in sub if s["id"] not in DISH], [s for s in sub if s["id"] in DISH]
-    plates = (f"<section><h2>{'Go deeper' if not kinds else 'By region'}</h2>{row(places)}</section>" if places else "") + (f"<section><h2>By dish</h2>{row(kinds)}</section>" if kinds else "")
-    to = f"{m}:{i}" if styled(i) else m
+    plates = f"<section><h2>Go deeper</h2>{row(sub)}</section>" if sub else ""
     where = "".join(f'<li><a href="../../#{i}/{x["id"]}"><b>{e(x["name"])}</b>, {e(x["state"])}</a></li>' for x in top)
-    if not where:
-        where = "".join(f'<li><a href="../../#city/{c}"><b>{e(n)}</b>, {e(st)}</a></li>' for c, n, st in KNOWN.get(i, []))
     used = {d["wiki"] for d in p["popular"] + p["deeper"] if img(d["wiki"])} | {hero(s["id"]) for s in sub if hero(s["id"])} | ({h} if h else set())
     credit = "".join(
         f'<li><a href="{e(c["source"])}">{e(w)}</a> by {e(c["author"])}, ' + (f'<a href="{e(c["licence_url"])}">{e(c["licence"])}</a>' if c.get("licence_url") else e(c["licence"])) + "</li>"
@@ -197,7 +172,7 @@ def page(i):
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/{i}">Cuisines</a>{f'<a class="go" href="../../#{to}"><span>{e(p["name"] if styled(i) else map_name)} </span>map</a>' if m else ""}</header>
+<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/{i}">Cuisines</a><a class="go" href="../../#{i}"><span>{e(p["name"])} </span>map</a></header>
 <main>
 <section class="hero">
 <div>{f'<a class="up" href="../{up["id"]}/">{e(up["name"])}</a>' if up else ""}
@@ -210,7 +185,7 @@ def page(i):
 {f'<section><h2>{"Then try" if cards else "What to try"}</h2><div class="rows">{rows}</div></section>' if rows else ""}
 {plates}
 {f'<section class="eat"><h2>How to eat it</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in p["eat"])}</ul></section>' if p["eat"] else ""}
-{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">Open the map</a>' if top else ""}</section>' if where else ""}
+{f'<section class="where"><h2>{"Where it's most likely" if INDEX[i].get("est") else "Where to find it"}</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">Open the map</a>'}</section>' if where else ""}
 {f'<section><h2>More {e(up["name"])}</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
 </main>
 <footer>
@@ -241,13 +216,13 @@ def explore():
     for i, p in PAGES.items():
         everything.setdefault(i, (p["name"], None, p["parent"]))
     # Mixed cuisines go after the regions they grew out of
-    for i in ("korean-chinese", "viet-cajun", "chifa-and-nikkei"):
+    for i in ("viet-cajun", "indo-chinese"):
         everything[i] = everything.pop(i)
     for i, (name, region, parent) in everything.items():
         h = hero(i)
-        cuisines.append({"id": i, "name": name, "short": PAGES[i]["name"] if i in PAGES else name, "region": region or everything[parent][1], "parent": parent, **({"by": "dish"} if i in DISH else {}), "map": map_for(i), "style": styled(i),
+        cuisines.append({"id": i, "name": name, "short": PAGES[i]["name"] if i in PAGES else name, "region": region or everything[parent][1], "parent": parent, 
                          "img": img(h) if h else None, "dish": next((d["name"] for d in dishes(i) if d["wiki"] == h), None),
-                         "guide": i in PAGES, "say": PAGES[i]["intro"] if i in PAGES else "", "top": INDEX[i]["top"][0] if i in INDEX and INDEX[i]["top"] else None, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
+                         "guide": i in PAGES, "say": PAGES[i]["intro"] if i in PAGES else "", "top": (INDEX[i]["top"] or [None])[0], "spot": INDEX[i]["spot"], **{k: True for k in ("est", "group") if INDEX[i].get(k)}, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
     tags = {}
     for t, names in CRAVINGS.items():
         for w in names.split("|"):
@@ -341,19 +316,33 @@ def outline():
 
 
 def regions():
-    """A small map per part of the country for the Cities page: its outline, its cities as dots, and what it stands out for."""
+    """A map per part of the country for the Cities page: each state's outline and label, the cities as dots, and what stands out."""
     food, cities, land = read("data/region-food.json"), read("data/cities.json"), {}
     for fips, rings in shapes():
-        land.setdefault(REGION[FIPS[fips]], []).extend(rings)
+        land.setdefault(REGION[FIPS[fips]], {})[FIPS[fips]] = rings
     out = {}
     for name in ("West", "Midwest", "South", "Northeast"):
-        pts = [spot(*p) for r in land[name] for p in r]
+        pts = [spot(*p) for rings in land[name].values() for r in rings for p in r]
         x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
         k = 100 / max(max(p[0] for p in pts) - x0, max(p[1] for p in pts) - y0)
         at = lambda lon, lat: tuple((v - o) * k for v, o in zip(spot(lon, lat), (x0, y0)))
-        out[name] = {"d": draw(land[name], at, .5, 1), "box": [round(max((p[i] - o) * k for p in pts), 1) for i, o in ((0, x0), (1, y0))], "food": food[name],
+        states = {}
+        for code, rings in sorted(land[name].items()):
+            main = max(([at(*p) for p in r] for r in rings), key=lambda r: abs(area(r)))
+            size = abs(area(main))
+            states[code] = {"d": draw(rings, at, .3, 1), **({"at": [round(v, 1) for v in middle(main)]} if size > 38 else {})}
+        out[name] = {"box": [round(max((p[i] - o) * k for p in pts), 1) for i, o in ((0, x0), (1, y0))], "food": food[name], "states": states,
                      "dots": {c["id"]: [round(v, 1) for v in at(c["lon"], c["lat"])] for c in cities if c["region"] == name}}
     return out
+
+
+def area(r):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:] + r[:1])) / 2
+
+
+def middle(r):
+    k = [a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:] + r[:1])]
+    return [sum((a[i] + b[i]) * w for a, b, w in zip(r, r[1:] + r[:1], k)) / (3 * sum(k)) for i in (0, 1)]
 
 
 FIPS = dict(zip("01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 "
@@ -363,7 +352,7 @@ FIPS = dict(zip("01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 
 REGION = {s: r for r, l in {
     "Northeast": "CT ME MA NH RI VT NJ NY PA", "Midwest": "IL IN MI OH WI IA KS MN MO NE ND SD",
     "South": "DE FL GA MD NC SC VA DC WV AL KY MS TN AR LA OK TX", "West": "AZ CO ID MT NV NM UT WY AK CA HI OR WA"}.items() for s in l.split()}
-LOCAL = {"basque", "sonoran", "hmong", "samoan-and-tongan", "somali"}  # no map of their own, but clearly tied to a place
+LOCAL = {"basque", "sonoran", "hmong", "samoan-and-tongan", "somali"}  # few restaurants anywhere, but clearly tied to a place
 SKIP = {"Flushing", "Astoria", "Elmhurst", "Bronx", "Saint Albans", "Jacksonville"}  # parts of a bigger city
 
 
@@ -373,7 +362,7 @@ def trips(limit=18):
     for c in read("data/cities.json"):
         for r in c["top"][:1] if c["kind"] == "town" else c["top"][:3] + c["punch"][:4]:
             cuisine, rank, times, n = r[:4]
-            if any(p.get("map") for p in INDEX.get(cuisine, {}).get("parts", [])):
+            if INDEX[cuisine].get("group") or INDEX[cuisine].get("wider") and cuisine not in LOCAL or INDEX[cuisine].get("est") and cuisine not in LOCAL:
                 continue  # a group, so there is a more exact name
             if times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and (rank or cuisine in LOCAL) and (rank or 99) <= (6 if times < 12 else 99) and hero(cuisine) and c["name"] not in SKIP:
                 sure = min(1, math.log1p(n) / math.log(13)) * (1 if rank == 1 else .9 if (rank or 99) <= 3 else .78)

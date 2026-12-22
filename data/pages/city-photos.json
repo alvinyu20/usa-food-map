@@ -3365,5 +3365,89 @@
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Burnet,_TX,_City_Hall_IMG_1985.JPG"
+ },
+ "south-richmond-hill-ny": {
+  "img": "south-richmond-hill-ny",
+  "author": "Tdorante10",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:From_the_J_Train_td_(2022-03-28)_039_-_Richmond_Hill_LIRR,_Richmond_Hill_Library.jpg"
+ },
+ "jackson-heights-ny": {
+  "img": "jackson-heights-ny",
+  "author": "Jim.henderson",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:74th_St_shopping_Jax_Hts_jeh.jpg"
+ },
+ "garden-grove-ca": {
+  "img": "garden-grove-ca",
+  "author": "Justin.skoda",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Main_street_garden_grove.jpg"
+ },
+ "santa-clara-ca": {
+  "img": "santa-clara-ca",
+  "author": "JaGa",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mission_Santa_Clara.jpg"
+ },
+ "college-point-ny": {
+  "img": "college-point-ny",
+  "author": "Jim.henderson",
+  "licence": "Public domain",
+  "licence_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:CPB_20_Av_jeh.JPG"
+ },
+ "pompano-beach-fl": {
+  "img": "pompano-beach-fl",
+  "author": "Quintin Soloviev",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pompano_Beach,_Florida.jpg"
+ },
+ "rosemead-ca": {
+  "img": "rosemead-ca",
+  "author": "Ghostgrrrl626",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dinsmoor_Heritage_House_and_Museum_Rosemead_California.jpg"
+ },
+ "newark-ca": {
+  "img": "newark-ca",
+  "author": "Alfred Twu",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Fremont,_California_and_Newark,_California_in_2021.jpg"
+ },
+ "cary-nc": {
+  "img": "cary-nc",
+  "author": "Zajohnso",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cary,_North_Carolina._Cary,_NC.jpg"
+ },
+ "west-palm-beach-fl": {
+  "img": "west-palm-beach-fl",
+  "author": "Don Ramey Logan",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:West_Palm_Beach_Aerial_November_2014_photo_Don_Ramey_Logan.jpg"
+ },
+ "newcastle-wa": {
+  "img": "newcastle-wa",
+  "author": "CJPlusPlus",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Newcastle_sunny.jpg"
+ },
+ "southgate-mi": {
+  "img": "southgate-mi",
+  "author": "Notorious4life (talk) (Uploads)",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Southgate_Municipal_Complex_(Southgate,_MI).jpg"
  }
 }

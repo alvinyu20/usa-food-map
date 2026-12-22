@@ -31,17 +31,6 @@
 * Pasta con le sarde|Pasta con le sarde|Sardines, wild fennel, raisins and pine nuts.|001213
 ~ Sicilian pizza 010221|Grilled swordfish 020112|Chickpea fritters 000021|Orange and fennel salad 021002|Fish couscous 010212
 
-@roman|italian|Roman|Cucina romana|Four famous pastas, crisp pizza by the slice and artichokes. Blunt and salty.
-! Pecorino and pork|Sheep's cheese and cured jowl run through the classics.
-! Fifth quarter|Offal dishes from the old slaughterhouse district.
-! Jewish quarter|Fried artichokes, crisp as chips.
-+ Carbonara|Carbonara|Egg, pecorino, pepper and guanciale.|100330
-+ Cacio e pepe|Cacio e pepe|Cheese, pepper and pasta water.|100320
-* Amatriciana sauce|Amatriciana|Tomato, guanciale and pecorino.|110320
-* Saltimbocca|Saltimbocca|Veal with prosciutto and sage.|000322
-* Carciofi alla giudia|Fried artichokes|Opened like a flower and fried twice.|000120
-~ Pizza al taglio 010221|Suppli 000230|Oxtail stew 010322|Gnocchi 010220
-
 @northern-italian|italian|Northern Italian|Cucina del Nord Italia|Butter, rice, corn and egg pasta. Cooler weather and richer sauces.
 ! Emilia-Romagna|Home of Parmigiano, prosciutto, balsamic and stuffed pasta.
 ! Rice country|The Po valley grows the grain for risotto.
@@ -53,7 +42,7 @@
 * Vitello tonnato|Vitello tonnato|Cold veal in tuna and caper sauce.|010320
 ~ Pesto pasta 000223|Osso buco 010322|Veal cutlet Milan style 010120|Gnocchi with gorgonzola 010330|Bean and pasta soup 010212
 
-@italian-american-red-sauce|italian|Italian American|Red sauce|Big portions, long-cooked tomato sauce and melted cheese. A cuisine of its own, made by immigrants in the Northeast.
+@italian-american|american|Italian American|Red sauce|Big portions, long-cooked tomato sauce and melted cheese. A cuisine of its own, made by immigrants in the Northeast.
 ! Meat got cheap|What was a Sunday treat in Italy became weekly food here.
 ! Sunday gravy|Sauce that simmers all day with meatballs and sausage.
 ! Red-checked tablecloths|Look in New York, New Jersey, Philadelphia and Providence.
@@ -402,7 +391,7 @@
 * Churchkhela|Churchkhela|Walnuts dipped in thick grape juice.|002010
 ~ Chicken in garlic sauce 010122|Bean stew 010113|Walnut and herb greens 020123|Tomato and cucumber with walnut 020012|Sour plum sauce 230002|Spicy beef stew 310223
 
-@jewish-deli||Jewish deli||Cured beef, sour pickles, rye bread and chicken soup. Eastern European Jewish cooking, reborn in New York.
+@jewish-deli|american|Jewish deli|Jewish deli|Cured beef, sour pickles, rye bread and chicken soup. Eastern European Jewish cooking, reborn in New York.
 + Pastrami on rye|Pastrami on rye|Peppery smoked beef, mustard, rye bread.|110332
 + Matzah ball soup|Matzo ball soup|Chicken broth, dill and a big soft dumpling.|000211
 + Bagel and cream cheese|Bagel with lox|Chewy bagel, cream cheese and cured salmon.|010220

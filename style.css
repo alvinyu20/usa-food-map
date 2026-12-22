@@ -116,6 +116,11 @@ a{color:#ffd08a}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:6px 0 26px}
 #home h1{margin:0;font-size:clamp(46px,6.6vw,92px);line-height:.93;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 .hero p{margin:20px 0 0;font-size:20px;line-height:1.4;color:var(--soft);max-width:22em}
+#luck{display:inline-flex;align-items:center;gap:9px;margin-top:22px;background:var(--glow);color:var(--night);font-weight:750;font-size:18px;border-radius:14px;padding:13px 20px 10px 15px;transition:background .15s}
+#luck:hover{background:#ffd792}
+#luck svg{width:24px;height:24px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .5s var(--ease)}
+#luck circle{fill:currentColor;stroke:none}
+#luck:hover svg{transform:rotate(180deg)}
 #tour{position:relative}
 #tour>img{display:block;width:100%}
 .stop{position:absolute;width:96px;margin:-25px 0 0 -48px;text-align:center;color:var(--ink);text-decoration:none;line-height:1.15;text-shadow:0 0 5px var(--night),0 0 5px var(--night),0 0 3px var(--night)}
@@ -187,17 +192,32 @@ a{color:#ffd08a}
 .city .pic{aspect-ratio:3/2;border-radius:12px}
 .city:hover .pic img{transform:scale(1.06)}
 .city .eats{color:var(--ink);font-weight:500}
-.state svg{width:132px;height:132px;overflow:visible}
-.lead.state{text-decoration:none;color:var(--ink)}
+.region svg{width:132px;height:132px;overflow:visible}
+.region{text-decoration:none;color:var(--ink)}
+.region path,.region-head path{fill:var(--hover);stroke:var(--night);stroke-width:.7}
+.region:hover path{fill:var(--line)}
+.region-head{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:44px;align-items:center}
+.region-head svg{width:100%;max-height:330px}
+.region-head svg a{outline:none}
+.region-head a path{transition:fill .15s}
+.region-head a:hover path,.region-head a:focus-visible path{fill:#4a5a89}
+.region-head a.on path{fill:#5c6ea3}
+.region-head circle{fill:var(--glow);pointer-events:none;transition:r .2s var(--ease)}
+.region-head circle.lit{r:3.4px;stroke:var(--night);stroke-width:1}
+.region-head text{font:700 4.4px Overpass,Arial,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--hover);stroke-width:1.3px;stroke-linejoin:round}
+#results .region-head h2{font-size:38px;letter-spacing:-.025em}
+.region-head p{margin:6px 0 0;font-size:19px;color:var(--soft)}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.states a{flex:none;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:8px 15px 5px;line-height:1.3}
+.states a:hover{background:var(--hover)}
+.states a[aria-current]{background:var(--glow);border-color:var(--glow);color:var(--night)}
+#results h4{margin:30px 0 16px;font-size:17px;color:var(--soft);font-weight:650}
+#results h3+h4{margin-top:18px}
 .city small a{position:relative;z-index:1;color:var(--soft);text-decoration-color:var(--line);text-underline-offset:3px}
 .city small a:hover{color:var(--glow)}
 .more{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:12px 20px 9px;font-weight:650;color:var(--glow)}
 .more:hover{background:var(--hover)}
 .back{display:none}
-.state path{fill:var(--hover);stroke:var(--night);stroke-width:.5}
-.state circle{fill:var(--glow);transition:r .2s var(--ease)}
-.state circle.lit{r:3.6px;stroke:var(--night);stroke-width:1}
-#luck{color:var(--glow);border-color:var(--glow)!important}
 
 /* one city */
 .in-city .who,.in-city #parts,.in-city #guide,.in-city #lead,.in-city #legend{display:none!important}
@@ -296,6 +316,10 @@ dialog[open]{animation:rise .22s var(--ease)}
   #home h1{font-size:clamp(30px,9.7vw,44px);line-height:1;white-space:nowrap}
   .hero p{font-size:16px;line-height:1.35;margin-top:8px}
   #tour{margin:8px 4px 0}
+  .say{display:flex;align-items:center;gap:14px;margin-top:6px}
+  .say p{flex:1;margin:0}
+  #luck{flex:none;margin:0;font-size:15.5px;padding:10px 13px 7px 10px;gap:6px;border-radius:12px}
+  #luck svg{width:20px;height:20px}
   .stop{width:64px;margin:-15px 0 0 -32px}
   .stop img{width:30px;height:30px;margin-bottom:2px;box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--glow)}
   .stop b{font-size:10.5px;font-weight:650}
@@ -323,7 +347,14 @@ dialog[open]{animation:rise .22s var(--ease)}
   .tile .dish{margin-bottom:12px;box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--line)}
   .lead{grid-template-columns:84px minmax(0,1fr);gap:18px}
   #results .lead h2{font-size:28px}.lead small{font-size:16px;margin-top:4px}
-  .state svg{width:84px;height:84px}
+  .region svg{width:84px;height:84px}
+  .region-head{display:block}
+  .region-head svg{display:block;max-height:250px;margin-bottom:16px}
+  .region-head>div{display:flex;flex-direction:column}
+  #results .region-head h2{font-size:28px;order:-2}
+  .region-head p{font-size:16px;margin-top:2px}
+  .states{flex-wrap:nowrap;overflow-x:auto;margin:14px -18px 0;padding:2px 18px;scrollbar-width:none}
+  .states::-webkit-scrollbar{display:none}
   .books{grid-template-columns:minmax(0,1fr);gap:18px}
   #results .shelf h3{margin-top:30px}
   .shelf .lead+.books{margin-top:28px}

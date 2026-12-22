@@ -11,6 +11,8 @@
 * Khao soi|Khao soi|Coconut curry noodles with a crispy top, from Chiang Mai.|212233
 * Boat noodles|Boat noodles|Small bowls of dark, intense broth.|212313
 * Nam phrik|Nam phrik|A pounded chili dip, eaten with vegetables.|321311
+* Pad see ew|Pad see ew|Wide noodles charred with dark soy and Chinese broccoli.|011321
+* Phanaeng|Panang curry|Thick, nutty red curry with lime leaf.|202233
 = Savory: fish sauce, shrimp paste
 = Sour: lime, tamarind
 = Sweet: palm sugar
@@ -22,7 +24,7 @@
 > Eat sticky rice with your hand. Pinch off a small ball and dip it.
 ~ Red curry 302333|Pad see ew 001310|Grilled chicken 111212|Tom kha soup 221223|Larb 330313|Crab fried rice 111210
 
-@isan-and-northern-thai|thai|Isan|อาหารอีสาน|Loud, sour and hot, from Thailand's dry northeast. Much of it is shared with Laos next door.
+@isan|thai|Isan|อาหารอีสาน|Loud, sour and hot, from Thailand's dry northeast. Much of it is shared with Laos next door.
 ! Sticky rice|Eaten by hand, so sauces are sharp instead of soupy.
 ! Very little coconut|Creamy curries mostly come from elsewhere.
 ! Pla ra|Cloudy fermented fish sauce, much funkier than the clear kind.
@@ -72,16 +74,6 @@
 > Spoon and fork, not chopsticks.
 > Everything is made to go with rice.
 ~ Pork barbecue 012210|Laing 200231|Chicken inasal 021122|Pinakbet 000310|Arroz caldo 010211|Paksiw 030200|Lechon kawali 010130
-
-@kapampangan|filipino|Kapampangan|lutung Kapampangan|From Pampanga, often called the country's culinary capital. Rich, careful and a bit showy.
-! Sisig started here|It began as a sour snack and became a sizzling plate.
-! Curing|Sweet cured tocino is a local specialty.
-! Spanish roots|Fiesta dishes adapted to local rice and coconut.
-+ Sisig|Sisig|Crisp, chopped pork with calamansi and chili.|220230
-* Tocino|Tocino|Sweet cured pork, caramelized in the pan.|013120
-* Bringhe|Bringhe|Sticky rice cousin of paella, with coconut milk and turmeric.|001222
-* Kare-kare|Kare-kare|Peanut stew with shrimp paste on the side.|001330
-~ Adobo 021321|Fermented rice and fish 130200|Longganisa 012121
 
 @visayan|filipino|Visayan|lutong Bisaya|Island cooking from Cebu, Iloilo and Bacolod: grilled, raw or in clear soup.
 ! Vinegar and lemongrass|They season both the pig and the chicken.

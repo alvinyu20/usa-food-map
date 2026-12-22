@@ -191,10 +191,16 @@
 + Tonkatsu|Tonkatsu|Crunchy pork cutlet with a fruity brown sauce.|012220
 + Japanese curry|Curry rice|Mild, thick and a little sweet.|102222
 * Miso soup|Miso soup|Dashi and miso. Simple, and hard to do well.|000300
-* Donburi|Donburi|A rice bowl with beef, egg, eel or pork on top.|002310
 * Okonomiyaki|Okonomiyaki|A griddled cabbage pancake with sauce and mayo.|012320
 * Unadon|Unagi|Eel grilled in a sweet soy glaze, over rice.|003320
 * Kaiseki|Kaiseki|A set of small seasonal courses. The formal side.|011201
+* Yakitori|Yakitori|Chicken skewers over charcoal.|002310
+* Karaage|Karaage|Juicy fried chicken marinated in soy and ginger.|010221
+* Udon|Udon|In hot dashi with tempura or sweet fried tofu.|001300
+* Soba|Zaru soba|Chilled on a tray with dipping sauce.|001300
+* Takoyaki|Takoyaki|Molten batter balls with octopus inside. Let them cool.|012320
+* Tonkotsu ramen|Tonkotsu ramen|Pork bones boiled until the soup turns creamy.|000331
+* Tebasaki|Tebasaki|Peppery, sweet-salty fried chicken wings.|102320
 = Savory: dashi (kelp and bonito), soy sauce, miso
 = Sweet: mirin, sugar
 = Sour: rice vinegar, yuzu, pickles
@@ -202,44 +208,8 @@
 > Slurp your noodles. It's polite, and it cools them.
 > Dip sushi fish side down, and go easy on the soy sauce.
 > Look for places that do one thing, like only udon or only yakitori.
+> Nearly every US restaurant cooks from all over Japan, so go by dish instead of region.
 ~ Grilled salted fish 000200|Sashimi 110200|Soba 001300|Pickles 030100|Hot pot 001300|Gyoza 110210|Grilled chicken skewers 001310
-
-@sushi|japanese|Sushi|寿司|It's about the rice: warm, seasoned with vinegar, sugar and salt. The fish is the topping.
-! Rice first|A good shop's rice is loose, warm and lightly sour.
-! Hands are fine|Nigiri was street food.
-! Start light|White fish first, fatty tuna and eel later.
-+ Sushi|Nigiri|A slice of fish pressed onto a small ball of rice.|111200
-* Sashimi|Sashimi|Sliced raw fish with no rice, so not quite sushi.|110200
-* Unadon|Eel|Sweet, warm and smoky. A good last bite.|003320
-~ Tuna nigiri 110200|Salmon nigiri 110210|Egg nigiri 002100|Cucumber roll 010100|Mackerel 120210|Salmon roe 110300|California roll 111120
-
-@ramen|japanese|Ramen|ラーメン|Chinese-style noodles that Japan made its own. Broth, seasoning, noodles, fat and toppings all vary by town.
-! Broth and seasoning|Tonkotsu is a broth. Shio, shoyu and miso are seasonings.
-! Eat it fast|The noodles soften in minutes.
-! Regional|Sapporo is known for miso, Kyushu for pork bone.
-+ Ramen|Shoyu ramen|Clear and brown, seasoned with soy sauce.|001311
-+ Tonkotsu ramen|Tonkotsu ramen|Pork bones boiled until the soup turns creamy.|000331
-* Tsukemen|Tsukemen|Cold noodles dipped in thick, hot broth.|011331
-~ Shio ramen 000310|Miso ramen 101331|Spicy miso ramen 301331
-
-@izakaya-and-yakitori|japanese|Izakaya and yakitori|居酒屋|Japan's answer to the pub: small plates, grilled skewers and drinks.
-! Keep ordering|A few plates at a time, all shared.
-! Salt or tare|Skewers come salted or in sweet soy glaze.
-! The whole chicken|Thigh is easy. Skin, heart and cartilage are the fun part.
-+ Yakitori|Yakitori|Chicken skewers over charcoal.|002310
-+ Karaage|Karaage|Juicy fried chicken marinated in soy and ginger.|010221
-* Agedashi dofu|Agedashi tofu|Fried tofu in warm dashi.|001310
-* Kushikatsu|Kushikatsu|Breaded, fried skewers. One dip in the sauce only.|012220
-~ Grilled fish 000200|Edamame 000000|Potato salad 010120|Pickled cucumber 020100
-
-@udon-and-soba|japanese|Udon and soba|うどん・そば|Two noodles, two moods. Udon is thick and chewy wheat. Soba is thin, nutty buckwheat.
-! Hot or cold|Cold shows off the noodle, hot shows off the broth.
-! Chew matters|Good udon pushes back a little.
-! Buckwheat|Most soba also has some wheat in it.
-+ Udon|Udon|In hot dashi with tempura or sweet fried tofu.|001300
-+ Soba|Zaru soba|Chilled on a tray with dipping sauce.|001300
-* Sanuki udon|Sanuki udon|Kagawa's firm, square-edged style.|000300
-~ Curry udon 101322|Beef udon 002310|Cold udon 010200|Tempura soba 001310
 
 @korean||Korean|한식|Fermented, fiery and generous. The table fills with small dishes before you've even ordered.
 + Korean barbecue|Korean barbecue|Meat grilled at your table, wrapped in lettuce.|101331
@@ -252,6 +222,13 @@
 * Samgyetang|Ginseng chicken soup|A whole young chicken stuffed with rice. Eaten in hot weather.|000212
 * Naengmyeon|Naengmyeon|Icy buckwheat noodles from the north.|021200
 * Pajeon|Scallion pancake|Crisp-edged, dipped in soy and vinegar.|010220
+* Galbi|Galbi|Short ribs in soy, sugar and pear.|002331
+* Sundubu-jjigae|Sundubu|Silky tofu in a red, spicy broth.|300320
+* Seolleongtang|Seolleongtang|Ox bone soup boiled until white.|000220
+* Jajangmyeon|Jajangmyeon|Noodles in sweet, dark black bean sauce.|002320
+* Budae-jjigae|Budae jjigae|Army stew: Spam, sausage, kimchi and instant noodles.|210330
+* Dak-galbi|Dakgalbi|Spicy chicken, cabbage and rice cakes on a big iron plate.|302321
+* Dwaeji-gukbap|Dwaeji gukbap|Busan's pork and rice soup. Season it yourself.|100320
 = Spicy: gochugaru (chili flakes), gochujang (chili paste)
 = Savory: doenjang, soy sauce, salted shrimp, dried anchovy
 = Sour: aged kimchi, rice vinegar
@@ -260,45 +237,8 @@
 > The side dishes, called banchan, are free and usually refilled.
 > Use the metal spoon for rice and soup, chopsticks for the rest.
 > Everyone shares the stew in the middle.
+> Many places do one thing: barbecue, tofu stew or fried chicken. Pick the dish first.
 ~ Kimchi 330301|Cucumber salad 220101|Spicy squid 302310|Seaweed soup 000210|Spicy tofu stew 300320|Grilled mackerel 000210
-
-@korean-barbecue|korean|Korean barbecue|고기구이|The grill is the table. You cook, wrap and eat bite by bite.
-! Plain first|Start with unmarinated cuts, then the sweet ones, which stick to the grill.
-! Build a wrap|Lettuce, meat, garlic, ssamjang. One bite.
-! Finish with noodles|Cold noodles or stew close the meal.
-+ Galbi|Galbi|Short ribs in soy, sugar and pear.|002331
-+ Samgyeopsal|Samgyeopsal|Thick pork belly, no marinade.|000230
-* Bulgogi|Bulgogi|Thin sliced beef, sweet and garlicky.|003321
-~ Spicy pork 302321|Brisket 000230|Lettuce wrap with ssamjang 201311|Kimchi 330301
-
-@tofu-stew-and-soup-houses|korean|Tofu stew and soups|찌개·탕|Bubbling stone pots and long-boiled bone broths. Korea's comfort food.
-! Comes boiling|Crack in the raw egg right away.
-! Season it yourself|Milky bone soups arrive plain, with salt on the side.
-! Rice goes in|Tip it into the bowl near the end.
-+ Sundubu-jjigae|Sundubu|Silky tofu in a red, spicy broth.|300320
-+ Seolleongtang|Seolleongtang|Ox bone soup boiled until white.|000220
-* Gamjatang|Gamjatang|Spicy pork-spine stew with potatoes and perilla.|300322
-* Haejang-guk|Haejangguk|Literally soup to chase a hangover.|200310
-~ Kimchi stew 330320|Pork and rice soup 100220|Short rib soup 000211
-
-@korean-fried-chicken|korean|Korean fried chicken|치킨|Fried twice for a thin shell that stays crisp, even under sauce.
-! Half and half|Order one plain, one sauced.
-! With beer|The pairing has its own name, chimaek.
-! Pickled radish|The little white cubes cut the grease.
-+ Yangnyeom chicken|Yangnyeom|Sticky, sweet and spicy.|303220
-+ Korean fried chicken|Huraideu|Plain, salty and crisp.|000221
-* Padak|Padak|Buried in shredded scallions.|011221
-~ Soy garlic chicken 002321|Buldak 302220|Honey butter chicken 003020
-
-@korean-chinese|korean|Korean-Chinese|중화요리|What Chinese cooks in Korea created. It's the classic delivery meal.
-! The big choice|Black bean noodles or spicy seafood noodles. Some places split the bowl.
-! Yellow radish|Pickled, with raw onion, on every table.
-! Look for it|Usually its own restaurant, with Korean and Chinese on the sign.
-+ Jajangmyeon|Jajangmyeon|Noodles in sweet, dark black bean sauce.|002320
-+ Jjamppong|Jjamppong|Seafood noodles in fiery red broth.|300311
-* Tangsuyuk|Tangsuyuk|Crisp pork in sweet and sour sauce.|033110
-* Kkanpunggi|Kkanpunggi|Garlicky, spicy fried chicken.|212211
-~ Fried rice with black bean 001310|Mapo tofu 201310|Fried dumplings 010120
 
 @vietnamese||Vietnamese|món Việt|Fresh herbs, bright lime and fish sauce. Light on oil, big on contrast.
 + Pho|Pho|Rice noodles in clear, spiced beef broth.|111213
@@ -344,7 +284,7 @@
 * Egg coffee|Egg coffee|Coffee under a whipped, custardy egg cream.|003030
 ~ Bún thang 000211|Snail noodle soup 120212|Sticky rice 000110|Fried spring rolls 011211
 
-@viet-cajun|vietnamese|Viet-Cajun|Viet-Cajun|Made in America: Gulf Coast crawfish boils, finished in garlic butter by Vietnamese cooks.
+@viet-cajun|american|Viet-Cajun|Viet-Cajun|Gulf Coast crawfish boils, finished in garlic butter by Vietnamese cooks.
 ! Houston made it famous|Many Vietnamese families settled along the Gulf.
 ! Sauce after the boil|Louisiana seasons the water. Here the crawfish get tossed too.
 ! Wear the bib|Crawfish season peaks in spring.
