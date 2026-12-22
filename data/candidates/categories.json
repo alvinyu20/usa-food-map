@@ -1,0 +1,979 @@
+{
+ "note": "Draft for review, not used by the site yet. Subcategory names match the entries in cuisines.txt, which hold the matching rules.",
+ "categories": [
+  {
+   "name": "Chinese and Taiwanese",
+   "people_picture": "Dumplings, fried rice, dim sum",
+   "restaurants_found": 47634,
+   "subcategories": [
+    {
+     "name": "Cantonese and Hong Kong",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Sichuan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Hunan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Shanghainese and Jiangnan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Beijing and Shandong",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Northeastern (Dongbei)",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Xi'an and Northwestern",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Fuzhou",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Hokkien (Minnan)",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Teochew (Chaozhou)",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Hakka",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Yunnan",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Guizhou and Guangxi",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Taiwanese",
+     "suggestion": "Own map",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Japanese",
+   "people_picture": "Sushi, ramen, tempura",
+   "restaurants_found": 45720,
+   "subcategories": [
+    {
+     "name": "Sushi",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Ramen",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Izakaya and yakitori",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Udon and soba",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Okinawan",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Korean",
+   "people_picture": "Korean BBQ, kimchi, bibimbap",
+   "restaurants_found": 9129,
+   "subcategories": [
+    {
+     "name": "Korean barbecue",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Tofu stew and soup houses",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Korean fried chicken",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Korean-Chinese",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Vietnamese",
+   "people_picture": "Pho, banh mi, spring rolls",
+   "restaurants_found": 11733,
+   "subcategories": [
+    {
+     "name": "Hue and Central Vietnamese",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Northern Vietnamese (Hanoi)",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Viet-Cajun",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Thai",
+   "people_picture": "Pad thai, green curry",
+   "restaurants_found": 16576,
+   "subcategories": [
+    {
+     "name": "Isan and Northern Thai",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Southern Thai",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Southeast Asian",
+   "people_picture": "Satay, adobo, laksa, noodle soups",
+   "restaurants_found": 3614,
+   "subcategories": [
+    {
+     "name": "Filipino",
+     "suggestion": "Own map",
+     "also_covers": "Ilocano, Kapampangan, Visayan"
+    },
+    {
+     "name": "Indonesian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Malaysian",
+     "suggestion": "Own map",
+     "also_covers": "Nyonya"
+    },
+    {
+     "name": "Singaporean",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Burmese",
+     "suggestion": "Own map",
+     "also_covers": "Karen, Chin, Shan"
+    },
+    {
+     "name": "Lao",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Cambodian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Hmong",
+     "suggestion": "Own map later",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Indian and South Asian",
+   "people_picture": "Curry, naan, tikka masala, biryani",
+   "restaurants_found": 17436,
+   "subcategories": [
+    {
+     "name": "Punjabi and North Indian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Mughlai and Awadhi",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Gujarati",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Rajasthani",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Mumbai and Maharashtrian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Tamil and Chettinad",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Telugu, Andhra and Hyderabadi",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Kerala (Malayali)",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Karnataka and Udupi",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Bengali (Kolkata)",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Goan and Konkani",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Indo-Chinese",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Pakistani",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Bangladeshi",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Nepali",
+     "suggestion": "Own map",
+     "also_covers": "Newari"
+    },
+    {
+     "name": "Tibetan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Bhutanese",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Sri Lankan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Middle Eastern and Central Asian",
+   "people_picture": "Hummus, falafel, kebabs, shawarma",
+   "restaurants_found": 9455,
+   "subcategories": [
+    {
+     "name": "Lebanese",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Syrian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Palestinian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Jordanian",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Iraqi",
+     "suggestion": "Own map later",
+     "also_covers": "Assyrian, Chaldean"
+    },
+    {
+     "name": "Yemeni",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Gulf and Saudi",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Persian (Iranian)",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Turkish",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Kurdish",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Israeli",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Egyptian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Moroccan",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Algerian and Tunisian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Armenian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Azerbaijani",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Afghan",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Uzbek",
+     "suggestion": "Own map",
+     "also_covers": "Bukharian Jewish"
+    },
+    {
+     "name": "Uyghur",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Kazakh and Kyrgyz",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Mongolian",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Greek",
+   "people_picture": "Gyros, souvlaki, feta",
+   "restaurants_found": 7666,
+   "subcategories": []
+  },
+  {
+   "name": "Italian",
+   "people_picture": "Pizza, pasta",
+   "restaurants_found": 161267,
+   "subcategories": [
+    {
+     "name": "Neapolitan pizza",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Sicilian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Roman",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Northern Italian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Italian-American red sauce",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "French",
+   "people_picture": "Croissants, steak frites, crepes",
+   "restaurants_found": 5901,
+   "subcategories": []
+  },
+  {
+   "name": "Spanish and Portuguese",
+   "people_picture": "Tapas, paella, piri-piri chicken",
+   "restaurants_found": 2313,
+   "subcategories": [
+    {
+     "name": "Spanish",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Basque",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Portuguese",
+     "suggestion": "Own map",
+     "also_covers": "Azorean"
+    }
+   ]
+  },
+  {
+   "name": "German and neighbors",
+   "people_picture": "Bratwurst, pretzels, schnitzel",
+   "restaurants_found": 1656,
+   "subcategories": [
+    {
+     "name": "Austrian and Swiss",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Dutch and Belgian",
+     "suggestion": "Own map",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "British and Irish",
+   "people_picture": "Fish and chips, shepherd's pie",
+   "restaurants_found": 713,
+   "subcategories": [
+    {
+     "name": "British",
+     "suggestion": "Own map",
+     "also_covers": "Cornish pasties"
+    },
+    {
+     "name": "Irish",
+     "suggestion": "Own map",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Scandinavian",
+   "people_picture": "Swedish meatballs, smoked salmon",
+   "restaurants_found": 211,
+   "subcategories": []
+  },
+  {
+   "name": "Eastern European",
+   "people_picture": "Pierogi, borscht, stuffed cabbage",
+   "restaurants_found": 2018,
+   "subcategories": [
+    {
+     "name": "Polish",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Ukrainian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Russian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Hungarian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Czech and Slovak",
+     "suggestion": "Own map",
+     "also_covers": "Texas kolaches"
+    },
+    {
+     "name": "Romanian and Moldovan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Bulgarian and Macedonian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Bosnian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Serbian and Croatian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Albanian and Kosovar",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Lithuanian and Latvian",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Georgian",
+     "suggestion": "Own map",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Jewish deli",
+   "people_picture": "Pastrami, bagels, matzo ball soup",
+   "restaurants_found": 157,
+   "subcategories": []
+  },
+  {
+   "name": "African",
+   "people_picture": "Injera, jollof rice, peanut stew",
+   "restaurants_found": 3261,
+   "subcategories": [
+    {
+     "name": "Ethiopian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Eritrean",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Somali",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Sudanese",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Kenyan and East African",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Nigerian",
+     "suggestion": "Own map",
+     "also_covers": "Yoruba, Igbo, Hausa"
+    },
+    {
+     "name": "Ghanaian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Senegalese and Gambian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Ivorian, Guinean and Malian",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Liberian and Sierra Leonean",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Cameroonian",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Congolese",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Cape Verdean",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "South African",
+     "suggestion": "Own map later",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Mexican",
+   "people_picture": "Tacos, burritos, enchiladas",
+   "restaurants_found": 128251,
+   "subcategories": [
+    {
+     "name": "Oaxacan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Pueblan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Jaliscan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Michoacan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Sinaloan and mariscos",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Sonoran",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Yucatecan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Guerrero",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Veracruz",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Mexico City",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Northern and Norteno",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Baja",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Tex-Mex",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "New Mexican",
+     "suggestion": "Own map later",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Central American",
+   "people_picture": "Pupusas, tamales, fried plantains",
+   "restaurants_found": 5759,
+   "subcategories": [
+    {
+     "name": "Salvadoran",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Guatemalan",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Honduran",
+     "suggestion": "Own map",
+     "also_covers": "Garifuna"
+    },
+    {
+     "name": "Nicaraguan",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Costa Rican and Panamanian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Belizean",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "South American",
+   "people_picture": "Empanadas, ceviche, steakhouse grills",
+   "restaurants_found": 10197,
+   "subcategories": [
+    {
+     "name": "Peruvian",
+     "suggestion": "Own map",
+     "also_covers": "Pollo a la brasa, Chifa, Nikkei"
+    },
+    {
+     "name": "Colombian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Venezuelan",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Ecuadorian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Bolivian",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Argentine",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Uruguayan and Paraguayan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Chilean",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Brazilian",
+     "suggestion": "Own map",
+     "also_covers": "Mineiro, Bahian"
+    }
+   ]
+  },
+  {
+   "name": "Caribbean",
+   "people_picture": "Jerk chicken, Cuban sandwiches, rice and beans",
+   "restaurants_found": 14261,
+   "subcategories": [
+    {
+     "name": "Cuban",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Puerto Rican",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Dominican",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Jamaican",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Haitian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Trinidadian",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Guyanese and Surinamese",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Bajan and Eastern Caribbean",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Bahamian",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Hawaiian and Pacific",
+   "people_picture": "Poke, kalua pork, plate lunch",
+   "restaurants_found": 6741,
+   "subcategories": [
+    {
+     "name": "Traditional Hawaiian",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Samoan and Tongan",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Chamorro (Guam)",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Fijian",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Marshallese and Micronesian",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Australian and New Zealand",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "American regional (optional)",
+   "people_picture": "Fried chicken, gumbo, collard greens",
+   "restaurants_found": 16215,
+   "subcategories": [
+    {
+     "name": "Soul food",
+     "suggestion": "Own map later",
+     "also_covers": "Gullah Geechee"
+    },
+    {
+     "name": "Cajun and Creole",
+     "suggestion": "Own map later",
+     "also_covers": null
+    },
+    {
+     "name": "Native American",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Pennsylvania Dutch",
+     "suggestion": "Label only",
+     "also_covers": null
+    },
+    {
+     "name": "Quebecois and French Canadian",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  }
+ ]
+}
