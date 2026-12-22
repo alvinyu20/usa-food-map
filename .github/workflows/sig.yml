@@ -3,14 +3,17 @@ on: {push: {branches: [signals], paths: ["cand/*.py"]}}
 permissions: {contents: write}
 jobs:
   go:
+    strategy: {fail-fast: false, matrix: {what: [fsq, osm]}}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q requests pyarrow pandas duckdb aiohttp osmium fsspec h3 numpy
-      - run: python cand/$(cat cand/run.txt) > cand/log.txt 2>&1 || true
+      - run: pip install -q requests pyarrow pandas duckdb
+      - if: matrix.what == 'fsq'
+        run: df -h /tmp; curl -sSL -o /tmp/fsq.parquet https://huggingface.co/datasets/do-me/foursquare_places_100M/resolve/main/foursquare_places.parquet; ls -la /tmp/fsq.parquet
+      - run: python cand/gather.py ${{ matrix.what }} 2>&1 | tee cand/log-${{ matrix.what }}.txt
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cand; git commit -qm "Signals" && git push
+          git add cand; git commit -qm "Signals ${{ matrix.what }}" && git pull -q --rebase && git push

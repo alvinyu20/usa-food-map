@@ -10,7 +10,7 @@ def step(f):
     print("##",f.__name__,round(time.time()-t),"s",flush=True)
 def fsq():
     c=duckdb.connect(); c.execute("install httpfs; load httpfs;")
-    u="https://huggingface.co/datasets/do-me/foursquare_places_100M/resolve/main/foursquare_places.parquet"
+    u="/tmp/fsq.parquet"
     print(c.execute(f"describe select * from read_parquet('{u}')").fetchall())
     cols=[x[0] for x in c.execute(f"describe select * from read_parquet('{u}')").fetchall()]
     lab="fsq_category_labels" if "fsq_category_labels" in cols else "level1_category_name"
@@ -26,16 +26,17 @@ def osm():
     st="AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(); rows=[]
     for s in st:
         q=f'[out:json][timeout:300];area["ISO3166-2"="US-{s}"]->.a;nwr["cuisine"]["name"](area.a);out center tags;'
-        for i in range(8):
+        for i in range(5):
             try:
                 r=S.post(["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"][i%2],data={"data":q},timeout=400)
                 if r.ok and r.text[0]=="{": break
             except Exception as e: pass
             time.sleep(20+15*i)
-        else: print("missed",s); continue
+        else: print("missed",s,flush=True); continue
+        print(s,len(r.content),flush=True)
         for e in r.json()["elements"]:
             p=e.get("center",e); t=e["tags"]; rows.append((t["name"],p["lat"],p["lon"],t["cuisine"],t.get("website") or t.get("contact:website")))
         time.sleep(4)
     d=pd.DataFrame(rows,columns=["name","lat","lon","cuisine","web"]); d.to_parquet(O/"osm.parquet",compression="zstd")
     n=collections.Counter(y.strip().lower() for x in d.cuisine for y in x.split(";")); print(len(d),json.dumps(n.most_common(500),ensure_ascii=False))
-step(fsq); step(osm)
+step(fsq) if sys.argv[1]=='fsq' else step(osm)
