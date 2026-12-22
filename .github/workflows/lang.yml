@@ -1,0 +1,17 @@
+name: Languages
+on: {push: {branches: [languages], paths: ["scripts/fetch_languages.py"]}}
+permissions: {contents: write}
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas pyarrow
+      - run: python scripts/fetch_languages.py > lang.log 2>&1 || true
+      - run: |
+          mv work/languages.csv lang.csv || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lang.log lang.csv data; git commit -qm "Languages done" && git push
