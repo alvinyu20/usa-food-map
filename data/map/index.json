@@ -231,8 +231,8 @@
   ],
   "top": [
    "Honolulu, HI",
-   "Gardena, CA",
-   "New York, NY"
+   "New York, NY",
+   "Gardena, CA"
   ],
   "areas": 160
  },
@@ -387,7 +387,7 @@
   "top": [
    "New York, NY",
    "Los Angeles, CA",
-   "San Francisco, CA"
+   "Portland, OR"
   ],
   "areas": 160
  },
@@ -409,27 +409,17 @@
   "areas": 130
  },
  {
-  "id": "southeast-asian",
-  "name": "Southeast Asian",
+  "id": "malaysian-singaporean-and-indonesian",
+  "name": "Malaysian, Singaporean and Indonesian",
   "region": "Southeast Asia",
   "dishes": [
-   "satay",
    "laksa",
+   "satay",
    "nasi goreng",
-   "tea leaf salad"
+   "roti canai",
+   "Hainanese chicken rice"
   ],
   "parts": [
-   {
-    "id": "indonesian",
-    "name": "Indonesian",
-    "short": "Indonesian",
-    "dishes": [
-     "rendang",
-     "nasi goreng",
-     "satay"
-    ],
-    "map": true
-   },
    {
     "id": "malaysian",
     "name": "Malaysian",
@@ -452,23 +442,76 @@
     "map": false
    },
    {
+    "id": "indonesian",
+    "name": "Indonesian",
+    "short": "Indonesian",
+    "dishes": [
+     "rendang",
+     "nasi goreng",
+     "satay"
+    ],
+    "map": true
+   }
+  ],
+  "top": [
+   "Elmhurst, NY",
+   "Philadelphia, PA",
+   "Pasadena, CA"
+  ],
+  "areas": 37
+ },
+ {
+  "id": "malaysian",
+  "name": "Malaysian",
+  "region": "Southeast Asia",
+  "dishes": [
+   "laksa",
+   "roti canai",
+   "nasi lemak"
+  ],
+  "parent": "malaysian-singaporean-and-indonesian",
+  "top": [
+   "Flushing, NY",
+   "Fremont, CA",
+   "Brooklyn, NY"
+  ],
+  "areas": 22
+ },
+ {
+  "id": "indonesian",
+  "name": "Indonesian",
+  "region": "Southeast Asia",
+  "dishes": [
+   "rendang",
+   "nasi goreng",
+   "satay"
+  ],
+  "parent": "malaysian-singaporean-and-indonesian",
+  "top": [
+   "Philadelphia, PA",
+   "Elmhurst, NY",
+   "Duarte, CA"
+  ],
+  "areas": 15
+ },
+ {
+  "id": "burmese-cambodian-and-lao",
+  "name": "Burmese, Cambodian and Lao",
+  "region": "Southeast Asia",
+  "dishes": [
+   "tea leaf salad",
+   "amok",
+   "sticky rice",
+   "larb"
+  ],
+  "parts": [
+   {
     "id": "burmese",
     "name": "Burmese",
     "short": "Burmese",
     "dishes": [
      "tea leaf salad",
      "mohinga"
-    ],
-    "map": true
-   },
-   {
-    "id": "lao",
-    "name": "Lao",
-    "short": "Lao",
-    "dishes": [
-     "larb",
-     "sticky rice",
-     "papaya salad"
     ],
     "map": true
    },
@@ -480,6 +523,17 @@
      "amok",
      "lok lak",
      "num pang"
+    ],
+    "map": true
+   },
+   {
+    "id": "lao",
+    "name": "Lao",
+    "short": "Lao",
+    "dishes": [
+     "larb",
+     "sticky rice",
+     "papaya salad"
     ],
     "map": true
    },
@@ -498,43 +552,9 @@
   "top": [
    "Lowell, MA",
    "Long Beach, CA",
-   "Flushing, NY"
+   "Indianapolis, IN"
   ],
-  "areas": 104
- },
- {
-  "id": "indonesian",
-  "name": "Indonesian",
-  "region": "Southeast Asia",
-  "dishes": [
-   "rendang",
-   "nasi goreng",
-   "satay"
-  ],
-  "parent": "southeast-asian",
-  "top": [
-   "Philadelphia, PA",
-   "Elmhurst, NY",
-   "Duarte, CA"
-  ],
-  "areas": 15
- },
- {
-  "id": "malaysian",
-  "name": "Malaysian",
-  "region": "Southeast Asia",
-  "dishes": [
-   "laksa",
-   "roti canai",
-   "nasi lemak"
-  ],
-  "parent": "southeast-asian",
-  "top": [
-   "Flushing, NY",
-   "Fremont, CA",
-   "Brooklyn, NY"
-  ],
-  "areas": 22
+  "areas": 75
  },
  {
   "id": "burmese",
@@ -544,30 +564,13 @@
    "tea leaf salad",
    "mohinga"
   ],
-  "parent": "southeast-asian",
+  "parent": "burmese-cambodian-and-lao",
   "top": [
    "Indianapolis, IN",
    "Daly City, CA",
    "Fort Wayne, IN"
   ],
   "areas": 22
- },
- {
-  "id": "lao",
-  "name": "Lao",
-  "region": "Southeast Asia",
-  "dishes": [
-   "larb",
-   "sticky rice",
-   "papaya salad"
-  ],
-  "parent": "southeast-asian",
-  "top": [
-   "Haltom City, TX",
-   "Fresno, CA",
-   "Woonsocket, RI"
-  ],
-  "areas": 30
  },
  {
   "id": "cambodian",
@@ -578,13 +581,30 @@
    "lok lak",
    "num pang"
   ],
-  "parent": "southeast-asian",
+  "parent": "burmese-cambodian-and-lao",
   "top": [
    "Lowell, MA",
    "Long Beach, CA",
    "Stockton, CA"
   ],
   "areas": 17
+ },
+ {
+  "id": "lao",
+  "name": "Lao",
+  "region": "Southeast Asia",
+  "dishes": [
+   "larb",
+   "sticky rice",
+   "papaya salad"
+  ],
+  "parent": "burmese-cambodian-and-lao",
+  "top": [
+   "Haltom City, TX",
+   "Fresno, CA",
+   "Woonsocket, RI"
+  ],
+  "areas": 30
  },
  {
   "id": "indian-and-south-asian",
@@ -816,7 +836,7 @@
   "top": [
    "Sunnyvale, CA",
    "Edison, NJ",
-   "Jersey City, NJ"
+   "Plano, TX"
   ],
   "areas": 160
  },
@@ -870,5 +890,2372 @@
    "Akron, OH"
   ],
   "areas": 84
+ },
+ {
+  "id": "central-asian",
+  "name": "Central Asian",
+  "region": "Central Asia",
+  "dishes": [
+   "plov",
+   "hand-pulled noodles",
+   "dumplings",
+   "lamb kebabs"
+  ],
+  "parts": [
+   {
+    "id": "afghan",
+    "name": "Afghan",
+    "short": "Afghan",
+    "dishes": [
+     "mantu",
+     "kabuli pulao",
+     "bolani"
+    ],
+    "map": true
+   },
+   {
+    "id": "uzbek",
+    "name": "Uzbek",
+    "short": "Uzbek",
+    "dishes": [
+     "plov",
+     "samsa",
+     "lagman"
+    ],
+    "map": true
+   },
+   {
+    "id": "uyghur",
+    "name": "Uyghur",
+    "short": "Uyghur",
+    "dishes": [
+     "hand-pulled laghman",
+     "lamb kebabs",
+     "big plate chicken"
+    ],
+    "map": false
+   },
+   {
+    "id": "kazakh-and-kyrgyz",
+    "name": "Kazakh and Kyrgyz",
+    "short": "Kazakh and Kyrgyz",
+    "dishes": [
+     "beshbarmak",
+     "kuurdak"
+    ],
+    "map": false
+   },
+   {
+    "id": "mongolian",
+    "name": "Mongolian",
+    "short": "Mongolian",
+    "dishes": [
+     "buuz",
+     "khuushuur",
+     "tsuivan"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Brooklyn, NY",
+   "Sacramento, CA",
+   "Fremont, CA"
+  ],
+  "areas": 68
+ },
+ {
+  "id": "afghan",
+  "name": "Afghan",
+  "region": "Central Asia",
+  "dishes": [
+   "mantu",
+   "kabuli pulao",
+   "bolani"
+  ],
+  "parent": "central-asian",
+  "top": [
+   "Sacramento, CA",
+   "Fremont, CA",
+   "Woodbridge, VA"
+  ],
+  "areas": 54
+ },
+ {
+  "id": "uzbek",
+  "name": "Uzbek",
+  "region": "Central Asia",
+  "dishes": [
+   "plov",
+   "samsa",
+   "lagman"
+  ],
+  "parent": "central-asian",
+  "top": [
+   "Brooklyn, NY",
+   "Philadelphia, PA",
+   "West Chester, OH"
+  ],
+  "areas": 9
+ },
+ {
+  "id": "middle-eastern",
+  "name": "Middle Eastern",
+  "region": "Middle East",
+  "dishes": [
+   "hummus",
+   "falafel",
+   "kebabs",
+   "shawarma"
+  ],
+  "parts": [
+   {
+    "id": "lebanese",
+    "name": "Lebanese",
+    "short": "Lebanese",
+    "dishes": [
+     "tabbouleh",
+     "kibbeh",
+     "shawarma"
+    ],
+    "map": true
+   },
+   {
+    "id": "syrian",
+    "name": "Syrian",
+    "short": "Syrian",
+    "dishes": [
+     "muhammara",
+     "shawarma",
+     "kibbeh"
+    ],
+    "map": true
+   },
+   {
+    "id": "palestinian",
+    "name": "Palestinian",
+    "short": "Palestinian",
+    "dishes": [
+     "musakhan",
+     "maqluba",
+     "knafeh"
+    ],
+    "map": true
+   },
+   {
+    "id": "jordanian",
+    "name": "Jordanian",
+    "short": "Jordanian",
+    "dishes": [
+     "mansaf",
+     "zarb"
+    ],
+    "map": false
+   },
+   {
+    "id": "iraqi",
+    "name": "Iraqi",
+    "short": "Iraqi",
+    "dishes": [
+     "masgouf",
+     "quzi",
+     "samoon"
+    ],
+    "map": false
+   },
+   {
+    "id": "yemeni",
+    "name": "Yemeni",
+    "short": "Yemeni",
+    "dishes": [
+     "saltah",
+     "fahsa",
+     "mandi"
+    ],
+    "map": true
+   },
+   {
+    "id": "gulf-and-saudi",
+    "name": "Gulf and Saudi",
+    "short": "Gulf and Saudi",
+    "dishes": [
+     "kabsa",
+     "machboos"
+    ],
+    "map": false
+   },
+   {
+    "id": "persian",
+    "name": "Persian (Iranian)",
+    "short": "Persian",
+    "dishes": [
+     "ghormeh sabzi",
+     "tahdig",
+     "kebabs"
+    ],
+    "map": true
+   },
+   {
+    "id": "turkish",
+    "name": "Turkish",
+    "short": "Turkish",
+    "dishes": [
+     "iskender",
+     "lahmacun",
+     "pide"
+    ],
+    "map": true
+   },
+   {
+    "id": "kurdish",
+    "name": "Kurdish",
+    "short": "Kurdish",
+    "dishes": [
+     "dolma",
+     "kubba",
+     "tashreeb"
+    ],
+    "map": false
+   },
+   {
+    "id": "israeli",
+    "name": "Israeli",
+    "short": "Israeli",
+    "dishes": [
+     "sabich",
+     "shakshuka",
+     "hummus"
+    ],
+    "map": true
+   },
+   {
+    "id": "egyptian",
+    "name": "Egyptian",
+    "short": "Egyptian",
+    "dishes": [
+     "koshari",
+     "ful",
+     "molokhia"
+    ],
+    "map": true
+   },
+   {
+    "id": "moroccan",
+    "name": "Moroccan",
+    "short": "Moroccan",
+    "dishes": [
+     "tagine",
+     "couscous",
+     "pastilla"
+    ],
+    "map": true
+   },
+   {
+    "id": "algerian-and-tunisian",
+    "name": "Algerian and Tunisian",
+    "short": "Algerian and Tunisian",
+    "dishes": [
+     "couscous",
+     "brik",
+     "chorba"
+    ],
+    "map": false
+   },
+   {
+    "id": "armenian",
+    "name": "Armenian",
+    "short": "Armenian",
+    "dishes": [
+     "khorovats",
+     "lahmajun",
+     "basturma"
+    ],
+    "map": true
+   },
+   {
+    "id": "azerbaijani",
+    "name": "Azerbaijani",
+    "short": "Azerbaijani",
+    "dishes": [
+     "plov",
+     "qutab",
+     "dolma"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Dearborn, MI",
+   "Glendale, CA",
+   "Brooklyn, NY"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "lebanese",
+  "name": "Lebanese",
+  "region": "Middle East",
+  "dishes": [
+   "tabbouleh",
+   "kibbeh",
+   "shawarma"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Dearborn, MI",
+   "New York, NY",
+   "Fairfax, VA"
+  ],
+  "areas": 97
+ },
+ {
+  "id": "syrian",
+  "name": "Syrian",
+  "region": "Middle East",
+  "dishes": [
+   "muhammara",
+   "shawarma",
+   "kibbeh"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Paterson, NJ",
+   "Dearborn, MI",
+   "Allentown, PA"
+  ],
+  "areas": 25
+ },
+ {
+  "id": "palestinian",
+  "name": "Palestinian",
+  "region": "Middle East",
+  "dishes": [
+   "musakhan",
+   "maqluba",
+   "knafeh"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Bridgeview, IL",
+   "Brooklyn, NY",
+   "Englewood, NJ"
+  ],
+  "areas": 14
+ },
+ {
+  "id": "yemeni",
+  "name": "Yemeni",
+  "region": "Middle East",
+  "dishes": [
+   "saltah",
+   "fahsa",
+   "mandi"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Dearborn, MI",
+   "Brooklyn, NY",
+   "Bronx, NY"
+  ],
+  "areas": 19
+ },
+ {
+  "id": "persian",
+  "name": "Persian (Iranian)",
+  "region": "Middle East",
+  "dishes": [
+   "ghormeh sabzi",
+   "tahdig",
+   "kebabs"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Tarzana, CA",
+   "Glendale, CA",
+   "Mclean, VA"
+  ],
+  "areas": 56
+ },
+ {
+  "id": "turkish",
+  "name": "Turkish",
+  "region": "Middle East",
+  "dishes": [
+   "iskender",
+   "lahmacun",
+   "pide"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Cliffside Park, NJ",
+   "Paterson, NJ",
+   "Brooklyn, NY"
+  ],
+  "areas": 100
+ },
+ {
+  "id": "israeli",
+  "name": "Israeli",
+  "region": "Middle East",
+  "dishes": [
+   "sabich",
+   "shakshuka",
+   "hummus"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "New York, NY",
+   "Miami, FL",
+   "Encino, CA"
+  ],
+  "areas": 12
+ },
+ {
+  "id": "egyptian",
+  "name": "Egyptian",
+  "region": "Middle East",
+  "dishes": [
+   "koshari",
+   "ful",
+   "molokhia"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Astoria, NY",
+   "Nashville, TN",
+   "Anaheim, CA"
+  ],
+  "areas": 20
+ },
+ {
+  "id": "moroccan",
+  "name": "Moroccan",
+  "region": "Middle East",
+  "dishes": [
+   "tagine",
+   "couscous",
+   "pastilla"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Astoria, NY",
+   "Revere, MA",
+   "Arlington, VA"
+  ],
+  "areas": 30
+ },
+ {
+  "id": "armenian",
+  "name": "Armenian",
+  "region": "Middle East",
+  "dishes": [
+   "khorovats",
+   "lahmajun",
+   "basturma"
+  ],
+  "parent": "middle-eastern",
+  "top": [
+   "Glendale, CA",
+   "Los Angeles, CA",
+   "Fresno, CA"
+  ],
+  "areas": 11
+ },
+ {
+  "id": "ethiopian-and-eritrean",
+  "name": "Ethiopian and Eritrean",
+  "region": "Africa",
+  "dishes": [
+   "injera",
+   "doro wat",
+   "coffee ceremony"
+  ],
+  "parts": [
+   {
+    "id": "ethiopian",
+    "name": "Ethiopian",
+    "short": "Ethiopian",
+    "dishes": [
+     "injera",
+     "doro wat",
+     "kitfo"
+    ],
+    "map": true
+   },
+   {
+    "id": "eritrean",
+    "name": "Eritrean",
+    "short": "Eritrean",
+    "dishes": [
+     "zigni",
+     "injera",
+     "seafood"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Silver Spring, MD",
+   "Stone Mountain, GA",
+   "Falls Church, VA"
+  ],
+  "areas": 53
+ },
+ {
+  "id": "ethiopian",
+  "name": "Ethiopian",
+  "region": "Africa",
+  "dishes": [
+   "injera",
+   "doro wat",
+   "kitfo"
+  ],
+  "parent": "ethiopian-and-eritrean",
+  "top": [
+   "Silver Spring, MD",
+   "Stone Mountain, GA",
+   "Falls Church, VA"
+  ],
+  "areas": 51
+ },
+ {
+  "id": "other-african",
+  "name": "Other African",
+  "region": "Africa",
+  "dishes": [
+   "jollof rice",
+   "peanut stew",
+   "suya"
+  ],
+  "parts": [
+   {
+    "id": "somali",
+    "name": "Somali",
+    "short": "Somali",
+    "dishes": [
+     "bariis",
+     "suqaar",
+     "sambusa"
+    ],
+    "map": false
+   },
+   {
+    "id": "sudanese",
+    "name": "Sudanese",
+    "short": "Sudanese",
+    "dishes": [
+     "ful",
+     "mullah",
+     "kisra"
+    ],
+    "map": false
+   },
+   {
+    "id": "kenyan-and-east-african",
+    "name": "Kenyan and East African",
+    "short": "Kenyan and East African",
+    "dishes": [
+     "nyama choma",
+     "ugali",
+     "pilau"
+    ],
+    "map": false
+   },
+   {
+    "id": "nigerian",
+    "name": "Nigerian",
+    "short": "Nigerian",
+    "dishes": [
+     "jollof rice",
+     "egusi",
+     "suya"
+    ],
+    "map": true
+   },
+   {
+    "id": "ghanaian",
+    "name": "Ghanaian",
+    "short": "Ghanaian",
+    "dishes": [
+     "waakye",
+     "banku",
+     "kelewele"
+    ],
+    "map": false
+   },
+   {
+    "id": "senegalese-and-gambian",
+    "name": "Senegalese and Gambian",
+    "short": "Senegalese and Gambian",
+    "dishes": [
+     "thieboudienne",
+     "yassa",
+     "mafe"
+    ],
+    "map": false
+   },
+   {
+    "id": "ivorian-guinean-and-malian",
+    "name": "Ivorian, Guinean and Malian",
+    "short": "Ivorian, Guinean and Malian",
+    "dishes": [
+     "attieke",
+     "sauce feuille",
+     "alloco"
+    ],
+    "map": false
+   },
+   {
+    "id": "liberian-and-sierra-leonean",
+    "name": "Liberian and Sierra Leonean",
+    "short": "Liberian and Sierra Leonean",
+    "dishes": [
+     "cassava leaf",
+     "pepper soup"
+    ],
+    "map": false
+   },
+   {
+    "id": "cameroonian",
+    "name": "Cameroonian",
+    "short": "Cameroonian",
+    "dishes": [
+     "ndole",
+     "achu",
+     "poulet DG"
+    ],
+    "map": false
+   },
+   {
+    "id": "congolese",
+    "name": "Congolese",
+    "short": "Congolese",
+    "dishes": [
+     "pondu",
+     "moambe chicken",
+     "fufu"
+    ],
+    "map": false
+   },
+   {
+    "id": "cape-verdean",
+    "name": "Cape Verdean",
+    "short": "Cape Verdean",
+    "dishes": [
+     "cachupa",
+     "pastel"
+    ],
+    "map": false
+   },
+   {
+    "id": "south-african",
+    "name": "South African",
+    "short": "South African",
+    "dishes": [
+     "bobotie",
+     "biltong",
+     "bunny chow"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Houston, TX",
+   "Minneapolis, MN",
+   "Newark, NJ"
+  ],
+  "areas": 135
+ },
+ {
+  "id": "nigerian",
+  "name": "Nigerian",
+  "region": "Africa",
+  "dishes": [
+   "jollof rice",
+   "egusi",
+   "suya"
+  ],
+  "parent": "other-african",
+  "top": [
+   "Houston, TX",
+   "Newark, NJ",
+   "Hyattsville, MD"
+  ],
+  "areas": 29
+ },
+ {
+  "id": "italian",
+  "name": "Italian",
+  "region": "Europe",
+  "dishes": [
+   "pasta",
+   "risotto",
+   "ragu"
+  ],
+  "parts": [
+   {
+    "id": "neapolitan-pizza",
+    "name": "Neapolitan pizza",
+    "short": "Neapolitan",
+    "dishes": [
+     "margherita",
+     "marinara"
+    ],
+    "map": false
+   },
+   {
+    "id": "sicilian",
+    "name": "Sicilian",
+    "short": "Sicilian",
+    "dishes": [
+     "arancini",
+     "caponata",
+     "cannoli"
+    ],
+    "map": false
+   },
+   {
+    "id": "roman",
+    "name": "Roman",
+    "short": "Roman",
+    "dishes": [
+     "cacio e pepe",
+     "carbonara"
+    ],
+    "map": false
+   },
+   {
+    "id": "northern-italian",
+    "name": "Northern Italian",
+    "short": "Northern Italian",
+    "dishes": [
+     "risotto",
+     "polenta",
+     "tortellini"
+    ],
+    "map": false
+   },
+   {
+    "id": "italian-american-red-sauce",
+    "name": "Italian-American red sauce",
+    "short": "red sauce",
+    "dishes": [
+     "chicken parm",
+     "Sunday gravy"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "New York, NY",
+   "Staten Island, NY",
+   "Seaford, NY"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "greek",
+  "name": "Greek",
+  "region": "Europe",
+  "dishes": [
+   "moussaka",
+   "souvlaki",
+   "gyros"
+  ],
+  "top": [
+   "Astoria, NY",
+   "Tarpon Springs, FL",
+   "Bellmore, NY"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "french",
+  "name": "French",
+  "region": "Europe",
+  "dishes": [
+   "steak frites",
+   "coq au vin",
+   "croissants"
+  ],
+  "top": [
+   "New York, NY",
+   "San Francisco, CA",
+   "West Hollywood, CA"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "spanish-and-portuguese",
+  "name": "Spanish and Portuguese",
+  "region": "Europe",
+  "dishes": [
+   "tapas",
+   "paella",
+   "piri-piri chicken"
+  ],
+  "parts": [
+   {
+    "id": "spanish",
+    "name": "Spanish",
+    "short": "Spanish",
+    "dishes": [
+     "paella",
+     "tapas",
+     "jamon"
+    ],
+    "map": true
+   },
+   {
+    "id": "basque",
+    "name": "Basque",
+    "short": "Basque",
+    "dishes": [
+     "pintxos",
+     "chorizo",
+     "lamb stew"
+    ],
+    "map": false
+   },
+   {
+    "id": "portuguese",
+    "name": "Portuguese",
+    "short": "Portuguese",
+    "dishes": [
+     "bacalhau",
+     "caldo verde",
+     "piri-piri chicken"
+    ],
+    "map": true
+   }
+  ],
+  "top": [
+   "Fall River, MA",
+   "Newark, NJ",
+   "Cumberland, RI"
+  ],
+  "areas": 138
+ },
+ {
+  "id": "spanish",
+  "name": "Spanish",
+  "region": "Europe",
+  "dishes": [
+   "paella",
+   "tapas",
+   "jamon"
+  ],
+  "parent": "spanish-and-portuguese",
+  "top": [
+   "Bronx, NY",
+   "Miami, FL",
+   "Washington, DC"
+  ],
+  "areas": 117
+ },
+ {
+  "id": "portuguese",
+  "name": "Portuguese",
+  "region": "Europe",
+  "dishes": [
+   "bacalhau",
+   "caldo verde",
+   "piri-piri chicken"
+  ],
+  "parent": "spanish-and-portuguese",
+  "top": [
+   "Fall River, MA",
+   "Newark, NJ",
+   "New Bedford, MA"
+  ],
+  "areas": 39
+ },
+ {
+  "id": "british-german-and-nordic",
+  "name": "British, German and Nordic",
+  "region": "Europe",
+  "dishes": [
+   "fish and chips",
+   "bratwurst",
+   "swedish meatballs"
+  ],
+  "parts": [
+   {
+    "id": "german",
+    "name": "German",
+    "short": "German",
+    "dishes": [
+     "schnitzel",
+     "sausages",
+     "pretzels"
+    ],
+    "map": true
+   },
+   {
+    "id": "british",
+    "name": "British",
+    "short": "British",
+    "dishes": [
+     "fish and chips",
+     "pies",
+     "Sunday roast"
+    ],
+    "map": true
+   },
+   {
+    "id": "irish",
+    "name": "Irish",
+    "short": "Irish",
+    "dishes": [
+     "stew",
+     "boxty",
+     "soda bread"
+    ],
+    "map": true
+   },
+   {
+    "id": "scandinavian-and-finnish",
+    "name": "Scandinavian and Finnish",
+    "short": "Scandinavian and Finnish",
+    "dishes": [
+     "smorrebrod",
+     "meatballs",
+     "lefse"
+    ],
+    "map": true
+   },
+   {
+    "id": "austrian-and-swiss",
+    "name": "Austrian and Swiss",
+    "short": "Austrian and Swiss",
+    "dishes": [
+     "tafelspitz",
+     "raclette",
+     "rosti"
+    ],
+    "map": true
+   },
+   {
+    "id": "dutch-and-belgian",
+    "name": "Dutch and Belgian",
+    "short": "Dutch and Belgian",
+    "dishes": [
+     "pannenkoeken",
+     "moules frites",
+     "waffles"
+    ],
+    "map": true
+   }
+  ],
+  "top": [
+   "New York, NY",
+   "Chicago, IL",
+   "Seattle, WA"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "german",
+  "name": "German",
+  "region": "Europe",
+  "dishes": [
+   "schnitzel",
+   "sausages",
+   "pretzels"
+  ],
+  "parent": "british-german-and-nordic",
+  "top": [
+   "Brooklyn, NY",
+   "Chicago, IL",
+   "Milwaukee, WI"
+  ],
+  "areas": 129
+ },
+ {
+  "id": "british",
+  "name": "British",
+  "region": "Europe",
+  "dishes": [
+   "fish and chips",
+   "pies",
+   "Sunday roast"
+  ],
+  "parent": "british-german-and-nordic",
+  "top": [
+   "Brooklyn, NY",
+   "Chicago, IL",
+   "Pacific Palisades, CA"
+  ],
+  "areas": 29
+ },
+ {
+  "id": "irish",
+  "name": "Irish",
+  "region": "Europe",
+  "dishes": [
+   "stew",
+   "boxty",
+   "soda bread"
+  ],
+  "parent": "british-german-and-nordic",
+  "top": [
+   "New York, NY",
+   "Boston, MA",
+   "South Yarmouth, MA"
+  ],
+  "areas": 17
+ },
+ {
+  "id": "scandinavian-and-finnish",
+  "name": "Scandinavian and Finnish",
+  "region": "Europe",
+  "dishes": [
+   "smorrebrod",
+   "meatballs",
+   "lefse"
+  ],
+  "parent": "british-german-and-nordic",
+  "top": [
+   "Brooklyn, NY",
+   "Solvang, CA",
+   "Racine, WI"
+  ],
+  "areas": 13
+ },
+ {
+  "id": "austrian-and-swiss",
+  "name": "Austrian and Swiss",
+  "region": "Europe",
+  "dishes": [
+   "tafelspitz",
+   "raclette",
+   "rosti"
+  ],
+  "parent": "british-german-and-nordic",
+  "top": [
+   "New York, NY",
+   "Reno, NV",
+   "Portland, OR"
+  ],
+  "areas": 6
+ },
+ {
+  "id": "dutch-and-belgian",
+  "name": "Dutch and Belgian",
+  "region": "Europe",
+  "dishes": [
+   "pannenkoeken",
+   "moules frites",
+   "waffles"
+  ],
+  "parent": "british-german-and-nordic",
+  "top": [
+   "Jersey City, NJ",
+   "Cincinnati, OH",
+   "Chicago, IL"
+  ],
+  "areas": 9
+ },
+ {
+  "id": "eastern-european",
+  "name": "Eastern European",
+  "region": "Europe",
+  "dishes": [
+   "pierogi",
+   "borscht",
+   "stuffed cabbage"
+  ],
+  "parts": [
+   {
+    "id": "polish",
+    "name": "Polish",
+    "short": "Polish",
+    "dishes": [
+     "pierogi",
+     "bigos",
+     "kielbasa"
+    ],
+    "map": true
+   },
+   {
+    "id": "ukrainian",
+    "name": "Ukrainian",
+    "short": "Ukrainian",
+    "dishes": [
+     "borscht",
+     "varenyky"
+    ],
+    "map": true
+   },
+   {
+    "id": "russian",
+    "name": "Russian",
+    "short": "Russian",
+    "dishes": [
+     "pelmeni",
+     "shashlik",
+     "blini"
+    ],
+    "map": true
+   },
+   {
+    "id": "hungarian",
+    "name": "Hungarian",
+    "short": "Hungarian",
+    "dishes": [
+     "goulash",
+     "langos",
+     "chimney cake"
+    ],
+    "map": false
+   },
+   {
+    "id": "czech-and-slovak",
+    "name": "Czech and Slovak",
+    "short": "Czech and Slovak",
+    "dishes": [
+     "svickova",
+     "kolaches"
+    ],
+    "map": true
+   },
+   {
+    "id": "romanian-and-moldovan",
+    "name": "Romanian and Moldovan",
+    "short": "Romanian and Moldovan",
+    "dishes": [
+     "mici",
+     "sarmale",
+     "mamaliga"
+    ],
+    "map": false
+   },
+   {
+    "id": "bulgarian-and-macedonian",
+    "name": "Bulgarian and Macedonian",
+    "short": "Bulgarian and Macedonian",
+    "dishes": [
+     "banitsa",
+     "kebapche",
+     "ajvar"
+    ],
+    "map": false
+   },
+   {
+    "id": "bosnian",
+    "name": "Bosnian",
+    "short": "Bosnian",
+    "dishes": [
+     "cevapi",
+     "burek"
+    ],
+    "map": false
+   },
+   {
+    "id": "serbian-and-croatian",
+    "name": "Serbian and Croatian",
+    "short": "Serbian and Croatian",
+    "dishes": [
+     "cevapi",
+     "sarma",
+     "black risotto"
+    ],
+    "map": false
+   },
+   {
+    "id": "albanian-and-kosovar",
+    "name": "Albanian and Kosovar",
+    "short": "Albanian and Kosovar",
+    "dishes": [
+     "byrek",
+     "tave kosi",
+     "qofte"
+    ],
+    "map": false
+   },
+   {
+    "id": "lithuanian-and-latvian",
+    "name": "Lithuanian and Latvian",
+    "short": "Lithuanian and Latvian",
+    "dishes": [
+     "cepelinai",
+     "cold beet soup"
+    ],
+    "map": false
+   },
+   {
+    "id": "georgian",
+    "name": "Georgian",
+    "short": "Georgian",
+    "dishes": [
+     "khachapuri",
+     "khinkali"
+    ],
+    "map": true
+   }
+  ],
+  "top": [
+   "Brooklyn, NY",
+   "Chicago, IL",
+   "Brooklyn, NY"
+  ],
+  "areas": 144
+ },
+ {
+  "id": "polish",
+  "name": "Polish",
+  "region": "Europe",
+  "dishes": [
+   "pierogi",
+   "bigos",
+   "kielbasa"
+  ],
+  "parent": "eastern-european",
+  "top": [
+   "Chicago, IL",
+   "Brooklyn, NY",
+   "New Britain, CT"
+  ],
+  "areas": 47
+ },
+ {
+  "id": "ukrainian",
+  "name": "Ukrainian",
+  "region": "Europe",
+  "dishes": [
+   "borscht",
+   "varenyky"
+  ],
+  "parent": "eastern-european",
+  "top": [
+   "Brooklyn, NY",
+   "Parma, OH",
+   "Chicago, IL"
+  ],
+  "areas": 5
+ },
+ {
+  "id": "russian",
+  "name": "Russian",
+  "region": "Europe",
+  "dishes": [
+   "pelmeni",
+   "shashlik",
+   "blini"
+  ],
+  "parent": "eastern-european",
+  "top": [
+   "Brooklyn, NY",
+   "West Hollywood, CA",
+   "Sunny Isles Beach, FL"
+  ],
+  "areas": 17
+ },
+ {
+  "id": "czech-and-slovak",
+  "name": "Czech and Slovak",
+  "region": "Europe",
+  "dishes": [
+   "svickova",
+   "kolaches"
+  ],
+  "parent": "eastern-european",
+  "top": [
+   "Astoria, NY",
+   "West, TX",
+   "Cedar Rapids, IA"
+  ],
+  "areas": 30
+ },
+ {
+  "id": "georgian",
+  "name": "Georgian",
+  "region": "Europe",
+  "dishes": [
+   "khachapuri",
+   "khinkali"
+  ],
+  "parent": "eastern-european",
+  "top": [
+   "Brooklyn, NY",
+   "Philadelphia, PA",
+   "New York, NY"
+  ],
+  "areas": 7
+ },
+ {
+  "id": "jewish-deli",
+  "name": "Jewish deli",
+  "region": "Europe",
+  "dishes": [
+   "pastrami",
+   "matzo ball soup",
+   "bagels"
+  ],
+  "top": [
+   "Brooklyn, NY",
+   "Hewlett, NY",
+   "Virginia Beach, VA"
+  ],
+  "areas": 15
+ },
+ {
+  "id": "mexican",
+  "name": "Mexican",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "tacos",
+   "mole",
+   "pozole"
+  ],
+  "parts": [
+   {
+    "id": "oaxacan",
+    "name": "Oaxacan",
+    "short": "Oaxacan",
+    "dishes": [
+     "mole negro",
+     "tlayudas",
+     "memelas"
+    ],
+    "map": false
+   },
+   {
+    "id": "pueblan",
+    "name": "Pueblan",
+    "short": "Pueblan",
+    "dishes": [
+     "cemitas",
+     "mole poblano",
+     "tacos arabes"
+    ],
+    "map": false
+   },
+   {
+    "id": "jaliscan",
+    "name": "Jaliscan",
+    "short": "Jaliscan",
+    "dishes": [
+     "birria",
+     "tortas ahogadas",
+     "carne en su jugo"
+    ],
+    "map": false
+   },
+   {
+    "id": "michoacan",
+    "name": "Michoacan",
+    "short": "Michoacan",
+    "dishes": [
+     "carnitas",
+     "corundas",
+     "uchepos"
+    ],
+    "map": false
+   },
+   {
+    "id": "sinaloan-and-mariscos",
+    "name": "Sinaloan and mariscos",
+    "short": "mariscos",
+    "dishes": [
+     "aguachile",
+     "zarandeado fish",
+     "seafood towers"
+    ],
+    "map": false
+   },
+   {
+    "id": "sonoran",
+    "name": "Sonoran",
+    "short": "Sonoran",
+    "dishes": [
+     "flour tortillas",
+     "carne asada",
+     "Sonoran hot dogs"
+    ],
+    "map": false
+   },
+   {
+    "id": "yucatecan",
+    "name": "Yucatecan",
+    "short": "Yucatecan",
+    "dishes": [
+     "cochinita pibil",
+     "panuchos",
+     "papadzules"
+    ],
+    "map": false
+   },
+   {
+    "id": "guerrero",
+    "name": "Guerrero",
+    "short": "Guerrero",
+    "dishes": [
+     "pozole verde",
+     "relleno de puerco"
+    ],
+    "map": false
+   },
+   {
+    "id": "veracruz",
+    "name": "Veracruz",
+    "short": "Veracruz",
+    "dishes": [
+     "huachinango",
+     "picadas",
+     "arroz a la tumbada"
+    ],
+    "map": false
+   },
+   {
+    "id": "mexico-city",
+    "name": "Mexico City",
+    "short": "Mexico City",
+    "dishes": [
+     "al pastor",
+     "tlacoyos",
+     "huaraches"
+    ],
+    "map": false
+   },
+   {
+    "id": "northern-and-norteno",
+    "name": "Northern and Norteno",
+    "short": "Norteno",
+    "dishes": [
+     "cabrito",
+     "machaca",
+     "burritos"
+    ],
+    "map": false
+   },
+   {
+    "id": "baja",
+    "name": "Baja",
+    "short": "Baja",
+    "dishes": [
+     "fish tacos",
+     "clams",
+     "Baja Med"
+    ],
+    "map": false
+   },
+   {
+    "id": "tex-mex",
+    "name": "Tex-Mex",
+    "short": "Tex-Mex",
+    "dishes": [
+     "enchiladas",
+     "fajitas",
+     "queso"
+    ],
+    "map": false
+   },
+   {
+    "id": "new-mexican",
+    "name": "New Mexican",
+    "short": "New Mexican",
+    "dishes": [
+     "green chile stew",
+     "sopaipillas",
+     "carne adovada"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Los Angeles, CA",
+   "San Antonio, TX",
+   "Chicago, IL"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "central-american",
+  "name": "Central American",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "pupusas",
+   "tamales",
+   "fried plantains"
+  ],
+  "parts": [
+   {
+    "id": "salvadoran",
+    "name": "Salvadoran",
+    "short": "Salvadoran",
+    "dishes": [
+     "pupusas",
+     "yuca con chicharron"
+    ],
+    "map": true
+   },
+   {
+    "id": "guatemalan",
+    "name": "Guatemalan",
+    "short": "Guatemalan",
+    "dishes": [
+     "pepian",
+     "kak'ik",
+     "shucos"
+    ],
+    "map": true
+   },
+   {
+    "id": "honduran",
+    "name": "Honduran",
+    "short": "Honduran",
+    "dishes": [
+     "baleadas",
+     "sopa de caracol"
+    ],
+    "map": true
+   },
+   {
+    "id": "nicaraguan",
+    "name": "Nicaraguan",
+    "short": "Nicaraguan",
+    "dishes": [
+     "vigoron",
+     "nacatamales",
+     "fritanga"
+    ],
+    "map": true
+   },
+   {
+    "id": "costa-rican-and-panamanian",
+    "name": "Costa Rican and Panamanian",
+    "short": "Costa Rican and Panamanian",
+    "dishes": [
+     "gallo pinto",
+     "casado",
+     "sancocho"
+    ],
+    "map": false
+   },
+   {
+    "id": "belizean",
+    "name": "Belizean",
+    "short": "Belizean",
+    "dishes": [
+     "rice and beans",
+     "hudut",
+     "fry jacks"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Los Angeles, CA",
+   "Hyattsville, MD",
+   "Miami, FL"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "salvadoran",
+  "name": "Salvadoran",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "pupusas",
+   "yuca con chicharron"
+  ],
+  "parent": "central-american",
+  "top": [
+   "Los Angeles, CA",
+   "Van Nuys, CA",
+   "Hyattsville, MD"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "guatemalan",
+  "name": "Guatemalan",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "pepian",
+   "kak'ik",
+   "shucos"
+  ],
+  "parent": "central-american",
+  "top": [
+   "Los Angeles, CA",
+   "Providence, RI",
+   "Trenton, NJ"
+  ],
+  "areas": 74
+ },
+ {
+  "id": "honduran",
+  "name": "Honduran",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "baleadas",
+   "sopa de caracol"
+  ],
+  "parent": "central-american",
+  "top": [
+   "Miami, FL",
+   "Houston, TX",
+   "Houston, TX"
+  ],
+  "areas": 89
+ },
+ {
+  "id": "nicaraguan",
+  "name": "Nicaraguan",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "vigoron",
+   "nacatamales",
+   "fritanga"
+  ],
+  "parent": "central-american",
+  "top": [
+   "Miami, FL",
+   "Miami, FL",
+   "Los Angeles, CA"
+  ],
+  "areas": 16
+ },
+ {
+  "id": "peruvian",
+  "name": "Peruvian",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "ceviche",
+   "lomo saltado",
+   "aji de gallina"
+  ],
+  "parts": [
+   {
+    "id": "pollo-a-la-brasa",
+    "name": "Pollo a la brasa",
+    "short": "rotisserie chicken",
+    "dishes": [
+     "rotisserie chicken",
+     "green sauce"
+    ],
+    "map": false
+   },
+   {
+    "id": "chifa-and-nikkei",
+    "name": "Chifa and Nikkei",
+    "short": "Chifa and Nikkei",
+    "dishes": [
+     "arroz chaufa",
+     "tiradito"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Paterson, NJ",
+   "Miami, FL",
+   "Union City, NJ"
+  ],
+  "areas": 144
+ },
+ {
+  "id": "brazilian",
+  "name": "Brazilian",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "feijoada",
+   "picanha",
+   "pao de queijo"
+  ],
+  "parts": [
+   {
+    "id": "brazilian-home-style",
+    "name": "Brazilian home-style (not steakhouse)",
+    "short": "home-style",
+    "dishes": [
+     "feijoada",
+     "moqueca",
+     "comida por quilo"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Deerfield Beach, FL",
+   "Newark, NJ",
+   "Framingham, MA"
+  ],
+  "areas": 113
+ },
+ {
+  "id": "other-south-american",
+  "name": "Other South American",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "empanadas",
+   "arepas",
+   "grilled steak"
+  ],
+  "parts": [
+   {
+    "id": "colombian",
+    "name": "Colombian",
+    "short": "Colombian",
+    "dishes": [
+     "bandeja paisa",
+     "arepas",
+     "ajiaco"
+    ],
+    "map": true
+   },
+   {
+    "id": "venezuelan",
+    "name": "Venezuelan",
+    "short": "Venezuelan",
+    "dishes": [
+     "arepas",
+     "pabellon",
+     "cachapas"
+    ],
+    "map": true
+   },
+   {
+    "id": "ecuadorian",
+    "name": "Ecuadorian",
+    "short": "Ecuadorian",
+    "dishes": [
+     "encebollado",
+     "llapingachos",
+     "hornado"
+    ],
+    "map": true
+   },
+   {
+    "id": "bolivian",
+    "name": "Bolivian",
+    "short": "Bolivian",
+    "dishes": [
+     "saltenas",
+     "silpancho",
+     "pique macho"
+    ],
+    "map": false
+   },
+   {
+    "id": "argentine",
+    "name": "Argentine",
+    "short": "Argentine",
+    "dishes": [
+     "asado",
+     "empanadas",
+     "milanesa"
+    ],
+    "map": true
+   },
+   {
+    "id": "uruguayan-and-paraguayan",
+    "name": "Uruguayan and Paraguayan",
+    "short": "Uruguayan and Paraguayan",
+    "dishes": [
+     "chivito",
+     "sopa paraguaya"
+    ],
+    "map": false
+   },
+   {
+    "id": "chilean",
+    "name": "Chilean",
+    "short": "Chilean",
+    "dishes": [
+     "pastel de choclo",
+     "completos"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "New York, NY",
+   "Miami, FL",
+   "Orlando, FL"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "colombian",
+  "name": "Colombian",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "bandeja paisa",
+   "arepas",
+   "ajiaco"
+  ],
+  "parent": "other-south-american",
+  "top": [
+   "New York, NY",
+   "Miami, FL",
+   "Elizabeth, NJ"
+  ],
+  "areas": 101
+ },
+ {
+  "id": "venezuelan",
+  "name": "Venezuelan",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "arepas",
+   "pabellon",
+   "cachapas"
+  ],
+  "parent": "other-south-american",
+  "top": [
+   "Miami, FL",
+   "Orlando, FL",
+   "Weston, FL"
+  ],
+  "areas": 90
+ },
+ {
+  "id": "ecuadorian",
+  "name": "Ecuadorian",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "encebollado",
+   "llapingachos",
+   "hornado"
+  ],
+  "parent": "other-south-american",
+  "top": [
+   "New York, NY",
+   "Newark, NJ",
+   "Danbury, CT"
+  ],
+  "areas": 19
+ },
+ {
+  "id": "argentine",
+  "name": "Argentine",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "asado",
+   "empanadas",
+   "milanesa"
+  ],
+  "parent": "other-south-american",
+  "top": [
+   "Miami Beach, FL",
+   "Coral Gables, FL",
+   "Elmhurst, NY"
+  ],
+  "areas": 53
+ },
+ {
+  "id": "cuban-puerto-rican-and-dominican",
+  "name": "Cuban, Puerto Rican and Dominican",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "cuban sandwiches",
+   "mofongo",
+   "ropa vieja"
+  ],
+  "parts": [
+   {
+    "id": "cuban",
+    "name": "Cuban",
+    "short": "Cuban",
+    "dishes": [
+     "ropa vieja",
+     "Cuban sandwich",
+     "lechon"
+    ],
+    "map": true
+   },
+   {
+    "id": "puerto-rican",
+    "name": "Puerto Rican",
+    "short": "Puerto Rican",
+    "dishes": [
+     "mofongo",
+     "pernil",
+     "pasteles"
+    ],
+    "map": true
+   },
+   {
+    "id": "dominican",
+    "name": "Dominican",
+    "short": "Dominican",
+    "dishes": [
+     "la bandera",
+     "mangu",
+     "sancocho"
+    ],
+    "map": true
+   }
+  ],
+  "top": [
+   "Miami, FL",
+   "New York, NY",
+   "Miami, FL"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "cuban",
+  "name": "Cuban",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "ropa vieja",
+   "Cuban sandwich",
+   "lechon"
+  ],
+  "parent": "cuban-puerto-rican-and-dominican",
+  "top": [
+   "Miami, FL",
+   "Miami, FL",
+   "Tampa, FL"
+  ],
+  "areas": 95
+ },
+ {
+  "id": "puerto-rican",
+  "name": "Puerto Rican",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "mofongo",
+   "pernil",
+   "pasteles"
+  ],
+  "parent": "cuban-puerto-rican-and-dominican",
+  "top": [
+   "Kissimmee, FL",
+   "Bronx, NY",
+   "Orlando, FL"
+  ],
+  "areas": 114
+ },
+ {
+  "id": "dominican",
+  "name": "Dominican",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "la bandera",
+   "mangu",
+   "sancocho"
+  ],
+  "parent": "cuban-puerto-rican-and-dominican",
+  "top": [
+   "New York, NY",
+   "Lawrence, MA",
+   "Paterson, NJ"
+  ],
+  "areas": 60
+ },
+ {
+  "id": "jamaican-haitian-and-trinidadian",
+  "name": "Jamaican, Haitian and Trinidadian",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "jerk chicken",
+   "griot",
+   "roti",
+   "doubles"
+  ],
+  "parts": [
+   {
+    "id": "jamaican",
+    "name": "Jamaican",
+    "short": "Jamaican",
+    "dishes": [
+     "jerk chicken",
+     "oxtail",
+     "patties"
+    ],
+    "map": true
+   },
+   {
+    "id": "haitian",
+    "name": "Haitian",
+    "short": "Haitian",
+    "dishes": [
+     "griot",
+     "diri djon djon",
+     "legume"
+    ],
+    "map": true
+   },
+   {
+    "id": "trinidadian",
+    "name": "Trinidadian",
+    "short": "Trinidadian",
+    "dishes": [
+     "doubles",
+     "roti",
+     "pelau"
+    ],
+    "map": true
+   },
+   {
+    "id": "guyanese-and-surinamese",
+    "name": "Guyanese and Surinamese",
+    "short": "Guyanese and Surinamese",
+    "dishes": [
+     "pepperpot",
+     "cook-up rice",
+     "roti"
+    ],
+    "map": false
+   },
+   {
+    "id": "bajan-and-eastern-caribbean",
+    "name": "Bajan and Eastern Caribbean",
+    "short": "Bajan and Eastern Caribbean",
+    "dishes": [
+     "flying fish and cou-cou",
+     "saltfish"
+    ],
+    "map": true
+   },
+   {
+    "id": "bahamian",
+    "name": "Bahamian",
+    "short": "Bahamian",
+    "dishes": [
+     "conch fritters",
+     "guava duff"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Brooklyn, NY",
+   "Lauderhill, FL",
+   "Miramar, FL"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "jamaican",
+  "name": "Jamaican",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "jerk chicken",
+   "oxtail",
+   "patties"
+  ],
+  "parent": "jamaican-haitian-and-trinidadian",
+  "top": [
+   "Brooklyn, NY",
+   "Lauderhill, FL",
+   "Bronx, NY"
+  ],
+  "areas": 157
+ },
+ {
+  "id": "haitian",
+  "name": "Haitian",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "griot",
+   "diri djon djon",
+   "legume"
+  ],
+  "parent": "jamaican-haitian-and-trinidadian",
+  "top": [
+   "North Miami, FL",
+   "Lauderhill, FL",
+   "Orlando, FL"
+  ],
+  "areas": 34
+ },
+ {
+  "id": "trinidadian",
+  "name": "Trinidadian",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "doubles",
+   "roti",
+   "pelau"
+  ],
+  "parent": "jamaican-haitian-and-trinidadian",
+  "top": [
+   "New York, NY",
+   "Lauderhill, FL",
+   "East Orange, NJ"
+  ],
+  "areas": 12
+ },
+ {
+  "id": "bajan-and-eastern-caribbean",
+  "name": "Bajan and Eastern Caribbean",
+  "region": "Latin America and the Caribbean",
+  "dishes": [
+   "flying fish and cou-cou",
+   "saltfish"
+  ],
+  "parent": "jamaican-haitian-and-trinidadian",
+  "top": [
+   "Saint Albans, NY",
+   "Bronx, NY",
+   "Irvington, NJ"
+  ],
+  "areas": 9
+ },
+ {
+  "id": "hawaiian-and-pacific",
+  "name": "Hawaiian and Pacific",
+  "region": "United States and Pacific",
+  "dishes": [
+   "poke",
+   "kalua pork",
+   "plate lunch"
+  ],
+  "parts": [
+   {
+    "id": "hawaiian",
+    "name": "Hawaiian",
+    "short": "Hawaiian",
+    "dishes": [
+     "poke",
+     "kalua pork",
+     "plate lunch"
+    ],
+    "map": true
+   },
+   {
+    "id": "traditional-hawaiian",
+    "name": "Traditional Hawaiian",
+    "short": "traditional",
+    "dishes": [
+     "laulau",
+     "poi",
+     "lomi salmon"
+    ],
+    "map": false
+   },
+   {
+    "id": "samoan-and-tongan",
+    "name": "Samoan and Tongan",
+    "short": "Samoan and Tongan",
+    "dishes": [
+     "palusami",
+     "lu sipi",
+     "kava"
+    ],
+    "map": false
+   },
+   {
+    "id": "chamorro",
+    "name": "Chamorro (Guam)",
+    "short": "Chamorro",
+    "dishes": [
+     "red rice",
+     "kelaguen",
+     "finadene"
+    ],
+    "map": false
+   },
+   {
+    "id": "fijian",
+    "name": "Fijian",
+    "short": "Fijian",
+    "dishes": [
+     "Indo-Fijian curry",
+     "lovo"
+    ],
+    "map": false
+   },
+   {
+    "id": "marshallese-and-micronesian",
+    "name": "Marshallese and Micronesian",
+    "short": "Marshallese and Micronesian",
+    "dishes": [
+     "breadfruit",
+     "coconut fish"
+    ],
+    "map": false
+   },
+   {
+    "id": "australian-and-new-zealand",
+    "name": "Australian and New Zealand",
+    "short": "Australian and New Zealand",
+    "dishes": [
+     "meat pies",
+     "flat whites"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Honolulu, HI",
+   "Waipahu, HI",
+   "Hilo, HI"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "hawaiian",
+  "name": "Hawaiian",
+  "region": "United States and Pacific",
+  "dishes": [
+   "poke",
+   "kalua pork",
+   "plate lunch"
+  ],
+  "parent": "hawaiian-and-pacific",
+  "top": [
+   "Honolulu, HI",
+   "Hilo, HI",
+   "Waipahu, HI"
+  ],
+  "areas": 135
+ },
+ {
+  "id": "american-regional",
+  "name": "American regional",
+  "region": "United States and Pacific",
+  "dishes": [
+   "fried chicken",
+   "gumbo",
+   "collard greens"
+  ],
+  "parts": [
+   {
+    "id": "soul-food",
+    "name": "Soul food",
+    "short": "Soul food",
+    "dishes": [
+     "fried chicken",
+     "collards",
+     "mac and cheese"
+    ],
+    "map": true
+   },
+   {
+    "id": "cajun-and-creole",
+    "name": "Cajun and Creole",
+    "short": "Cajun and Creole",
+    "dishes": [
+     "gumbo",
+     "jambalaya",
+     "etouffee"
+    ],
+    "map": true
+   },
+   {
+    "id": "native-american",
+    "name": "Native American",
+    "short": "Native American",
+    "dishes": [
+     "fry bread",
+     "bison",
+     "wild rice"
+    ],
+    "map": true
+   },
+   {
+    "id": "pennsylvania-dutch",
+    "name": "Pennsylvania Dutch",
+    "short": "Pennsylvania Dutch",
+    "dishes": [
+     "chicken pot pie",
+     "scrapple",
+     "shoofly pie"
+    ],
+    "map": true
+   },
+   {
+    "id": "quebecois-and-french-canadian",
+    "name": "Quebecois and French Canadian",
+    "short": "Quebecois and French Canadian",
+    "dishes": [
+     "poutine",
+     "tourtiere"
+    ],
+    "map": true
+   }
+  ],
+  "top": [],
+  "areas": 0,
+  "pool": false
+ },
+ {
+  "id": "soul-food",
+  "name": "Soul food",
+  "region": "United States and Pacific",
+  "dishes": [
+   "fried chicken",
+   "collards",
+   "mac and cheese"
+  ],
+  "parent": "american-regional",
+  "top": [
+   "Chicago, IL",
+   "Atlanta, GA",
+   "Detroit, MI"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "cajun-and-creole",
+  "name": "Cajun and Creole",
+  "region": "United States and Pacific",
+  "dishes": [
+   "gumbo",
+   "jambalaya",
+   "etouffee"
+  ],
+  "parent": "american-regional",
+  "top": [
+   "Lafayette, LA",
+   "New Orleans, LA",
+   "Lake Charles, LA"
+  ],
+  "areas": 120
+ },
+ {
+  "id": "native-american",
+  "name": "Native American",
+  "region": "United States and Pacific",
+  "dishes": [
+   "fry bread",
+   "bison",
+   "wild rice"
+  ],
+  "parent": "american-regional",
+  "top": [
+   "Phoenix, AZ",
+   "Mesa, AZ"
+  ],
+  "areas": 2
+ },
+ {
+  "id": "pennsylvania-dutch",
+  "name": "Pennsylvania Dutch",
+  "region": "United States and Pacific",
+  "dishes": [
+   "chicken pot pie",
+   "scrapple",
+   "shoofly pie"
+  ],
+  "parent": "american-regional",
+  "top": [
+   "Bensalem, PA",
+   "Bowling Green, OH",
+   "Tulsa, OK"
+  ],
+  "areas": 3
+ },
+ {
+  "id": "quebecois-and-french-canadian",
+  "name": "Quebecois and French Canadian",
+  "region": "United States and Pacific",
+  "dishes": [
+   "poutine",
+   "tourtiere"
+  ],
+  "parent": "american-regional",
+  "top": [
+   "Stoneham, MA",
+   "Berkeley, CA"
+  ],
+  "areas": 2
  }
 ]
