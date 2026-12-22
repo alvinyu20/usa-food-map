@@ -1,0 +1,69 @@
+/* The search box on every map, city and guide. Empty, it's a way to switch cuisine */
+import { atlas, ink } from "./cities.js";
+import { foodIn, lib, locate, look, lost, tidy } from "./search.js";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+export function quick(root, { base = "", here = () => null } = {}) {
+  root.classList.add("quick");
+  root.innerHTML = `<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><div class="drop" hidden></div>`;
+  const input = root.querySelector("input"), drop = root.querySelector(".drop");
+  const img = (n, dir = "plates") => (n ? `<img src="${base}img/${dir}/${n}.webp" alt="" loading="lazy">` : "<i></i>");
+  const row = ({ to, pic, name, sub, score }) => `<a href="${base}${to}">${pic}<span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${score ? `<em style="${ink(score)}">${Math.round(score)}</em>` : ""}</a>`;
+  const map = (c) => (c.top ? `#${c.id}` : `food/${c.id}/`);
+  const cuisine = (c) => row({ to: map(c), pic: img(c.img), name: c.short, sub: c.top ? `Best in ${c.top}` : "", score: c.score });
+  const group = (head, rows) => (rows.length ? `<h3>${esc(head)}</h3>${rows.join("")}` : "");
+  const answered = ({ food, place, rows }) => group(`${food.label} in ${place.name}`, rows.map((r) => row({ to: r.to, pic: img(r.c.img), name: `${r.c.short} in ${r.city.name}`, sub: `#${r.rank} in the US`, score: r.score })))
+    + (rows.length ? "" : `<p>Too little ${esc(food.c.short)} food in ${esc(place.name)} to score.</p>`) + group("Best in the US", [cuisine(food.c)]);
+
+  function draw() {
+    if (!lib.all) { drop.innerHTML = "<p>Loading</p>"; return; }
+    const typed = input.value.trim(), q = tidy(typed), at = here();
+    if (!q) {
+      const on = at && (lib.byId.get(at.id)?.parent || at.id);
+      drop.innerHTML = `<h3>Switch cuisine</h3><div class="wall">${lib.all.cuisines.filter((c) => !c.parent).map((c) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
+      return;
+    }
+    const spots = at?.find(q) || [], hit = look(typed);
+    let html = group(`On the ${at?.name} map`, spots.map((s) => row({ ...s, pic: img(lib.byId.get(at.id)?.img) })));
+    if (hit?.near) html += `<h3>Near you</h3><button data-locate="${esc(hit.food)}">Use my location</button>`;
+    else if (hit?.pair) html += answered(hit.pair);
+    else if (hit) {
+      const cities = hit.cities.slice(0, 5).map(({ c, via }) => row({ to: `#city/${c.id}`, pic: c.photo ? img(c.photo, "cities") : img(lib.byId.get(c.top[0].id).img), name: c.title, sub: via ? `Includes ${via.split(",")[0]}` : "What it does best" }));
+      const strong = hit.cuisines.filter((x) => x.s >= 5), cuisines = (strong.length ? strong : hit.cuisines).slice(0, 6).map((x) => cuisine(x.c));
+      const dishes = hit.dishes.slice(0, 5).map((d) => { const c = lib.byId.get(d.c); return row({ to: map(c), pic: img(d.i), name: d.n, sub: `${c.short}${c.top ? `, best in ${c.top}` : ""}` }); });
+      const parts = [["Cuisines", cuisines, strong.length ? hit.cuisines[0].s : 2], ["Cities", cities, hit.cities[0]?.s || 0], ["Dishes", dishes, hit.dishes.length ? 5.4 : 0]];
+      html += parts.sort((a, b) => b[2] - a[2]).map(([h, r]) => group(h, r)).join("");
+    }
+    if (hit?.read) html = `<p>Showing results for <b>${esc(hit.read)}</b></p>${html}`;
+    drop.innerHTML = html || `<p>Nothing for “${esc(typed)}”. Try pho, Houston, or Thai in Portland.</p>`;
+  }
+  const open = () => {
+    drop.hidden = false; draw();
+    lib.load().then(draw, () => { drop.innerHTML = "<p>Search couldn't load. Refresh the page to try again.</p>"; });
+    atlas.load().then(() => { if (!drop.hidden && input.value) draw(); }, () => {});
+  };
+  const close = () => { drop.hidden = true; };
+  input.onfocus = open;
+  input.oninput = () => { drop.hidden = false; draw(); drop.scrollTop = 0; };
+  root.addEventListener("keydown", (e) => {
+    const links = [...drop.querySelectorAll("a,button")], at = links.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.stopPropagation(); input.value = ""; input.blur(); document.activeElement?.blur?.(); close(); }
+    if (e.key === "Enter" && e.target === input && input.value.trim()) { e.preventDefault(); links[0]?.click(); }
+    if (e.key === "ArrowDown" || (e.key === "ArrowUp" && at >= 0)) { e.preventDefault(); (links[at + (e.key === "ArrowDown" ? 1 : -1)] || input).focus(); }
+  });
+  drop.onclick = (e) => {
+    const b = e.target.closest("[data-locate]");
+    if (b) {
+      b.textContent = "Finding you"; b.disabled = true;
+      locate().then((c) => {
+        const a = b.dataset.locate && foodIn(b.dataset.locate, c);
+        if (a) drop.innerHTML = answered(a);
+        else { location.href = `${base}#city/${c.id}`; input.value = ""; close(); }
+      }).catch((x) => { drop.innerHTML = `<p>${lost(x)}</p>`; });
+    } else if (e.target.closest("a")) { input.value = ""; input.blur(); setTimeout(close, 0); }
+  };
+  document.addEventListener("pointerdown", (e) => { if (!root.contains(e.target)) close(); });
+  root.addEventListener("focusout", (e) => { if (e.relatedTarget && !root.contains(e.relatedTarget)) close(); });
+  return { focus: () => input.focus(), close };
+}

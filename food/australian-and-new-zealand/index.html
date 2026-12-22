@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#141b2e">
 <title>Australian and New Zealand food guide</title>
 <meta name="description" content="Meat pies, excellent coffee and relaxed brunch.">
+<link rel="stylesheet" href="../../quick.css">
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/australian-and-new-zealand">Cuisines</a><a class="go" href="../../#australian-and-new-zealand"><span>Australian and New Zealand </span>map</a></header>
+<header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/australian-and-new-zealand">Cuisines</a><a class="go" href="../../#australian-and-new-zealand"><span>Australian and New Zealand </span>map</a></header>
 <main>
 <section class="hero">
 <div>
@@ -22,13 +23,17 @@
 <section><h2>Then try</h2><div class="rows"><article><img class="" src="../../img/dishes/sausage-roll-one-market-one-garden-brighton-crop.webp" alt="Sausage rolls" loading=lazy><div><h3>Sausage rolls </h3><p>Seasoned pork in flaky pastry.</p></div></article><article><img class="" src="../../img/dishes/pavlova-dessert.webp" alt="Pavlova" loading=lazy><div><h3>Pavlova </h3><p>Meringue, cream and fruit. Both claim this too.</p></div></article><article><img class="" src="../../img/dishes/mocha-flake-amingtons.webp" alt="Lamingtons" loading=lazy><div><h3>Lamingtons </h3><p>Sponge cake in chocolate and coconut.</p></div></article><article><img class="" src="../../img/dishes/vegemiteontoast-large.webp" alt="Vegemite" loading=lazy><div><h3>Vegemite </h3><p>Salty yeast spread. Use very little, with butter.</p></div></article></div></section>
 
 
-<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#australian-and-new-zealand/new-york-ny"><b>New York</b>, NY</a><em>67</em></li><li><a href="../../#australian-and-new-zealand/los-angeles-ca"><b>Los Angeles</b>, CA</a><em>46</em></li><li><a href="../../#australian-and-new-zealand/costa-mesa-ca"><b>Costa Mesa</b>, CA<small>Greater Los Angeles</small></a><em>38</em></li><li><a href="../../#australian-and-new-zealand/arlington-va"><b>Arlington</b>, VA<small>Greater Washington, DC</small></a><em>38</em></li><li><a href="../../#australian-and-new-zealand/alameda-ca"><b>Alameda</b>, CA<small>San Francisco Bay Area</small></a><em>38</em></li></ol><a class="go" href="../../#australian-and-new-zealand">Open the map</a></section>
+<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#australian-and-new-zealand/metro-new-york-ny"><b>New York</b>, NY</a><em>67</em></li><li><a href="../../#australian-and-new-zealand/metro-los-angeles-ca"><b>Los Angeles</b>, CA<small>Strongest in Los Angeles and Costa Mesa</small></a><em>53</em></li><li><a href="../../#australian-and-new-zealand/metro-san-francisco-ca"><b>San Francisco</b>, CA<small>Strongest in Alameda</small></a><em>39</em></li><li><a href="../../#australian-and-new-zealand/metro-washington-dc"><b>Washington</b>, DC<small>Strongest in Arlington</small></a><em>38</em></li><li><a href="../../#australian-and-new-zealand/metro-san-diego-ca"><b>San Diego</b>, CA</a><em>37</em></li></ol><a class="go" href="../../#australian-and-new-zealand">Open the map</a></section>
 
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Flat_white_coffee_with_pretty_feather_pattern.jpg">Flat white</a> by GeorgeMichaelFarewell, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mocha_Flake_amingtons.jpg">Lamington</a> by Zeitgeistlondon, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Aussie_meat_pie_(cropped).jpg">Meat pie (Australia and New Zealand)</a> by Finbar.concaig, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Pavlova_dessert.JPG">Pavlova (dessert)</a> by Hazel Fowler, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Sausage_roll_-_One_Market,_One_Garden_Brighton_(cropped).jpg">Sausage roll</a> by Andy Li, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Vegemiteontoast_large.jpg">Vegemite</a> by Tristanb, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li></ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
+<script type="module">
+import { quick } from "../../quick.js";
+quick(document.querySelector("#quick"), { base: "../../" });
+</script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));

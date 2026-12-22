@@ -47,7 +47,7 @@ python scripts/build_site.py                          # guides, search data, cre
 python -m http.server
 ```
 
-No API keys needed. The site is `index.html`, `style.css`, `app.js`, `explore.js` and `cities.js` at the root, reading from `data/map/`.
+No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`, `explore.js`, `cities.js`, `search.js` and `quick.js` at the root, reading from `data/map/`.
 
 ## Add a cuisine
 
@@ -67,6 +67,8 @@ No API keys needed. The site is `index.html`, `style.css`, `app.js`, `explore.js
 ## Home page, cities and food guides
 
 - `explore.js` is the home page. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
+- `search.js` finds cuisines, dishes and cities, a food plus a place ("dim sum seattle"), and near misses in spelling. The home page and `quick.js`, the search box on every map, city page and guide, both use it.
+- The whole site names the top metro area as a cuisine's best place. Score colors and the words for them (`STOPS`, `BANDS`) are in `cities.js`.
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
 - `scripts/build_site.py` makes the guides, `data/explore.json`, the credits and the small US map. It needs only numpy.
 - Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, and `#cuisines/uyghur` jumps to one cuisine on the home page.

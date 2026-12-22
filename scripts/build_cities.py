@@ -79,10 +79,10 @@ def main():
         spot = {h["id"]: h for h in d["hubs"]}
         for m in d["metros"]:
             s = spot[m["spots"][0]]
-            whole.append({"c": i, "rank": m["rank"], "score": round(m["score"]), "name": s["name"], "state": s["state"], "lat": s["lat"], "lon": s["lon"],
+            whole.append({"c": i, "rank": m["rank"], "score": int(m["score"] + .5), "name": s["name"], "state": s["state"], "lat": s["lat"], "lon": s["lon"],
                           "n": m["restaurants"], "hub": m["id"], "city": m["id"][6:], "lean": lean(m)})
     whole = pd.DataFrame(whole)
-    hubs = pd.DataFrame([{"c": i, "rank": h["rank"], "score": round(h["score"]), "in": h.get("in"), "name": h["name"], "state": h["state"], "lat": h["lat"], "lon": h["lon"],
+    hubs = pd.DataFrame([{"c": i, "rank": h["rank"], "score": int(h["score"] + .5), "in": h.get("in"), "name": h["name"], "state": h["state"], "lat": h["lat"], "lon": h["lon"],
                           "n": h["restaurants"], "hub": h["id"],
                           "lean": lean(h)} for i, d in maps.items() for h in d["hubs"]])
     hx = B.xyz(hubs.lat, hubs.lon)

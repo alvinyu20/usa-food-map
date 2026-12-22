@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#141b2e">
 <title>Northern Italian food guide</title>
 <meta name="description" content="Butter, rice, corn and egg pasta. Cooler weather and richer sauces.">
+<link rel="stylesheet" href="../../quick.css">
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/northern-italian">Cuisines</a><a class="go" href="../../#northern-italian"><span>Northern Italian </span>map</a></header>
+<header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/northern-italian">Cuisines</a><a class="go" href="../../#northern-italian"><span>Northern Italian </span>map</a></header>
 <main>
 <section class="hero">
 <div><a class="up" href="../italian/">Italian</a>
@@ -22,13 +23,17 @@
 <section><h2>Then try</h2><div class="rows"><article><img class="" src="../../img/dishes/cotechino-servito-polenta-lenticchie.webp" alt="Polenta" loading=lazy><div><h3>Polenta </h3><p>Under braised meat or melted cheese.</p></div></article><article><img class="" src="../../img/dishes/tagliatelle-ragu-bolognese-01.webp" alt="Tagliatelle al ragu" loading=lazy><div><h3>Tagliatelle al ragu </h3><p>Egg noodles with slow meat sauce.</p></div></article><article><img class="" src="../../img/dishes/vitello-tonnato.webp" alt="Vitello tonnato" loading=lazy><div><h3>Vitello tonnato </h3><p>Cold veal in tuna and caper sauce.</p></div></article></div></section>
 
 
-<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#northern-italian/new-york-ny"><b>New York</b>, NY</a><em>89</em></li><li><a href="../../#northern-italian/danbury-ct"><b>Danbury</b>, CT<small>Greater Bridgeport</small></a><em>78</em></li><li><a href="../../#northern-italian/boston-ma"><b>Boston</b>, MA</a><em>77</em></li><li><a href="../../#northern-italian/pittsburgh-pa"><b>Pittsburgh</b>, PA</a><em>75</em></li><li><a href="../../#northern-italian/menands-ny"><b>Menands</b>, NY<small>Greater Albany</small></a><em>72</em></li></ol><a class="go" href="../../#northern-italian">Open the map</a></section>
+<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#northern-italian/metro-new-york-ny"><b>New York</b>, NY<small>Strongest in New York and Hopatcong</small></a><em>89</em></li><li><a href="../../#northern-italian/metro-boston-ma"><b>Boston</b>, MA<small>Strongest in Boston and Reading</small></a><em>78</em></li><li><a href="../../#northern-italian/metro-bridgeport-ct"><b>Bridgeport</b>, CT<small>Strongest in Danbury and Greenwich</small></a><em>73</em></li><li><a href="../../#northern-italian/metro-pittsburgh-pa"><b>Pittsburgh</b>, PA<small>Strongest in Pittsburgh and Cheswick</small></a><em>73</em></li><li><a href="../../#northern-italian/metro-philadelphia-pa"><b>Philadelphia</b>, PA<small>Strongest in Sewell and Philadelphia</small></a><em>71</em></li></ol><a class="go" href="../../#northern-italian">Open the map</a></section>
 <section><h2>More Italian</h2><div class="plates"><a href="../sicilian/"><img class="plate" src="../../img/plates/arancini-002.webp" alt="" loading=lazy><b>Sicilian</b></a><a href="../neapolitan/"><img class="plate" src="../../img/plates/neapolitan-pizza-at-trappica-48701940197.webp" alt="" loading=lazy><b>Neapolitan</b></a></div></section>
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Cotechino-Servito-Polenta-Lenticchie.jpg">Polenta</a> by J.P.Lon, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Risotto_with_speck_and_goat_cheese_(6101067436).jpg">Risotto</a> by Luca Nebuloni from Milan, Italy, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tagliatelle_rag%C3%B9_bolognese_01.jpg">Tagliatelle</a> by https://www.flickr.com/photos/wordridden/, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tortellini_in_brodo_Bologna.jpg">Tortellini</a> by Nick.mon, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Vitello_tonnato.jpg">Vitello tonnato</a> by jules, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li>arancini-002: <a href="https://commons.wikimedia.org/wiki/File:Arancini_002.jpg">No machine-readable author provided. Gmelfi assumed (based on copyright claims).</a>, Public domain</li><li>neapolitan-pizza-at-trappica-48701940197: <a href="https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg">Bex Walton from London, England</a>, CC BY 2.0</li></ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
+<script type="module">
+import { quick } from "../../quick.js";
+quick(document.querySelector("#quick"), { base: "../../" });
+</script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));

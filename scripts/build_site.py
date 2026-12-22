@@ -111,6 +111,20 @@ def native(i, wiki):
     return f'<span class="native" lang="{lang}">{e(text)}</span>' if text else ""
 
 
+whole = lambda v: math.floor(v + .5)  # a .5 goes up, as it does in the browser
+
+
+def best(i):
+    """The metro areas that lead a cuisine's map, each with its strongest parts. The whole site names these as best."""
+    d = read(f"data/map/{i}.json")
+    spots = {h["id"]: h["name"] for h in d["hubs"]}
+    out = []
+    for m in d["metros"] or d["hubs"]:
+        near = list(dict.fromkeys(spots[s] for s in m.get("spots", [])))[:2]
+        out.append({**m, "around": f"Strongest in {' and '.join(near)}" if near and [n.replace(".", "") for n in near] != [m["name"].replace(".", "")] else ""})
+    return out
+
+
 # ---------- guide pages ----------
 def step(level):
     return min(5, max(1, round(level / 25) + 1))
@@ -144,7 +158,7 @@ def photo(wiki, name, cls="", size="dishes", eager=False):
 def page(i):
     p, sub = PAGES[i], kids(i)
     up = PAGES.get(p["parent"])
-    top = read(f"data/map/{i}.json")["hubs"][:5]
+    top = best(i)[:5]
     h = hero(i)
     tabs = [i, *(s["id"] for s in sub)]
     taste = "".join(f'<div class="taste" id="taste-{t}"{"" if t == i else " hidden"}>'
@@ -156,7 +170,7 @@ def page(i):
     points = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in p["points"])
     row = lambda some: '<div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in some if hero(s["id"])) + "</div>"
     plates = f"<section><h2>Go deeper</h2>{row(sub)}</section>" if sub else ""
-    where = "".join(f'<li><a href="../../#{i}/{x["id"]}"><b>{e(x["name"])}</b>, {e(x["state"])}{f"<small>{e(x['in'])}</small>" if x.get("in") else ""}</a><em>{round(x["score"])}</em></li>' for x in top)
+    where = "".join(f'<li><a href="../../#{i}/{x["id"]}"><b>{e(x["name"])}</b>, {e(x["state"])}{f"<small>{e(x['around'])}</small>" if x["around"] else ""}</a><em>{whole(x["score"])}</em></li>' for x in top)
     used = {d["wiki"] for d in p["popular"] + p["deeper"] if img(d["wiki"])} | {hero(s["id"]) for s in sub if hero(s["id"])} | ({h} if h else set())
     credit = "".join(
         f'<li><a href="{e(c["source"])}">{e(w)}</a> by {e(c["author"])}, ' + (f'<a href="{e(c["licence_url"])}">{e(c["licence"])}</a>' if c.get("licence_url") else e(c["licence"])) + "</li>"
@@ -170,10 +184,11 @@ def page(i):
 <meta name="theme-color" content="#141b2e">
 <title>{e(p["name"])} food guide</title>
 <meta name="description" content="{e(p["intro"])}">
+<link rel="stylesheet" href="../../quick.css">
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/{i}">Cuisines</a><a class="go" href="../../#{i}"><span>{e(p["name"])} </span>map</a></header>
+<header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/{i}">Cuisines</a><a class="go" href="../../#{i}"><span>{e(p["name"])} </span>map</a></header>
 <main>
 <section class="hero">
 <div>{f'<a class="up" href="../{up["id"]}/">{e(up["name"])}</a>' if up else ""}
@@ -193,6 +208,10 @@ def page(i):
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul>{credit}{"".join(f'<li>{e(PHOTOS[hero(s["id"])]["img"])}: <a href="{e(PHOTOS[hero(s["id"])]["source"])}">{e(PHOTOS[hero(s["id"])]["author"])}</a>, {e(PHOTOS[hero(s["id"])]["licence"])}</li>' for s in siblings if hero(s["id"]) not in used)}</ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
+<script type="module">
+import {{ quick }} from "../../quick.js";
+quick(document.querySelector("#quick"), {{ base: "../../" }});
+</script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {{
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));
@@ -205,6 +224,11 @@ document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {{
 
 
 # ---------- home page ----------
+def lead(i):
+    m = (best(i) or [None])[0]
+    return {"top": f'{m["name"]}, {m["state"]}', "spot": m["id"], "in": m["around"], "score": whole(m["score"])} if m else {"top": None}
+
+
 def explore():
     cuisines, by_dish = [], {}
     everything = {}
@@ -223,7 +247,7 @@ def explore():
         h = hero(i)
         cuisines.append({"id": i, "name": name, "short": PAGES[i]["name"] if i in PAGES else name, "region": region or everything[parent][1], "parent": parent, 
                          "img": img(h) if h else None, "dish": next((d["name"] for d in dishes(i) if d["wiki"] == h), None),
-                         "guide": i in PAGES, "say": PAGES[i]["intro"] if i in PAGES else "", "top": (INDEX[i]["top"] or [None])[0], "spot": INDEX[i]["spot"], "in": INDEX[i].get("in"), "score": INDEX[i]["score"], **{k: True for k in ("est", "group") if INDEX[i].get(k)}, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
+                         "guide": i in PAGES, "say": PAGES[i]["intro"] if i in PAGES else "", **lead(i), **{k: True for k in ("est", "group") if INDEX[i].get(k)}, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
     tags = {}
     for t, names in CRAVINGS.items():
         for w in names.split("|"):
@@ -365,8 +389,9 @@ def trips(limit=18):
             cuisine, rank, times, n = r[:4]
             if INDEX[cuisine].get("group") or INDEX[cuisine].get("wider") and cuisine not in LOCAL or INDEX[cuisine].get("est") and cuisine not in LOCAL:
                 continue  # a group, so there is a more exact name
-            if times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and (rank or cuisine in LOCAL) and (rank or 99) <= (6 if times < 12 else 99) and hero(cuisine) and c["name"] not in SKIP:
-                sure = min(1, math.log1p(n) / math.log(13)) * (1 if rank == 1 else .9 if (rank or 99) <= 3 else .78)
+            # Only the best place in the US for it: the top metro area, or the top town inside that same metro area
+            if rank == 1 and times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and hero(cuisine) and c["name"] not in SKIP and best(cuisine)[0]["id"] in (f'metro-{c["id"]}', f'metro-{c.get("near")}'):
+                sure = min(1, math.log1p(n) / math.log(13))
                 options.append((math.log(min(times, 30)) * sure * (1.2 if c["kind"] == "town" else 1), c, r))
     top = lambda i: next((x["id"] for x in INDEX.values() if any(p["id"] == i for p in x.get("parts", []))), i)
     chosen, used = [], []

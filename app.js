@@ -1,6 +1,7 @@
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
 import { explorer } from "./explore.js";
-import { atlas, miles, STATES, STOPS, RAMP, ink } from "./cities.js";
+import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, color, ink } from "./cities.js";
+import { quick } from "./quick.js";
 import { cellToParent, cellToBoundary } from "./vendor/h3-js.mjs";
 
 /* ---------- helpers ---------- */
@@ -16,7 +17,7 @@ const fetchJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${
 
 /* ---------- state ---------- */
 let index = [], data = null, map = null, mapReady = false;
-let view = "best", min = 10, query = "", me = null, open = null, hot = null, city = null, size = "metro";
+let view = "best", me = null, open = null, hot = null, city = null, size = "metro";
 const cache = new Map();
 const title = (h) => `${h.name}, ${h.state}`;
 const places = () => (size === "metro" ? data.metros : data.hubs);  // whole metro areas, or the towns and neighborhoods in them
@@ -54,11 +55,19 @@ const VIEWS = {
 };
 
 function picked() {
-  let list = VIEWS[view].pick(places()).filter((h) => h.score >= min);
-  const q = plain(query.trim());
-  if (q) list = list.filter((h) => plain(`${h.name}, ${h.state} ${STATES[h.state] || ""} ${h.in || ""} ${h.streets.join(" ")} ${(h.spots || []).map((s) => area(s)?.name).join(" ")}`).includes(q));
+  let list = VIEWS[view].pick(places()).filter((h) => h.score >= STOPS[0]);
   if (me) list = list.map((h) => ({ ...h, away: miles(me[1], me[0], h.lat, h.lon) })).sort((a, b) => a.away - b.away);
   return list;
+}
+
+/* Areas on this map for the search box: a city, a town or a whole state */
+function findSpots(q) {
+  if (q.length < 2) return [];
+  const starts = (name) => plain(name || "").startsWith(q), short = q.length === 2 ? q.toUpperCase() : "";
+  const hits = (l) => l.filter((h) => starts(title(h)) || h.state === short || (q.length > 3 && starts(STATES[h.state])));
+  const metros = hits(data.metros);
+  return [...metros, ...hits(data.hubs).filter((h) => !metros.some((m) => m.name === h.name && m.state === h.state))].slice(0, 6)
+    .map((h) => ({ to: link(h), name: title(h), sub: h.metro ? `#${h.rank} metro area` : h.in || `#${h.rank} smaller area`, score: h.score }));
 }
 
 const area = (id) => data.hubs.find((x) => x.id === id);
@@ -71,13 +80,29 @@ function drawList() {
   const list = picked(), note = VIEWS[view].note() || data.estimate || small;
   $("#note").textContent = note;
   $("#note").hidden = !note;
-  $("#list").innerHTML = list.map((h) => {
-    const lead = h.metro ? (m => (m.length > 1 || m[0] !== h.name ? `Strongest in ${and(m)}` : headline(h)))(parts(h)) : headline(h);
+  const banded = !me && view === "best";
+  $("#list").innerHTML = list.map((h, i) => {
+    const lead = h.metro ? (m => (m.length > 1 || plain(m[0]).replace(".", "") !== plain(h.name).replace(".", "") ? `Strongest in ${and(m)}` : headline(h)))(parts(h)) : headline(h);
     const street = lead || (h.streets.length ? h.streets.join(" and ") : `${num(h.restaurants)} restaurant${h.restaurants === 1 ? "" : "s"} nearby`);
     const sub = me ? `${num(Math.round(h.away))} miles away` : view === "talked" ? `Named by ${h.praise.length} of ${data.sources.length}, ranked ${h.rank} here` : street;
-    return `<li><button data-id="${h.id}"><span class="n">${h.rank}</span><span><b>${esc(title(h))}</b><small>${h.in ? `<i>${esc(h.in)}</i>${sub ? ": " : ""}` : ""}${esc(sub)}</small></span>${chip(h.score)}</button></li>`;
-  }).join("") || `<li class="none">No areas match. Try a lower score or a different search.</li>`;
-  if (mapReady) map.getSource("hubs").setData(hubPoints(list));
+    const band = banded && (!i || word(list[i - 1].score) !== word(h.score)) ? `<li class="band" style="--c:${color(h.score)}">${word(h.score)}</li>` : "";
+    return `${band}<li><button data-id="${h.id}"><span class="n">${h.rank}</span><span><b>${esc(title(h))}</b><small>${h.in ? `<i>${esc(h.in)}</i>${sub ? ": " : ""}` : ""}${esc(sub)}</small></span>${chip(h.score)}</button></li>`;
+  }).join("") || `<li class="none">No areas to show here yet.</li>`;
+  if (mapReady) { map.getSource("hubs").setData(hubPoints(list)); crown(list); }
+}
+
+/* The best area gets its own marker, a plate with a bright label, so even a faint map has one place to look */
+let top = null, crowned = null;
+const winner = (list) => list.reduce((a, b) => (!a || b.rank < a.rank ? b : a), null);
+function crown(list) {
+  top?.remove(); top = null; crowned = null;
+  const h = !city && winner(list);
+  if (!h) return;
+  const el = document.createElement("a"), dish = plate(data.id);
+  el.className = "crown"; el.href = link(h); crowned = h.id;
+  el.setAttribute("aria-label", `Number ${h.rank}: ${title(h)}, score ${Math.round(h.score)}`);
+  el.innerHTML = `${dish ? `<img src="img/plates/${dish}.webp" alt="">` : "<i></i>"}<span><b>#${h.rank}</b> ${esc(h.name)}</span>`;
+  top = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([h.lon, h.lat]).addTo(map);
 }
 
 const ICON = { back: "M14.5 6l-6 6 6 6", next: "M9.5 6l6 6-6 6", pin: "M12 21s6.5-6.2 6.5-11a6.5 6.5 0 0 0-13 0C5.500 14.800 12 21 12 21zM12 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z" };
@@ -98,18 +123,20 @@ function detail(h) {
     : menu.filter((d) => d !== shot).slice(0, 3).map((d) => ({ name: d.n, sub: "", img: d.i, to: about(d.c).guide ? `food/${d.c}/` : null }));
   const sure = { high: [3, "Strong evidence"], medium: [2, "Decent evidence"], low: [1, "Thin evidence"] }[h.confidence];
   const people = data.counted ? about10(h.residents) : 0;
+  const part = h.in ? `part of ${h.in.replace(/^Greater/, "greater").replace(/^(San Francisco Bay|Inland)/, "the $1")}` : "";
+  const step = (x, way) => (x ? `<a class="${way}" href="${link(x)}">${way === "prev" ? icon("back") : ""}<span><small>#${x.rank}</small>${esc(x.name)}</span>${way === "next" ? icon("next") : ""}</a>` : "<i></i>");
   $("#detail").innerHTML = `
-    <div class="shot">${shot ? `<img src="img/dishes/${shot.i}.webp" alt="">` : ""}
-      <div class="steps"><button id="back" aria-label="All areas">${icon("back")}</button><span><button id="prev" aria-label="Previous area" ${at > 0 ? "" : "disabled"}>${icon("back")}</button><button id="next" aria-label="Next area" ${at >= 0 && at < list.length - 1 ? "" : "disabled"}>${icon("next")}</button></span></div>
-      ${shot ? `<small>${esc(shot.n)}</small>` : ""}</div>
-    <div class="place"><div><h2 tabindex="-1">${esc(title(h))}</h2><p>${h.metro ? "The whole metro area" : h.in ? `Part of ${esc(h.in.replace(/^Greater/, "greater").replace(/^(San Francisco Bay|Inland)/, "the $1"))}` : ""}</p></div><span class="rank" style="${ink(h.score)}">${Math.round(h.score)}<i>#${h.rank} ${h.metro ? "US metro" : "in the US"}</i></span></div>
+    <div class="place"><h2 tabindex="-1">${esc(title(h))}</h2><p>${esc([`${about(data.id)?.name || data.name} food`, h.metro ? "whole metro area" : part].filter(Boolean).join(", "))}</p></div>
+    <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro area" : "smaller area in the US"}</span></div>
     ${h.streets.length ? `<p class="pin">${icon("pin")}${esc(h.streets.join(" and "))}</p>` : ""}
+    ${shot ? `<div class="shot"><img src="img/dishes/${shot.i}.webp" alt=""><small>${esc(shot.n)}</small></div>` : ""}
     ${go.length ? `<h3>${known.length >= 2 ? "Stands out for" : "Order this"}</h3><div class="go-for">${go.map((g) => `<${g.to ? `a href="${g.to}"` : "div"}><span class="dish">${g.img ? `<img src="img/plates/${g.img}.webp" alt="">` : ""}</span><b>${esc(g.name)}</b>${g.sub ? `<small>${g.sub}</small>` : ""}</${g.to ? "a" : "div"}>`).join("")}</div>` : ""}
     <div class="facts"><div><b>${h.likely !== undefined ? `~${Math.max(1, Math.round(h.likely), h.named)}` : short(h.restaurants)}</b>${h.likely !== undefined ? `likely restaurant${Math.max(h.likely, h.named) < 1.5 ? "" : "s"}${h.named ? `, ${num(h.named)} for sure` : ""}` : `restaurant${h.restaurants === 1 ? "" : "s"}`}</div>${people && !data.supply_only ? `<div><b>${short(Math.round(h.residents / 10) * 10)}</b>${esc(who())}</div>` : ""}
       <div class="sure" title="${sure[1]}"><b aria-hidden="true">${[1, 2, 3].map((k) => `<i${k <= sure[0] ? ' class="on"' : ""}></i>`).join("")}</b>${sure[1]}</div></div>
     ${h.metro ? `<h3>Best parts of it</h3><ol class="within">${h.spots.slice(0, 5).map(area).map((x) => `<li><a href="${link(x)}"><span><b>${esc(x.name)}</b>${x.streets.length ? `<small>${esc(x.streets.join(" and "))}</small>` : ""}</span>${chip(x.score)}</a></li>`).join("")}</ol>` : ""}
     <a id="whole" hidden></a>
-    <details><summary>See the numbers</summary>${numbers(h, groups, styles)}</details>`;
+    <details><summary>See the numbers</summary>${numbers(h, groups, styles)}</details>
+    ${at < 0 ? "" : `<nav class="pager" aria-label="Other areas">${step(list[at - 1], "prev")}${step(list[at + 1], "next")}</nav>`}`;
   atlas.load().then(() => {
     const c = h.metro ? atlas.byId.get(h.id.slice(6)) : atlas.near(h.lat, h.lon), box = $("#whole");
     if (!c || !box || open?.id !== h.id) return;
@@ -117,9 +144,6 @@ function detail(h) {
     box.href = `#city/${c.id}`;
     box.innerHTML = `${c.photo ? `<img src="img/cities/${c.photo}.webp" alt="">` : ""}<span>What else ${esc(c.name)} does best</span>`;
   }).catch(() => {});
-  $("#back").onclick = () => { location.hash = link(came); };
-  $("#prev").onclick = () => { location.hash = link(list[at - 1]); };
-  $("#next").onclick = () => { location.hash = link(list[at + 1]); };
 }
 
 // Who an area's people are: Cantonese speakers, or Vietnamese residents
@@ -162,7 +186,7 @@ async function route() {
   document.body.classList.toggle("exploring", !entry);
   if (!entry) { document.title = "USA World Food Map"; explorer.show(cid === "cities" ? "cities" : "cuisines", hid, sub); return; }
   const changed = data?.id !== entry.id;
-  if (changed) { query = ""; $("#find").value = ""; await load(entry); if (asked !== location.hash) return; }
+  if (changed) { await load(entry); if (asked !== location.hash) return; }
   const h = data.hubs.find((x) => x.id === hid) || data.metros.find((x) => x.id === hid) || null, had = open;
   if (h && !h.metro !== (size !== "metro")) setSize(h.metro ? "metro" : "spot");
   came = h && !h.metro && had?.metro ? had : null;
@@ -171,6 +195,9 @@ async function route() {
   $("#detail").hidden = !h;
   if (left && !changed && mapReady) paintHexes();
   $("#panel").classList.toggle("deep", !!h);
+  // Inside an area, the way back is the page that led here
+  $("#all").href = h ? link(came) : "#";
+  $("#all span").textContent = h ? (came ? came.name : about(data.id)?.short || data.name) : "All cuisines";
   startMap();
   if (h) {
     detail(h);
@@ -181,7 +208,7 @@ async function route() {
   } else if (had || changed || left) {
     if (changed) $("#scroll").scrollTop = 0;
     if (had) document.querySelector(`#list [data-id="${had.id}"]`)?.focus();
-    if (had || left) home();
+    if (had || left || changed) home();
   }
   if (mapReady) map.setFilter("hub-on", ["==", ["get", "id"], h ? h.id : ""]);
 }
@@ -202,8 +229,9 @@ async function showCity(id) {
   $("#panel").classList.remove("deep");
   $("#browse").hidden = $("#detail").hidden = true;
   $("#city").hidden = false;
-  $("#all").href = phone() ? `#cities/${c.region.toLowerCase()}` : "#cities";
-  $("#all span").textContent = phone() ? `Cities in the ${c.region}` : "All cities";
+  $("#all").href = `#cities/${c.region.toLowerCase()}`;
+  $("#all span").textContent = `Cities in the ${c.region}`;
+  top?.remove(); top = null;
   const kind = (r) => explorer.byId.get(r.id), to = (r) => cityLink(r);
   const spot = (r) => (r.place && r.place !== c.name ? `<small>${esc(r.place)}</small>` : "");
   const rank = (r) => (r.rank && r.rank <= 60 ? `<small>${r.place && r.place !== c.name ? `${esc(r.place)}, ` : ""}#${r.rank} in the US</small>` : spot(r));
@@ -214,7 +242,7 @@ async function showCity(id) {
     ${c.photo ? `<div class="shot"><img src="img/cities/${c.photo}.webp" alt=""></div>` : ""}
     <h2 tabindex="-1">${esc(c.title)}</h2>
     ${c.near ? `<p class="soft">${esc(atlas.where(c))}</p>` : ""}${c.with?.length ? `<p class="soft">With ${and(c.with.map(esc))}</p>` : ""}
-    <h3>Best cuisines</h3><p class="soft">Scored out of 100, on one scale for the whole site</p>
+    <h3>Best cuisines</h3><p class="soft">Out of 100. 80 and up is worth the trip</p>
     <div class="go-for">${plates.join("")}</div>${plates.length > 6 ? `<button id="more">Show ${plates.length - 6} more</button>` : ""}
     ${c.punch.length ? `<h3>Punches above its weight</h3><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
     ${c.all.length ? `<h3>Every cuisine here</h3><p class="soft">${c.all.length} have a score. The rest have too little to go on.</p><div class="every">${c.all.map((r, i) => `<a href="${to(r)}"${i > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${c.all.length > 8 ? `<button id="rest">Show all ${c.all.length}</button>` : ""}` : ""}
@@ -236,8 +264,6 @@ function leaveCity() {
   city = null;
   document.body.classList.remove("in-city");
   $("#city").hidden = true;
-  $("#all").href = "#";
-  $("#all span").textContent = "All cuisines";
   pins.forEach((p) => p.remove());
   pins = [];
 }
@@ -250,22 +276,48 @@ function mapCity(c) {
   const box = new maplibregl.LngLatBounds();
   rows.forEach((r) => box.extend([r.lon, r.lat]));
   box.extend([c.lon, c.lat]);
-  const wide = miles(box.getSouth(), box.getWest(), box.getNorth(), box.getEast()), near = phone() ? Math.max(1, wide / 3.4) : Math.max(1.2, wide / 5.5);
-  // Plates that would land on top of each other share one spot
+  const p = room(), side = phone() ? 58 : 60, opts = { padding: { top: p.top + 40, left: p.left + side, right: p.right + side, bottom: p.bottom + 56 }, maxZoom: 13 };
+  // Plates on the same spot share a pin
+  const cam = map.cameraForBounds(box, opts), world = 512 * 2 ** (cam?.zoom ?? 9);
+  const spot = (lat, lon) => [((lon + 180) / 360) * world, ((1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2) * world];
   const groups = [];
   for (const r of rows) {
-    const g = groups.find((x) => miles(x[0].lat, x[0].lon, r.lat, r.lon) < near);
+    const g = groups.find((x) => { const [a, b] = [spot(x[0].lat, x[0].lon), spot(r.lat, r.lon)]; return Math.hypot(a[0] - b[0], a[1] - b[1]) < 56; });
     if (g) g.push(r); else groups.push([r]);
   }
-  pins = groups.map((g) => {
+  const els = groups.map((g) => {
     const el = document.createElement("div");
     el.className = "plates";
-    const names = g.map((r) => explorer.byId.get(r.id)), told = names.filter((n) => !names.some((x) => x.id === n.parent));
-    el.innerHTML = `<div>${g.map((r, i) => `<a href="${cityLink(r)}" data-pin="${r.id}" title="${esc(names[i].name)}" aria-label="${esc(names[i].name)}"><img src="img/plates/${names[i].img}.webp" alt=""></a>`).join("")}</div><span>${esc(told.slice(0, told.length > 3 ? 1 : 2).map((n) => n.short).join(", "))}${told.length > 3 ? ` and ${told.length - 1} more` : told.length > 2 ? " and 1 more" : ""}</span>`;
-    return new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([g[0].lon, g[0].lat]).addTo(map);
+    const names = g.map((r) => explorer.byId.get(r.id)), told = names.filter((n) => !names.some((x) => x.id === n.parent)), few = told.length > (phone() ? 2 : 3) ? 1 : 2;
+    el.innerHTML = `<div>${g.slice(0, g.length > 6 ? 5 : 6).map((r, i) => `<a href="${cityLink(r)}" data-pin="${r.id}" title="${esc(names[i].name)}" aria-label="${esc(names[i].name)}"><img src="img/plates/${names[i].img}.webp" alt=""></a>`).join("")}${g.length > 6 ? `<i>+${g.length - 5}</i>` : ""}</div><span>${esc(told.slice(0, few).map((n) => n.short).join(", "))}${told.length > few ? ` and ${told.length - few} more` : ""}</span>`;
+    return el;
   });
-  const p = room();
-  map.fitBounds(box, { padding: { top: p.top + 60, left: p.left + 50, right: p.right + 50, bottom: p.bottom + 40 }, maxZoom: 13, animate: !calm, duration: 1400 });
+  // Then pins are nudged apart until they are clear of each other, without leaving the visible part of the map
+  const tray = document.createElement("div");
+  tray.className = "tray"; tray.append(...els); $("#map").append(tray);
+  const mid = cam ? spot(cam.center.lat, cam.center.lng) : [0, 0], W = innerWidth, H = innerHeight;
+  const boxes = groups.map((g, k) => { const [x, y] = spot(g[0].lat, g[0].lon), a = [x - mid[0] + W / 2, y - mid[1] + H / 2]; return { x: a[0], y: a[1], from: a, w: els[k].offsetWidth + 6, h: els[k].offsetHeight + 6 }; });
+  tray.remove();
+  const edge = phone() ? { l: 4, r: W - 4, t: 66, b: H * 0.54 } : { l: 404, r: W - 8, t: 8, b: H - 30 };
+  const zoom = phone() ? { x: W - 66, y: 204 } : { x: W - 68, y: 112 };
+  const keep = (b) => { b.x = Math.min(edge.r - b.w / 2, Math.max(edge.l + b.w / 2, b.x)); b.y = Math.min(edge.b - b.h / 2, Math.max(edge.t + b.h / 2, b.y)); };
+  for (let turn = 0, moved = true; moved && turn < 400; turn++) {
+    moved = false;
+    boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+      const dx = (a.w + b.w) / 2 - Math.abs(a.x - b.x), dy = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
+      if (dx <= 0.5 || dy <= 0.5) return;
+      const k = dx < dy === turn % 40 < 34 ? "x" : "y", by = (k === "x" ? dx : dy) / 2 + 0.3, way = a[k] <= b[k] ? -1 : 1;
+      a[k] += way * by; b[k] -= way * by; moved = true;
+    }));
+    // The zoom buttons stay put, so a pin that reaches them moves left or down
+    boxes.forEach((b) => {
+      keep(b);
+      const dx = b.x + b.w / 2 - zoom.x, dy = zoom.y - (b.y - b.h / 2);
+      if (dx > 0 && dy > 0) { if (dx < dy) b.x -= dx + 0.3; else b.y += dy + 0.3; moved = true; }
+    });
+  }
+  pins = groups.map((g, k) => new maplibregl.Marker({ element: els[k], anchor: "center", offset: [boxes[k].x - boxes[k].from[0], boxes[k].y - boxes[k].from[1]] }).setLngLat([g[0].lon, g[0].lat]).addTo(map));
+  map.fitBounds(box, { ...opts, animate: !calm, duration: 1400 });
 }
 
 function explainCity() {
@@ -289,9 +341,8 @@ async function load(entry) {
   document.title = `${data.name} food in the US`;
   
   drawParts();
-  // Some cuisines are at their best in a small town outside every metro area, such as German in Helen, Georgia
   $(".sizes").hidden = !data.metros.length;
-  size = data.metros.length && (picked_size || data.hubs[0]?.of) ? picked_size || "metro" : "spot";
+  size = data.metros.length ? picked_size || "metro" : "spot";
   document.querySelectorAll("[data-size]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.size === size));
   if (!data.sources.length || size === "metro") setView("best"); else drawList();
   if (mapReady) paintHexes();
@@ -364,15 +415,18 @@ const sheet = {
 
 /* ---------- map ---------- */
 const USA = [[-124.8, 24.4], [-66.8, 49.4]];
-const room = () => (phone() ? { top: 74, left: 14, right: 14, bottom: innerHeight * 0.46 } : { top: 30, left: 462, right: 56, bottom: 40 });
-const home = (now) => map?.fitBounds(USA, { padding: room(), animate: !now && !calm, duration: 1100 });
+const room = () => (phone() ? { top: 128, left: 16, right: 16, bottom: innerHeight * 0.46 } : { top: 30, left: 436, right: 64, bottom: 40 });
+/* The lower 48, stretched when the best area is in Hawaii or Alaska */
+const frame = () => { const h = data && !city && winner(places()); return h && h.lon < -125 ? [[h.lon - (phone() ? 14 : 6), Math.min(h.lat - 1, USA[0][1])], [USA[1][0], Math.max(h.lat + 1, USA[1][1])]] : USA; };
+const home = (now) => map?.fitBounds(frame(), { padding: room(), animate: !now && !calm, duration: 1100 });
 const fly = (h) => map?.[calm ? "jumpTo" : "flyTo"]({ center: [h.lon, h.lat], zoom: h.metro ? 9 : 10.6, duration: 1700,
   offset: phone() ? [0, -innerHeight * 0.2] : [198, 0] });
 
 const hubPoints = (list, seen = new Set()) => ({ type: "FeatureCollection", features: list.map((h) => ({
   type: "Feature", geometry: { type: "Point", coordinates: [h.lon, h.lat] },
-  // One label per city, even where a big city has several areas
-  properties: { id: h.id, name: seen.has(title(h)) ? "" : (seen.add(title(h)), h.name), score: h.score, rank: h.rank } })) });
+  // One label per city, even where a big city has several areas. The best one is named on its own marker,
+  // so here it is an unseen block of letters that keeps other names from landing under it
+  properties: { id: h.id, name: h.id === winner(list)?.id ? "MMMMMMM\nMMMMMMM\nMMMMMMM\nMMMMMMM" : seen.has(title(h)) ? "" : (seen.add(title(h)), h.name), score: Math.round(h.score), rank: h.rank, east: h.lon > -90, top: h.id === winner(list)?.id } })) });
 
 const LEVELS = { 4: [0, 5.2], 5: [5.2, 6.8], 6: [6.8, 8.6], 7: [8.6, 24] };
 const hexOpacity = (res) => (+res === 7 ? 0.72 : 0.8);
@@ -403,18 +457,12 @@ async function paintHexes() {
   fade(true);
 }
 
-function setMin(v) {
-  min = v;
-  $("#min-out").textContent = v;
-  drawList();
-  if (mapReady) Object.keys(LEVELS).forEach((r) => map.setFilter(`hex-${r}`, [">=", ["get", "s"], v]));
-}
-
 function setHot(id) {
   if (hot === id) return;
   hot = id;
   document.querySelectorAll("#list button.on").forEach((b) => b.classList.remove("on"));
   if (id) document.querySelector(`#list [data-id="${id}"]`)?.classList.add("on");
+  top?.getElement().classList.toggle("lit", !!id && id === crowned);
   if (mapReady) map.setFilter("hub-hot", ["==", ["get", "id"], id || ""]);
 }
 
@@ -441,8 +489,8 @@ function addTiles() {
 
 async function drawMap() {
   map = new maplibregl.Map({
-    container: "map", attributionControl: false, minZoom: 1.5, maxZoom: 15, dragRotate: false, pitchWithRotate: false,
-    bounds: USA, fitBoundsOptions: { padding: room() },
+    container: "map", attributionControl: false, minZoom: 1, maxZoom: 15, dragRotate: false, pitchWithRotate: false,
+    bounds: frame(), fitBoundsOptions: { padding: room() },
     style: { version: 8, transition: { duration: 250, delay: 0 }, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#141b2e" } }] },
   });
   map.touchZoomRotate.disableRotation();
@@ -460,7 +508,7 @@ async function drawMap() {
   const ramp = (get) => ["step", ["get", get], RAMP[0], ...STOPS.slice(1).flatMap((s, i) => [s, RAMP[i + 1]])];
   for (const [res, [lo, hi]] of Object.entries(LEVELS)) {
     map.addSource(`hex-${res}`, { type: "geojson", data: empty });
-    map.addLayer({ id: `hex-${res}`, type: "fill", source: `hex-${res}`, minzoom: lo, maxzoom: hi, filter: [">=", ["get", "s"], min],
+    map.addLayer({ id: `hex-${res}`, type: "fill", source: `hex-${res}`, minzoom: lo, maxzoom: hi, filter: [">=", ["get", "s"], STOPS[0]],
       paint: { "fill-antialias": false, "fill-opacity": 0, "fill-opacity-transition": { duration: 300 }, "fill-color": ramp("s") } });
   }
   map.addLayer({ id: "counties", type: "line", source: "counties", minzoom: 5.8, paint: { "line-color": "#4a587b", "line-width": 0.5, "line-opacity": 0.55 } });
@@ -471,16 +519,17 @@ async function drawMap() {
   map.addLayer({ id: "glow", type: "circle", source: "hubs", maxzoom: 8,
     paint: { "circle-color": ramp("score"), "circle-blur": 1, "circle-opacity": 0.55, "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, grow(4, 10, 22), 6, grow(12, 34, 72)] } });
   map.addLayer({ id: "hubs", type: "circle", source: "hubs", layout: { "circle-sort-key": ["get", "score"] },
-    paint: { "circle-color": ramp("score"), "circle-stroke-color": "#141b2e", "circle-stroke-width": 1.5,
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, grow(2, 4.5, 9), 9, grow(5, 8, 13)] } });
+    paint: { "circle-color": ramp("score"), "circle-stroke-color": ["case", ["<=", ["get", "rank"], 5], "#f1f3f9", "#141b2e"], "circle-stroke-width": 1.5,
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, ["max", grow(2, 4.5, 9), ["case", ["<=", ["get", "rank"], 5], 5, 0]], 9, grow(5, 8, 13)] } });
   const ring = (id, c) => map.addLayer({ id, type: "circle", source: "hubs", filter: ["==", ["get", "id"], ""],
     paint: { "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": c, "circle-stroke-width": 3, "circle-radius": 15 } });
   ring("hub-hot", "#f1f3f9");
   ring("hub-on", "#ffffff");
   map.addLayer({ id: "hub-names", type: "symbol", source: "hubs",
     layout: { "text-field": ["get", "name"], "text-font": ["Overpass"], "text-size": 14, "symbol-sort-key": ["get", "rank"],
-      "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.95, "text-justify": "auto" },
-    paint: { "text-color": "#f1f3f9", "text-halo-color": "#141b2e", "text-halo-width": 1.8 } });
+      // Names lean inland, so the ones on either coast stay on the screen
+      "text-variable-anchor-offset": ["case", ["get", "top"], ["literal", ["center", [0, 0.8]]], ["get", "east"], ["literal", ["right", [-0.95, 0], "bottom", [0, -0.95], "top", [0, 0.95]]], ["literal", ["left", [0.95, 0], "top", [0, 0.95], "bottom", [0, -0.95]]]], "text-justify": "auto" },
+    paint: { "text-opacity": ["case", ["get", "top"], 0, 1], "text-color": "#f1f3f9", "text-halo-color": "#141b2e", "text-halo-width": 1.8 } });
 
   const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14 });
   const canvas = map.getCanvas();
@@ -490,13 +539,13 @@ async function drawMap() {
       const h = places().find((x) => x.id === hub.properties.id);
       canvas.style.cursor = "pointer";
       setHot(h.id);
-      tip.setLngLat([h.lon, h.lat]).setHTML(`<b>${esc(title(h))}</b><br>Score ${Math.round(h.score)}, ranked ${h.rank}`).addTo(map);
+      tip.setLngLat([h.lon, h.lat]).setHTML(`<b>${esc(title(h))}</b><br>${Math.round(h.score)}, ${word(h.score).toLowerCase()}<br>#${h.rank} ${h.metro ? "metro area" : "smaller area"}`).addTo(map);
       return;
     }
     canvas.style.cursor = "";
     setHot(null);
     const hex = map.getZoom() >= 6.8 && map.queryRenderedFeatures(e.point, { layers: ["hex-6", "hex-7"] })[0];
-    if (hex) tip.setLngLat(e.lngLat).setHTML(`Score ${hex.properties.s}`).addTo(map); else tip.remove();
+    if (hex) tip.setLngLat(e.lngLat).setHTML(`${hex.properties.s}, ${word(hex.properties.s).toLowerCase()}`).addTo(map); else tip.remove();
   });
   canvas.addEventListener("mouseleave", () => { tip.remove(); setHot(null); });
   map.on("click", (e) => {
@@ -577,6 +626,7 @@ function explainAll() {
     <p>Pick a cuisine to see where in the US it is likely to be at its best, or pick a city to see what it does best. These are predictions about places, not lists of restaurants.</p>
     <p>A place scores high when many people from that culture live nearby and many restaurants there cook the food. National chains are left out.</p>
     <p><b>Two rankings.</b> Metro areas are scored whole: half on everyone and every restaurant in them, half on their strongest cluster. Smaller areas are towns and neighborhoods. Each grows until it holds about 300,000 people, so spread-out places aren't at a disadvantage against dense ones.</p>
+    <p><b>What a score means.</b> 80 and up is worth the trip. 60 and up is worth a detour. 40 and up is good if you're close. These cutoffs are our own call.</p>
     <p><b>One scale for everything.</b> 100 means a deep scene, with about 100 restaurants and 20,000 people from that culture in one area. Most cuisines never get there. American styles all start their best area at 90 or more, because nowhere does them better. Singaporean food is rare in the US, so its best area scores about 30. Scores say how deep a scene is. They can't taste the food.</p>
     <p>Regional cuisines often follow a language, so Hokkien uses where people speak it at home. Where the Census has no count, a map uses the wider community, such as everyone Mexican for Oaxacan food. When almost no restaurant names a cuisine, its map says it is an estimate.</p>
     <p>Thai, French, most American styles, and German, British and Nordic food go by restaurants alone, because community says little about where that food is.</p>
@@ -586,21 +636,19 @@ function explainAll() {
 }
 
 async function start() {
-  $("#min").style.setProperty("--ramp", `linear-gradient(90deg, ${RAMP.map((c, i) => `${c} ${((STOPS[i] - 10) / 80) * 100}% ${(((STOPS[i + 1] ?? 90) - 10) / 80) * 100}%`).join(",")})`);
-  $(".ticks").innerHTML = "<span>10</span><span>50</span><span>90</span>";
+  $("#legend").innerHTML = BANDS.map(([v, name], i) => `<li><i style="background:${i < 2 ? color(v) : `linear-gradient(90deg,${color(i === 2 ? 40 : 10)} 50%,${color(i === 2 ? 50 : 30)} 50%)`}"></i><b>${v ? `${v}+` : "Under 40"}</b><span>${name}</span></li>`).join("");
+  const box = quick($("#quick"), { here: () => (document.body.classList.contains("exploring") || city || !data ? null : { id: data.id, name: about(data.id)?.short || data.name, find: findSpots }) });
   document.querySelectorAll("[data-size]").forEach((b) => { b.onclick = () => { picked_size = b.dataset.size; setSize(picked_size); }; });
   document.querySelectorAll("[data-view]").forEach((b) => { b.onclick = () => setView(b.dataset.view); });
   $("#list").onclick = (e) => { const b = e.target.closest("button"); if (b) location.hash = link({ id: b.dataset.id }); };
   $("#list").onpointerover = (e) => { const b = e.target.closest("button"); if (e.pointerType === "mouse") setHot(b?.dataset.id || null); };
   $("#list").onpointerleave = () => setHot(null);
-  $("#find").oninput = (e) => { query = e.target.value; drawList(); };
-  $("#min").oninput = (e) => setMin(+e.target.value);
   $("#near").onclick = () => {
     const b = $("#near");
     if (me) { me = null; b.setAttribute("aria-pressed", false); return drawList(); }
     b.classList.add("busy");
     const done = (ok) => { b.classList.remove("busy"); b.setAttribute("aria-pressed", ok); drawList(); };
-    const fail = () => { done(false); $("#note").hidden = false; $("#note").textContent = "Your browser didn't share a location. Search for your city instead."; };
+    const fail = () => { done(false); $("#note").hidden = false; $("#note").textContent = "Your browser didn't share a location, so this is still sorted by score."; };
     if (!navigator.geolocation) return fail();
     navigator.geolocation.getCurrentPosition((p) => { me = [p.coords.longitude, p.coords.latitude]; done(true); }, fail, { timeout: 10000 });
   };
@@ -609,8 +657,8 @@ async function start() {
   $("#about-close").onclick = () => $("#about").close();
   addEventListener("keydown", (e) => {
     if (e.target.matches("input") || $("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "/") { e.preventDefault(); location.hash = "#"; setTimeout(() => $("#search").focus(), 30); }
-    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = city ? "#cities" : open ? link() : "#";
+    if (e.key === "/") { e.preventDefault(); if (document.body.classList.contains("exploring")) $("#search").focus(); else box.focus(); }
+    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = $("#all").getAttribute("href");
   });
   sheet.init();
   [index] = await Promise.all([fetchJSON("data/map/index.json"), explorer.init()]);

@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#141b2e">
 <title>Bhutanese food guide</title>
 <meta name="description" content="Chilies as a vegetable, not a seasoning. Plus cheese, on nearly everything.">
+<link rel="stylesheet" href="../../quick.css">
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/bhutanese">Cuisines</a><a class="go" href="../../#bhutanese"><span>Bhutanese </span>map</a></header>
+<header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/bhutanese">Cuisines</a><a class="go" href="../../#bhutanese"><span>Bhutanese </span>map</a></header>
 <main>
 <section class="hero">
 <div><a class="up" href="../other-south-asian/">Other South Asian</a>
@@ -22,13 +23,17 @@
 <section><h2>Then try</h2><div class="rows"><article><img class="" src="../../img/dishes/bhutanese-red-rice.webp" alt="Red rice" loading=lazy><div><h3>Red rice </h3><p>Grown high in the mountains.</p></div></article><article><img class="" src="../../img/dishes/tibetan-butter-tea.webp" alt="Suja" loading=lazy><div><h3>Suja </h3><p>Salty butter tea.</p></div></article></div></section>
 
 
-<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#bhutanese/harrisburg-pa"><b>Harrisburg</b>, PA</a><em>41</em></li><li><a href="../../#bhutanese/reynoldsburg-oh"><b>Reynoldsburg</b>, OH<small>Greater Columbus</small></a><em>35</em></li><li><a href="../../#bhutanese/akron-oh"><b>Akron</b>, OH</a><em>34</em></li><li><a href="../../#bhutanese/cincinnati-oh"><b>Cincinnati</b>, OH</a><em>34</em></li><li><a href="../../#bhutanese/pittsburgh-pa"><b>Pittsburgh</b>, PA</a><em>34</em></li></ol><a class="go" href="../../#bhutanese">Open the map</a></section>
+<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#bhutanese/metro-harrisburg-pa"><b>Harrisburg</b>, PA<small>Strongest in Harrisburg and Carlisle</small></a><em>41</em></li><li><a href="../../#bhutanese/metro-columbus-oh"><b>Columbus</b>, OH<small>Strongest in Reynoldsburg and Columbus</small></a><em>35</em></li><li><a href="../../#bhutanese/metro-akron-oh"><b>Akron</b>, OH</a><em>32</em></li><li><a href="../../#bhutanese/metro-cincinnati-oh"><b>Cincinnati</b>, OH<small>Strongest in Cincinnati and West Chester</small></a><em>32</em></li><li><a href="../../#bhutanese/metro-pittsburgh-pa"><b>Pittsburgh</b>, PA</a><em>30</em></li></ol><a class="go" href="../../#bhutanese">Open the map</a></section>
 <section><h2>More Other South Asian</h2><div class="plates"><a href="../pakistani/"><img class="plate" src="../../img/plates/nalli-nihari-india.webp" alt="" loading=lazy><b>Pakistani</b></a><a href="../bangladeshi/"><img class="plate" src="../../img/plates/kala-bhuna-1.webp" alt="" loading=lazy><b>Bangladeshi</b></a><a href="../nepali/"><img class="plate" src="../../img/plates/nepali-dal-bhat-tarkari.webp" alt="" loading=lazy><b>Nepali</b></a><a href="../sri-lankan/"><img class="plate" src="../../img/plates/lamprais-2.webp" alt="" loading=lazy><b>Sri Lankan</b></a><a href="../tibetan/"><img class="plate" src="../../img/plates/momo-nepal.webp" alt="" loading=lazy><b>Tibetan</b></a></div></section>
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Bhutanese-red-rice.jpg">Bhutanese red rice</a> by shankar s., <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tibetan_butter_tea.jpg">Butter tea</a> by Yosomono, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Ema_datshi(Dry_red_chilli_version).jpg">Ema datshi</a> by Rigzen Dema, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li>nalli-nihari-india: <a href="https://commons.wikimedia.org/wiki/File:Nalli_Nihari_India.jpg">Nilanjan Sasmal</a>, CC BY-SA 4.0</li><li>kala-bhuna-1: <a href="https://commons.wikimedia.org/wiki/File:Kala_bhuna_1.jpg">Dolon Prova</a>, CC BY-SA 4.0</li><li>nepali-dal-bhat-tarkari: <a href="https://commons.wikimedia.org/wiki/File:Nepali_dal-bhat-tarkari.jpg">Subhashish Panigrahi</a>, CC BY-SA 4.0</li><li>lamprais-2: <a href="https://commons.wikimedia.org/wiki/File:Lamprais_(2).jpg">Dan arndt</a>, CC BY-SA 4.0</li><li>momo-nepal: <a href="https://commons.wikimedia.org/wiki/File:Momo_nepal.jpg">Kushal Goyal</a>, CC BY-SA 3.0</li></ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
+<script type="module">
+import { quick } from "../../quick.js";
+quick(document.querySelector("#quick"), { base: "../../" });
+</script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));

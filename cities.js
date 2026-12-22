@@ -1,14 +1,16 @@
 /* What every city is best at. Loaded the first time someone looks at cities or searches */
-const get = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
+const get = (u) => fetch(new URL(u, import.meta.url)).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 export const plain = (s) => s.toLowerCase().replace(/đ/g, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’.]/g, "");
 export const STATES = Object.fromEntries("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming".split("|").map((x) => [x.slice(0, 2), x.slice(3)]));
 const NICK = { nyc: "new york, ny", "new york city": "new york, ny", manhattan: "new york, ny", queens: "flushing, ny", la: "los angeles, ca", sf: "san francisco, ca", "bay area": "san francisco, ca", dc: "washington, dc", philly: "philadelphia, pa", vegas: "las vegas, nv", nola: "new orleans, la", atl: "atlanta, ga", "twin cities": "minneapolis, mn", "st paul": "minneapolis, mn" };
 
-/* One color scale for every score on the site */
-export const STOPS = [10, 18, 28, 40, 50, 62, 78];
+/* One color scale for every score on the site, and what each part of it means */
+export const STOPS = [10, 20, 30, 40, 50, 60, 80];
+export const BANDS = [[80, "Worth the trip"], [60, "Worth a detour"], [40, "Good if you're close"], [0, "Slim pickings"]];
+export const word = (v) => BANDS.find(([s]) => Math.round(v) >= s)[1];
 export const RAMP = ["#3b2e5c", "#53306a", "#743570", "#a13a70", "#c9486c", "#f0785a", "#ffc66b"];
-export const color = (v) => RAMP[Math.max(0, STOPS.findLastIndex((s) => v >= s))];
-export const ink = (v) => `background:${color(v)};color:${v >= 62 ? "#141b2e" : "#fff"}`;
+export const color = (v) => RAMP[Math.max(0, STOPS.findLastIndex((s) => Math.round(v) >= s))];
+export const ink = (v) => `background:${color(v)};color:${Math.round(v) >= 60 ? "#141b2e" : "#fff"}`;
 
 /* How well a name answers what was typed: 0 means not at all */
 export function fit(name, q) {
@@ -45,11 +47,12 @@ export const atlas = {
     const state = Object.entries(STATES).find(([k, v]) => plain(v) === want || (want.length > 3 && plain(v).startsWith(want)));
     const hits = this.list.map((c) => ({ c, s: fit(c.title, want) || Math.max(0, ...(c.with || []).map((w) => fit(w, want))) })).filter((x) => x.s >= 6 || (x.s === 5 && want.length > 3));
     const have = new Set(hits.map((x) => x.c.id));
-    if (want.length > 3) for (const [name, id] of this.names) {
+    if (want.length > 3 && !(state && plain(state[1]) === want)) for (const [name, id] of this.names) {
       const s = fit(name, want);
       if (s >= 6 && (want.length > 4 || plain(name).split(",")[0] === want) && !have.has(id) && this.byId.has(id)) { have.add(id); hits.push({ c: this.byId.get(id), s: s - 0.5, via: name }); }
     }
-    hits.sort((a, b) => (b.s === 7) - (a.s === 7) || (b.s >= 5.5) - (a.s >= 5.5) || weight(b.c) - weight(a.c));
+    const named = (x) => !x.via && plain(x.c.name) === want;
+    hits.sort((a, b) => (b.s === 7) - (a.s === 7) || named(b) - named(a) || (b.s >= 5.5) - (a.s >= 5.5) || weight(b.c) - weight(a.c));
     if (state) for (const c of this.list) if (c.state === state[0] && !have.has(c.id)) { have.add(c.id); hits.push({ c, s: 5.6 }); }
     return hits;
   },
@@ -71,5 +74,10 @@ export const atlas = {
   near(lat, lon) {
     const by = (kind, most) => this.list.filter((c) => c.kind === kind).map((c) => [miles(lat, lon, c.lat, c.lon), c]).filter((x) => x[0] < most).sort((a, b) => a[0] - b[0])[0]?.[1];
     return by("town", 5) || by("metro", 55);
+  },
+  /* The metro area someone is in, or the closest one */
+  metro(lat, lon) {
+    const [d, c] = this.list.filter((c) => c.kind === "metro").map((c) => [miles(lat, lon, c.lat, c.lon), c]).sort((a, b) => a[0] - b[0])[0];
+    return d < 150 ? c : null;
   },
 };

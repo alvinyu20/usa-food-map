@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#141b2e">
 <title>Isan food guide</title>
 <meta name="description" content="Loud, sour and hot, from Thailand&#x27;s dry northeast. Much of it is shared with Laos next door.">
+<link rel="stylesheet" href="../../quick.css">
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/isan">Cuisines</a><a class="go" href="../../#isan"><span>Isan </span>map</a></header>
+<header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/isan">Cuisines</a><a class="go" href="../../#isan"><span>Isan </span>map</a></header>
 <main>
 <section class="hero">
 <div><a class="up" href="../thai/">Thai</a>
@@ -22,13 +23,17 @@
 <section><h2>Then try</h2><div class="rows"><article><img class="" src="../../img/dishes/isan-table-b.webp" alt="Gai yang" loading=lazy><div><h3>Gai yang <span class="native" lang="th">ไก่ย่าง</span></h3><p>Marinated chicken over charcoal, with a spicy dip.</p></div></article></div></section>
 
 
-<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#isan/portland-or"><b>Portland</b>, OR</a><em>45</em></li><li><a href="../../#isan/seattle-wa"><b>Seattle</b>, WA</a><em>44</em></li><li><a href="../../#isan/nashville-tn"><b>Nashville</b>, TN</a><em>38</em></li><li><a href="../../#isan/watertown-ma"><b>Watertown</b>, MA<small>Greater Boston</small></a><em>38</em></li><li><a href="../../#isan/westfield-in"><b>Westfield</b>, IN<small>Greater Indianapolis</small></a><em>36</em></li></ol><a class="go" href="../../#isan">Open the map</a></section>
+<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#isan/metro-seattle-wa"><b>Seattle</b>, WA<small>Strongest in Seattle and Federal Way</small></a><em>45</em></li><li><a href="../../#isan/metro-portland-or"><b>Portland</b>, OR<small>Strongest in Portland and Happy Valley</small></a><em>45</em></li><li><a href="../../#isan/metro-boston-ma"><b>Boston</b>, MA<small>Strongest in Watertown and Quincy</small></a><em>35</em></li><li><a href="../../#isan/metro-dallas-tx"><b>Dallas</b>, TX<small>Strongest in Carrollton and Dallas</small></a><em>33</em></li><li><a href="../../#isan/metro-nashville-tn"><b>Nashville</b>, TN</a><em>32</em></li></ol><a class="go" href="../../#isan">Open the map</a></section>
 <section><h2>More Thai</h2><div class="plates"><a href="../northern-thai/"><img class="plate" src="../../img/plates/khao-soi-northern-thai-food.webp" alt="" loading=lazy><b>Northern Thai</b></a><a href="../southern-thai/"><img class="plate" src="../../img/plates/khua-kling.webp" alt="" loading=lazy><b>Southern Thai</b></a></div></section>
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Som_tam_thai.JPG">Green papaya salad</a> by Takeaway, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Somtam_kaiyang_khaoniaow.jpg">Kai yang</a> by Takeaway, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Larb_Nua_(5329148295).jpg">Larb</a> by Ryan Snyder, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li>khao-soi-northern-thai-food: <a href="https://commons.wikimedia.org/wiki/File:Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg">Chainwit.</a>, CC BY-SA 4.0</li><li>khua-kling: <a href="https://commons.wikimedia.org/wiki/File:Khua_kling.JPG">Takeaway</a>, CC BY-SA 3.0</li></ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
+<script type="module">
+import { quick } from "../../quick.js";
+quick(document.querySelector("#quick"), { base: "../../" });
+</script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));

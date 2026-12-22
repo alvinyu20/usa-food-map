@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#141b2e">
 <title>Hmong food guide</title>
 <meta name="description" content="Farm-fresh and unfussy: boiled greens, grilled pork, sticky rice and a fierce pepper sauce. Best found at Hmong markets, like the ones in St Paul.">
+<link rel="stylesheet" href="../../quick.css">
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/hmong">Cuisines</a><a class="go" href="../../#hmong"><span>Hmong </span>map</a></header>
+<header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/hmong">Cuisines</a><a class="go" href="../../#hmong"><span>Hmong </span>map</a></header>
 <main>
 <section class="hero">
 <div><a class="up" href="../burmese-cambodian-and-lao/">Burmese, Cambodian and Lao</a>
@@ -22,13 +23,17 @@
 <section><h2>What to try</h2><div class="rows"><article><img class="" src="../../img/dishes/larb-b.webp" alt="Laab" loading=lazy><div><h3>Laab </h3><p>Shared with Lao cooks. Served at gatherings.</p></div></article><article><img class="" src="../../img/dishes/som-tam-thai.webp" alt="Papaya salad" loading=lazy><div><h3>Papaya salad </h3><p>Very spicy, with shrimp and crab paste.</p></div></article><article><img class="" src="../../img/dishes/bowl-of-meatball-pho.webp" alt="Fawm" loading=lazy><div><h3>Fawm </h3><p>The Hmong name for pho. A weekend favorite.</p></div></article></div></section>
 
 
-<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#hmong/st-paul-mn"><b>St Paul</b>, MN<small>Greater Minneapolis-St. Paul</small></a><em>69</em></li><li><a href="../../#hmong/fresno-ca"><b>Fresno</b>, CA</a><em>61</em></li><li><a href="../../#hmong/wausau-wi"><b>Wausau</b>, WI</a><em>59</em></li><li><a href="../../#hmong/sacramento-ca"><b>Sacramento</b>, CA</a><em>58</em></li><li><a href="../../#hmong/la-crosse-wi"><b>La Crosse</b>, WI</a><em>54</em></li></ol><a class="go" href="../../#hmong">Open the map</a></section>
+<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#hmong/metro-minneapolis-mn"><b>Minneapolis</b>, MN<small>Strongest in St Paul and Blaine</small></a><em>69</em></li><li><a href="../../#hmong/metro-wausau-wi"><b>Wausau</b>, WI</a><em>58</em></li><li><a href="../../#hmong/metro-fresno-ca"><b>Fresno</b>, CA</a><em>57</em></li><li><a href="../../#hmong/metro-sacramento-ca"><b>Sacramento</b>, CA<small>Strongest in Sacramento and Fair Oaks</small></a><em>56</em></li><li><a href="../../#hmong/metro-la-crosse-wi"><b>La Crosse</b>, WI</a><em>52</em></li></ol><a class="go" href="../../#hmong">Open the map</a></section>
 <section><h2>More Burmese, Cambodian and Lao</h2><div class="plates"><a href="../burmese/"><img class="plate" src="../../img/plates/green-tea-and-peanut-nibbles-10808703485.webp" alt="" loading=lazy><b>Burmese</b></a><a href="../cambodian/"><img class="plate" src="../../img/plates/fish-amok-with-rice.webp" alt="" loading=lazy><b>Cambodian</b></a><a href="../lao/"><img class="plate" src="../../img/plates/khao-poon.webp" alt="" loading=lazy><b>Lao</b></a></div></section>
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Som_tam_thai.JPG">Green papaya salad</a> by Takeaway, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Larb_Nua_(5329148295).jpg">Larb</a> by Ryan Snyder, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg">Pho</a> by SerraKnightz, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li><li>green-tea-and-peanut-nibbles-10808703485: <a href="https://commons.wikimedia.org/wiki/File:Green_tea_and_peanut_nibbles_(10808703485).jpg">ReflectedSerendipity from United Kingdom</a>, CC BY-SA 2.0</li><li>fish-amok-with-rice: <a href="https://commons.wikimedia.org/wiki/File:Fish_Amok_with_Rice.jpg">sharonang</a>, CC0</li><li>khao-poon: <a href="https://commons.wikimedia.org/wiki/File:Khao_poon.jpg">Isan1985</a>, CC BY-SA 4.0</li></ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
+<script type="module">
+import { quick } from "../../quick.js";
+quick(document.querySelector("#quick"), { base: "../../" });
+</script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));

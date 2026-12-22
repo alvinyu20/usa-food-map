@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#141b2e">
 <title>Pacific Islander food guide</title>
 <meta name="description" content="Coconut, taro, roast pork and fresh fish from Samoa, Tonga, Guam, Fiji and the Marshall Islands.">
+<link rel="stylesheet" href="../../quick.css">
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#cuisines/pacific">Cuisines</a><a class="go" href="../../#pacific"><span>Pacific Islander </span>map</a></header>
+<header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/pacific">Cuisines</a><a class="go" href="../../#pacific"><span>Pacific Islander </span>map</a></header>
 <main>
 <section class="hero">
 <div>
@@ -22,13 +23,17 @@
 <section><h2>Then try</h2><div class="rows"><article><img class="" src="../../img/dishes/kokodafood.webp" alt="Kokoda" loading=lazy><div><h3>Kokoda </h3><p>Raw fish in lime and coconut milk.</p></div></article><article><span class=blank></span><div><h3>Lu sipi </h3><p>Tongan lamb in taro leaf.</p></div></article><article><img class="" src="../../img/dishes/poisson-cru-au-lait-de-coco.webp" alt="Oka" loading=lazy><div><h3>Oka </h3><p>Raw fish in coconut and lime.</p></div></article><article><img class="" src="../../img/dishes/artocarpus-altilis-fruit.webp" alt="Breadfruit" loading=lazy><div><h3>Breadfruit </h3><p>Starchy, like potato and fresh bread.</p></div></article></div></section>
 <section><h2>Go deeper</h2><div class="plates"><a href="../samoan-and-tongan/"><img class="plate" src="../../img/plates/poisson-cru-au-lait-de-coco.webp" alt="" loading=lazy><b>Samoan and Tongan</b></a><a href="../chamorro/"><img class="plate" src="../../img/plates/kelaguen-1534-14529937155.webp" alt="" loading=lazy><b>Chamorro</b></a><a href="../fijian/"><img class="plate" src="../../img/plates/kokodafood.webp" alt="" loading=lazy><b>Fijian</b></a><a href="../marshallese-and-micronesian/"><img class="plate" src="../../img/plates/artocarpus-altilis-fruit.webp" alt="" loading=lazy><b>Marshallese and Micronesian</b></a></div></section>
 <section class="eat"><h2>How to eat it</h2><ul><li>Church fairs and cultural festivals are the best place to try island food.</li><li>Island grocery stores often sell hot food at the back.</li></ul></section>
-<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#pacific/hayward-ca"><b>Hayward</b>, CA<small>San Francisco Bay Area</small></a><em>53</em></li><li><a href="../../#pacific/sacramento-ca"><b>Sacramento</b>, CA</a><em>51</em></li><li><a href="../../#pacific/west-valley-city-ut"><b>West Valley City</b>, UT<small>Greater Salt Lake City</small></a><em>48</em></li><li><a href="../../#pacific/anchorage-ak"><b>Anchorage</b>, AK</a><em>45</em></li><li><a href="../../#pacific/honolulu-hi"><b>Honolulu</b>, HI</a><em>44</em></li></ol><a class="go" href="../../#pacific">Open the map</a></section>
+<section class="where"><h2>Where to find it</h2><ol><li><a href="../../#pacific/metro-san-francisco-ca"><b>San Francisco</b>, CA<small>Strongest in Hayward and Daly City</small></a><em>50</em></li><li><a href="../../#pacific/metro-honolulu-hi"><b>Honolulu</b>, HI<small>Strongest in Honolulu and Laie</small></a><em>48</em></li><li><a href="../../#pacific/metro-sacramento-ca"><b>Sacramento</b>, CA</a><em>48</em></li><li><a href="../../#pacific/metro-salt-lake-city-ut"><b>Salt Lake City</b>, UT<small>Strongest in West Valley City</small></a><em>48</em></li><li><a href="../../#pacific/metro-anchorage-ak"><b>Anchorage</b>, AK</a><em>44</em></li></ol><a class="go" href="../../#pacific">Open the map</a></section>
 
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Artocarpus_altilis_(fruit).jpg">Breadfruit</a> by Hans Hillewaert, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Kelaguen_1534_(14529937155).jpg">Kelaguen</a> by photosbybonbon671, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Kokodafood.jpg">Kokoda (dish)</a> by yuko_ppp2501, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Poisson_cru_au_lait_de_coco.jpg">Oka iʻa</a> by Eric Chan, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Laulau_unwrapped_with_coconut_cream_and_onions.jpg">Palusami</a> by Chedlund808, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li></ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
+<script type="module">
+import { quick } from "../../quick.js";
+quick(document.querySelector("#quick"), { base: "../../" });
+</script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));
