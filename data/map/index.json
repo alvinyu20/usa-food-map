@@ -1,5 +1,283 @@
 [
  {
+  "id": "chinese",
+  "name": "Chinese",
+  "region": "East Asia",
+  "dishes": [
+   "dumplings",
+   "roast duck",
+   "mapo tofu",
+   "fried rice"
+  ],
+  "parts": [
+   {
+    "id": "cantonese-and-hong-kong",
+    "name": "Cantonese and Hong Kong",
+    "dishes": [
+     "dim sum",
+     "roast goose",
+     "wonton noodles",
+     "claypot rice"
+    ],
+    "map": false
+   },
+   {
+    "id": "sichuan",
+    "name": "Sichuan",
+    "dishes": [
+     "mapo tofu",
+     "hot pot",
+     "dan dan noodles"
+    ],
+    "map": false
+   },
+   {
+    "id": "hunan",
+    "name": "Hunan",
+    "dishes": [
+     "steamed fish head with chili",
+     "smoked pork"
+    ],
+    "map": false
+   },
+   {
+    "id": "shanghainese-and-jiangnan",
+    "name": "Shanghainese and Jiangnan",
+    "dishes": [
+     "soup dumplings",
+     "red-braised pork",
+     "drunken chicken"
+    ],
+    "map": false
+   },
+   {
+    "id": "beijing-and-shandong",
+    "name": "Beijing and Shandong",
+    "dishes": [
+     "Peking duck",
+     "zhajiang noodles",
+     "jianbing"
+    ],
+    "map": false
+   },
+   {
+    "id": "northeastern",
+    "name": "Northeastern (Dongbei)",
+    "dishes": [
+     "guo bao rou",
+     "pickled cabbage stew",
+     "dumplings"
+    ],
+    "map": false
+   },
+   {
+    "id": "xian-and-northwestern",
+    "name": "Xi'an and Northwestern",
+    "dishes": [
+     "biang biang noodles",
+     "lamb paomo",
+     "Lanzhou beef noodles"
+    ],
+    "map": false
+   },
+   {
+    "id": "fuzhou",
+    "name": "Fuzhou",
+    "dishes": [
+     "fish balls",
+     "peanut noodles",
+     "lychee pork"
+    ],
+    "map": false
+   },
+   {
+    "id": "hokkien",
+    "name": "Hokkien (Minnan)",
+    "dishes": [
+     "popiah",
+     "oyster omelette",
+     "ang ku kueh"
+    ],
+    "map": false
+   },
+   {
+    "id": "teochew",
+    "name": "Teochew (Chaozhou)",
+    "dishes": [
+     "braised goose",
+     "oyster omelette",
+     "beef hot pot"
+    ],
+    "map": false
+   },
+   {
+    "id": "hakka",
+    "name": "Hakka",
+    "dishes": [
+     "salt-baked chicken",
+     "stuffed tofu",
+     "lei cha"
+    ],
+    "map": false
+   },
+   {
+    "id": "yunnan",
+    "name": "Yunnan",
+    "dishes": [
+     "crossing-the-bridge noodles",
+     "mushroom dishes"
+    ],
+    "map": false
+   },
+   {
+    "id": "guizhou-and-guangxi",
+    "name": "Guizhou and Guangxi",
+    "dishes": [
+     "sour fish soup",
+     "Guilin and Liuzhou rice noodles"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Flushing, NY",
+   "Monterey Park, CA",
+   "San Francisco, CA"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "taiwanese",
+  "name": "Taiwanese",
+  "region": "East Asia",
+  "dishes": [
+   "beef noodle soup",
+   "popcorn chicken",
+   "lu rou fan"
+  ],
+  "top": [
+   "Rowland Heights, CA",
+   "San Gabriel, CA",
+   "Cupertino, CA"
+  ],
+  "areas": 45
+ },
+ {
+  "id": "japanese",
+  "name": "Japanese",
+  "region": "East Asia",
+  "dishes": [
+   "sushi",
+   "ramen",
+   "tempura"
+  ],
+  "parts": [
+   {
+    "id": "sushi",
+    "name": "Sushi",
+    "dishes": [
+     "nigiri",
+     "omakase"
+    ],
+    "map": false
+   },
+   {
+    "id": "ramen",
+    "name": "Ramen",
+    "dishes": [
+     "tonkotsu",
+     "shoyu",
+     "tsukemen"
+    ],
+    "map": false
+   },
+   {
+    "id": "izakaya-and-yakitori",
+    "name": "Izakaya and yakitori",
+    "dishes": [
+     "skewers",
+     "karaage",
+     "small plates"
+    ],
+    "map": false
+   },
+   {
+    "id": "udon-and-soba",
+    "name": "Udon and soba",
+    "dishes": [
+     "udon",
+     "soba",
+     "tempura"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Honolulu, HI",
+   "Gardena, CA",
+   "New York, NY"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "korean",
+  "name": "Korean",
+  "region": "East Asia",
+  "dishes": [
+   "Korean BBQ",
+   "kimchi jjigae",
+   "bibimbap",
+   "japchae"
+  ],
+  "parts": [
+   {
+    "id": "korean-barbecue",
+    "name": "Korean barbecue",
+    "dishes": [
+     "galbi",
+     "samgyeopsal",
+     "bulgogi"
+    ],
+    "map": false
+   },
+   {
+    "id": "tofu-stew-and-soup-houses",
+    "name": "Tofu stew and soup houses",
+    "dishes": [
+     "sundubu",
+     "seolleongtang",
+     "gukbap"
+    ],
+    "map": false
+   },
+   {
+    "id": "korean-fried-chicken",
+    "name": "Korean fried chicken",
+    "dishes": [
+     "yangnyeom chicken",
+     "soy garlic wings"
+    ],
+    "map": false
+   },
+   {
+    "id": "korean-chinese",
+    "name": "Korean-Chinese",
+    "dishes": [
+     "jajangmyeon",
+     "jjamppong",
+     "tangsuyuk"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Los Angeles, CA",
+   "Buena Park, CA",
+   "Flushing, NY"
+  ],
+  "areas": 160
+ },
+ {
   "id": "vietnamese",
   "name": "Vietnamese",
   "region": "Southeast Asia",
@@ -12,11 +290,534 @@
    "goi cuon",
    "Viet-Cajun crawfish"
   ],
+  "parts": [
+   {
+    "id": "hue-and-central-vietnamese",
+    "name": "Hue and Central Vietnamese",
+    "dishes": [
+     "bun bo hue",
+     "banh beo",
+     "mi quang"
+    ],
+    "map": false
+   },
+   {
+    "id": "northern-vietnamese",
+    "name": "Northern Vietnamese (Hanoi)",
+    "dishes": [
+     "bun cha",
+     "pho bac",
+     "cha ca"
+    ],
+    "map": false
+   },
+   {
+    "id": "viet-cajun",
+    "name": "Viet-Cajun",
+    "dishes": [
+     "garlic butter crawfish",
+     "seafood boil"
+    ],
+    "map": false
+   }
+  ],
   "top": [
    "Westminster, CA",
    "San Jose, CA",
    "Houston, TX"
   ],
   "areas": 160
+ },
+ {
+  "id": "thai",
+  "name": "Thai",
+  "region": "Southeast Asia",
+  "dishes": [
+   "pad thai",
+   "green curry",
+   "boat noodles"
+  ],
+  "parts": [
+   {
+    "id": "isan-and-northern-thai",
+    "name": "Isan and Northern Thai",
+    "dishes": [
+     "som tam",
+     "larb",
+     "khao soi"
+    ],
+    "map": false
+   },
+   {
+    "id": "southern-thai",
+    "name": "Southern Thai",
+    "dishes": [
+     "khua kling",
+     "turmeric curry"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "New York, NY",
+   "Los Angeles, CA",
+   "San Francisco, CA"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "filipino",
+  "name": "Filipino",
+  "region": "Southeast Asia",
+  "dishes": [
+   "adobo",
+   "sisig",
+   "lechon",
+   "pancit"
+  ],
+  "top": [
+   "Waipahu, HI",
+   "Daly City, CA",
+   "National City, CA"
+  ],
+  "areas": 130
+ },
+ {
+  "id": "southeast-asian",
+  "name": "Southeast Asian",
+  "region": "Southeast Asia",
+  "dishes": [
+   "satay",
+   "laksa",
+   "nasi goreng",
+   "tea leaf salad"
+  ],
+  "parts": [
+   {
+    "id": "indonesian",
+    "name": "Indonesian",
+    "dishes": [
+     "rendang",
+     "nasi goreng",
+     "satay"
+    ],
+    "map": true
+   },
+   {
+    "id": "malaysian",
+    "name": "Malaysian",
+    "dishes": [
+     "laksa",
+     "roti canai",
+     "nasi lemak"
+    ],
+    "map": true
+   },
+   {
+    "id": "singaporean",
+    "name": "Singaporean",
+    "dishes": [
+     "Hainanese chicken rice",
+     "chili crab"
+    ],
+    "map": false
+   },
+   {
+    "id": "burmese",
+    "name": "Burmese",
+    "dishes": [
+     "tea leaf salad",
+     "mohinga"
+    ],
+    "map": true
+   },
+   {
+    "id": "lao",
+    "name": "Lao",
+    "dishes": [
+     "larb",
+     "sticky rice",
+     "papaya salad"
+    ],
+    "map": true
+   },
+   {
+    "id": "cambodian",
+    "name": "Cambodian",
+    "dishes": [
+     "amok",
+     "lok lak",
+     "num pang"
+    ],
+    "map": true
+   },
+   {
+    "id": "hmong",
+    "name": "Hmong",
+    "dishes": [
+     "purple sticky rice",
+     "boiled pork and greens",
+     "pepper sauce"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Lowell, MA",
+   "Long Beach, CA",
+   "Flushing, NY"
+  ],
+  "areas": 104
+ },
+ {
+  "id": "indonesian",
+  "name": "Indonesian",
+  "region": "Southeast Asia",
+  "dishes": [
+   "rendang",
+   "nasi goreng",
+   "satay"
+  ],
+  "parent": "southeast-asian",
+  "top": [
+   "Philadelphia, PA",
+   "Elmhurst, NY",
+   "Duarte, CA"
+  ],
+  "areas": 15
+ },
+ {
+  "id": "malaysian",
+  "name": "Malaysian",
+  "region": "Southeast Asia",
+  "dishes": [
+   "laksa",
+   "roti canai",
+   "nasi lemak"
+  ],
+  "parent": "southeast-asian",
+  "top": [
+   "Flushing, NY",
+   "Fremont, CA",
+   "Brooklyn, NY"
+  ],
+  "areas": 22
+ },
+ {
+  "id": "burmese",
+  "name": "Burmese",
+  "region": "Southeast Asia",
+  "dishes": [
+   "tea leaf salad",
+   "mohinga"
+  ],
+  "parent": "southeast-asian",
+  "top": [
+   "Indianapolis, IN",
+   "Daly City, CA",
+   "Fort Wayne, IN"
+  ],
+  "areas": 22
+ },
+ {
+  "id": "lao",
+  "name": "Lao",
+  "region": "Southeast Asia",
+  "dishes": [
+   "larb",
+   "sticky rice",
+   "papaya salad"
+  ],
+  "parent": "southeast-asian",
+  "top": [
+   "Haltom City, TX",
+   "Fresno, CA",
+   "Woonsocket, RI"
+  ],
+  "areas": 30
+ },
+ {
+  "id": "cambodian",
+  "name": "Cambodian",
+  "region": "Southeast Asia",
+  "dishes": [
+   "amok",
+   "lok lak",
+   "num pang"
+  ],
+  "parent": "southeast-asian",
+  "top": [
+   "Lowell, MA",
+   "Long Beach, CA",
+   "Stockton, CA"
+  ],
+  "areas": 17
+ },
+ {
+  "id": "indian-and-south-asian",
+  "name": "Indian and South Asian",
+  "region": "South Asia",
+  "dishes": [
+   "curry",
+   "naan",
+   "biryani",
+   "chaat"
+  ],
+  "parts": [
+   {
+    "id": "indian",
+    "name": "Indian",
+    "dishes": [
+     "curries",
+     "dosas",
+     "biryani",
+     "chaat"
+    ],
+    "map": true
+   },
+   {
+    "id": "pakistani",
+    "name": "Pakistani",
+    "dishes": [
+     "nihari",
+     "karahi",
+     "haleem"
+    ],
+    "map": true
+   },
+   {
+    "id": "bangladeshi",
+    "name": "Bangladeshi",
+    "dishes": [
+     "kacchi biryani",
+     "bhorta",
+     "hilsa"
+    ],
+    "map": true
+   },
+   {
+    "id": "nepali",
+    "name": "Nepali",
+    "dishes": [
+     "momo",
+     "dal bhat",
+     "thukpa"
+    ],
+    "map": true
+   },
+   {
+    "id": "sri-lankan",
+    "name": "Sri Lankan",
+    "dishes": [
+     "hoppers",
+     "kottu",
+     "lamprais"
+    ],
+    "map": false
+   },
+   {
+    "id": "bhutanese",
+    "name": "Bhutanese",
+    "dishes": [
+     "ema datshi",
+     "red rice"
+    ],
+    "map": false
+   },
+   {
+    "id": "tibetan",
+    "name": "Tibetan",
+    "dishes": [
+     "momo",
+     "thenthuk",
+     "tsampa"
+    ],
+    "map": false
+   },
+   {
+    "id": "punjabi-and-north-indian",
+    "name": "Punjabi and North Indian",
+    "dishes": [
+     "butter chicken",
+     "chole bhature",
+     "tandoori breads"
+    ],
+    "map": false
+   },
+   {
+    "id": "mughlai-and-awadhi",
+    "name": "Mughlai and Awadhi",
+    "dishes": [
+     "korma",
+     "nihari",
+     "kebabs"
+    ],
+    "map": false
+   },
+   {
+    "id": "gujarati",
+    "name": "Gujarati",
+    "dishes": [
+     "thali",
+     "dhokla",
+     "undhiyu"
+    ],
+    "map": false
+   },
+   {
+    "id": "mumbai-and-maharashtrian",
+    "name": "Mumbai and Maharashtrian",
+    "dishes": [
+     "vada pav",
+     "pav bhaji",
+     "misal"
+    ],
+    "map": false
+   },
+   {
+    "id": "tamil-and-chettinad",
+    "name": "Tamil and Chettinad",
+    "dishes": [
+     "dosa",
+     "idli",
+     "Chettinad chicken"
+    ],
+    "map": false
+   },
+   {
+    "id": "telugu-andhra-and-hyderabadi",
+    "name": "Telugu, Andhra and Hyderabadi",
+    "dishes": [
+     "Hyderabadi biryani",
+     "gongura",
+     "spicy curries"
+    ],
+    "map": false
+   },
+   {
+    "id": "kerala",
+    "name": "Kerala (Malayali)",
+    "dishes": [
+     "appam",
+     "fish curry",
+     "beef fry"
+    ],
+    "map": false
+   },
+   {
+    "id": "karnataka-and-udupi",
+    "name": "Karnataka and Udupi",
+    "dishes": [
+     "Mysore masala dosa",
+     "bisi bele bath"
+    ],
+    "map": false
+   },
+   {
+    "id": "bengali",
+    "name": "Bengali (Kolkata)",
+    "dishes": [
+     "kathi rolls",
+     "mustard fish",
+     "mishti"
+    ],
+    "map": false
+   },
+   {
+    "id": "goan-and-konkani",
+    "name": "Goan and Konkani",
+    "dishes": [
+     "vindaloo",
+     "fish curry rice",
+     "xacuti"
+    ],
+    "map": false
+   },
+   {
+    "id": "indo-chinese",
+    "name": "Indo-Chinese",
+    "dishes": [
+     "gobi manchurian",
+     "hakka noodles",
+     "chili chicken"
+    ],
+    "map": false
+   }
+  ],
+  "top": [
+   "Sunnyvale, CA",
+   "Edison, NJ",
+   "Jersey City, NJ"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "indian",
+  "name": "Indian",
+  "region": "South Asia",
+  "dishes": [
+   "curries",
+   "dosas",
+   "biryani",
+   "chaat"
+  ],
+  "parent": "indian-and-south-asian",
+  "top": [
+   "Sunnyvale, CA",
+   "Edison, NJ",
+   "Jersey City, NJ"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "pakistani",
+  "name": "Pakistani",
+  "region": "South Asia",
+  "dishes": [
+   "nihari",
+   "karahi",
+   "haleem"
+  ],
+  "parent": "indian-and-south-asian",
+  "top": [
+   "Sugar Land, TX",
+   "Chicago, IL",
+   "Sterling, VA"
+  ],
+  "areas": 54
+ },
+ {
+  "id": "bangladeshi",
+  "name": "Bangladeshi",
+  "region": "South Asia",
+  "dishes": [
+   "kacchi biryani",
+   "bhorta",
+   "hilsa"
+  ],
+  "parent": "indian-and-south-asian",
+  "top": [
+   "Brooklyn, NY",
+   "Detroit, MI",
+   "Buffalo, NY"
+  ],
+  "areas": 10
+ },
+ {
+  "id": "nepali",
+  "name": "Nepali",
+  "region": "South Asia",
+  "dishes": [
+   "momo",
+   "dal bhat",
+   "thukpa"
+  ],
+  "parent": "indian-and-south-asian",
+  "top": [
+   "New York, NY",
+   "Irving, TX",
+   "Akron, OH"
+  ],
+  "areas": 84
  }
 ]
