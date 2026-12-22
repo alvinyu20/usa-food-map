@@ -13,6 +13,7 @@
    {
     "id": "cantonese-and-hong-kong",
     "name": "Cantonese and Hong Kong",
+    "short": "Cantonese",
     "dishes": [
      "dim sum",
      "roast goose",
@@ -24,6 +25,7 @@
    {
     "id": "sichuan",
     "name": "Sichuan",
+    "short": "Sichuan",
     "dishes": [
      "mapo tofu",
      "hot pot",
@@ -34,6 +36,7 @@
    {
     "id": "hunan",
     "name": "Hunan",
+    "short": "Hunan",
     "dishes": [
      "steamed fish head with chili",
      "smoked pork"
@@ -43,6 +46,7 @@
    {
     "id": "shanghainese-and-jiangnan",
     "name": "Shanghainese and Jiangnan",
+    "short": "Shanghainese",
     "dishes": [
      "soup dumplings",
      "red-braised pork",
@@ -53,6 +57,7 @@
    {
     "id": "beijing-and-shandong",
     "name": "Beijing and Shandong",
+    "short": "Beijing",
     "dishes": [
      "Peking duck",
      "zhajiang noodles",
@@ -63,6 +68,7 @@
    {
     "id": "northeastern",
     "name": "Northeastern (Dongbei)",
+    "short": "Dongbei",
     "dishes": [
      "guo bao rou",
      "pickled cabbage stew",
@@ -73,6 +79,7 @@
    {
     "id": "xian-and-northwestern",
     "name": "Xi'an and Northwestern",
+    "short": "Xi'an",
     "dishes": [
      "biang biang noodles",
      "lamb paomo",
@@ -83,6 +90,7 @@
    {
     "id": "fuzhou",
     "name": "Fuzhou",
+    "short": "Fuzhou",
     "dishes": [
      "fish balls",
      "peanut noodles",
@@ -93,6 +101,7 @@
    {
     "id": "hokkien",
     "name": "Hokkien (Minnan)",
+    "short": "Hokkien",
     "dishes": [
      "popiah",
      "oyster omelette",
@@ -103,6 +112,7 @@
    {
     "id": "teochew",
     "name": "Teochew (Chaozhou)",
+    "short": "Teochew",
     "dishes": [
      "braised goose",
      "oyster omelette",
@@ -113,6 +123,7 @@
    {
     "id": "hakka",
     "name": "Hakka",
+    "short": "Hakka",
     "dishes": [
      "salt-baked chicken",
      "stuffed tofu",
@@ -123,6 +134,7 @@
    {
     "id": "yunnan",
     "name": "Yunnan",
+    "short": "Yunnan",
     "dishes": [
      "crossing-the-bridge noodles",
      "mushroom dishes"
@@ -132,6 +144,7 @@
    {
     "id": "guizhou-and-guangxi",
     "name": "Guizhou and Guangxi",
+    "short": "Guizhou",
     "dishes": [
      "sour fish soup",
      "Guilin and Liuzhou rice noodles"
@@ -175,6 +188,7 @@
    {
     "id": "sushi",
     "name": "Sushi",
+    "short": "sushi",
     "dishes": [
      "nigiri",
      "omakase"
@@ -184,6 +198,7 @@
    {
     "id": "ramen",
     "name": "Ramen",
+    "short": "ramen",
     "dishes": [
      "tonkotsu",
      "shoyu",
@@ -194,6 +209,7 @@
    {
     "id": "izakaya-and-yakitori",
     "name": "Izakaya and yakitori",
+    "short": "izakaya",
     "dishes": [
      "skewers",
      "karaage",
@@ -204,6 +220,7 @@
    {
     "id": "udon-and-soba",
     "name": "Udon and soba",
+    "short": "udon",
     "dishes": [
      "udon",
      "soba",
@@ -233,6 +250,7 @@
    {
     "id": "korean-barbecue",
     "name": "Korean barbecue",
+    "short": "barbecue",
     "dishes": [
      "galbi",
      "samgyeopsal",
@@ -243,6 +261,7 @@
    {
     "id": "tofu-stew-and-soup-houses",
     "name": "Tofu stew and soup houses",
+    "short": "tofu stew",
     "dishes": [
      "sundubu",
      "seolleongtang",
@@ -253,6 +272,7 @@
    {
     "id": "korean-fried-chicken",
     "name": "Korean fried chicken",
+    "short": "fried chicken",
     "dishes": [
      "yangnyeom chicken",
      "soy garlic wings"
@@ -262,6 +282,7 @@
    {
     "id": "korean-chinese",
     "name": "Korean-Chinese",
+    "short": "Korean-Chinese",
     "dishes": [
      "jajangmyeon",
      "jjamppong",
@@ -294,6 +315,7 @@
    {
     "id": "hue-and-central-vietnamese",
     "name": "Hue and Central Vietnamese",
+    "short": "Hue",
     "dishes": [
      "bun bo hue",
      "banh beo",
@@ -304,6 +326,7 @@
    {
     "id": "northern-vietnamese",
     "name": "Northern Vietnamese (Hanoi)",
+    "short": "Hanoi",
     "dishes": [
      "bun cha",
      "pho bac",
@@ -314,6 +337,7 @@
    {
     "id": "viet-cajun",
     "name": "Viet-Cajun",
+    "short": "Viet-Cajun",
     "dishes": [
      "garlic butter crawfish",
      "seafood boil"
@@ -341,6 +365,7 @@
    {
     "id": "isan-and-northern-thai",
     "name": "Isan and Northern Thai",
+    "short": "Isan",
     "dishes": [
      "som tam",
      "larb",
@@ -351,6 +376,7 @@
    {
     "id": "southern-thai",
     "name": "Southern Thai",
+    "short": "Southern Thai",
     "dishes": [
      "khua kling",
      "turmeric curry"
@@ -396,6 +422,7 @@
    {
     "id": "indonesian",
     "name": "Indonesian",
+    "short": "Indonesian",
     "dishes": [
      "rendang",
      "nasi goreng",
@@ -406,6 +433,7 @@
    {
     "id": "malaysian",
     "name": "Malaysian",
+    "short": "Malaysian",
     "dishes": [
      "laksa",
      "roti canai",
@@ -416,6 +444,7 @@
    {
     "id": "singaporean",
     "name": "Singaporean",
+    "short": "Singaporean",
     "dishes": [
      "Hainanese chicken rice",
      "chili crab"
@@ -425,6 +454,7 @@
    {
     "id": "burmese",
     "name": "Burmese",
+    "short": "Burmese",
     "dishes": [
      "tea leaf salad",
      "mohinga"
@@ -434,6 +464,7 @@
    {
     "id": "lao",
     "name": "Lao",
+    "short": "Lao",
     "dishes": [
      "larb",
      "sticky rice",
@@ -444,6 +475,7 @@
    {
     "id": "cambodian",
     "name": "Cambodian",
+    "short": "Cambodian",
     "dishes": [
      "amok",
      "lok lak",
@@ -454,6 +486,7 @@
    {
     "id": "hmong",
     "name": "Hmong",
+    "short": "Hmong",
     "dishes": [
      "purple sticky rice",
      "boiled pork and greens",
@@ -567,6 +600,7 @@
    {
     "id": "indian",
     "name": "Indian",
+    "short": "Indian",
     "dishes": [
      "curries",
      "dosas",
@@ -578,6 +612,7 @@
    {
     "id": "pakistani",
     "name": "Pakistani",
+    "short": "Pakistani",
     "dishes": [
      "nihari",
      "karahi",
@@ -588,6 +623,7 @@
    {
     "id": "bangladeshi",
     "name": "Bangladeshi",
+    "short": "Bangladeshi",
     "dishes": [
      "kacchi biryani",
      "bhorta",
@@ -598,6 +634,7 @@
    {
     "id": "nepali",
     "name": "Nepali",
+    "short": "Nepali",
     "dishes": [
      "momo",
      "dal bhat",
@@ -608,6 +645,7 @@
    {
     "id": "sri-lankan",
     "name": "Sri Lankan",
+    "short": "Sri Lankan",
     "dishes": [
      "hoppers",
      "kottu",
@@ -618,6 +656,7 @@
    {
     "id": "bhutanese",
     "name": "Bhutanese",
+    "short": "Bhutanese",
     "dishes": [
      "ema datshi",
      "red rice"
@@ -627,6 +666,7 @@
    {
     "id": "tibetan",
     "name": "Tibetan",
+    "short": "Tibetan",
     "dishes": [
      "momo",
      "thenthuk",
@@ -637,6 +677,7 @@
    {
     "id": "punjabi-and-north-indian",
     "name": "Punjabi and North Indian",
+    "short": "Punjabi",
     "dishes": [
      "butter chicken",
      "chole bhature",
@@ -647,6 +688,7 @@
    {
     "id": "mughlai-and-awadhi",
     "name": "Mughlai and Awadhi",
+    "short": "Mughlai",
     "dishes": [
      "korma",
      "nihari",
@@ -657,6 +699,7 @@
    {
     "id": "gujarati",
     "name": "Gujarati",
+    "short": "Gujarati",
     "dishes": [
      "thali",
      "dhokla",
@@ -667,6 +710,7 @@
    {
     "id": "mumbai-and-maharashtrian",
     "name": "Mumbai and Maharashtrian",
+    "short": "Mumbai",
     "dishes": [
      "vada pav",
      "pav bhaji",
@@ -677,6 +721,7 @@
    {
     "id": "tamil-and-chettinad",
     "name": "Tamil and Chettinad",
+    "short": "Tamil",
     "dishes": [
      "dosa",
      "idli",
@@ -687,6 +732,7 @@
    {
     "id": "telugu-andhra-and-hyderabadi",
     "name": "Telugu, Andhra and Hyderabadi",
+    "short": "Telugu",
     "dishes": [
      "Hyderabadi biryani",
      "gongura",
@@ -697,6 +743,7 @@
    {
     "id": "kerala",
     "name": "Kerala (Malayali)",
+    "short": "Kerala",
     "dishes": [
      "appam",
      "fish curry",
@@ -707,6 +754,7 @@
    {
     "id": "karnataka-and-udupi",
     "name": "Karnataka and Udupi",
+    "short": "Karnataka",
     "dishes": [
      "Mysore masala dosa",
      "bisi bele bath"
@@ -716,6 +764,7 @@
    {
     "id": "bengali",
     "name": "Bengali (Kolkata)",
+    "short": "Bengali",
     "dishes": [
      "kathi rolls",
      "mustard fish",
@@ -726,6 +775,7 @@
    {
     "id": "goan-and-konkani",
     "name": "Goan and Konkani",
+    "short": "Goan",
     "dishes": [
      "vindaloo",
      "fish curry rice",
@@ -736,6 +786,7 @@
    {
     "id": "indo-chinese",
     "name": "Indo-Chinese",
+    "short": "Indo-Chinese",
     "dishes": [
      "gobi manchurian",
      "hakka noodles",

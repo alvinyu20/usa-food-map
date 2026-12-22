@@ -155,7 +155,8 @@ def build(c, tracts, rest, hit, parts=()):
     # What the cuisine picker needs, so it never has to load every cuisine's full data
     return {"id": c["id"], "name": c["name"], "region": c["region"], "dishes": c.get("dishes", []),
             **({"parent": c["parent"]} if "parent" in c else {}),
-            **({"parts": [{"id": p["id"], "name": p["name"], "dishes": p["dishes"], "map": p.get("map", False)}
+            **({"parts": [{"id": p["id"], "name": p["name"], "short": p.get("short", p["name"]), "dishes": p["dishes"],
+                           "map": p.get("map", False)}
                           for p in parts]} if parts else {}),
             "top": [f"{h['name']}, {h['state']}" for h in out[:3]], "areas": len(out)}
 
@@ -205,6 +206,8 @@ def street_name(text):
     words = [w.upper() if w.lower() in ("ne", "nw", "se", "sw") else w.capitalize() for w in m[1].split()]
     if len(words) > 1 and words[0].upper() in "NSEW":
         words = words[1:]
+    if len(words) == 1 and words[0].upper() in ("N", "S", "E", "W"):
+        return None  # "S Hwy 6" says nothing without its number
     return " ".join(words + [SHORT.get(kind, kind.capitalize())])
 
 

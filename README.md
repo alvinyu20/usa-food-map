@@ -1,6 +1,8 @@
 # USA food map
 
-Predicting where in the US has the best food per cuisine type. First cuisine: Vietnamese.
+Predicting where in the US has the best food per cuisine type. Live so far: nine Asian categories, plus separate maps for nine of the cuisines inside them.
+
+A category is food people already recognize (Chinese, Southeast Asian). The specifics (Fuzhou, Burmese) sit inside it, and each area shows which ones stand behind it.
 
 The map scores areas, not restaurants. A high score means a large community and plenty of that cuisine's restaurants in the same place.
 
@@ -8,6 +10,7 @@ The map scores areas, not restaurants. A high score means a large community and 
 
 - **Community:** how many people of that ethnic group live nearby, and their share of the population. People born in the home country count double.
 - **Supply:** how many restaurants of that cuisine are nearby, and their share of all places to eat.
+- **Grouped categories:** everyone in the group and all of its restaurants are pooled into one score. Each area then shows each cuisine's part in it: the average of its share of people and of restaurants. Styles with no Census count (Sichuan, ramen) are compared by restaurants only.
 - **Score:** the geometric mean of the two, with the top US area set to 100.
 
 Food writing is not part of the score. It is shown beside it and used to test it.
@@ -32,7 +35,8 @@ No API keys needed. The site is `index.html`, `style.css` and `app.js` at the ro
 
 ## Add a cuisine
 
-1. Add an entry to `cuisines.json`: region, well-known dishes (people can search by these), two Census columns (the group, and people born there), the Overture restaurant tag, and a name pattern.
+1. Add an entry to `cuisines.json`: region, well-known dishes (people can search by these), the Census columns (`group`, and `born` for people born there), Overture restaurant tags (a leading `=` means that tag only), and a name pattern. Patterns are matched in lowercase without accents.
+   A category can list `parts`. Give a part `"map": true` for a map of its own.
 2. Optional: add `data/reputation/<id>.json` with national write-ups. Search without naming a city, so no place gets a head start. Without it, the write-up views stay hidden for that cuisine.
 3. Push. The "Rebuild map data" action does the rest.
 

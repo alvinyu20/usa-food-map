@@ -41,10 +41,10 @@ function headline(h) {
   const { groups, styles } = behind(h), [a, b] = groups;
   if (a?.share >= 0.5) {
     const extra = groups.slice(1).find((p) => p.share >= 0.12 && p.times >= 1.5);
-    return `Mostly ${a.name}${extra ? `, with a strong ${extra.name} side` : ""}`;
+    return `Mostly ${a.name}${extra ? `, with a strong ${extra.name} side` : styles.length ? `, stands out for ${styles[0].short}` : ""}`;
   }
-  if (a) return `${a.name} and ${b.name} lead`;
-  return styles.length ? `Stands out for ${and(styles.slice(0, 2).map((p) => p.name))}` : "";
+  if (a) return b?.share ? `${a.name} and ${b.name} lead` : `Mostly ${a.name}`;
+  return styles.length ? `Stands out for ${and(styles.slice(0, 2).map((p) => p.short))}` : "";
 }
 const link = (h) => `#${data.id}${h ? `/${h.id}` : ""}`;
 
@@ -152,7 +152,7 @@ async function load(entry) {
   $("#cuisine").setAttribute("aria-label", `${data.name}. Change cuisine`);
   $("#lead").textContent = `Where ${data.name} food is likely at its best`;
   document.title = `${data.name} food in the US`;
-  document.querySelectorAll("[data-view]").forEach((b) => { b.hidden = b.dataset.view !== "best" && !data.sources.length; });
+  $(".views").hidden = !data.sources.length;
   drawParts();
   if (!data.sources.length) setView("best"); else drawList();
   if (mapReady) await paintHexes();
@@ -210,7 +210,7 @@ const picker = {
     let i = 0;
     $("#pick-list").innerHTML = this.hits.length ? [...groups].map(([region, list]) =>
       `<div role="group" ${region ? `aria-label="${esc(region)}"` : ""}>${region ? `<h3>${esc(region)}</h3>` : ""}<div class="grid">${list.map((c) => {
-        const inside = c.parts?.length && !q ? `Includes ${esc(c.parts.slice(0, 3).map((p) => p.name).join(", "))}${c.parts.length > 3 ? ` and ${c.parts.length - 3} more` : ""}` : "";
+        const inside = c.parts?.length && !q ? `Includes ${esc(c.parts.slice(0, 3).map((p) => p.short).join(", "))}${c.parts.length > 3 ? ` and ${c.parts.length - 3} more` : ""}` : "";
         return `<div class="opt ${c.id === data?.id ? "now" : ""}" role="option" id="opt-${i}" data-i="${i++}"><b>${esc(c.name)}</b><small>${why.get(c.id) || inside || `Best bet: ${esc(c.top[0] || "none yet")}`}</small></div>`;
       }).join("")}</div></div>`).join("") : `<p class="none">Nothing for “${esc($("#pick-search").value)}” yet.</p>`;
     this.mark();

@@ -43,6 +43,7 @@
       "wonton noodles",
       "claypot rice"
      ],
+     "short": "Cantonese",
      "restaurant_tags": [
       "cantonese_restaurant",
       "dim_sum_restaurant"
@@ -82,6 +83,7 @@
       "red-braised pork",
       "drunken chicken"
      ],
+     "short": "Shanghainese",
      "restaurant_tags": [
       "shanghainese_restaurant"
      ],
@@ -95,6 +97,7 @@
       "zhajiang noodles",
       "jianbing"
      ],
+     "short": "Beijing",
      "restaurant_tags": [
       "beijing_restaurant"
      ],
@@ -108,6 +111,7 @@
       "pickled cabbage stew",
       "dumplings"
      ],
+     "short": "Dongbei",
      "restaurant_tags": [
       "dongbei_restaurant"
      ],
@@ -121,6 +125,7 @@
       "lamb paomo",
       "Lanzhou beef noodles"
      ],
+     "short": "Xi'an",
      "restaurant_tags": [],
      "name_pattern": "xi ?'?an\\b|shaanxi|biang|lanzhou"
     },
@@ -145,6 +150,7 @@
       "oyster omelette",
       "ang ku kueh"
      ],
+     "short": "Hokkien",
      "restaurant_tags": [],
      "name_pattern": "hokkien|minnan|xiamen|\\bamoy|quanzhou|popiah"
     },
@@ -156,6 +162,7 @@
       "oyster omelette",
       "beef hot pot"
      ],
+     "short": "Teochew",
      "restaurant_tags": [],
      "name_pattern": "teo ?chew|chiu ?chow|chao ?zhou|chao ?shan|trieu chau"
     },
@@ -187,6 +194,7 @@
       "sour fish soup",
       "Guilin and Liuzhou rice noodles"
      ],
+     "short": "Guizhou",
      "restaurant_tags": [],
      "name_pattern": "guizhou|guilin|liuzhou|luosifen|guangxi"
     }
@@ -253,6 +261,7 @@
       "nigiri",
       "omakase"
      ],
+     "short": "sushi",
      "restaurant_tags": [
       "sushi_restaurant"
      ],
@@ -266,6 +275,7 @@
       "shoyu",
       "tsukemen"
      ],
+     "short": "ramen",
      "restaurant_tags": [
       "ramen_restaurant"
      ],
@@ -279,6 +289,7 @@
       "karaage",
       "small plates"
      ],
+     "short": "izakaya",
      "restaurant_tags": [],
      "name_pattern": "izakaya|yakitori|kushi(?:yaki|katsu)|robata"
     },
@@ -290,6 +301,7 @@
       "soba",
       "tempura"
      ],
+     "short": "udon",
      "restaurant_tags": [],
      "name_pattern": "\\budon\\b|\\bsoba\\b"
     }
@@ -331,6 +343,7 @@
       "samgyeopsal",
       "bulgogi"
      ],
+     "short": "barbecue",
      "restaurant_tags": [],
      "name_pattern": "(?:korean|k) ?-?(?:bbq|barbe?cue)|\\bkbbq|galbi|kalbi"
     },
@@ -342,6 +355,7 @@
       "seolleongtang",
       "gukbap"
      ],
+     "short": "tofu stew",
      "restaurant_tags": [],
      "name_pattern": "tofu house|soon ?tofu|sundubu|soondubu|\\bbcd\\b|seolleongtang|sul ?lung ?tang|gukbap"
     },
@@ -352,6 +366,7 @@
       "yangnyeom chicken",
       "soy garlic wings"
      ],
+     "short": "fried chicken",
      "restaurant_tags": [],
      "name_pattern": "bonchon|bb\\.?q chicken|pelicana|kyochon|korean (?:fried )?chicken|\\bchimaek"
     },
@@ -407,6 +422,7 @@
       "banh beo",
       "mi quang"
      ],
+     "short": "Hue",
      "restaurant_tags": [],
      "name_pattern": "\\bhue\\b|bun bo|\\bmi quang|da nang|hoi an|banh beo|quang ngai"
     },
@@ -418,6 +434,7 @@
       "pho bac",
       "cha ca"
      ],
+     "short": "Hanoi",
      "restaurant_tags": [],
      "name_pattern": "ha ?noi|bun cha|pho bac\\b|\\bcha ca\\b"
     },
@@ -442,23 +459,18 @@
     "green curry",
     "boat noodles"
    ],
-   "born_in": "Thailand",
    "community": [
     {
      "column": "B02018_018E",
      "label_ends_with": "!!Thai",
      "kind": "group"
-    },
-    {
-     "column": "B05006_076E",
-     "label_ends_with": "!!Thailand",
-     "kind": "born"
     }
    ],
    "restaurant_tags": [
     "thai_restaurant"
    ],
    "name_pattern": "\\bthai\\b|bangkok",
+   "note": "People born in Thailand are not counted extra, because many are Hmong and Karen refugees from its camps.",
    "parts": [
     {
      "id": "isan-and-northern-thai",
@@ -468,6 +480,7 @@
       "larb",
       "khao soi"
      ],
+     "short": "Isan",
      "restaurant_tags": [],
      "name_pattern": "\\bis+[ae]*r?n\\b|som ?tum|som ?tam|khao soi|chiang ?mai|\\blanna\\b|larb"
     },
@@ -905,6 +918,7 @@
       "chole bhature",
       "tandoori breads"
      ],
+     "short": "Punjabi",
      "restaurant_tags": [
       "north_indian_restaurant"
      ],
@@ -918,6 +932,7 @@
       "nihari",
       "kebabs"
      ],
+     "short": "Mughlai",
      "restaurant_tags": [],
      "name_pattern": "mughal|mughlai|moghul|lucknow|awadh|nawab"
     },
@@ -940,6 +955,7 @@
       "pav bhaji",
       "misal"
      ],
+     "short": "Mumbai",
      "restaurant_tags": [],
      "name_pattern": "mumbai|bombay|maratha|marathi|vada ?pav|pune\\b"
     },
@@ -951,6 +967,7 @@
       "idli",
       "Chettinad chicken"
      ],
+     "short": "Tamil",
      "restaurant_tags": [],
      "name_pattern": "chettinad|madras|tamil|madurai|\\bdosa|idli|anjappar|saravana"
     },
@@ -962,6 +979,7 @@
       "gongura",
       "spicy curries"
      ],
+     "short": "Telugu",
      "restaurant_tags": [],
      "name_pattern": "hyderabad|andhra|telugu|telangana|vijayawada|guntur|bawarchi|paradise biryani"
     },
@@ -973,6 +991,7 @@
       "fish curry",
       "beef fry"
      ],
+     "short": "Kerala",
      "restaurant_tags": [],
      "name_pattern": "kerala|malabar|\\bcochin\\b|kumarakom|malayal|\\bthattukada"
     },
@@ -983,6 +1002,7 @@
       "Mysore masala dosa",
       "bisi bele bath"
      ],
+     "short": "Karnataka",
      "restaurant_tags": [],
      "name_pattern": "udupi|mysore|bangalore|bengaluru|karnataka|mangalore"
     },
@@ -994,6 +1014,7 @@
       "mustard fish",
       "mishti"
      ],
+     "short": "Bengali",
      "restaurant_tags": [],
      "name_pattern": "kolkata|calcutta|bengal|kathi|kati roll"
     },
@@ -1005,6 +1026,7 @@
       "fish curry rice",
       "xacuti"
      ],
+     "short": "Goan",
      "restaurant_tags": [],
      "name_pattern": "\\bgoan?\\b|konkan|vindaloo"
     },
