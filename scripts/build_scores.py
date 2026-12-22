@@ -62,7 +62,8 @@ def load_restaurants(path):
     r = r[(r.confidence >= MIN_CONF) & (r.status != "permanently_closed") & r.name.notna()]
     r["key"] = r.name.str.lower().str.replace(r"[^\w]", "", regex=True).str[:12]
     r["cell"] = [h3.latlng_to_cell(a, b, 9) for a, b in zip(r.lat, r.lon)]
-    r = r.sort_values("confidence", ascending=False).drop_duplicates(["key", "cell"])
+    r = r.sort_values(["confidence", "lat", "lon", "name"], ascending=[False, True, True, True],
+                      kind="stable").drop_duplicates(["key", "cell"])
     r["block"] = [h3.cell_to_parent(x, 8) for x in r.cell]  # ~1 km blocks, for fast totals
     return r.drop(columns=["key", "cell", "status"])
 
@@ -134,7 +135,7 @@ def street_name(text):
 
 def find_hubs(df, c, mine, tracts, rest, limit=160):
     """Top areas, best first, at least HUB_GAP apart. Each is pinned on its densest food corridor."""
-    order = df[df.score >= 25].sort_values("score", ascending=False).reset_index(drop=True)
+    order = df[df.score >= 25].sort_values(["score", "cell"], ascending=[False, True]).reset_index(drop=True)
     pts = xyz(order.lat, order.lon)
     tree, taken = cKDTree(pts), np.zeros(len(order), bool)
     mine = mine.reset_index(drop=True)
