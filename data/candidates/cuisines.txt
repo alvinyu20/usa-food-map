@@ -1,0 +1,210 @@
+# Draft list for review, not used by the site yet.
+# KIND|name|known for|Overture tags|words in the name|Census source|note   (C = cuisine, S = style of the cuisine above it, @ = region)
+@East Asia
+C|Chinese|dumplings, roast duck, mapo tofu|chinese_restaurant||B02018_002E+B05006_049E|Umbrella. Most listings are American-Chinese takeout, so the styles below matter more
+S|Cantonese and Hong Kong|dim sum, roast goose, wonton noodles, claypot rice|cantonese_restaurant,dim_sum_restaurant|cantonese|canton\b|dim sum|hong kong|\bhk\b|cha chaan|siu mei|congee|lang:Cantonese|
+S|Sichuan|mapo tofu, hot pot, dan dan noodles|sichuan_restaurant|sichuan|szechuan|szechwan|chengdu|chongqing|sze ?chuan|borrow|Many old takeout shops use this name, which inflates the count
+S|Hunan|steamed fish head with chili, smoked pork|hunan_restaurant|hunan\b|changsha|xiang cai|borrow|Many old takeout shops use this name, which inflates the count
+S|Shanghainese and Jiangnan|soup dumplings, red-braised pork, drunken chicken|shanghainese_restaurant|shanghai|jiangnan|suzhou|hangzhou|ningbo|xiao ?long ?bao|soup dumpling|borrow|
+S|Northeastern (Dongbei)|guo bao rou, pickled cabbage stew, dumplings|dongbei_restaurant|dongbei|harbin|manchuria|northeast(ern)? chinese|borrow|
+S|Beijing and Shandong|Peking duck, zhajiang noodles, jianbing|beijing_restaurant|beijing|peking duck|shandong|jianbing|qingdao|tianjin|borrow|
+S|Xi'an and Northwestern|biang biang noodles, lamb paomo, Lanzhou beef noodles||xi ?'?an\b|shaanxi|biang|lanzhou|borrow|
+S|Fuzhou|fish balls, peanut noodles, lychee pork|fujian_restaurant|fuzhou|foo ?chow|fu zhou|shaxian|sha xian|borrow|Fujian tag mixes this with Hokkien. Mostly New York
+S|Hokkien (Minnan)|popiah, oyster omelette, ang ku kueh||hokkien|minnan|xiamen|\bamoy|quanzhou|popiah|lang:Min Nan|
+S|Teochew (Chaozhou)|braised goose, oyster omelette, beef hot pot||teo ?chew|chiu ?chow|chao ?zhou|chao ?shan|trieu chau|borrow|Overlaps with Cambodian, Thai and Vietnamese communities
+S|Hakka|salt-baked chicken, stuffed tofu, lei cha||hakka|borrow|Name also used by Indo-Chinese restaurants
+S|Yunnan|crossing-the-bridge noodles, mushroom dishes||yunnan|yun nan|kunming|dian xi|cross(ing)? (the )?bridge|borrow|
+S|Guizhou and Guangxi|sour fish soup, Guilin and Liuzhou rice noodles||guizhou|guilin|liuzhou|luosifen|guangxi|borrow|
+C|Uyghur|hand-pulled laghman, lamb kebabs, big plate chicken|xinjiang_restaurant|uyghur|uighur|uygur|xinjiang|borrow|No separate Census count at neighborhood level
+C|Taiwanese|beef noodle soup, popcorn chicken, lu rou fan|taiwanese_restaurant|taiwan|taipei|formosa|B02018_008E+B05006_052E|
+C|Japanese|sushi, ramen, tempura|japanese_restaurant||B02018_004E+B05006_053E|Very mainstream, so the Japanese community may predict little
+S|Sushi|nigiri, omakase|sushi_restaurant|sushi|omakase|B02018_004E+B05006_053E|A format rather than a region
+S|Ramen|tonkotsu, shoyu, tsukemen|ramen_restaurant|ramen|B02018_004E+B05006_053E|A format rather than a region
+S|Izakaya and yakitori|skewers, karaage, small plates||izakaya|yakitori|kushi(yaki|katsu)|robata|B02018_004E+B05006_053E|
+S|Udon and soba|udon, soba, tempura||\budon\b|\bsoba\b|B02018_004E+B05006_053E|
+S|Okinawan|Okinawa soba, goya champuru||okinawa|B02018_007E|Mostly Hawaii and Southern California
+C|Korean|kimchi jjigae, bibimbap, japchae|korean_restaurant|korea|seoul|B02018_005E+B05006_054E|
+S|Korean barbecue|galbi, samgyeopsal, bulgogi||(korean|k) ?-?(bbq|barbe?cue)|\bkbbq|galbi|kalbi|B02018_005E+B05006_054E|
+S|Tofu stew and soup houses|sundubu, seolleongtang, gukbap||tofu house|soon ?tofu|sundubu|soondubu|\bbcd\b|seolleongtang|sul ?lung ?tang|gukbap|B02018_005E+B05006_054E|
+S|Korean fried chicken|yangnyeom chicken, soy garlic wings||bonchon|bb\.?q chicken|pelicana|kyochon|korean (fried )?chicken|\bchimaek|B02018_005E+B05006_054E|Mostly chains
+S|Korean-Chinese|jajangmyeon, jjamppong, tangsuyuk||jja ?jang|jajang|jjam ?p?bong|jjamppong|zzajang|B02018_005E+B05006_054E|
+C|Mongolian|buuz, khuushuur, tsuivan|||B02018_006E|The restaurant tag means stir-fry grills, not food from Mongolia, so it is ignored
+@Southeast Asia
+C|Vietnamese|pho, banh mi, bun bo hue|vietnamese_restaurant|\bpho\b|banh mi|\bviet|bun bo|B02018_019E+B05006_077E|Live now
+S|Hue and Central Vietnamese|bun bo hue, banh beo, mi quang||\bhue\b|bun bo|\bmi quang|da nang|hoi an|banh beo|quang ngai|borrow|
+S|Northern Vietnamese (Hanoi)|bun cha, pho bac, cha ca||ha ?noi|bun cha|pho bac\b|\bcha ca\b|borrow|
+S|Viet-Cajun|garlic butter crawfish, seafood boil||(viet|asian).*cajun|cajun.*(viet|asian)|boiling crab|crawfish.*(pho|viet)|(pho|viet).*crawfish|borrow|
+C|Thai|pad thai, green curry, boat noodles|thai_restaurant|\bthai\b|bangkok|B02018_018E+B05006_076E|Spread far beyond Thai communities, so supply will matter more than population
+S|Isan and Northern Thai|som tam, larb, khao soi||\bis+[ae]*r?n\b|som ?tum|som ?tam|khao soi|chiang ?mai|\blanna\b|larb|borrow|
+S|Southern Thai|khua kling, turmeric curry||southern thai|phuket|hat ?yai|songkhla|krabi|borrow|
+C|Filipino|adobo, sisig, lechon, pancit|filipino_restaurant|filipin|pinoy|manila|\blumpia|B02018_012E+B05006_074E|
+S|Ilocano|bagnet, pinakbet, dinengdeng||\bilocan|\bilocos|bagnet|vigan|lang:Ilocano|Strong in Hawaii
+S|Kapampangan|sisig, tocino||kapampangan|pampanga|sisig|borrow|
+S|Visayan and Cebuano|Cebu lechon, chicken inasal||cebu|lechon|visaya|inasal|bacolod|iloilo|lang:Cebuano|Lechon is also a Latin American dish, so names mislead
+C|Indonesian|rendang, nasi goreng, satay|indonesian_restaurant|indonesia|\bpadang\b|jakarta|\bnasi\b|B02018_013E+B05006_071E|
+C|Malaysian|laksa, roti canai, nasi lemak|malaysian_restaurant|malaysia|penang|\blaksa\b|kuala|B02018_015E+B05006_073E|
+S|Nyonya (Peranakan)|laksa, ayam pongteh, kueh||nyonya|nonya|peranakan|borrow|
+C|Singaporean|Hainanese chicken rice, chili crab|singaporean_restaurant|singapore|hainan(ese)? chicken|B02018_017E+B05006_075E|
+C|Burmese|tea leaf salad, mohinga|burmese_restaurant|burmese|\bburma\b|myanmar|yangon|mandalay|rangoon|B02018_010E+B05006_069E|
+S|Karen, Chin and Shan|shan noodles, chin sabuti||\bkaren (kitchen|cuisine|food)|\bchin (cuisine|food)|\bshan (noodle|state|cuisine)|lang:Karen, Chin|Large refugee communities, few named restaurants
+C|Lao|larb, sticky rice, papaya salad|laotian_restaurant|\blao\b|laos|laotian|vientiane|B02018_014E+B05006_072E|Often sold under Thai names
+C|Cambodian|amok, lok lak, num pang|cambodian_restaurant|cambodia|khmer|phnom|angkor|B02018_011E+B05006_070E|Many Cambodian owners run donut shops, not Cambodian restaurants
+C|Hmong|purple sticky rice, boiled pork and greens, pepper sauce||hmong|B02018_003E|Great community data. Food is mostly at markets such as those in St Paul
+@South Asia
+C|Indian|curries, dosas, biryani, chaat|indian_restaurant|\bindia|tandoor|curry house|B02018_021E+B05006_060E|Umbrella. The styles below are where it gets interesting
+S|Punjabi and North Indian|butter chicken, chole bhature, tandoori breads|north_indian_restaurant|punjab|amritsar|\bdhaba|chandigarh|delhi|tandoor|lang:Punjabi|Also use the Census Sikh count
+S|Mughlai and Awadhi|korma, nihari, kebabs||mughal|mughlai|moghul|lucknow|awadh|nawab|lang:Hindi, Urdu|
+S|Gujarati|thali, dhokla, undhiyu||gujarat|surati|kathiawad|rajwadi|dhokla|swaminarayan|ahmedabad|lang:Gujarati|
+S|Rajasthani|dal baati churma, laal maas||rajasthan|marwari|jaipur|udaipur|jodhpur|borrow|
+S|Mumbai and Maharashtrian|vada pav, pav bhaji, misal||mumbai|bombay|maratha|marathi|vada ?pav|pune\b|lang:Marathi|Bombay is also a generic name
+S|Tamil and Chettinad|dosa, idli, Chettinad chicken||chettinad|madras|tamil|madurai|\bdosa|idli|anjappar|saravana|lang:Tamil|Dosa names cover all of South India
+S|Telugu, Andhra and Hyderabadi|Hyderabadi biryani, gongura, spicy curries||hyderabad|andhra|telugu|telangana|vijayawada|guntur|bawarchi|paradise biryani|lang:Telugu|
+S|Kerala (Malayali)|appam, fish curry, beef fry||kerala|malabar|\bcochin\b|kumarakom|malayal|\bthattukada|lang:Malayalam|
+S|Karnataka and Udupi|Mysore masala dosa, bisi bele bath||udupi|mysore|bangalore|bengaluru|karnataka|mangalore|lang:Kannada|
+S|South Indian (all)|dosa, idli, vada, sambar|south_indian_restaurant|south indian|\bdosa|idli|udupi|madras|kerala|chettinad|andhra|lang:Tamil, Telugu, Malayalam, Kannada|Fallback if the four southern styles are too thin alone
+S|Bengali (Kolkata)|kathi rolls, mustard fish, mishti||kolkata|calcutta|bengal|kathi|kati roll|lang:Bengali|Bengali speakers also include most Bangladeshis
+S|Goan and Konkani|vindaloo, fish curry rice, xacuti||\bgoan?\b|konkan|vindaloo|lang:Konkani|
+S|Indo-Chinese|gobi manchurian, hakka noodles, chili chicken|indo_chinese_restaurant|indo[ -]?chinese|indian chinese|manchurian|chinese.*(halal|desi)|tangra|borrow|Use the Indian population
+C|Pakistani|nihari, karahi, haleem|pakistani_restaurant|pakistan|karachi|lahore|\bnihari|karahi|B02018_025E+B05006_064E|
+C|Bangladeshi|kacchi biryani, bhorta, hilsa|bangladeshi_restaurant|bangla|dhaka|sylhet|B02018_022E+B05006_058E|
+C|Nepali|momo, dal bhat, thukpa|nepalese_restaurant,=himalayan_restaurant|nepal|himalaya|kathmandu|everest|sherpa|\bmomo\b|B02018_024E+B05006_063E|
+S|Newari|bara, chatamari, choila||\bnewari\b|\bnewa\b|\bpatan\b|bhaktapur|chatamari|borrow|
+C|Tibetan|momo, thenthuk, tsampa|tibetan_restaurant|tibet|lhasa|lang:Tibetan|Often combined with Nepali on menus
+C|Bhutanese|ema datshi, red rice||bhutan|druk\b|B02018_023E+B05006_059E|Most Bhutanese Americans are Nepali-speaking
+C|Sri Lankan|hoppers, kottu, lamprais|sri_lankan_restaurant|sri ?lanka|\bceylon\b|\bkottu|B02018_027E+B05006_065E|
+@Central Asia and the Caucasus
+C|Afghan|mantu, kabuli pulao, bolani|afghani_restaurant|afghan|kabul|kabob.*(afghan)|\bbolani|B02018_029E+B05006_057E|
+C|Uzbek|plov, samsa, lagman|uzbek_restaurant|uzbek|samarkand|tashkent|bukhara|\bplov|B02018_031E+B05006_066E|Bukhara is also an Indian restaurant name
+S|Bukharian Jewish|bakhsh, lepyoshka, shashlik||bukhar|borrow|Queens above all
+C|Kazakh and Kyrgyz|beshbarmak, kuurdak||kazakh|kyrgyz|bishkek|almaty|nomad.*(kazakh|kyrgyz)|B02018_030E+B05006_062E|Kyrgyz has no count of its own
+C|Georgian|khachapuri, khinkali|georgian_restaurant|khachapuri|khinkal|tbilisi|georgian (cuisine|restaurant|bakery|house|kitchen)|B05006_082E|Census counts people born in Georgia only
+C|Armenian|khorovats, lahmajun, basturma|armenian_restaurant|armenia|yerevan|lahmaj|ararat|B02024_003E+B05006_080E|
+C|Azerbaijani|plov, qutab, dolma|azerbaijani_restaurant|azerbaijan|\bbaku\b|B05006_081E|
+@Middle East and North Africa
+C|Levantine and Arab (all)|shawarma, falafel, hummus, mezze|=middle_eastern_restaurant,falafel_restaurant|shawarma|shawerma|falafel|B02024_037E+B02024_045E+B02024_048E+B02024_047E+B02024_044E|A pooled fallback. About 10,000 more places are tagged only Mediterranean, so country counts run low
+C|Lebanese|tabbouleh, kibbeh, shawarma|lebanese_restaurant|leban|beirut|B02024_045E+B05006_087E|
+C|Syrian|muhammara, shawarma, kibbeh|syrian_restaurant|syria|damascus|aleppo|halab|\bsham\b|B02024_048E+B05006_089E|
+C|Palestinian|musakhan, maqluba, knafeh||palestin|jerusalem|nablus|ramallah|al ?quds|B02024_047E|Birthplace is not reported for this group
+C|Jordanian|mansaf, zarb||jordanian|\bamman\b|mansaf|B02024_044E+B05006_085E|Many go by Mediterranean instead
+C|Iraqi|masgouf, quzi, samoon||iraq|baghdad|mosul|basra|B02024_042E+B05006_083E|
+S|Assyrian and Chaldean|dolma, kubba, pacha||assyria|chaldean|nineveh|ishtar|B02024_038E+B02024_039E|Detroit, Chicago and San Diego
+C|Yemeni|saltah, fahsa, mandi||yemen|\bsana'?a\b|\bmandi\b|haraz|\baden\b|B02024_049E+B05006_092E|Very visible through Yemeni coffee houses too
+C|Persian (Iranian)|ghormeh sabzi, tahdig, kebabs|persian_restaurant|persia|\biran|tehran|shiraz|B02024_041E+B05006_061E|
+C|Turkish|iskender, lahmacun, pide|turkish_restaurant|turkish|istanbul|anatolia|\bdoner|bosphorus|ankara|antalya|B02024_033E+B05006_090E|
+C|Kurdish|dolma, kubba, tashreeb|kurdish_restaurant|\bkurd(ish|istan)|\berbil\b|lang:Kurdish|Nashville is the known hub
+C|Israeli|sabich, shakshuka, hummus|israeli_restaurant|israeli\b|tel aviv|\btlv\b|sabich|shakshuka|B02024_043E+B05006_084E|
+C|Gulf and Saudi|kabsa, machboos|arabian_restaurant|saudi|kabsa|riyadh|kuwait|qatar|arabian|B05006_088E+B05006_086E+B05006_091E|Small community. Overlaps with Yemeni mandi houses
+C|Egyptian|koshari, ful, molokhia|egyptian_restaurant|egypt|cairo|koshar|alexandria\b.*(egypt)|B02024_040E+B05006_112E|
+C|Moroccan|tagine, couscous, pastilla|moroccan_restaurant|morocc|marrakes|casablanca|\btagine|B02024_046E+B05006_113E|
+C|Algerian and Tunisian|couscous, brik, chorba||algeria|tunisia|\btunis\b|\balger|B05006_111E|Tunisia has no count of its own
+C|Jewish deli and Ashkenazi|pastrami, matzo ball soup, bagels|jewish_restaurant|jewish|kosher deli|\blox\b|knish|appetizing|no|The Census does not ask religion, so there is no community count
+@Africa
+C|Ethiopian|injera, doro wat, kitfo|ethiopian_restaurant|ethiopia|habesha|\baddis\b|injera|abyssinia|lalibela|B02023_006E+B05006_098E|
+C|Eritrean|zigni, injera, seafood||eritrea|asmara|massawa|B02023_005E+B05006_097E|Often shares restaurants with Ethiopian
+C|Somali|bariis, suqaar, sambusa||somali|mogadishu|hargeisa|B02023_012E+B05006_100E|
+C|Sudanese|ful, mullah, kisra||sudan|khartoum|\bnile\b.*(sudan)|B02023_013E+B05006_114E|
+C|Kenyan and East African|nyama choma, ugali, pilau||kenya|nairobi|swahili|east africa|tanzania|uganda|zanzibar|B02023_008E+B05006_099E|
+C|West African (all)|jollof, fufu, peanut stew, suya|=west_african_restaurant,=african_restaurant,nigerian_restaurant,senegalese_restaurant|west africa|jollof|\bfufu\b|B02023_010E+B02023_007E+B02023_009E+B02023_011E+B04006_080E+B05006_119E|A pooled fallback, since most restaurants are tagged only African
+C|Nigerian|jollof rice, egusi, suya|nigerian_restaurant|nigeria|\blagos\b(?! azul)|naija|\bsuya\b|jollof|\bbuka\b|\babuja|B02023_010E+B05006_124E|
+S|Yoruba, Igbo and Hausa styles|amala, ofe nsala, suya||yoruba|\bigbo|hausa|\bamala\b|\bsuya\b|lang:Yoruba, Igbo, Hausa|Shown best as notes inside Nigerian
+C|Ghanaian|waakye, banku, kelewele||ghana|accra|kumasi|waakye|banku|B02023_007E+B05006_121E|
+C|Senegalese and Gambian|thieboudienne, yassa, mafe|senegalese_restaurant|senegal|dakar|teranga|gambia|thiebou|\byassa|B04006_080E+B05006_125E|Gambia has no count of its own
+C|Ivorian, Guinean and Malian|attieke, sauce feuille, alloco||ivoir|ivory coast|abidjan|guinea\b|conakry|bamako|attieke|B05006_122E|Only Ivory Coast is counted
+C|Liberian and Sierra Leonean|cassava leaf, pepper soup||liberia|monrovia|sierra leone|freetown|B02023_009E+B02023_011E|
+C|Cameroonian|ndole, achu, poulet DG||cameroon|douala|yaounde|\bndole\b|B02023_003E+B05006_106E|
+C|Congolese|pondu, moambe chicken, fufu||congo\b|congolese|kinshasa|B02023_004E+B05006_108E|
+C|Cape Verdean|cachupa, pastel||cape verde|cabo verde|cachupa|B04006_074E+B05006_120E|Southern New England
+C|South African|bobotie, biltong, bunny chow|south_african_restaurant|south africa|\bbraai|biltong|cape town|peri[ -]?peri|B04006_083E+B05006_117E|
+@Europe
+C|Italian|pasta, risotto, ragu|italian_restaurant||B02024_019E+B05006_023E|Everywhere, so ancestry may predict little
+S|Neapolitan pizza|margherita, marinara||napol|neapolitan|naples.*pizz|vera pizza|borrow|
+S|Sicilian|arancini, caponata, cannoli||sicil|palermo|catania|arancin|borrow|Also a pizza style name
+S|Roman|cacio e pepe, carbonara||\broma\b|roman\b.*(pizza|kitchen)|trastevere|cacio|borrow|Roma is a generic pizzeria name
+S|Northern Italian|risotto, polenta, tortellini||northern italian|bologna|emilia|tuscan|toscana|firenze|milano|piemont|veneto|borrow|Chains blur this
+S|Italian-American red sauce|chicken parm, Sunday gravy||red sauce|sunday (gravy|sauce)|parm\b|borrow|Hard to spot by name, but the Northeast ancestry signal is strong
+C|Greek|moussaka, souvlaki, gyros|greek_restaurant|greek|\bgyro|athens|souvlak|opa\b|B02024_016E+B05006_022E|
+C|Spanish|paella, tapas, jamon|spanish_restaurant|\btapas|paella|barcelona|madrid|\bspain\b|sevilla|B03001_028E+B05006_026E|Tapas bars are filed elsewhere, so the count is low
+S|Basque|pintxos, chorizo, lamb stew|basque_restaurant|\bbasque\b|pintxo|euskadi|B04006_020E|Boise, Bakersfield and northern Nevada
+C|Portuguese|bacalhau, caldo verde, piri-piri chicken|portuguese_restaurant|portug|lisbo|\bporto\b|bacalha|B02024_023E+B05006_024E|
+S|Azorean|alcatra, linguica, sweet bread||azore|acores|linguica|B05006_025E|Massachusetts, Rhode Island and California
+C|French|steak frites, coq au vin, croissants|french_restaurant|french (bistro|bakery|cafe)|\bparis\b|brasserie|creperie|\bprovence|lyon|B02024_014E+B05006_016E|More about chefs than communities
+C|German|schnitzel, sausages, pretzels|german_restaurant|german\b|bavaria|schnitzel|biergarten|munich|B02024_015E+B05006_017E|
+C|Austrian and Swiss|tafelspitz, raclette, rosti|austrian_restaurant,swiss_restaurant|austria|vienna (cafe|coffee|bakery|restaurant)|swiss (house|chalet|restaurant)|B02024_004E+B02024_032E|
+C|Dutch and Belgian|pannenkoeken, moules frites, waffles|dutch_restaurant,belgian_restaurant|belgi(um|an)\b|dutch pancake|pannenkoek|holland house|B02024_011E+B02024_005E|
+C|British|fish and chips, pies, Sunday roast|british_restaurant,scottish_restaurant|british|english pub|meat pie|\bpasty|pasties|B05006_008E|Use birthplace only, since English ancestry is everywhere
+S|Cornish pasties|pasties||pasty|pasties|cornish|no|A Michigan Upper Peninsula story. Community long assimilated
+C|Irish|stew, boxty, soda bread|irish_restaurant|\birish|galway|B02024_018E+B05006_005E|Mostly pubs, which are filed as bars
+C|Scandinavian and Finnish|smorrebrod, meatballs, lefse|scandinavian_restaurant|scandina|swedish|danish\b|norwegian|nordic|finnish|smorre|aebleskiver|B02024_031E+B02024_021E+B02024_010E+B02024_013E|
+C|Polish|pierogi, bigos, kielbasa|polish_restaurant|polish|polska|pierog|krakow|warsaw|B02024_022E+B05006_040E|
+C|Ukrainian|borscht, varenyky|ukrainian_restaurant|ukrain|kyiv|kiev|lviv|B02024_034E+B05006_044E|
+C|Russian|pelmeni, shashlik, blini|russian_restaurant|\brussian|moscow\b(?!.*(pa|id)\b)|pelmeni|\bblini|st\.? petersburg.*russ|B02024_025E+B05006_042E|
+C|Hungarian|goulash, langos, chimney cake|hungarian_restaurant|hungarian|budapest|goulash|\blangos\b|chimney cake|B02024_017E+B05006_035E|
+C|Czech and Slovak|svickova, kolaches|czech_restaurant,slovakian_restaurant|czech|kolach|slovak|bohemian (cafe|restaurant)|prague|B02024_009E+B02024_030E+B05006_034E|
+S|Texas Czech kolaches|kolaches, klobasniky||kolach|B02024_009E|Popular far beyond Czech Texas. Many shops are Cambodian or Korean owned
+C|Romanian and Moldovan|mici, sarmale, mamaliga|romanian_restaurant|\bromania|moldova|bucharest|transylvania|B02024_024E+B05006_041E+B05006_038E|
+C|Bulgarian and Macedonian|banitsa, kebapche, ajvar|bulgarian_restaurant|bulgaria|macedonia|\bsofia\b.*(grill|bulg)|B05006_032E+B05006_039E|
+C|Bosnian|cevapi, burek|bosnian_restaurant|bosnia|sarajevo|cevap|\bburek|B02024_006E+B05006_031E|St Louis is the known hub
+C|Serbian and Croatian|cevapi, sarma, black risotto|serbian_restaurant,croatian_restaurant|serbia|croatia|belgrade|zagreb|dalmati|balkan|B02024_029E+B02024_008E|
+C|Albanian and Kosovar|byrek, tave kosi, qofte|albanian_restaurant|albania|tirana|kosov|byrek|illyria|B02024_002E+B05006_029E|Many Albanian owners run Italian and Greek restaurants
+C|Lithuanian and Latvian|cepelinai, cold beet soup||lithuan|latvian|vilnius|\briga\b|B02024_020E+B04006_052E|
+@Mexico and Central America
+C|Mexican|tacos, mole, pozole|mexican_restaurant,taco_restaurant||B03001_004E+B05006_160E|Umbrella. Regional styles need restaurant names, since the Census does not record Mexican states
+S|Oaxacan|mole negro, tlayudas, memelas||oaxac|tlayuda|\bmole\b|B02021:Mixtec|Mixtec count is a partial stand-in. Los Angeles is the known hub
+S|Pueblan|cemitas, mole poblano, tacos arabes||puebla|poblan|cemita|chinantla|borrow|New York is the known hub
+S|Jaliscan|birria, tortas ahogadas, carne en su jugo||jalisc|birri|guadalajara|tapatio|ahogada|tlaquepaque|borrow|Jalisco is also a generic name
+S|Michoacan|carnitas, corundas, uchepos||michoac|carnitas|morelia|uruapan|patzcuaro|B02021:Purepecha|Many are ice cream shops called La Michoacana
+S|Sinaloan and mariscos|aguachile, zarandeado fish, seafood towers||sinalo|mariscos|culiacan|mazatlan|aguachile|borrow|
+S|Sonoran|flour tortillas, carne asada, Sonoran hot dogs||sonora|hermosillo|borrow|Tucson and Phoenix
+S|Yucatecan|cochinita pibil, panuchos, papadzules||yucat|merida|cochinita|chichen|\bmayan?\b|B02021:Maya|Maya count is mostly Guatemalan
+S|Guerrero|pozole verde, relleno de puerco||guerrer|acapulco|pozole|borrow|Acapulco is also a generic name
+S|Veracruz|huachinango, picadas, arroz a la tumbada||veracruz|jarocho|borrow|
+S|Mexico City|al pastor, tlacoyos, huaraches||\bcdmx|\bd\.?f\.? |chilang|mexico city|huarache|tlacoyo|al pastor|borrow|
+S|Northern and Norteno|cabrito, machaca, burritos||norteno|monterrey|nuevo leon|chihuahua|durango|regio\b|cabrito|borrow|
+S|Baja|fish tacos, clams, Baja Med||\bbaja\b|ensenada|tijuana|borrow|Mostly chains using the name
+C|Salvadoran|pupusas, yuca con chicharron|salvadoran_restaurant|salvador|pupus|cuscatl|B03001_014E+B05006_157E|
+C|Guatemalan|pepian, kak'ik, shucos|guatemalan_restaurant|guatemal|\bchapin|quetzal|antigua\b|B03001_010E+B05006_158E|
+C|Honduran|baleadas, sopa de caracol|honduran_restaurant|hondur|baleada|catracho|tegucigalpa|B03001_011E+B05006_159E|
+S|Garifuna|hudutu, cassava bread||garifuna|hudut|borrow|New York, New Orleans and Los Angeles
+C|Nicaraguan|vigoron, nacatamales, fritanga|nicaraguan_restaurant|nicarag|fritanga|managua|\bnica\b|B03001_012E+B05006_161E|
+C|Costa Rican and Panamanian|gallo pinto, casado, sancocho|costa_rican_restaurant,panamanian_restaurant|costa ?ric|panamanian|panamena|B03001_009E+B03001_013E|
+C|Belizean|rice and beans, hudut, fry jacks|belizean_restaurant|beliz|B04006_097E+B05006_155E|
+@South America
+C|Peruvian|ceviche, lomo saltado, aji de gallina|peruvian_restaurant|\bperu|\blima\b|ceviche|machu|\binca\b|B03001_023E+B05006_172E|
+S|Pollo a la brasa|rotisserie chicken, green sauce||pollo a la brasa|\bbrasa|peruvian chicken|charcoal chicken|B03001_023E+B05006_172E|
+S|Chifa and Nikkei|arroz chaufa, tiradito||chifa|nikkei|borrow|
+C|Colombian|bandeja paisa, arepas, ajiaco|colombian_restaurant|colombia|\bpaisas?\b|bogota|medellin|B03001_020E+B05006_169E|
+C|Venezuelan|arepas, pabellon, cachapas|venezuelan_restaurant|venezuel|arepa|caracas|cachapa|tequeno|B03001_025E+B05006_174E|Arepas are also Colombian
+C|Ecuadorian|encebollado, llapingachos, hornado|ecuadorian_restaurant|ecuador|\bquito\b|guayaquil|encebollado|ambato|cuenca|B03001_021E+B05006_170E|
+C|Bolivian|saltenas, silpancho, pique macho|bolivian_restaurant|bolivia|saltena|cochabamba|B03001_018E+B05006_166E|Northern Virginia is the known hub
+C|Argentine|asado, empanadas, milanesa|argentine_restaurant|argentin|buenos aires|\bgaucho|B03001_017E+B05006_165E|
+C|Uruguayan and Paraguayan|chivito, sopa paraguaya|uruguayan_restaurant|urugua|\bparaguay|chivito|B03001_024E+B03001_022E|
+C|Chilean|pastel de choclo, completos|chilean_restaurant|\bchilean|santiago.*chil|completo|B03001_019E+B05006_168E|
+C|Brazilian|feijoada, picanha, pao de queijo|brazilian_restaurant|bra[sz]il|churrasc|rodizio|pao de queijo|\bminas\b|B04006_022E+B05006_167E|
+S|Brazilian home-style (not steakhouse)|feijoada, moqueca, comida por quilo||mineir|padaria|baiana|comida brasileira|por quilo|\bminas\b|B04006_022E+B05006_167E|Separates neighborhood spots from chain steakhouses
+C|Guyanese and Surinamese|pepperpot, cook-up rice, roti||guyan|surinam|demerara|georgetown.*guy|B04006_045E+B05006_171E|Queens is the known hub
+@Caribbean
+C|Cuban|ropa vieja, Cuban sandwich, lechon|cuban_restaurant|\bcuba|havana|habana|B03001_006E+B05006_143E|
+C|Puerto Rican|mofongo, pernil, pasteles|puerto_rican_restaurant|puerto ric|boricua|mofongo|borinquen|B03001_005E|Puerto Ricans are US-born, so only one count is needed
+C|Dominican|la bandera, mangu, sancocho|dominican_restaurant|dominican|quisqueya|\bmangu\b|santo domingo|B03001_007E+B05006_145E|
+C|Jamaican|jerk chicken, oxtail, patties|jamaican_restaurant|jamaica|\bjerk\b(?!y)|\boxtail|B02023_017E+B05006_148E|
+C|Haitian|griot, diri djon djon, legume|haitian_restaurant|haiti|\bkreyol|\bgriot|\blakay|port[ -]au[ -]prince|B02023_016E+B05006_147E|
+C|Trinidadian|doubles, roti, pelau|trinidadian_restaurant|trinidad|\btrini\b|\bdoubles\b|roti (shop|hut)|B02023_018E+B05006_151E|
+C|Bajan and Eastern Caribbean|flying fish and cou-cou, saltfish||barbad|\bbajan|st\.? lucia|grenada|dominica\b|antigua.*carib|virgin island|west indian|B02023_015E+B02023_019E+B05006_142E|
+C|Bahamian|conch fritters, guava duff||bahama|\bconch\b|nassau.*(grill|baham)|B02023_014E+B05006_141E|Bahama is a common theme name
+@Pacific
+C|Hawaiian|poke, kalua pork, plate lunch|hawaiian_restaurant,poke_restaurant|hawaii|\bpoke\b|\baloha|\bluau|B02019_002E|Poke chains swamp the count outside Hawaii
+S|Traditional Hawaiian|laulau, poi, lomi salmon||\blau ?lau|\bpoi\b|kalua|\bono\b.*hawaii|B02019_002E|
+C|Samoan and Tongan|palusami, lu sipi, kava||samoa|\btonga|polynesian|B02019_003E+B02019_004E|Few restaurants, strong community events
+C|Chamorro (Guam)|red rice, kelaguen, finadene||\bguam\b|chamorr|B02019_006E+B02019_008E|San Diego and Washington state
+C|Fijian|Indo-Fijian curry, lovo||\bfiji(an)?\b|B02019_011E+B05006_134E|Sacramento and the Bay Area
+C|Marshallese and Micronesian|breadfruit, coconut fish||marshall ?es|micronesia|chuukese|B02019_009E+B02019_007E|Northwest Arkansas. Almost no restaurants
+C|Australian and New Zealand|meat pies, flat whites|australian_restaurant|\baussie|australia|new zealand|\bkiwi\b.*(pie|cafe)|B05006_131E|The Outback chain fills the restaurant tag
+@American roots
+C|Soul food|fried chicken, collards, mac and cheese|soul_food,southern_american_restaurant|soul food|southern (kitchen|cooking|cuisine)|B02023_002E|Born in the US rather than brought by immigrants
+S|Gullah Geechee|red rice, okra soup, frogmore stew||gullah|geechee|low ?country|borrow|South Carolina and Georgia coast
+C|Cajun and Creole|gumbo, jambalaya, etouffee|cajun_and_creole_restaurant|cajun|creole|gumbo|crawfish|etouffee|B02024_052E|
+C|Native American|fry bread, bison, wild rice||native american|frybread|fry bread|indigenous|\bnavajo|\bpueblo\b.*(kitchen|cafe)|B02021_002E|
+C|Tex-Mex|enchiladas, fajitas, queso|texmex_restaurant|tex[ -]?mex|fajita|B03001_004E|
+C|New Mexican|green chile stew, sopaipillas, carne adovada||new mexic|sopaipilla|hatch.*chil|green chil|B03001_030E|
+C|Quebecois and French Canadian|poutine, tourtiere|poutinerie_restaurant,canadian_restaurant|poutine|quebec|montreal|B02024_054E|Northern New England
+C|Pennsylvania Dutch|chicken pot pie, scrapple, shoofly pie||amish|pennsylvania dutch|\bpa dutch|mennonite|B02024_055E|
