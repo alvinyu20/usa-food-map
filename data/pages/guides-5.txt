@@ -161,6 +161,47 @@
 * Puffy taco|Puffy tacos|Fried until they balloon, from San Antonio.|100121
 ~ Cheese enchiladas with chili gravy 200232|Refried beans 000121|Tamales 100121|Carne guisada 100222|Salsa 220001
 
+@chinese-american|american|Chinese American|Chinese American|The takeout menu everyone knows: sweet, crisp and saucy. Built by Cantonese cooks for American customers.
+! Its own cuisine|Most of these dishes are hard to find in China. Chop suey houses made them popular over a century ago.
+! Every region has one|Cashew chicken in Springfield, Missouri. The St. Paul sandwich in St. Louis.
+! A long way round|General Tso's chicken comes from a Hunan chef in Taiwan. New York made it sweet and crunchy.
++ General Tso's chicken|General Tso's chicken|Fried chicken in a sticky, lightly hot glaze.|122220
++ Orange chicken|Orange chicken|Sweet and tangy. A Panda Express chef made it famous.|123121
++ Lo mein|Lo mein|Soft egg noodles tossed in soy sauce.|001220
++ Crab rangoon|Crab rangoon|Cream cheese and crab in a fried wonton.|002130
+* Beef with broccoli|Beef and broccoli|Tender beef in garlicky brown sauce.|001321
+* Egg foo young|Egg foo young|A puffy omelet under brown gravy.|000330
+* Chop suey|Chop suey|Meat, bean sprouts and celery in a light sauce.|001210
+* Egg roll|Egg rolls|Thick, bubbly skin around cabbage and pork.|011120
+* Cashew chicken|Springfield cashew chicken|Fried chicken with oyster sauce gravy and nuts.|001320
+* St. Paul sandwich|St. Paul sandwich|An egg foo young patty with pickles on white bread. A St. Louis thing.|020230
+* Fortune cookie|Fortune cookies|Based on a Japanese cracker, made famous in California.|002001
+= Sweet: sugar, orange, sweet and sour sauce
+= Savory: soy sauce, oyster sauce, brown gravy
+= Rich: deep frying, cream cheese
+> Ask for sauce on the side if you want the chicken to stay crisp.
+> Look for a local specialty. The menu changes more by region than you'd think.
+~ Sweet and sour chicken 023120|Sesame chicken 003221|Fried rice 000220|Wonton soup 000211|Kung pao chicken 211221|Boneless spare ribs 003320
+
+@japanese-american|american|Japanese American|Japanese American|Teriyaki shops, hibachi grills and rolls stuffed with avocado. Japanese technique, American appetite.
+! Seattle's own|Toshi Kasahara opened his first teriyaki shop there in 1976. Now they're all over town.
+! Dinner and a show|What Americans call hibachi is teppanyaki. Benihana brought it to New York in 1964.
+! Rolls turned inside out|Los Angeles and Vancouver both claim the California roll.
++ Teriyaki|Seattle teriyaki|Charred chicken in sweet soy glaze, with rice and a crisp salad.|003321
++ California roll|California roll|Crab, avocado and cucumber, with the rice outside.|011120
++ Teppanyaki|Hibachi|Steak, shrimp and fried rice, cooked in front of you.|001331
++ Spicy tuna roll|Spicy tuna roll|Chopped tuna with chili mayo.|211220
+* Philadelphia roll|Philadelphia roll|Smoked salmon and cream cheese.|011230
+* Dragon roll|Dragon roll|Eel and cucumber under sliced avocado.|012230
+* Spider roll|Spider roll|Fried soft-shell crab, still crunchy.|111230
+* Sushi burrito|Sushi burrito|A giant roll you eat with your hands.|111221
+= Sweet: teriyaki sauce, eel sauce
+= Savory: soy sauce, garlic butter
+= Rich: avocado, mayo, cream cheese
+> In Seattle, order spicy chicken teriyaki and pour the extra sauce over the rice.
+> Sit at the grill for hibachi. The show is half the point.
+~ Beef teriyaki 003321|Tempura roll 011230|Salad with ginger dressing 021101|Yum yum sauce 112130|Gyoza 110210|Chicken katsu 012220
+
 @new-mexican|american|New Mexican|New Mexican|Red or green? That's the state question, and it's about chili.
 ! Hatch and Chimayo|Local chilies with names like wine regions.
 ! Pueblo and Spanish|Corn, beans, squash and lamb over 400 years.

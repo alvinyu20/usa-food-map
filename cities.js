@@ -4,6 +4,12 @@ export const plain = (s) => s.toLowerCase().replace(/đ/g, "d").normalize("NFD")
 export const STATES = Object.fromEntries("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming".split("|").map((x) => [x.slice(0, 2), x.slice(3)]));
 const NICK = { nyc: "new york, ny", "new york city": "new york, ny", manhattan: "new york, ny", queens: "flushing, ny", la: "los angeles, ca", sf: "san francisco, ca", "bay area": "san francisco, ca", dc: "washington, dc", philly: "philadelphia, pa", vegas: "las vegas, nv", nola: "new orleans, la", atl: "atlanta, ga", "twin cities": "minneapolis, mn", "st paul": "minneapolis, mn" };
 
+/* One color scale for every score on the site */
+export const STOPS = [10, 18, 28, 40, 50, 62, 78];
+export const RAMP = ["#3b2e5c", "#53306a", "#743570", "#a13a70", "#c9486c", "#f0785a", "#ffc66b"];
+export const color = (v) => RAMP[Math.max(0, STOPS.findLastIndex((s) => v >= s))];
+export const ink = (v) => `background:${color(v)};color:${v >= 62 ? "#141b2e" : "#fff"}`;
+
 /* How well a name answers what was typed: 0 means not at all */
 export function fit(name, q) {
   const n = plain(name);
@@ -17,8 +23,8 @@ export const miles = (a, b, c, d) => {
   return 7918 * Math.asin(Math.sqrt(h));
 };
 
-/* A row in the data: cuisine, rank on its own map, times the usual share, restaurants, where, name of that spot, link to it */
-const row = ([id, rank, times, n, lat, lon, place, hub]) => ({ id, rank, times, n, lat, lon, place, hub });
+/* A row in the data: cuisine, rank on its own map, times the usual share, restaurants, where, name of that spot, link to it, score */
+const row = ([id, rank, times, n, lat, lon, place, hub, score]) => ({ id, rank, times, n, lat, lon, place, hub, score });
 
 export const atlas = {
   list: null, names: null, regions: null, byId: new Map(), wait: null,
@@ -49,7 +55,7 @@ export const atlas = {
   },
   /* Where a city is, in a few words. Distances are in a straight line to the nearest much bigger city */
   where(c) {
-    if (c.near) return `In the ${this.byId.get(c.near).name} area`;
+    if (c.near) return `Part of ${c.part || `greater ${this.byId.get(c.near).name}`}`;
     const heads = c.people >= 1e6 ? `${(c.people / 1e6).toFixed(1).replace(".0", "")} million people` : `${(Math.round(c.people / 1000)).toLocaleString("en-US")},000 people`;
     if (c.size <= 35) return heads;
     const first = new Map();

@@ -2742,7 +2742,7 @@
     "taco_restaurant"
    ],
    "name_pattern": "",
-   "note": "The Census does not say which Mexican state people come from, so regional styles rely on restaurant names.",
+   "note": "People living just across the border, in cities such as Tijuana and Juarez, count at a quarter. The Census stops at the border, but the food doesn't. The Census also doesn't say which Mexican state people come from, so regional styles rely on restaurant names.",
    "parts": [
     {
      "id": "oaxacan",
@@ -3786,7 +3786,7 @@
       "indian",
       "hot_pot"
      ],
-     "size_weight": 0.58
+     "size_weight": 0.66
     },
     {
      "id": "soul-food",
@@ -3855,8 +3855,14 @@
      "restaurant_tags": [],
      "name_pattern": "new mexic(?:o|an)\\b|sopaipilla|\\bhatch\\b.*chil|green chil[ei]",
      "community": [],
-     "supply_only": "The Census doesn't count New Mexican cooks separately, so this map is scored on restaurant names alone.",
-     "not": "india|thai|curry|asian|chin|cheba|coffee|roaster|pi[nñ]on|brew|bagel|deli\\b"
+     "supply_only": "The Census doesn't count New Mexican cooks separately, so this map is scored on restaurants alone.",
+     "not": "india|thai|curry|asian|chin|cheba|coffee|roaster|pi[nñ]on|brew|bagel|deli\\b",
+     "also_in": {
+      "NM": [
+       "mexican_restaurant"
+      ]
+     },
+     "note": "In New Mexico, restaurants listed as Mexican count too, because the restaurant data doesn't separate the two there."
     },
     {
      "id": "italian-american",
@@ -3939,9 +3945,46 @@
      ],
      "born_in": "Vietnam",
      "who": "Vietnamese residents"
+    },
+    {
+     "id": "chinese-american",
+     "name": "Chinese American",
+     "dishes": [
+      "General Tso's chicken",
+      "orange chicken",
+      "crab rangoon",
+      "egg foo young"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bchina\\b|chinese (?:food|restaurant|kitchen|take ?-?out|buffet|express)|\\bwok\\b|chop suey|chow mein|\\bpanda\\b|\\bgolden\\b|great wall|\\bpeking\\b|\\bhunan\\b|\\blucky\\b|\\bhappy\\b|\\bjade\\b|\\bdragon\\b|\\bbuffet\\b|\\bno\\.? ?1\\b|egg roll|fortune|\\bimperial\\b|\\bdynasty\\b|\\bempire\\b",
+     "only_tags": [
+      "chinese_restaurant"
+     ],
+     "not": "dim sum|dumpling|noodle|hot ?pot|hong kong|seafood|\\bbbq\\b|barbe|\\bbao\\b|boba|\\btea\\b|hand pulled|shanghai|sichuan|szechu?an gourmet|taiwan|korean|cantonese|bakery|hunan slurp",
+     "community": [],
+     "apart": true,
+     "supply_only": "Chinese American takeout is in nearly every town, with or without a Chinese community, so this map is scored on restaurants alone.",
+     "note": "No list says which Chinese restaurants cook the American style. This counts Chinese restaurants with classic takeout names, such as China Wok or Golden Dragon, and leaves out ones that name a regional specialty."
+    },
+    {
+     "id": "japanese-american",
+     "name": "Japanese American",
+     "dishes": [
+      "chicken teriyaki",
+      "California roll",
+      "hibachi",
+      "spicy tuna roll"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "teriyaki|hibachi|teppan|japanese (?:steak|grill)|sushi ?burrito|sushirrito",
+     "not": "buffet|korean bbq",
+     "community": [],
+     "apart": true,
+     "supply_only": "Teriyaki shops and hibachi grills don't follow where Japanese Americans live, so this map is scored on restaurants alone.",
+     "note": "Counts restaurants with teriyaki, hibachi, teppanyaki or Japanese steakhouse in the name. Sushi bars that serve American rolls can't be told apart by name, so they aren't counted."
     }
    ],
-   "supply_only": "American food isn't tied to one community, so this map counts restaurants for all nine styles below together.",
+   "supply_only": "American food isn't tied to one community, so this map counts restaurants for the styles below together. Chinese American and Japanese American have their own maps but aren't added in, because their takeout shops are everywhere and would drown out the rest.",
    "group": true
   }
  ]

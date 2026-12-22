@@ -66,6 +66,9 @@ main>.band{background:var(--panel);max-width:none;padding:0;margin-top:56px}
 .where ol{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px 34px;font-size:24px}
 .where li a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:5px}
 .where li a:hover{text-decoration-color:var(--glow)}
+.where li{display:flex;align-items:flex-start;gap:10px}
+.where li small{display:block;font-size:15px;color:var(--soft)}
+.where li em{font-style:normal;font-weight:750;font-size:17px;line-height:1.2;border-radius:9px;padding:6px 9px 3px;margin-top:2px;background:var(--hover,#273253);color:var(--ink)}
 footer{padding-top:88px;padding-bottom:48px;color:var(--soft);font-size:15px}
 footer details{border-top:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:600}

@@ -1,11 +1,10 @@
 /* The home page: every cuisine and every city, each with a line on what it is, and one search for both */
-import { atlas, fit, plain, STATES } from "./cities.js";
+import { atlas, fit, ink, plain, STATES } from "./cities.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const get = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 const PARTS_OF_WORLD = { "Latin America and the Caribbean": "Latin America and Caribbean", "United States and Pacific": "US and Pacific" };
 const REGIONS = ["West", "Midwest", "South", "Northeast"];
-const ELSEWHERE = { mexican: ["tex-mex", "new-mexican"], italian: ["italian-american"], vietnamese: ["viet-cajun"], "eastern-european": ["jewish-deli"], pacific: ["hawaiian"] };  // people look for these here, but they live under American
 const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-12.5A7 7 0 0 0 5 9.5C5 14.9 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 const list = (names) => (names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
@@ -15,18 +14,18 @@ const phone = matchMedia("(max-width:760px)");
 let all = null, tab = "cuisines", chip = null, focus = null, state = null, was = 0;
 const more = new Set();  // lists that were opened with Show all
 
-const tile = ({ to, img, name, sub, badge }) => `<a class="tile" href="${to}"><span class="dish">${img ? `<img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280">` : ""}</span>${badge ? `<em>#${badge}</em>` : ""}<b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</a>`;
+const tile = ({ to, img, name, sub, badge }) => `<a class="tile" href="${to}"><span class="dish">${img ? `<img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280">` : ""}</span>${badge ? `<em style="${ink(badge)}">${badge}</em>` : ""}<b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</a>`;
 const dishTile = (d) => { const c = explorer.byId.get(d.c); return tile({ to: explorer.link(c), img: d.i, name: d.n, sub: c.short }); };
 
 /* A cuisine: what it is, leading to its guide, and where it's best, leading to its map */
 const plate = (img) => `<span class="dish"><img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280"></span>`;
 function book(c, lead) {
   const name = `<a class="cover" href="food/${c.id}/">${esc(lead ? c.name : c.short)}</a>`, map = c.top ? `#${c.id}` : "";
-  return `<article class="${lead ? "lead" : "book"}" id="at-${c.id}">${plate(c.img)}<div>${lead ? `<h2>${name}</h2>` : `<b>${name}</b>`}<small>${esc(c.say)}</small>${map ? `<a class="to-map" href="${map}">${PIN}${c.est ? "Likely best in" : "Best in"} ${esc(c.top)}</a>` : ""}</div></article>`;
+  return `<article class="${lead ? "lead" : "book"}" id="at-${c.id}">${plate(c.img)}<div>${lead ? `<h2>${name}</h2>` : `<b>${name}</b>`}<small>${esc(c.say)}</small>${map ? `<a class="to-map" href="${map}">${PIN}<span>${c.est ? "Likely best in" : "Best in"} ${esc(c.top)}${c.in ? `<i>${esc(c.in)}</i>` : ""}</span><em style="${ink(c.score)}">${c.score}</em></a>` : ""}</div></article>`;
 }
 function shelf(top) {
-  const kids = all.cuisines.filter((c) => c.parent === top.id && c.guide), other = ELSEWHERE[top.id];
-  return `<section class="shelf">${book(top, true)}${kids.length ? `<div class="books">${kids.map((c) => book(c)).join("")}</div>` : ""}${other ? `<p class="also">Looking for ${list(other.map((i) => `<a href="food/${i}/">${esc(explorer.byId.get(i).short)}</a>`))}? ${other.length > 1 ? "They were" : "It was"} made in America, so look under American.</p>` : ""}</section>`;
+  const kids = all.cuisines.filter((c) => c.parent === top.id && c.guide);
+  return `<section class="shelf">${book(top, true)}${kids.length ? `<div class="books">${kids.map((c) => book(c)).join("")}</div>` : ""}</section>`;
 }
 
 /* A city: where it is and the food it stands out for */
@@ -34,7 +33,9 @@ const first = (c) => { const n = c.short.split(" and ")[0]; return ["Soul food",
 const start = (s) => s[0].toUpperCase() + s.slice(1);
 const grouped = (id) => explorer.byId.get(id).group;
 function known(c, most = 3) {
-  const rows = c.kind === "town" ? [c.top[0], ...c.punch, ...c.top] : [...c.top.filter((r) => r.rank && r.rank <= 3), ...c.punch, ...c.top.filter((r) => r.times >= 1)];
+  // A good score counts most, then how much more common the food is here than elsewhere
+  const pull = (r) => (r.score || 0) + 10 * Math.log2(Math.min(Math.max(r.times, 0.25), 20));
+  const sorted = [...c.top, ...c.punch].filter((r) => r.score).sort((a, b) => pull(b) - pull(a)), rows = c.kind === "town" ? [c.top[0], ...sorted] : sorted;
   const out = [];
   for (const r of rows) if (!grouped(r.id) && !out.includes(r.id)) out.push(r.id);
   return (out.length ? out : c.top.map((r) => r.id)).slice(0, most).map((i) => explorer.byId.get(i));
@@ -136,7 +137,7 @@ function found(q) {
     const { c, s } = cities[0], exact = s === 7 || s === 6.5 || plain(c.name) === q || cities.length === 1;
     parts.push({ s: Math.min(s, 6.4) - (q.length < 4 && s < 6.5 ? 2 : 0) + (plain(c.name) === q || s === 7 ? 1 : 0) + (tab === "cities" ? 0.6 : 0),
       html: section("Cities", cities.slice(0, 24).map((x) => place(x.c, x.via ? `Includes ${x.via.split(",")[0]}` : null)), "books")
-        + (exact ? section(`Best in ${c.name}`, c.top.slice(0, 6).map((r) => { const k = explorer.byId.get(r.id); return tile({ to: !r.hub ? explorer.link(k) : r.hub.includes("/") ? `#${r.hub}` : `#${r.id}/${r.hub}`, img: k.img, name: k.name, badge: r.rank && r.rank <= 60 ? r.rank : 0 }); })) : "") });
+        + (exact ? section(`Best in ${c.name}`, c.top.slice(0, 6).map((r) => { const k = explorer.byId.get(r.id); return tile({ to: !r.hub ? explorer.link(k) : r.hub.includes("/") ? `#${r.hub}` : `#${r.id}/${r.hub}`, img: k.img, name: k.name, badge: r.score || 0 }); })) : "") });
   }
   if (star && atlas.list) {
     const spots = atlas.list.map((c) => ({ c, r: [...c.top, ...c.punch].find((r) => r.id === star.id) })).filter((x) => x.r && (x.r.rank ? x.r.rank <= 40 : x.r.times >= 1.7)).sort((a, b) => (a.r.rank || 99) - (b.r.rank || 99) || b.r.times - a.r.times);

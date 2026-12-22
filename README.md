@@ -14,10 +14,14 @@ The map scores areas, not restaurants. A high score means a large community and 
 - **Chains:** national chains and supermarket counters (`chains.txt`) are left out of every cuisine's count.
 - **Regional cuisines** use the closest count of people available: languages spoken at home, ancestry, or speakers born in one place (`speaks`, `ancestry` and `mix` in `cuisines.json`, from `scripts/fetch_languages.py`). Those are for areas of about 100,000 people, shared out by where the wider community lives. With none of these, a map uses the wider community and says so.
 - **Estimates:** when fewer than 60 US restaurants name a cuisine, its map also leans on the wider cuisine's restaurants and is marked as an estimate.
-- **Restaurants only:** Thai, French, Jewish deli, barbecue, Tex-Mex, New Mexican, and German, British and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
+- **Restaurants only:** Thai, French, Jewish deli, barbecue, Tex-Mex, New Mexican, Chinese American, Japanese American, and German, British and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
 - **Barbecue** counts restaurant names only (the data's barbecue tag includes Korean and Chinese grills), leaves out chains with about 35 or more locations, and gives share more weight (`size_weight`) so small barbecue towns can rank.
 - **Scale:** Italian, Mexican and soul food are nearly everywhere, so their scale is stretched to keep the best areas visible.
-- **Score:** the geometric mean of the two, with the top US area set to 100.
+- **Two distances:** everything is measured once for a short drive (about 3 to 9 miles) and once for a longer one (twice that), and the two count equally. That way spread-out cities such as Atlanta are seen whole.
+- **The border:** the Census stops there, so people in Mexican border cities (`data/across-the-border.json`) count at a quarter for Mexican food.
+- **Centers:** two food centers can sit 11 km apart, so Bellevue and Seattle each get a place. Anything else keeps 25 km from its neighbors. Each area says which bigger metro it is part of (`in`).
+- **Score:** the geometric mean of the two, then put on one scale for the whole site (`one_scale`). The best area for a cuisine gets the mark its scene has earned, and the rest of that map shrinks in step. A full 100 takes about 150 restaurants and 30,000 people from that culture around one area. Maps scored on restaurants alone need about 300, or 100 for American styles, which are counted by name only. Estimates lose 15%. The score says how deep the scene is, not how the food tastes.
+- **Kept apart:** Chinese American and Japanese American have their own maps but aren't added to the American one (`apart`), because their takeout shops are everywhere.
 
 Food writing is not part of the score. It is shown beside it and used to test it.
 

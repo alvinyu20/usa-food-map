@@ -4,7 +4,7 @@ Usage: python scripts/build_cities.py work/us_food.parquet      (after build_sco
 Writes data/cities.json, data/region-food.json, data/city-names.json (which city each town belongs to) and
 data/cuisine-cities.json (the metro areas where each cuisine stands out most, for the food guides).
 
-Best cuisines            the city's best rank on each cuisine's own map
+Best cuisines            the best score any of its areas gets, on the scale all cuisines share
 Punches above its weight how much more common a cuisine is here than in the whole country, for people
                          and for restaurants together. 3 means three times the usual share.
 Towns get a view of their own when they reach the top three for something, or the top ten if they
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOWN_KM = 9
 STEADY_PLACES, STEADY_PEOPLE = 150, 20000   # small places are pulled toward the national average by this much
 # Too many old takeout shops and pizzerias use these names for them to mean anything here
-NOISY = {"hunan", "roman", "sicilian", "northern-italian", "american", "italian-american"}
+NOISY = {"hunan", "roman", "sicilian", "northern-italian", "american", "italian-american", "chinese-american"}
 SMALL = {"kurdish", "bosnian", "jordanian", "palestinian", "chamorro"}  # few restaurants anywhere, so three together mean something
 REGION = {s: r for r, l in {
     "Northeast": "CT ME MA NH RI VT NJ NY PA", "Midwest": "IL IN MI OH WI IA KS MN MO NE ND SD",
@@ -60,7 +60,7 @@ def main():
             hits[p["id"]] = B.matches(p, rest)
         whole = B.matches(top, rest)
         for p in parts:
-            whole |= hits[p["id"]]
+            whole |= hits[p["id"]] & (not p.get("apart"))
         hits[top["id"]] = whole
         for c in (top, *parts):
             cols = B.columns(c, "group") + ([x for p in parts for x in B.columns(p, "group")] if c is top else [])
@@ -69,9 +69,9 @@ def main():
             people[c["id"]] = tracts[list(dict.fromkeys(cols))].sum(axis=1).to_numpy(float) if cols else None
             root[c["id"]], one[c["id"]] = top["id"], bool(c.get("supply_only"))
             ids.append(c["id"])
-    broad = [c["id"] for c in config if c["id"] != "american"] + [p["id"] for c in config if c["id"] == "american" for p in c["parts"]]
+    broad = [c["id"] for c in config if c["id"] != "american"] + [p["id"] for c in config if c["id"] == "american" for p in c["parts"] if p["id"] != "chinese-american"]
     guess = {i for i, x in index.items() if x.get("est")}  # too few restaurants to rank a city by
-    hubs = pd.DataFrame([{"c": i, "rank": h["rank"], "name": h["name"], "state": h["state"], "lat": h["lat"], "lon": h["lon"],
+    hubs = pd.DataFrame([{"c": i, "rank": h["rank"], "score": round(h["score"]), "in": h.get("in"), "name": h["name"], "state": h["state"], "lat": h["lat"], "lon": h["lon"],
                           "n": h["restaurants"], "hub": h["id"],
                           "lean": {p["id"]: p["restaurants"] * np.log2(1 + p["times"]) for p in h.get("parts", []) if p["restaurants"] >= 3 and p["times"] >= 1.1}}
                          for i, x in index.items() if i not in guess
@@ -107,18 +107,19 @@ def main():
         def row(i):
             h = first.loc[i] if i in first.index else None
             if h is not None:
-                return [i, int(h["rank"]), round(times[i], 1), n[i], round(h.lat, 4), round(h.lon, 4), h["name"], h.hub]
+                return [i, int(h["rank"]), round(times[i], 1), n[i], round(h.lat, 4), round(h.lon, 4), h["name"], h.hub, int(h.score)]
             # A style without a map of its own links to the area of its parent's map that leans that way most
             kin = mine[mine.c == root[i]]
             kin = kin[[i in x for x in kin.lean]]
             hub = max(kin.itertuples(), key=lambda x: x.lean[i]).hub if len(kin) and shown[i] >= 3 else None
             return [i, None, round(times[i], 1), n[i], *heart(i, inside), f"{root[i]}:{i}/{hub}" if hub else None]
 
-        top = sorted([i for i in broad if i in first.index and n[i] >= 4], key=lambda i: (first["rank"][i], -times[i]))[:9]
+        top = sorted([i for i in broad if i in first.index and n[i] >= 4], key=lambda i: (-first.score[i], first["rank"][i], -times[i]))[:9]
         # Say Ethiopian, not Ethiopian and Eritrean, when nearly all of it is Ethiopian
         for k, i in enumerate(top):
             only = [j for j in ids if root[j] == i and j != i and j in first.index and n[j] >= .85 * n[i]]
             top[k] = min(only, key=lambda j: first["rank"][j]) if only else i
+        top.sort(key=lambda i: -first.score[i])
         if len(top) < 6:  # a small place with few entries on the national maps
             top += sorted([i for i in broad if i not in top and not any(root[j] == i for j in top) and n[i] >= 4], key=lambda i: -times[i])[:6 - len(top)]
         pull = lambda i: np.log(times[i]) * min(1, np.log1p(n[i]) / np.log(25))
@@ -157,7 +158,9 @@ def main():
             if k >= 30 and t:
                 names[f"{t}, {s}"] = i
     taken = {c["id"] for c in cities}
-    firm = [i for i, x in index.items() if not x.get("wider")]  # a town needs its own community or restaurants, not a wider one
+    label = lambda s: re.sub(r"^(San Francisco Bay|Inland)", r"the \1", re.sub("^Greater", "greater", s))
+    part = lambda h: label(hubs["in"][h.Index]) if isinstance(hubs["in"][h.Index], str) else None
+    firm = [i for i, x in index.items() if not x.get("wider") and i not in ("chinese-american", "japanese-american")]  # a town needs its own community or restaurants, not a wider one
     big = hubs[hubs.c.isin(firm) & (hubs.n >= 4) & ((hubs["rank"] <= 3) | hubs.metro.isna() & (hubs["rank"] <= 10))].sort_values(["rank", "n"], ascending=[True, False])
     for h in big.itertuples():
         i = slug(f"{h.name}-{h.state}")
@@ -170,12 +173,12 @@ def main():
         # A town is on the list for its own specialty, so that comes first, however narrow it is
         star = hubs[close & (hubs.name == h.name)]
         star = star.assign(k=star["rank"] + [.6 * (i in broad and any(root[j] == i for j in star.c if j != i)) for i in star.c]).sort_values(["k", "n"], ascending=[True, False])
-        lead = next((r for r in best + punch if r[0] == star.c.iloc[0]), None) or [star.c.iloc[0], int(star["rank"].iloc[0]), 0, int(star.n.iloc[0]), round(star.lat.iloc[0], 4), round(star.lon.iloc[0], 4), h.name, star.hub.iloc[0]]
+        lead = next((r for r in best + punch if r[0] == star.c.iloc[0]), None) or [star.c.iloc[0], int(star["rank"].iloc[0]), 0, int(star.n.iloc[0]), round(star.lat.iloc[0], 4), round(star.lon.iloc[0], 4), h.name, star.hub.iloc[0], int(star.score.iloc[0])]
         best = [lead] + [r for r in best if r[0] not in (lead[0], root[lead[0]])]
         punch = [r for r in punch if r[0] != lead[0]]
         taken.add(i)
         cities.append({"id": i, "name": h.name, "state": h.state, "kind": "town", "region": REGION[h.state], "people": int(round(pop[folk].sum(), -3)),
-                       "lat": h.lat, "lon": h.lon, "near": slug(f"{info.name[h.metro]}-{info.state[h.metro]}") if pd.notna(h.metro) else None,
+                       "lat": h.lat, "lon": h.lon, "near": slug(f"{info.name[h.metro]}-{info.state[h.metro]}") if pd.notna(h.metro) else None, "part": part(h),
                        "photo": photos.get(i, {}).get("img"), "top": best[:9], "punch": punch})
         names.pop(f"{h.name}, {h.state}", None)
     # What each part of the country stands out for, for the headings on the Cities page
