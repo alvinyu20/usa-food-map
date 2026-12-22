@@ -193,7 +193,8 @@
      "nigiri",
      "omakase"
     ],
-    "map": false
+    "map": false,
+    "by": "dish"
    },
    {
     "id": "ramen",
@@ -204,7 +205,8 @@
      "shoyu",
      "tsukemen"
     ],
-    "map": false
+    "map": false,
+    "by": "dish"
    },
    {
     "id": "izakaya-and-yakitori",
@@ -215,7 +217,8 @@
      "karaage",
      "small plates"
     ],
-    "map": false
+    "map": false,
+    "by": "dish"
    },
    {
     "id": "udon-and-soba",
@@ -226,7 +229,8 @@
      "soba",
      "tempura"
     ],
-    "map": false
+    "map": false,
+    "by": "dish"
    }
   ],
   "top": [
@@ -256,7 +260,8 @@
      "samgyeopsal",
      "bulgogi"
     ],
-    "map": false
+    "map": false,
+    "by": "dish"
    },
    {
     "id": "tofu-stew-and-soup-houses",
@@ -267,7 +272,8 @@
      "seolleongtang",
      "gukbap"
     ],
-    "map": false
+    "map": false,
+    "by": "dish"
    },
    {
     "id": "korean-fried-chicken",
@@ -277,7 +283,8 @@
      "yangnyeom chicken",
      "soy garlic wings"
     ],
-    "map": false
+    "map": false,
+    "by": "dish"
    },
    {
     "id": "korean-chinese",
@@ -1594,12 +1601,13 @@
   ],
   "parts": [
    {
-    "id": "neapolitan-pizza",
-    "name": "Neapolitan pizza",
+    "id": "neapolitan",
+    "name": "Neapolitan",
     "short": "Neapolitan",
     "dishes": [
      "margherita",
-     "marinara"
+     "spaghetti alle vongole",
+     "sfogliatella"
     ],
     "map": false
    },
@@ -2305,34 +2313,12 @@
      "Baja Med"
     ],
     "map": false
-   },
-   {
-    "id": "tex-mex",
-    "name": "Tex-Mex",
-    "short": "Tex-Mex",
-    "dishes": [
-     "enchiladas",
-     "fajitas",
-     "queso"
-    ],
-    "map": false
-   },
-   {
-    "id": "new-mexican",
-    "name": "New Mexican",
-    "short": "New Mexican",
-    "dishes": [
-     "green chile stew",
-     "sopaipillas",
-     "carne adovada"
-    ],
-    "map": false
    }
   ],
   "top": [
    "Los Angeles, CA",
-   "San Antonio, TX",
-   "Chicago, IL"
+   "Chicago, IL",
+   "San Antonio, TX"
   ],
   "areas": 160
  },
@@ -2502,7 +2488,8 @@
      "rotisserie chicken",
      "green sauce"
     ],
-    "map": false
+    "map": false,
+    "by": "dish"
    },
    {
     "id": "chifa-and-nikkei",
@@ -2533,13 +2520,35 @@
   ],
   "parts": [
    {
-    "id": "brazilian-home-style",
-    "name": "Brazilian home-style (not steakhouse)",
-    "short": "home-style",
+    "id": "mineiro",
+    "name": "Minas Gerais",
+    "short": "Minas",
     "dishes": [
-     "feijoada",
+     "pao de queijo",
+     "feijao tropeiro",
+     "tutu de feijao"
+    ],
+    "map": false
+   },
+   {
+    "id": "southern-brazilian",
+    "name": "Southern Brazil (gaucho)",
+    "short": "steakhouses",
+    "dishes": [
+     "churrasco",
+     "picanha",
+     "rodizio"
+    ],
+    "map": false
+   },
+   {
+    "id": "bahian",
+    "name": "Bahian and Northeastern",
+    "short": "Bahian",
+    "dishes": [
      "moqueca",
-     "comida por quilo"
+     "acaraje",
+     "carne de sol"
     ],
     "map": false
    }
@@ -2549,7 +2558,7 @@
    "Newark, NJ",
    "Framingham, MA"
   ],
-  "areas": 113
+  "areas": 115
  },
  {
   "id": "other-south-american",
@@ -3075,14 +3084,25 @@
  },
  {
   "id": "american-regional",
-  "name": "American regional",
+  "name": "American",
   "region": "United States and Pacific",
   "dishes": [
+   "barbecue",
    "fried chicken",
-   "gumbo",
-   "collard greens"
+   "gumbo"
   ],
   "parts": [
+   {
+    "id": "barbecue",
+    "name": "Barbecue",
+    "short": "Barbecue",
+    "dishes": [
+     "brisket",
+     "pulled pork",
+     "ribs"
+    ],
+    "map": true
+   },
    {
     "id": "soul-food",
     "name": "Soul food",
@@ -3104,11 +3124,50 @@
      "etouffee"
     ],
     "map": true
+   },
+   {
+    "id": "tex-mex",
+    "name": "Tex-Mex",
+    "short": "Tex-Mex",
+    "dishes": [
+     "enchiladas",
+     "fajitas",
+     "queso"
+    ],
+    "map": true
+   },
+   {
+    "id": "new-mexican",
+    "name": "New Mexican",
+    "short": "New Mexican",
+    "dishes": [
+     "green chile stew",
+     "sopaipillas",
+     "carne adovada"
+    ],
+    "map": true
    }
   ],
   "top": [],
   "areas": 0,
   "pool": false
+ },
+ {
+  "id": "barbecue",
+  "name": "Barbecue",
+  "region": "United States and Pacific",
+  "dishes": [
+   "brisket",
+   "pulled pork",
+   "ribs"
+  ],
+  "parent": "american-regional",
+  "top": [
+   "Austin, TX",
+   "Cedar Hill, TX",
+   "Lexington, NC"
+  ],
+  "areas": 160
  },
  {
   "id": "soul-food",
@@ -3143,5 +3202,39 @@
    "Lake Charles, LA"
   ],
   "areas": 120
+ },
+ {
+  "id": "tex-mex",
+  "name": "Tex-Mex",
+  "region": "United States and Pacific",
+  "dishes": [
+   "enchiladas",
+   "fajitas",
+   "queso"
+  ],
+  "parent": "american-regional",
+  "top": [
+   "San Antonio, TX",
+   "Dallas, TX",
+   "Houston, TX"
+  ],
+  "areas": 160
+ },
+ {
+  "id": "new-mexican",
+  "name": "New Mexican",
+  "region": "United States and Pacific",
+  "dishes": [
+   "green chile stew",
+   "sopaipillas",
+   "carne adovada"
+  ],
+  "parent": "american-regional",
+  "top": [
+   "Albuquerque, NM",
+   "Belen, NM",
+   "Santa Fe, NM"
+  ],
+  "areas": 9
  }
 ]

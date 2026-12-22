@@ -149,7 +149,7 @@
 * Birria|Birria tacos|Tijuana-style, dipped in broth and griddled.|210233
 ~ Grilled octopus 110212|Shrimp tacos 120121|Tuna tostada 121201|Carne asada tacos 110221|Lobster with beans 100121
 
-@tex-mex|mexican|Tex-Mex|Tex-Mex|Tejano home cooking that conquered America. Cumin, chili gravy and yellow cheese.
+@tex-mex|american-regional|Tex-Mex|Tex-Mex|Tejano home cooking that conquered America. Cumin, chili gravy and yellow cheese.
 ! Older than the border|Tejanos were cooking here before Texas was a state.
 ! Chili gravy|The brown-red sauce that defines the enchilada.
 ! Breakfast tacos|Flour tortillas, eggs and an argument between Austin and San Antonio.
@@ -161,7 +161,7 @@
 * Puffy taco|Puffy tacos|Fried until they balloon, from San Antonio.|100121
 ~ Cheese enchiladas with chili gravy 200232|Refried beans 000121|Tamales 100121|Carne guisada 100222|Salsa 220001
 
-@new-mexican|mexican|New Mexican|New Mexican|Red or green? That's the state question, and it's about chili.
+@new-mexican|american-regional|New Mexican|New Mexican|Red or green? That's the state question, and it's about chili.
 ! Hatch and Chimayo|Local chilies with names like wine regions.
 ! Pueblo and Spanish|Corn, beans, squash and lamb over 400 years.
 ! Christmas|The way to order both sauces.
@@ -315,17 +315,6 @@
 > Buffets sold by weight are the everyday way to eat.
 > Try guarana soda or a lime caipirinha.
 ~ Rice and beans 000211|Collard greens 000011|Vinegar tomato salsa 130001|Garlic shrimp 010122|Grilled sausage 100231|Chicken stroganoff 010231|Fried cassava 000010
-
-@brazilian-home-style|brazilian|Brazilian home style|Comida caseira|Rice, beans, meat, greens and farofa. The plate most Brazilians eat at lunch.
-! By the kilo|Fill a plate, weigh it, sit down.
-! Minas Gerais|Cheese, pork and slow-cooked beans.
-! Where to look|Framingham, Danbury, Newark, Pompano Beach and Orlando.
-+ Feijoada|Feijoada|The Saturday lunch.|010331
-* Picadinho|Picadinho|Diced beef in gravy with egg and plantain.|010211
-* Moqueca|Moqueca|Coconut fish stew from the coast.|111223
-* Tutu de feijão|Tutu de feijao|Mashed beans with cassava flour and pork.|000221
-* Escondidinho|Escondidinho|Dried beef hidden under cassava and cheese.|000331
-~ Rice and beans 000211|Collard greens 000011|Farofa 000121|Chicken with okra 010112|Fried plantain 002010|Chicken pie 000121
 
 @other-south-american||Other South American||Grills in the south, corn in the north, potatoes in the Andes. Mostly mild, with sauce on the side.
 + Empanada|Empanadas|Stuffed pastry, baked or fried. Every country has a style.|000121
@@ -664,7 +653,7 @@
 * Vegemite|Vegemite|Salty yeast spread. Use very little, with butter.|000300
 ~ Fish and chips 010120|Avocado toast 010021|Grilled lamb 000222|Chicken parma 010231|Barbecue shrimp 010112|Beetroot burger 021221
 
-@american-regional||American regional||Home cooking with deep roots. These are regional American cuisines with a clear birthplace and people behind them.
+@american-regional||American||Food invented here. Smoke, spice and Sunday cooking from the people who shaped it: Black, Cajun, Tejano, Pueblo and many more.
 + Fried chicken|Fried chicken|Seasoned, dredged and fried in a skillet.|100121
 + Gumbo|Gumbo|Louisiana's dark, thick stew over rice.|200322
 + Barbecue in the United States|Barbecue|Low heat, wood smoke, long hours.|112221

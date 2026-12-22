@@ -12,7 +12,8 @@ The map scores areas, not restaurants. A high score means a large community and 
 - **Supply:** how many restaurants of that cuisine are nearby, and their share of all places to eat.
 - **Grouped categories:** everyone in the group and all of its restaurants are pooled into one score. Each area then shows each cuisine's part in it: the average of its share of people and of restaurants. Styles with no Census count (Sichuan, ramen) are compared by restaurants only.
 - **Chains:** national chains and supermarket counters (`chains.txt`) are left out of every cuisine's count.
-- **Restaurants only:** Thai, French, Jewish deli, and German, British and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
+- **Restaurants only:** Thai, French, Jewish deli, barbecue, Tex-Mex, New Mexican, and German, British and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
+- **Barbecue** counts restaurant names only (the data's barbecue tag includes Korean and Chinese grills), leaves out chains with about 35 or more locations, and gives share more weight (`size_weight`) so small barbecue towns can rank.
 - **Scale:** Italian, Mexican and soul food are nearly everywhere, so their scale is stretched to keep the best areas visible.
 - **Score:** the geometric mean of the two, with the top US area set to 100.
 
@@ -53,11 +54,12 @@ No API keys needed. The site is `index.html`, `style.css`, `app.js`, `explore.js
 
 ## Home page, cities and food guides
 
-- `explore.js` is the home page. It switches between cuisines, cities and the library, and searches all of them. `cities.js` loads what each city is best at.
+- `explore.js` is the home page. It lists every cuisine by category and every city by state, and searches both. `cities.js` loads what each city is best at.
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
 - `scripts/build_site.py` makes the guides, `data/explore.json`, the credits and the small US map. It needs only numpy.
-- Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, `#library` opens the library and `#library/uyghur` jumps to one entry.
-- The library lists every cuisine under its category, using the intro line from its guide. Add a guide in `data/pages/` and it appears there.
+- Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, and `#cuisines/uyghur` jumps to one cuisine on the home page.
+- Subcuisines are places (Sichuan, Jeolla), and dishes such as sushi or Korean barbecue go in their own row, marked `"by": "dish"` in `cuisines.json`. American food is the exception and is split by style. Add a guide in `data/pages/` and it appears on the home page.
+- The Cities side draws each state from `data/states.json`. What a state stands out for comes from `data/state-food.json`.
 
 ### Cities
 

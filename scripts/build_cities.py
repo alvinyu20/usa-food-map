@@ -1,7 +1,7 @@
 """Work out what every US metro area, and some smaller towns, are best at. Feeds the city views.
 
 Usage: python scripts/build_cities.py work/us_food.parquet      (after build_scores.py)
-Writes data/cities.json, data/city-names.json (which city each town belongs to) and
+Writes data/cities.json, data/state-food.json, data/city-names.json (which city each town belongs to) and
 data/cuisine-cities.json (the metro areas where each cuisine stands out most, for the food guides).
 
 Best cuisines            the city's best rank on each cuisine's own map
@@ -173,9 +173,20 @@ def main():
                        "lat": h.lat, "lon": h.lon, "near": slug(f"{info.name[h.metro]}-{info.state[h.metro]}") if pd.notna(h.metro) else None,
                        "photo": photos.get(i, {}).get("img"), "top": best[:9], "punch": punch})
         names.pop(f"{h.name}, {h.state}", None)
+    # What each state as a whole stands out for, for the headings on the Cities page
+    states = {}
+    code = tracts.geoid.str[:2].map(B.STATES).to_numpy()
+    for s in sorted(set(code)):
+        _, _, strong = view(np.flatnonzero(rest.st == s), np.flatnonzero(code == s), hubs[hubs.state == s])
+        picked = []
+        for i in sorted((i for i in strong if i not in NOISY and (people[i] is not None or i in index or i in {'basque', 'sonoran'})), key=lambda i: -strong[i]):
+            if not any(root[i] == root[j] for j in picked):
+                picked.append(i)
+        states[s] = picked[:3]
     dump = lambda p, d: (ROOT / p).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     dump("data/cities.json", cities)
     dump("data/city-names.json", names)
+    dump("data/state-food.json", states)
     dump("data/cuisine-cities.json", {c: [list(x[1:]) for x in sorted(v, reverse=True)[:5]] for c, v in known.items() if v})
     print(len(cities), "cities,", sum(c["kind"] == "town" for c in cities), "of them towns;", len(names), "other town names")
 

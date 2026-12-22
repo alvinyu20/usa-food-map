@@ -55,11 +55,11 @@ def nearby_sum(points, weights, targets, chunk=4000):
     return out
 
 
-def signal(size, share, floor):
+def signal(size, share, floor, size_w=SIZE_W):
     """0-1. Log scales, so going from 100 to 1,000 matters as much as 1,000 to 10,000."""
     s = np.log1p(size / floor)
     r = np.log1p(share / np.nanmedian(share[size > floor]))
-    return SIZE_W * s / s.max() + (1 - SIZE_W) * r / r[size > floor].max()
+    return size_w * s / s.max() + (1 - size_w) * r / r[size > floor].max()
 
 
 def plain(s):
@@ -76,6 +76,10 @@ def matches(c, rest):
                 rest.path.str.contains(f"/{t}/", regex=False) | rest.alts.str.contains(f"|{t}|", regex=False)).to_numpy()
     if c["name_pattern"]:
         hit |= rest.plain.str.contains(c["name_pattern"], regex=True).to_numpy()
+    if c.get("not"):  # names that look right but mean something else, such as Korean barbecue
+        hit &= ~rest.plain.str.contains(c["not"], regex=True).to_numpy()
+    if c.get("not_tags"):
+        hit &= ~(rest.path + rest.alts).str.contains("|".join(c["not_tags"]), regex=True).to_numpy()
     return hit & ~rest.chain.to_numpy()
 
 
@@ -172,7 +176,7 @@ def build(c, tracts, rest, hit, parts=()):
     grouped = rest.groupby("block").agg(lat=("lat", "mean"), lon=("lon", "mean"), n=("lat", "size"))
     A = nearby_sum(xyz(grouped.lat, grouped.lon), grouped[["n"]], at)[:, 0]
     comm = signal(T[:, 0], T[:, 0] / np.maximum(T[:, 1], 5000), 100) if people.any() else np.zeros(len(at))
-    supp = signal(S, S / np.maximum(A, 40), 1)
+    supp = signal(S, S / np.maximum(A, 40), 1, c.get("size_weight", SIZE_W))
     raw = supp if c.get("supply_only") else np.sqrt(comm * supp)
     score = 100 * raw / raw.max()
     if (score >= 30).sum() > EVERYWHERE:
@@ -195,7 +199,7 @@ def entry(c, out, parts):
     return {"id": c["id"], "name": c["name"], "region": c["region"], "dishes": c.get("dishes", []),
             **({"parent": c["parent"]} if "parent" in c else {}),
             **({"parts": [{"id": p["id"], "name": p["name"], "short": p.get("short", p["name"]), "dishes": p["dishes"],
-                           "map": p.get("map", False)}
+                           "map": p.get("map", False), **({"by": p["by"]} if "by" in p else {})}
                           for p in parts]} if parts else {}),
             "top": [f"{h['name']}, {h['state']}" for h in out[:3]], "areas": len(out)}
 

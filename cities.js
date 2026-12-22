@@ -21,9 +21,10 @@ export const miles = (a, b, c, d) => {
 const row = ([id, rank, times, n, lat, lon, place, hub]) => ({ id, rank, times, n, lat, lon, place, hub });
 
 export const atlas = {
-  list: null, names: null, byId: new Map(), wait: null,
+  list: null, names: null, states: null, byId: new Map(), wait: null,
   load() {
-    this.wait ||= Promise.all([get("data/cities.json"), get("data/city-names.json")]).then(([list, names]) => {
+    this.wait ||= Promise.all([get("data/cities.json"), get("data/city-names.json"), get("data/states.json")]).then(([list, names, states]) => {
+      this.states = states;
       this.list = list.map((c) => ({ ...c, top: c.top.map(row), punch: c.punch.map(row), title: `${c.name}, ${c.state}` }));
       this.names = Object.entries(names);
       this.byId = new Map(this.list.map((c) => [c.id, c]));
@@ -40,11 +41,25 @@ export const atlas = {
     const have = new Set(hits.map((x) => x.c.id));
     if (want.length > 3) for (const [name, id] of this.names) {
       const s = fit(name, want);
-      if (s >= 6 && !have.has(id) && this.byId.has(id)) { have.add(id); hits.push({ c: this.byId.get(id), s: s - 0.5, via: name }); }
+      if (s >= 6 && (want.length > 4 || plain(name).split(",")[0] === want) && !have.has(id) && this.byId.has(id)) { have.add(id); hits.push({ c: this.byId.get(id), s: s - 0.5, via: name }); }
     }
     hits.sort((a, b) => (b.s === 7) - (a.s === 7) || (b.s >= 5.5) - (a.s >= 5.5) || weight(b.c) - weight(a.c));
     if (state) for (const c of this.list) if (c.state === state[0] && !have.has(c.id)) { have.add(c.id); hits.push({ c, s: 5.6 }); }
     return hits;
+  },
+  /* Where a city is, in a few words. Distances are in a straight line to the nearest much bigger city */
+  where(c) {
+    if (c.near) return `In the ${this.byId.get(c.near).name} area`;
+    const heads = c.people >= 1e6 ? `${(c.people / 1e6).toFixed(1).replace(".0", "")} million people` : `${(Math.round(c.people / 1000)).toLocaleString("en-US")},000 people`;
+    if (c.size <= 35) return heads;
+    const first = new Map();
+    for (const x of this.list) if (x.kind === "metro" && !first.has(x.state)) first.set(x.state, x.id);
+    const [d, x] = this.list.filter((x) => x.kind === "metro" && x !== c && (x.size <= 35 || (first.get(x.state) === x.id && x.state === c.state)) && !(x.size > (c.size || 999)))
+      .map((x) => [miles(c.lat, c.lon, x.lat, x.lon), x]).sort((a, b) => a[0] - b[0])[0];
+    if (d > 600) return heads;
+    const r = Math.PI / 180, turn = Math.atan2(Math.sin((c.lon - x.lon) * r) * Math.cos(c.lat * r), Math.cos(x.lat * r) * Math.sin(c.lat * r) - Math.sin(x.lat * r) * Math.cos(c.lat * r) * Math.cos((c.lon - x.lon) * r)) / r;
+    const way = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"][Math.round(((turn + 360) % 360) / 45) % 8], step = d > 95 ? 10 : 5;
+    return `${Math.max(5, Math.round(d / step) * step)} miles ${way} of ${x.name}`;
   },
   /* The city a spot on the map belongs to: a standout town if it is right there, otherwise its metro area */
   near(lat, lon) {

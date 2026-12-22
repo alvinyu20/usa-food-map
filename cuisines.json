@@ -265,7 +265,8 @@
      "restaurant_tags": [
       "sushi_restaurant"
      ],
-     "name_pattern": "sushi|omakase"
+     "name_pattern": "sushi|omakase",
+     "by": "dish"
     },
     {
      "id": "ramen",
@@ -279,7 +280,8 @@
      "restaurant_tags": [
       "ramen_restaurant"
      ],
-     "name_pattern": "ramen"
+     "name_pattern": "ramen",
+     "by": "dish"
     },
     {
      "id": "izakaya-and-yakitori",
@@ -291,7 +293,8 @@
      ],
      "short": "izakaya",
      "restaurant_tags": [],
-     "name_pattern": "izakaya|yakitori|kushi(?:yaki|katsu)|robata"
+     "name_pattern": "izakaya|yakitori|kushi(?:yaki|katsu)|robata",
+     "by": "dish"
     },
     {
      "id": "udon-and-soba",
@@ -303,7 +306,8 @@
      ],
      "short": "udon",
      "restaurant_tags": [],
-     "name_pattern": "\\budon\\b|\\bsoba\\b"
+     "name_pattern": "\\budon\\b|\\bsoba\\b",
+     "by": "dish"
     }
    ]
   },
@@ -345,7 +349,8 @@
      ],
      "short": "barbecue",
      "restaurant_tags": [],
-     "name_pattern": "(?:korean|k) ?-?(?:bbq|barbe?cue)|\\bkbbq|galbi|kalbi"
+     "name_pattern": "(?:korean|k) ?-?(?:bbq|barbe?cue)|\\bkbbq|galbi|kalbi",
+     "by": "dish"
     },
     {
      "id": "tofu-stew-and-soup-houses",
@@ -357,7 +362,8 @@
      ],
      "short": "tofu stew",
      "restaurant_tags": [],
-     "name_pattern": "tofu house|soon ?tofu|sundubu|soondubu|\\bbcd\\b|seolleongtang|sul ?lung ?tang|gukbap"
+     "name_pattern": "tofu house|soon ?tofu|sundubu|soondubu|\\bbcd\\b|seolleongtang|sul ?lung ?tang|gukbap",
+     "by": "dish"
     },
     {
      "id": "korean-fried-chicken",
@@ -368,7 +374,8 @@
      ],
      "short": "fried chicken",
      "restaurant_tags": [],
-     "name_pattern": "bonchon|bb\\.?q chicken|pelicana|kyochon|korean (?:fried )?chicken|\\bchimaek"
+     "name_pattern": "bonchon|bb\\.?q chicken|pelicana|kyochon|korean (?:fried )?chicken|\\bchimaek",
+     "by": "dish"
     },
     {
      "id": "korean-chinese",
@@ -2013,12 +2020,13 @@
    "note": "Italian restaurants include pizzerias.",
    "parts": [
     {
-     "id": "neapolitan-pizza",
-     "name": "Neapolitan pizza",
+     "id": "neapolitan",
+     "name": "Neapolitan",
      "short": "Neapolitan",
      "dishes": [
       "margherita",
-      "marinara"
+      "spaghetti alle vongole",
+      "sfogliatella"
      ],
      "restaurant_tags": [],
      "name_pattern": "napol|neapolitan|naples.*pizz|vera pizza"
@@ -2911,30 +2919,6 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "\\bbaja\\b|ensenada|tijuana"
-    },
-    {
-     "id": "tex-mex",
-     "name": "Tex-Mex",
-     "dishes": [
-      "enchiladas",
-      "fajitas",
-      "queso"
-     ],
-     "restaurant_tags": [
-      "texmex_restaurant"
-     ],
-     "name_pattern": "tex[ -]?mex|fajita"
-    },
-    {
-     "id": "new-mexican",
-     "name": "New Mexican",
-     "dishes": [
-      "green chile stew",
-      "sopaipillas",
-      "carne adovada"
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "new mexic|sopaipilla|hatch.*chil|green chil"
     }
    ]
   },
@@ -3150,7 +3134,8 @@
       "green sauce"
      ],
      "restaurant_tags": [],
-     "name_pattern": "pollo a la brasa|\\bbrasa|peruvian chicken|charcoal chicken"
+     "name_pattern": "pollo a la brasa|\\bbrasa|peruvian chicken|charcoal chicken",
+     "by": "dish"
     },
     {
      "id": "chifa-and-nikkei",
@@ -3189,19 +3174,45 @@
    "restaurant_tags": [
     "brazilian_restaurant"
    ],
-   "name_pattern": "bra[sz]il|churrasc|rodizio|pao de queijo|\\bminas\\b",
+   "name_pattern": "bra[sz]il|churrasc|rodizio|pao de queijo|\\bminas\\b(?!.*mexic)",
    "parts": [
     {
-     "id": "brazilian-home-style",
-     "name": "Brazilian home-style (not steakhouse)",
-     "short": "home-style",
+     "id": "mineiro",
+     "name": "Minas Gerais",
+     "short": "Minas",
      "dishes": [
-      "feijoada",
-      "moqueca",
-      "comida por quilo"
+      "pao de queijo",
+      "feijao tropeiro",
+      "tutu de feijao"
      ],
      "restaurant_tags": [],
-     "name_pattern": "mineir|padaria|baiana|comida brasileira|por quilo|\\bminas\\b"
+     "name_pattern": "mineir|\\bminas\\b|pao de queijo",
+     "not": "mexic|salvador"
+    },
+    {
+     "id": "southern-brazilian",
+     "name": "Southern Brazil (gaucho)",
+     "short": "steakhouses",
+     "dishes": [
+      "churrasco",
+      "picanha",
+      "rodizio"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "churrasc|gauch|rodizio|brazilian (?:steak|grill|bbq|barb)",
+     "not": "mexic|argentin|puerto|cuba|colomb|uruguay"
+    },
+    {
+     "id": "bahian",
+     "name": "Bahian and Northeastern",
+     "short": "Bahian",
+     "dishes": [
+      "moqueca",
+      "acaraje",
+      "carne de sol"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "\\bbaian|moqueca|acaraje|nordestin"
     }
    ]
   },
@@ -3839,12 +3850,12 @@
   },
   {
    "id": "american-regional",
-   "name": "American regional",
+   "name": "American",
    "region": "United States and Pacific",
    "dishes": [
+    "barbecue",
     "fried chicken",
-    "gumbo",
-    "collard greens"
+    "gumbo"
    ],
    "born_in": "one of these countries",
    "community": [],
@@ -3852,6 +3863,44 @@
    "name_pattern": "",
    "pool": false,
    "parts": [
+    {
+     "id": "barbecue",
+     "name": "Barbecue",
+     "dishes": [
+      "brisket",
+      "pulled pork",
+      "ribs"
+     ],
+     "community": [],
+     "restaurant_tags": [],
+     "name_pattern": "\\bb\\W{0,3}b\\W{0,3}q|bar ?-?b ?-?(?:q|que)|barb[ei](?:cue|que)|\\bbarb\\b|smoke ?(?:house|shack|pit|stack)|smok(?:in|ed)\\b.*(?:meat|rib|pig|hog|bone|brisket|butt)|\\bbrisket|\\brib (?:shack|house|joint|crib)|pit ?(?:master|stop b)|\\bwhole hog\\b",
+     "not": "[぀-鿿가-힯]|korea|\\bk ?-?bbq|hawai|\\bl ?& ?l\\b|chin(?:a|ese)|mongol|\\bgogi|galbi|kalbi|\\bgen\\b|japan|yakiniku|\\basian|viet|thai|filipin|pinoy|brazil|churrasc|argentin|mexic|\\btaco|\\bal pastor|halal|kabob|kebab|kabab|teriyaki|sushi|hot ?pot|noodle|skewer|beijing|peking|szechuan|sichuan|xi ?an|hunan|bb\\W?q chicken|chicken bb\\W?q|grill(?:ed)? chicken|shaokao|\\bsoon|sundae|seoul|tofu|hibachi|bulgogi|armenian|persian|turkish|peruvian|jerk|caribbean|jamaica|\\bstore\\b|\\bsuppl|\\bsauce|crawfish|crab|dallas bbq",
+     "map": true,
+     "supply_only": "Barbecue doesn't follow one community, so this map is scored on restaurants alone.",
+     "not_tags": [
+      "korean",
+      "chinese",
+      "japanese",
+      "asian",
+      "filipino",
+      "hawaiian",
+      "vietnamese",
+      "thai",
+      "taiwanese",
+      "mongolian",
+      "sushi",
+      "brazilian",
+      "argentine",
+      "peruvian",
+      "middle_eastern",
+      "turkish",
+      "halal",
+      "caribbean",
+      "indian",
+      "hot_pot"
+     ],
+     "size_weight": 0.58
+    },
     {
      "id": "soul-food",
      "name": "Soul food",
@@ -3894,6 +3943,37 @@
      ],
      "name_pattern": "cajun|creole|gumbo|crawfish|etouffee",
      "map": true
+    },
+    {
+     "id": "tex-mex",
+     "name": "Tex-Mex",
+     "dishes": [
+      "enchiladas",
+      "fajitas",
+      "queso"
+     ],
+     "restaurant_tags": [
+      "texmex_restaurant"
+     ],
+     "name_pattern": "tex[ -]?mex|fajita",
+     "map": true,
+     "community": [],
+     "supply_only": "The Census doesn't count Tejanos separately, so this map is scored on restaurants alone."
+    },
+    {
+     "id": "new-mexican",
+     "name": "New Mexican",
+     "dishes": [
+      "green chile stew",
+      "sopaipillas",
+      "carne adovada"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "new mexic(?:o|an)\\b|sopaipilla|\\bhatch\\b.*chil|green chil[ei]",
+     "map": true,
+     "community": [],
+     "supply_only": "The Census doesn't count New Mexican cooks separately, so this map is scored on restaurant names alone.",
+     "not": "india|thai|curry|asian|chin|cheba|coffee|roaster|pi[nñ]on|brew|bagel|deli\\b"
     }
    ]
   }

@@ -1,0 +1,293 @@
+# Regions of Japan, Korea, Vietnam, Thailand, Peru and Brazil, plus Naples and American barbecue.
+# Same format as guides-1.txt.
+
+@hokkaido|japanese|Hokkaido|北海道料理|Japan's cold north. Crab, sea urchin and salmon from icy water, plus the country's best butter and corn.
+! Dairy country|Butter and cheese turn up where the rest of Japan would skip them.
+! Built for winter|Rich miso ramen, hot pots and spicy soup curry.
+! In the US|Look for Sapporo-style ramen and rice bowls piled with seafood.
++ Miso ramen|Miso ramen|Sapporo's style, with stir-fried vegetables and curly noodles.|101331
++ Soup curry|Soup curry|Thin, spicy curry with a chicken leg and big vegetables.|200223
+* Jingisukan|Jingisukan|Lamb grilled on a dome-shaped pan.|001321
+* Kaisendon|Kaisendon|Raw seafood over a bowl of rice.|110200
+* Ishikari nabe|Ishikari nabe|Salmon hot pot with miso.|001310
+~ Butter corn ramen 001331|Grilled crab 000210|Zangi fried chicken 010221|Squid sashimi 110200|Buttered potatoes 000020
+
+@tohoku|japanese|Tohoku|東北料理|Snow country in northern Honshu. Rice, wild mountain greens, hot pots and serious noodles.
+! Rice land|Some of Japan's best-loved rice and sake come from here.
+! Pots for the cold|Most prefectures have a hot pot they'll defend.
+! Rare in the US|Beef tongue is the dish you're most likely to find.
++ Gyūtan|Gyutan|Thick slices of grilled beef tongue, from Sendai.|000220
++ Kitakata ramen|Kitakata ramen|Flat, curly noodles in a light soy broth.|001310
+* Kiritanpo|Kiritanpo|Pounded rice toasted on sticks, then simmered with chicken.|000210
+* Wanko soba|Wanko soba|One bite of soba at a time, until you put the lid on.|000300
+* Imoni|Imoni|Taro and beef stew, cooked outside by the river in fall.|002310
+~ Pickled mountain vegetables 020100|Grilled scallop with miso 001310|Cold noodles from Morioka 220210|Bean-jam mochi 003000
+
+@tokyo|japanese|Tokyo|江戸前料理|The old city of Edo's street food, grown up. Nigiri, tempura, soba and eel all became famous here.
+! Edo's fast food|Sushi and tempura started at stalls for busy workers.
+! Darker and saltier|Broths lean on dark soy sauce. Osaka's are paler.
+! In the US|Most American sushi bars serve Tokyo's style, not Osaka's.
++ Edomae sushi|Edomae sushi|Hand-pressed nigiri, often cured, simmered or brushed with soy.|111200
++ Tempura|Tempura|Seafood and vegetables in a light, crisp batter.|001220
+* Monjayaki|Monjayaki|A runny, savory pancake you scrape off the griddle.|001310
+* Chankonabe|Chankonabe|The sumo wrestler's hot pot.|001310
+* Fukagawa-meshi|Fukagawa-meshi|Clams and miso over rice, once a fisherman's lunch.|001300
+~ Grilled eel 003320|Soba in dark broth 001300|Shoyu ramen 001311|Loach hot pot 001300|Pickled mackerel sushi 120210
+
+@nagoya|japanese|Nagoya|名古屋めし|Bold and dark. Red miso goes on cutlets, udon and nearly everything else.
+! Red miso|Hatcho miso is aged for years and tastes almost like chocolate.
+! Big flavors|Nagoya food is saltier and stronger than Kyoto's.
+! Eel, three ways|Plain, with toppings, then with broth poured over.
++ Tebasaki|Tebasaki|Peppery, sweet-salty fried chicken wings.|102320
++ Misokatsu|Miso katsu|Pork cutlet under thick red miso sauce.|002331
+* Hitsumabushi|Hitsumabushi|Chopped grilled eel over rice, eaten three ways.|002321
+* Miso-nikomi udon|Miso nikomi udon|Very firm udon boiled in red miso.|001320
+* Kishimen|Kishimen|Wide, flat, slippery noodles.|000300
+~ Thick-sauce spaghetti 201321|Spicy Taiwan ramen 300321|Rice balls with shrimp tempura 001210|Red bean toast 003010
+
+@kyoto|japanese|Kyoto|京料理|Quiet and precise. Tofu, vegetables and dashi, shaped by temples and the old imperial court.
+! Far from the sea|Kyoto made an art of tofu, vegetables and preserved fish.
+! Color matters|Light soy sauce keeps the ingredients looking like themselves.
+! In the US|Look for long kaiseki tasting menus, usually by reservation.
++ Kaiseki|Kaiseki|Small seasonal courses, served one by one.|011201
++ Yudofu|Yudofu|Tofu warmed in kelp broth, with a dipping sauce.|000200
+* Obanzai|Obanzai|Home-style small dishes of seasonal vegetables.|011200
+* Sabazushi|Sabazushi|Cured mackerel pressed onto rice and wrapped in kelp.|021200
+* Yatsuhashi|Yatsuhashi|Cinnamon sweets, crisp or soft around red bean.|003002
+~ Simmered vegetables 001200|Pickled turnip 030100|Tofu skin in broth 000200|Grilled miso eggplant 002310|Herring soba 002300
+
+@osaka|japanese|Osaka|大阪料理|The nation's kitchen, and proud of overeating. Griddles, batter, sweet sauce and mayonnaise.
+! Kuidaore|A local word that means eating until you drop.
+! Flour power|Takoyaki and okonomiyaki are weeknight food here.
+! In the US|Street-food stalls and izakayas usually have both.
++ Takoyaki|Takoyaki|Molten batter balls with octopus inside. Let them cool.|012320
++ Okonomiyaki|Okonomiyaki|Cabbage pancake with everything mixed into the batter.|012320
+* Kushikatsu|Kushikatsu|Breaded, fried skewers. No double dipping.|012220
+* Kitsune udon|Kitsune udon|Udon in pale dashi with sweet fried tofu.|002300
+* Oshizushi|Oshizushi|Sushi pressed in a wooden box, older than nigiri.|021200
+~ Beef sinew in miso 002320|Curry with raw egg 201322|Pork buns 001220|Fried noodles 012310|Blowfish hot pot 010200
+
+@hiroshima-and-shikoku|japanese|Hiroshima and Shikoku|瀬戸内料理|Food from around the Inland Sea. Oysters, sea bream, lemons and famously firm udon.
+! Two okonomiyaki|Osaka mixes the batter. Hiroshima stacks it, with noodles.
+! Oyster coast|Hiroshima grows more oysters than anywhere else in Japan.
+! Udon first|Kagawa calls itself the udon prefecture.
++ Hiroshima-style okonomiyaki|Hiroshima okonomiyaki|Layers of crepe, cabbage, pork, noodles and egg.|012320
++ Sanuki udon|Sanuki udon|Kagawa's firm, square-edged noodles.|000300
+* Katsuo no tataki|Katsuo tataki|Bonito seared over straw, with garlic and citrus. From Kochi.|120302
+* Taimeshi|Tai meshi|Sea bream cooked with rice.|000300
+* Momiji manjū|Momiji manju|Maple-leaf cakes filled with red bean.|003000
+~ Grilled oysters 010200|Oyster hot pot 001310|Bone-in chicken 100221|Lemon hot pot 020200|Cold udon with citrus 020200
+
+@kyushu|japanese|Kyushu|九州料理|Pork-bone ramen, garlic and sweet soy sauce, from an island that traded with China and Europe.
+! Creamy broth|Tonkotsu was born in Kyushu, and Hakata made it famous.
+! Extra noodles|In Hakata, ask for kaedama when the noodles run out.
+! In the US|Most tonkotsu ramen you've had follows Hakata's lead.
++ Tonkotsu ramen|Tonkotsu ramen|Pork bones boiled until the soup turns creamy.|000331
++ Chicken nanban|Chicken nanban|Fried chicken in sweet vinegar, with tartar sauce. From Miyazaki.|022130
+* Motsunabe|Motsunabe|Beef offal, cabbage and garlic chives in a hot pot.|101332
+* Mentaiko|Mentaiko|Spicy, salted pollock roe.|200300
+* Champon|Champon|Nagasaki's noodle soup, loaded with pork, seafood and cabbage.|000320
+~ Chicken hot pot 000210|Fried mackerel in soy and sesame 101211|Horse sashimi 100200|Braised pork belly 002331|Crispy noodles with sauce 000220
+
+@okinawan|japanese|Okinawan|沖縄料理|Island food with its own history. Pork, bitter melon and tofu, with touches of China, Southeast Asia and America.
+! A separate kingdom|Okinawa was the Ryukyu Kingdom until the 1870s.
+! American bases|Spam and taco rice arrived after the war and stayed.
+! In the US|Hawaii has a large Okinawan community. Los Angeles does too.
++ Goya champuru|Goya champuru|Bitter melon stir-fried with tofu, egg and pork.|000220
++ Taco rice|Taco rice|Taco meat, cheese and lettuce over rice.|110221
+* Okinawa soba|Okinawa soba|Wheat noodles in pork and bonito broth, with pork belly.|000320
+* Rafute|Rafute|Pork belly simmered in soy, brown sugar and awamori liquor.|002331
+* Sata andagi|Sata andagi|Dense, crackly round doughnuts.|003010
+~ Soki rib noodles 001320|Sea grapes 020100|Peanut tofu 001210|Pork ear salad 020210|Rice with pork and mushrooms 000210
+
+@seoul-and-gyeonggi|korean|Seoul and Gyeonggi|서울·경기 음식|The capital's table: royal court dishes, clean beef soups, and a stew that began near army bases.
+! Court cooking|Palace food is mild, colorful and carefully cut.
+! Gentler seasoning|Less salt and chili than the south.
+! Suwon ribs|South of Seoul, a city famous for big salted beef ribs.
++ Budae-jjigae|Budae jjigae|Army stew: Spam, sausage, kimchi and instant noodles.|210330
++ Seolleongtang|Seolleongtang|Ox bone soup boiled until white.|000220
+* Sinseollo|Sinseollo|The royal hot pot, cooked around a chimney of coals.|000210
+* Gungjung-tteokbokki|Royal tteokbokki|Rice cakes with beef and soy sauce, no chili at all.|002311
+* Suwon galbi|Suwon galbi|Large short ribs seasoned with salt instead of soy.|001231
+~ Beef and radish soup 000210|Mung bean jelly salad 010111|Grilled beef patties 002321|Handmade noodle soup 000200|Bossam 110220
+
+@gangwon|korean|Gangwon|강원도 음식|Mountains on one side, sea on the other. Potatoes, buckwheat, corn, squid and tofu.
+! Mountain crops|Potatoes and buckwheat grow where rice won't.
+! Two coasts of flavor|Chuncheon is chicken country. Sokcho and Gangneung are for seafood.
+! In the US|Dakgalbi is the one that traveled, usually with cheese.
++ Dak-galbi|Dakgalbi|Spicy chicken, cabbage and rice cakes on a big iron plate.|302321
++ Makguksu|Makguksu|Cold buckwheat noodles with a spicy, tangy sauce.|221201
+* Ojingeo-sundae|Ojingeo sundae|Squid stuffed with rice, tofu and vegetables.|100211
+* Chodang sundubu|Chodang tofu|Soft tofu from Gangneung, set with seawater.|000110
+* Gamja-jeon|Gamja jeon|Crisp potato pancakes.|010120
+~ Potato dumpling soup 000200|Raw squid with chili vinegar 220200|Buckwheat crepes with kimchi 220200|Dried pollock soup 000200|Rice with thistle greens 000201
+
+@jeolla|korean|Jeolla|전라도 음식|Korea's most celebrated food region. Rich farmland, salty coasts and tables crowded with side dishes.
+! Count the plates|A set meal here can bring twenty side dishes or more.
+! Deeper kimchi|More salted seafood and more chili than in Seoul.
+! Jeonju|The bibimbap city, and a UNESCO City of Gastronomy.
++ Jeonju bibimbap|Jeonju bibimbap|Rice, bean sprouts, beef and chili paste, in its hometown version.|201321
++ Tteok-galbi|Tteokgalbi|Minced short rib shaped into patties and grilled.|003321
+* Kongnamul-gukbap|Kongnamul gukbap|Bean sprout and rice soup, good for a hangover.|210210
+* Hongeohoe|Hongeo|Fermented skate that smells of ammonia. Truly divisive.|120300
+* Hanjeongsik|Hanjeongsik|The full-course Korean table.|111211
+~ Mustard leaf kimchi 320301|Grilled eel 202321|Braised cutlassfish 302310|Salted shrimp pork 100220|Marinated raw crab 101300
+
+@gyeongsang|korean|Gyeongsang|경상도 음식|Busan, Daegu and Andong. Saltier and spicier than Seoul, with a busy port's worth of seafood.
+! Refugee cooking|Busan took in families during the war, and some of its best dishes date from then.
+! Bold and direct|More salt, more chili, less decoration.
+! In the US|Look for restaurants with Busan or gukbap in the name.
++ Dwaeji-gukbap|Dwaeji gukbap|Busan's pork and rice soup. Season it yourself.|100320
++ Andong-jjimdak|Andong jjimdak|Chicken braised in soy with glass noodles and dried chilies.|203311
+* Milmyeon|Milmyeon|Cold wheat noodles in icy broth. Busan's answer to naengmyeon.|221200
+* Ssiat hotteok|Ssiat hotteok|Fried sweet pancakes stuffed with seeds.|003021
+* Makchang|Makchang|Chewy grilled offal from the last part of the gut, a Daegu specialty.|100321
+~ Fish cake soup 000300|Raw fish with chili vinegar 220200|Spicy beef soup 300321|Bibimbap with raw beef 101321|Grilled mackerel 000210
+
+@jeju|korean|Jeju|제주 음식|A volcanic island with black pigs, abalone and women who still dive for shellfish.
+! Haenyeo|Jeju's women divers gather seafood by hand, without air tanks.
+! Very little rice|The soil suits millet, barley and tangerines better.
+! In the US|Black pork is the name to look for.
++ Jeju black pork|Jeju black pork|Thick cuts over charcoal, dipped in warm anchovy sauce.|000330
++ Jeonbok-juk|Jeonbok juk|Abalone porridge, rich and faintly green.|000211
+* Gogi-guksu|Gogi guksu|Wheat noodles in pork broth, with sliced pork.|000320
+* Galchi-jorim|Galchi jorim|Cutlassfish braised with radish in chili sauce.|302310
+* Omegi-tteok|Omegi tteok|Millet rice cakes rolled in red bean.|002000
+~ Cold damselfish soup 220200|Bracken and beef soup 000211|Sea urchin seaweed soup 000300|Grilled tilefish 000200
+
+@north-korean|korean|North Korean|이북 음식|Cold noodles, big dumplings and clean broths, carried south by families who fled the war.
+! Less chili|Northern food is milder and plainer than southern food.
+! Two noodles|Pyongyang's come in cool broth. Hamhung's are chewy and spicy.
+! In the US|Mostly naengmyeon houses, in Los Angeles and around New York.
++ Naengmyeon|Naengmyeon|Buckwheat noodles in icy beef broth.|021200
++ Mandu-guk|Mandu soup|Large dumplings of pork, tofu and bean sprouts in broth.|000210
+* Abai-sundae|Abai sundae|Hefty pork sausage stuffed with rice and vegetables.|100221
+* Eobok-jaengban|Eobok jaengban|Beef and noodles shared from a wide brass tray.|000310
+* Bindae-tteok|Bindaetteok|Mung bean pancakes fried in plenty of oil.|010220
+~ Spicy Hamhung noodles 322201|Fermented flounder 220301|White kimchi 020100|Chicken and rice soup 000201|Boiled pork 000220
+
+@southern-vietnamese|vietnamese|Saigon and the South|món miền Nam|Sweeter, brighter and full of herbs. It's what most Vietnamese restaurants in America cook.
+! Mekong Delta|Tropical fruit, river fish, coconut and palm sugar.
+! Pile on herbs|Southern pho comes with basil, bean sprouts and lime. Hanoi's doesn't.
+! Many influences|Chinese and Khmer neighbors shaped the noodles and curries.
++ Cơm tấm|Cơm tấm|Broken rice with a grilled pork chop.|112211
++ Bánh xèo|Bánh xèo|A sizzling turmeric crepe with shrimp and bean sprouts.|111122
++ Hủ tiếu|Hủ tiếu|Clear pork and seafood noodle soup, wet or dry.|012311
+* Canh chua|Canh chua|Sweet and sour fish soup with pineapple and tamarind.|132212
+* Cá kho|Cá kho tộ|Catfish caramelized in a clay pot.|103311
+* Bún mắm|Bún mắm|Noodles in a strong fermented fish broth.|122313
+~ Southern pho 111213|Beef in betel leaf 011213|Chicken curry with baguette 202123|Grilled pork noodles 122213|Chè dessert 003020
+
+@central-thai|thai|Bangkok and Central Thai|อาหารภาคกลาง|The Thai food most Americans know. Coconut curries, stir-fries and noodles, balanced and a little sweet.
+! Jasmine rice|Here it's the daily rice. Sticky rice belongs to the north and Isan.
+! Coconut milk|It makes these curries creamy where Isan's are soupy.
+! Chinese roots|Noodles and wok cooking came with Chinese immigrants.
++ Green curry|Green curry|Fresh green chilies and coconut milk.|302233
++ Pad see ew|Pad see ew|Wide noodles charred with dark soy and Chinese broccoli.|011321
++ Phanaeng|Panang curry|Thick, nutty red curry with lime leaf.|202233
+* Boat noodles|Boat noodles|Small bowls of dark, intense broth, once sold from canal boats.|212313
+* Tom yum|Tom yum|Hot and sour soup, clear or creamy.|331313
+* Hoi thot|Hoi thot|Crispy mussel or oyster omelet.|111220
+~ Pad thai 122221|Basil stir-fry 302313|Chicken rice 100210|Stir-fried morning glory 200310|Chili dip with mackerel 321311
+
+@peruvian-coast|peruvian|Lima and the Coast|Cocina criolla|Raw fish, chilies and slow stews. The Peruvian food you'll meet first.
+! Criollo|Spanish, African and Indigenous cooking, mixed over centuries.
+! Cold current|The Humboldt Current makes these some of the world's richest fishing waters.
+! In the US|Nearly every Peruvian menu starts here.
++ Ceviche|Ceviche|Fish cured in lime with chili and red onion.|230201
++ Ají de gallina|Aji de gallina|Shredded chicken in chili, nut and milk sauce.|200232
+* Tacu tacu|Tacu tacu|Last night's rice and beans, fried crisp.|100121
+* Seco (food)|Seco|Beef or lamb stewed with cilantro and beer.|110213
+* Causa limeña|Causa|Cold layered mashed potato with lime and chili.|120021
+* Suspiro de limeña|Suspiro limeno|Caramel custard under port meringue.|003021
+~ Fried seafood 120110|Seafood rice 210212|Duck with rice 110223|Tripe and potato stew 100212|Butifarra ham sandwich 120110
+
+@andean|peruvian|Andean|Cocina andina|Highland food built on potatoes, corn, quinoa and meat cooked in the earth.
+! Home of the potato|Peru grows thousands of kinds.
+! Arequipa|The southern city has its own chilies, stews and picantería lunch spots.
+! In the US|Look for Cusco or Arequipa specials, often on weekends.
++ Pachamanca|Pachamanca|Meat, potatoes and beans cooked underground on hot stones.|100223
++ Rocoto relleno|Rocoto relleno|Arequipa's stuffed hot pepper with melted cheese.|300231
+* Ocopa|Ocopa|Potatoes in a sauce of chili, peanuts, cheese and black mint.|200132
+* Chupe de camarones|Chupe de camarones|Creamy chowder of river shrimp.|200332
+* Cuy|Cuy|Guinea pig, fried or roasted. An Andean food for thousands of years.|100221
+~ Quinoa soup 000101|Lamb soup 000211|Trout with potatoes 010110|Freeze-dried potato stew 000110|Corn with fresh cheese 000010
+
+@peruvian-amazon|peruvian|Peruvian Amazon|Cocina de la selva|Jungle cooking with plantains, river fish, wild chilies and leaves for wrapping.
+! Leaves as cookware|Rice, fish and meat are steamed or grilled in bijao leaves.
+! Smoke|Cured, smoked pork called cecina goes with everything.
+! Rare in the US|A few places in New Jersey, New York and Florida serve it.
++ Juane|Juane|Rice, chicken, egg and olives wrapped in a leaf.|100112
++ Tacacho|Tacacho|Mashed grilled plantain with pork, next to cecina.|001220
+* Patarashca|Patarashca|River fish grilled in leaves with tomato and herbs.|110113
+* Inchicapi|Inchicapi|Chicken soup thickened with peanuts and corn.|000221
+~ Grilled river fish 010101|Hot chili and cocona sauce 330001|Hearts of palm salad 020000|Fried plantain 002010|Pork sausage 100221
+
+@bahian|brazilian|Bahian and Northeastern|Cozinha baiana e nordestina|Brazil's most African kitchen. Palm oil, coconut, dried shrimp and chilies.
+! Dendê|Bright orange palm oil gives moqueca its color and smell.
+! Sacred food|Many dishes are also offerings in Candomblé, an Afro-Brazilian religion.
+! Dry inland|Away from the coast it's sun-dried beef, beans and corn.
++ Moqueca|Moqueca|Fish stew with coconut milk and palm oil.|111223
++ Acarajé|Acaraje|Black-eyed pea fritters split and filled with shrimp.|200222
+* Bobó de camarão|Bobo de camarao|Shrimp in a cassava and coconut puree.|100232
+* Vatapá|Vatapa|Creamy shrimp, bread and nut paste.|100232
+* Carne-de-sol|Carne de sol|Salted, lightly dried beef, grilled with butter.|000321
+* Baião de dois|Baiao de dois|Rice and beans cooked together with cheese and bacon.|000221
+~ Okra with dried shrimp 100222|Couscous of corn 000010|Tapioca crepes 001010|Coconut sweets 003020|Fried cassava 000010
+
+@mineiro|brazilian|Minas Gerais|Comida mineira|Brazil's comfort food: slow-cooked beans, pork, greens, and cheese in everything.
+! Wood stoves|Stews sit on the fire all morning and are served from the pot.
+! Cheese state|Fresh white Minas cheese goes into breakfast, bread and dessert.
+! In the US|Many Brazilian immigrants come from Minas, so bakeries and lunch counters often cook this way.
++ Pão de queijo|Pao de queijo|Chewy cassava and cheese puffs.|000120
++ Feijão tropeiro|Feijao tropeiro|Beans tossed with cassava flour, sausage, egg and greens.|000221
+* Tutu de feijão|Tutu de feijao|Mashed beans with cassava flour and pork.|000221
+* Frango com quiabo|Frango com quiabo|Chicken braised with okra.|010112
+* Romeu e Julieta|Romeo and Juliet|Guava paste with fresh white cheese.|003020
+~ Collard greens with garlic 000011|Pork crackling 000120|Rice and beans 000211|Beef and cassava stew 000221|Pork loin 010121
+
+@southern-brazilian|brazilian|Southern Brazil|Cozinha gaúcha|Cowboy country. Beef over coals is the style behind America's Brazilian steakhouses.
+! Gauchos|Cattle herders of the southern plains grilled with fire and salt.
+! Rodizio|Waiters carve from skewers until you turn your card over.
+! German and Italian towns|Sausage, wine, polenta and coffee cakes came with settlers.
++ Churrasco|Churrasco|Grilled beef with coarse salt.|000221
++ Picanha|Picanha|Top sirloin cap with its edge of fat.|000231
+* Arroz carreteiro|Arroz carreteiro|Wagon drivers' rice with dried beef.|000211
+* Barreado|Barreado|Beef cooked for hours in a sealed clay pot. From Parana.|000222
+* Chimarrão|Chimarrao|Hot yerba mate, passed around in a gourd.|010001
+~ Vinegar tomato salsa 130001|Grilled sausage 100231|Grilled chicken hearts 000220|Polenta 000010|Potato salad 010020
+
+@brazilian-amazon|brazilian|Brazilian Amazon|Cozinha amazônica|Tingling leaves, river fish, wild cassava and the real acai.
+! Jambu|A leaf that makes your mouth buzz and go slightly numb.
+! Tucupi|Sour yellow broth pressed from wild cassava, boiled to make it safe.
+! Acai is dinner|In Belem it's thick and unsweetened, next to fried fish.
++ Açaí na tigela|Acai bowl|Frozen and sweet, the version the rest of the world knows.|012010
+* Tacacá|Tacaca|Hot tucupi soup with jambu and dried shrimp.|130202
+* Pato no tucupi|Pato no tucupi|Duck simmered in tucupi with jambu.|130222
+* Maniçoba|Manicoba|Cassava leaves boiled for days with smoked pork.|000332
+~ Grilled river fish 010101|Shrimp with cassava 100121|Fish stew 110112|Fried fish with acai 000110|Cupuacu cream 012020
+
+@neapolitan|italian|Neapolitan|Cucina napoletana|Naples and its coast: tomato, mozzarella, seafood, and the pizza everyone else copied.
+! Fast fire|Pizza cooks in about 60 to 90 seconds, soft in the middle and charred in spots.
+! Soupy center|It's meant to be wet. Fork and knife are fine.
+! Sunday sauce|Naples simmers its ragu for hours, with whole pieces of meat.
++ Neapolitan pizza|Margherita|Tomato, mozzarella, basil.|010221
++ Spaghetti alle vongole|Spaghetti alle vongole|Clams, garlic, olive oil and parsley.|110212
+* Neapolitan ragù|Neapolitan ragu|Pork and beef cooked slowly in tomato.|010321
+* Parmigiana|Eggplant parmigiana|Fried eggplant baked with tomato and cheese.|010231
+* Pizza fritta|Fried pizza|Dough stuffed and deep-fried.|000230
+* Sfogliatella|Sfogliatella|Shell-shaped pastry with ricotta and orange.|002022
+~ Marinara pizza 010202|Calzone 000231|Mussels with pepper 110201|Pasta with potatoes and cheese 000221|Octopus stewed in tomato 110212|Rum baba 003020
+
+@barbecue|american-regional|Barbecue|Barbecue|Tough cuts, wood smoke and a lot of patience. Every region swears its own way is the right one.
+! Texas|Beef brisket, salt, pepper and oak smoke. Sauce on the side, if at all.
+! The Carolinas|Pork with vinegar in the east, tomato or mustard as you go west and south.
+! Kansas City and Memphis|Burnt ends in thick, sweet sauce, and pork ribs, wet or dry.
++ Brisket (beef)|Brisket|Smoked half a day or longer, until it bends and jiggles.|100332
++ Pulled pork|Pulled pork|Pork shoulder, shredded, with sauce to match the region.|122222
++ Spare ribs|Ribs|Dry-rubbed or glazed. The meat should tug, not fall off.|112332
+* Burnt ends|Burnt ends|Crusty, fatty tips of the brisket. Kansas City's candy.|113332
+* Hot link (sausage)|Hot links|Coarse, spicy smoked sausage.|300232
+* Alabama white sauce|White sauce|Mayo and vinegar, made for smoked chicken.|130021
+* Banana pudding|Banana pudding|The usual ending.|003020
+~ Whole hog with vinegar 230222|Smoked turkey 000211|Smoked chicken 010221|Coleslaw 021010|Baked beans 103121|Potato salad 011020|Brunswick stew 111211

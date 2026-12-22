@@ -1,23 +1,58 @@
-/* The home page: every cuisine as a plate, every city as a postcard, a library to browse, one search for all of it */
-import { atlas, fit, plain } from "./cities.js";
+/* The home page: every cuisine and every city, each with a line on what it is, and one search for both */
+import { atlas, fit, plain, STATES } from "./cities.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const get = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 const PARTS_OF_WORLD = { "Latin America and the Caribbean": "Latin America and Caribbean", "United States and Pacific": "US and Pacific" };
 const REGIONS = ["Big cities", "Small places", "West", "Midwest", "South", "Northeast"];
+const ELSEWHERE = { mexican: ["tex-mex", "new-mexican"] };  // people look for these here, but they live under American
+const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-12.5A7 7 0 0 0 5 9.5C5 14.9 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+const list = (names) => (names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
 let all = null, tab = "cuisines", chip = null;
 
 const tile = ({ to, img, name, sub, badge }) => `<a class="tile" href="${to}"><span class="dish">${img ? `<img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280">` : ""}</span>${badge ? `<em>#${badge}</em>` : ""}<b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</a>`;
-const cuisineTile = (c) => tile({ to: explorer.link(c), img: c.img, name: c.name, sub: c.parent ? explorer.byId.get(c.parent).name : c.top && `Best in ${c.top}` });
-const dishTile = (d) => { const c = explorer.byId.get(d.c); return tile({ to: explorer.link(c), img: d.i, name: d.n, sub: c.name }); };
+const dishTile = (d) => { const c = explorer.byId.get(d.c); return tile({ to: explorer.link(c), img: d.i, name: d.n, sub: c.short }); };
 
-/* A postcard: the city, and the food it is known for sitting on the corner */
-function card(c, note) {
-  const stars = c.kind === "town" ? c.top.slice(0, 1) : [...c.punch, ...c.top].slice(0, 2);
-  const short = (r) => explorer.byId.get(r.id).short;
-  const sub = note || (c.kind === "town" ? `#${c.top[0].rank} in the US for ${short(c.top[0])}` : `Big on ${stars.map(short).join(", ")}`);
-  return `<a class="card" href="#city/${c.id}"><span class="pic">${c.photo ? `<img src="img/cities/${c.photo}.webp" alt="" loading="lazy" width="760" height="330">` : ""}</span><span class="stars">${stars.map((r) => `<img src="img/plates/${explorer.byId.get(r.id).img}.webp" alt="" loading="lazy">`).join("")}</span><b>${esc(c.name)}<i>, ${c.state}</i></b><small>${esc(sub)}</small></a>`;
+/* A cuisine: what it is, leading to its guide, and where it's best, leading to its map */
+const plate = (img) => `<span class="dish"><img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280"></span>`;
+function book(c, lead) {
+  const name = `<a class="cover" href="food/${c.id}/">${esc(lead ? c.name : c.short)}</a>`, map = c.map === c.id ? `#${c.id}` : c.style ? `#${c.map}:${c.id}` : "";
+  return `<article class="${lead ? "lead" : "book"}" id="at-${c.id}">${plate(c.img)}<div>${lead ? `<h2>${name}</h2>` : `<b>${name}</b>`}<small>${esc(c.say)}</small>${map ? `<a class="to-map" href="${map}">${PIN}${c.top ? `Best in ${esc(c.top)}` : "See the map"}</a>` : ""}</div></article>`;
+}
+function shelf(top) {
+  const kids = all.cuisines.filter((c) => c.parent === top.id && c.guide), dishes = kids.filter((c) => c.by), places = kids.filter((c) => !c.by), more = ELSEWHERE[top.id];
+  const row = (l, head) => (l.length ? `${head ? `<h3>${head}</h3>` : ""}<div class="books">${l.map((c) => book(c)).join("")}</div>` : "");
+  return `<section class="shelf">${book(top, true)}${row(places, dishes.length && "By region")}${row(dishes, "By dish")}${more ? `<p class="also">Looking for ${list(more.map((i) => `<a href="food/${i}/">${esc(explorer.byId.get(i).short)}</a>`))}? They started here, so they're under American.</p>` : ""}</section>`;
+}
+
+/* A city: where it is and the food it stands out for */
+const first = (c) => { const n = c.short.split(" and ")[0]; return ["Soul food", "Barbecue"].includes(n) ? n.toLowerCase() : n; };  // Czech, not Czech and Slovak
+const start = (s) => s[0].toUpperCase() + s.slice(1);
+const grouped = (id) => all.cuisines.some((k) => k.parent === id && k.map === k.id);
+function known(c, most = 3) {
+  const rows = c.kind === "town" ? [c.top[0], ...c.punch, ...c.top] : [...c.top.filter((r) => r.rank && r.rank <= 3), ...c.punch, ...c.top.filter((r) => r.times >= 1)];
+  const out = [];
+  for (const r of rows) if (!grouped(r.id) && !out.includes(r.id)) out.push(r.id);
+  return (out.length ? out : c.top.map((r) => r.id)).slice(0, most).map((i) => explorer.byId.get(i));
+}
+function place(c, note) {
+  const food = known(c);
+  return `<article class="book city" data-city="${c.id}"><span class="pic">${c.photo ? `<img src="img/cities/${c.photo}.webp" alt="" loading="lazy" width="656" height="284">` : `<img src="img/plates/${food[0].img}.webp" alt="" loading="lazy">`}</span><div><b><a class="cover" href="#city/${c.id}">${esc(c.name)}</a>${note === undefined ? "" : `<i>, ${c.state}</i>`}</b><small class="eats">${esc(start(list(food.map(first))))}</small><small>${esc(note || atlas.where(c))}</small></div></article>`;
+}
+function stateShelf(code, cities) {
+  const s = atlas.states[code], food = s.food.map((i) => first(explorer.byId.get(i))), here = new Set(cities.map((c) => c.id));
+  return `<section class="shelf"><div class="lead state"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${s.d}"/>${Object.entries(s.dots).map(([id, [x, y]]) => `<circle cx="${x}" cy="${y}" r="2.3" data-dot="${id}"${here.has(id) ? "" : ` class="off"`}/>`).join("")}</svg><div><h2>${esc(STATES[code])}</h2>${food.length ? `<small>Stands out for ${esc(list(food))}${/food$|barbecue$/.test(food.at(-1)) ? "" : " food"}</small>` : ""}</div></div><div class="books">${cities.map((c) => place(c)).join("")}</div></section>`;
+}
+function cityPage() {
+  if (!atlas.list) return `<p class="none">Loading cities</p>`;
+  const want = chip === "Big cities" ? (c) => c.kind === "metro" && c.size <= 50 : chip === "Small places" ? (c) => c.kind === "town" || c.people < 200000 : chip ? (c) => c.region === chip : () => true;
+  const by = new Map(), heads = {};
+  for (const c of atlas.list) {
+    if (c.kind === "metro") heads[c.state] = (heads[c.state] || 0) + c.people;
+    if (want(c)) by.set(c.state, [...(by.get(c.state) || []), c]);
+  }
+  return [...by].sort((a, b) => (heads[b[0]] || 0) - (heads[a[0]] || 0)).map(([s, l]) => stateShelf(s, l)).join("");
 }
 const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `<h2>${esc(head)}</h2>` : ""}${more}<div class="${kind}">${tiles.join("")}</div></section>`;
 
@@ -31,69 +66,43 @@ function mix(dishes) {
   return out;
 }
 
-function chips() {
-  const list = tab === "cities" ? REGIONS : tab === "library" ? [...new Set(all.cuisines.map(world))] : all.cravings;
-  $("#chips").innerHTML = (tab === "library" ? `<button id="luck">Surprise me</button>` : "") + list.map((c) => `<button aria-pressed="${c === chip}">${c}</button>`).join("");
-}
-
-/* The library: every category with everything inside it, each with a line on what it is */
 const world = (c) => PARTS_OF_WORLD[c.region] || c.region;
-const book = (c, lead) => `<a class="${lead ? "lead" : "book"}" id="lib-${c.id}" href="food/${c.id}/"><span class="dish"><img src="img/plates/${c.img}.webp" alt="" loading="lazy" width="280" height="280"></span><span>${lead ? `<h2>${esc(c.name)}</h2>` : `<b>${esc(c.short)}</b>`}<small>${esc(c.say)}</small></span></a>`;
-const shelf = (top, inside) => `<section class="shelf">${book(top, true)}${inside.length ? `<div class="books">${inside.map((c) => book(c)).join("")}</div>` : ""}</section>`;
-function library(q) {
-  const tops = all.cuisines.filter((c) => !c.parent && c.guide && (!chip || world(c) === chip)), inside = (t) => all.cuisines.filter((c) => c.parent === t.id && c.guide);
-  if (!q) return tops.map((t) => shelf(t, inside(t))).join("");
-  // Names, descriptions and dishes all count, so "lamb" finds every cuisine known for it
-  const hit = (c) => [c.name, c.short, c.say, ...c.also, ...all.dishes.filter((d) => d.c === c.id).map((d) => d.n)].some((x) => fit(x, q) >= 5);
-  return tops.map((t) => { const l = inside(t).filter(hit); return l.length || hit(t) ? shelf(t, l) : ""; }).join("");
-}
-// A few cuisines most people have not met, picked fresh on each visit
-let strangers = null;
-function meet() {
-  strangers ||= all.cuisines.filter((c) => c.parent && c.guide).map((c) => [Math.random(), c]).sort((a, b) => a[0] - b[0]).slice(0, 6).map((x) => x[1]);
-  return `<section class="meet"><h2>Ones you may not have met</h2><div class="books">${strangers.map((c) => book(c)).join("")}</div><a class="all" href="#library">See all ${all.cuisines.length} in the library</a></section>`;
-}
-
-function cityPage() {
-  if (!atlas.list) return `<p class="none">Loading cities</p>`;
-  const big = atlas.list.filter((c) => c.kind === "metro"), small = atlas.list.filter((c) => c.kind === "town").sort((a, b) => a.top[0].rank - b.top[0].rank || b.top[0].times - a.top[0].times);
-  if (chip === "Big cities") return section("", big.slice(0, 80).map((c) => card(c)), "cards");
-  if (chip === "Small places") return section("", small.map((c) => card(c)), "cards");
-  if (chip) return section("", [...big.filter((c) => c.region === chip).slice(0, 36), ...small.filter((c) => c.region === chip)].map((c) => card(c)), "cards");
-  return section("Big cities", big.slice(0, 24).map((c) => card(c)), "cards") + section("Small places, big flavors", small.slice(0, 24).map((c) => card(c)), "cards");
+function chips() {
+  $("#chips").innerHTML = `<button id="luck">Surprise me</button>` + (tab === "cities" ? REGIONS : [...new Set(all.cuisines.map(world))]).map((c) => `<button aria-pressed="${c === chip}">${c}</button>`).join("");
 }
 
 function draw() {
   const box = $("#results"), typed = $("#search").value.trim(), q = plain(typed);
   document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
   chips();
-  $("#search").placeholder = tab === "library" ? "Try lamb or noodles" : "Search a cuisine, a dish or a city";
-  if (tab === "library") {
-    const found = library(q);
-    if (found) { box.innerHTML = found; return; }
-  }
-  if (!q) {
-    box.innerHTML = tab === "cities" ? cityPage() : chip ? section("", mix(all.dishes.filter((d) => d.t.includes(chip))).map(dishTile))
-      : section("", all.cuisines.filter((c) => !c.parent).map(cuisineTile)) + meet();
-    return;
-  }
-  const cuisines = all.cuisines.map((c) => ({ c, s: fit(c.name, q) + (c.parent ? 0 : 0.5) })).filter((x) => x.s >= 1).sort((a, b) => b.s - a.s).map((x) => x.c);
+  box.innerHTML = q ? found(q) || `<p class="none">Nothing for “${esc(typed)}” yet. Try a cuisine, a dish or a bigger city nearby.</p>`
+    : tab === "cities" ? cityPage() : all.cuisines.filter((c) => !c.parent && (!chip || world(c) === chip)).map(shelf).join("");
+}
+
+/* Search covers names first, then descriptions and dishes, so "lamb" finds every cuisine known for it */
+function found(q) {
+  q = { bbq: "barbecue", "k bbq": "korean barbecue", kbbq: "korean barbecue", dimsum: "dim sum" }[q] || q;
+  const craving = all.cravings.find((c) => fit(c, q) >= 5), parts = [];
+  const cuisines = all.cuisines.map((c) => {
+    const name = Math.max(fit(c.name, q), fit(c.short, q)), about = q.length > 2 && [c.say, ...c.also, ...all.dishes.filter((d) => d.c === c.id).map((d) => d.n)].some((x) => fit(x, q) >= 5);
+    return { c, s: name ? name + (c.parent ? 0 : 0.5) : about ? 2 : 0 };
+  }).filter((x) => x.s >= 1).sort((a, b) => b.s - a.s);
   const dishes = all.dishes.map((d) => ({ d, s: fit(d.n, q) })).filter((x) => x.s).sort((a, b) => b.s - a.s).map((x) => x.d);
-  // Dishes we have no photo for still lead to their cuisine
-  const known = all.cuisines.filter((c) => !cuisines.includes(c)).map((c) => ({ c, d: c.also.find((x) => fit(x, q) >= 5) }))
-    .filter((x) => x.d && !dishes.some((d) => fit(d.n, q) >= 5 && (d.c === x.c.id || explorer.byId.get(d.c).parent === x.c.id)))
-    .filter((x, _, l) => !l.some((y) => y.c.parent === x.c.id));
-  const cities = atlas.find(q), parts = [];
+  const more = craving ? mix(all.dishes.filter((d) => d.t.includes(craving) && !dishes.includes(d))) : [];
+  const cities = atlas.find(q), star = cuisines[0]?.s >= 5 ? cuisines[0].c : null;
   if (cities.length) {
-    const { c, s, via } = cities[0], exact = s === 7 || s === 6.5 || plain(c.name) === q || cities.length === 1;
+    const { c, s } = cities[0], exact = s === 7 || s === 6.5 || plain(c.name) === q || cities.length === 1;
     parts.push({ s: Math.min(s, 6.4) - (q.length < 4 && s < 6.5 ? 2 : 0) + (plain(c.name) === q || s === 7 ? 1 : 0) + (tab === "cities" ? 0.6 : 0),
-      html: section("Cities", cities.slice(0, 12).map((x) => card(x.c, x.via && `Includes ${x.via.split(",")[0]}`)), "cards")
+      html: section("Cities", cities.slice(0, 24).map((x) => place(x.c, x.via ? `Includes ${x.via.split(",")[0]}` : null)), "books")
         + (exact ? section(`Best in ${c.name}`, c.top.slice(0, 6).map((r) => { const k = explorer.byId.get(r.id); return tile({ to: !r.hub ? explorer.link(k) : r.hub.includes("/") ? `#${r.hub}` : `#${r.id}/${r.hub}`, img: k.img, name: k.name, badge: r.rank && r.rank <= 60 ? r.rank : 0 }); })) : "") });
   }
-  if (cuisines.length) parts.push({ s: fit(cuisines[0].name, q) + 0.5, html: section(parts.length || dishes.length ? "Cuisines" : "", cuisines.slice(0, 18).map(cuisineTile)) });
-  const plates = [...dishes.slice(0, 24).map(dishTile), ...known.slice(0, 8).map(({ c, d }) => tile({ to: explorer.link(c), img: null, name: d[0].toUpperCase() + d.slice(1), sub: c.name }))];
-  if (plates.length) parts.push({ s: dishes.length ? fit(dishes[0].n, q) + 0.2 : 4, html: section(parts.length ? "Dishes" : "", plates) });
-  box.innerHTML = parts.sort((a, b) => b.s - a.s).map((x) => x.html).join("") || `<p class="none">Nothing for “${esc(typed)}” yet. Try a cuisine, a dish or a bigger city nearby.</p>`;
+  if (star && atlas.list) {
+    const spots = atlas.list.map((c) => ({ c, r: [...c.top, ...c.punch].find((r) => r.id === star.id) })).filter((x) => x.r && (x.r.rank ? x.r.rank <= 40 : x.r.times >= 1.7)).sort((a, b) => (a.r.rank || 99) - (b.r.rank || 99) || b.r.times - a.r.times);
+    if (spots.length) parts.push({ s: tab === "cities" ? 9 : 4.9, html: section(`Where to go for ${star.short}`, spots.slice(0, tab === "cities" ? 18 : 6).map((x) => place(x.c, null)), "books") });
+  }
+  if (cuisines.length) parts.push({ s: cuisines[0].s + 0.5, html: section("Cuisines", cuisines.slice(0, 18).map((x) => book(x.c)), "books") });
+  if (dishes.length + more.length) parts.push({ s: dishes.length ? fit(dishes[0].n, q) + 0.2 : 4, html: section("Dishes", [...dishes, ...more].slice(0, 30).map(dishTile)) });
+  return parts.sort((a, b) => b.s - a.s).map((x) => x.html).join("");
 }
 
 // The bar sticks, so its own offset moves with the page: measure from what follows it
@@ -110,12 +119,14 @@ export const explorer = {
     return all.dishes.filter((d) => under(d.c)).sort((a, b) => (b.c === id) - (a.c === id));
   },
   show(next, id) {
-    if (next !== tab) { tab = next; chip = null; draw(); }
+    if (next !== tab) {
+      tab = next; chip = null; draw();
+      if ($("#home").scrollTop > $("#results").offsetTop) toBar();
+    }
     if (tab === "cities") wantCities();
     // Coming back from a guide lands on that cuisine, not at the top
-    const at = tab === "library" && id && document.getElementById(`lib-${id}`);
-    if (at) { at.scrollIntoView({ block: "center" }); at.focus({ preventScroll: true }); at.classList.add("here"); setTimeout(() => at.classList.remove("here"), 1800); }
-    else if (tab === "library" && $("#home").scrollTop > 0) toBar();
+    const at = tab === "cuisines" && id && document.getElementById(`at-${id}`);
+    if (at) { at.scrollIntoView({ block: "center" }); at.classList.add("here"); setTimeout(() => at.classList.remove("here"), 1800); }
   },
   async init() {
     all = await get("data/explore.json");
@@ -124,18 +135,28 @@ export const explorer = {
     $("#search").oninput = () => { chip = null; if (!atlas.list) wantCities(); draw(); if ($("#search").value) toBar(); };
     $("#search").onfocus = () => { if (!atlas.list) atlas.load().catch(() => {}); };
     $("#search").onkeydown = (e) => {
-      if (e.key === "Enter") { const a = $("#results a"); if (a && ($("#search").value || chip)) a.click(); }
+      if (e.key === "Enter") { const a = $("#results .tile, #results .cover"); if (a && ($("#search").value || chip)) a.click(); }
       if (e.key === "Escape") { e.target.value = ""; chip = null; draw(); }
     };
     $("#chips").onclick = (e) => {
       const b = e.target.closest("button"); if (!b) return;
-      if (b.id === "luck") { const l = all.cuisines.filter((c) => c.parent && c.guide); location.href = `food/${l[Math.floor(Math.random() * l.length)].id}/`; return; }
+      if (b.id === "luck") {
+        const l = tab === "cities" ? (atlas.list || []).filter((c) => !(c.size <= 25)) : all.cuisines.filter((c) => c.parent && c.guide), one = l[Math.floor(Math.random() * l.length)];
+        if (one) location.href = tab === "cities" ? `#city/${one.id}` : `food/${one.id}/`;
+        return;
+      }
       const at = $("#chips").scrollLeft;
       chip = chip === b.textContent ? null : b.textContent;
       $("#search").value = "";
       draw();
       $("#chips").scrollLeft = at;
       toBar();
+    };
+    // Pointing at a city lights its dot on the state's map
+    $("#results").onmouseover = (e) => {
+      document.querySelector("circle.lit")?.classList.remove("lit");
+      const id = e.target.closest("[data-city]")?.dataset.city;
+      if (id) e.target.closest(".shelf")?.querySelector(`[data-dot="${id}"]`)?.classList.add("lit");
     };
     draw();
   },

@@ -20,16 +20,6 @@
 > Order the special with the fewest ingredients.
 ~ Spaghetti with tomato 010212|Pasta with clams 010202|Pesto pasta 000223|Roast pork with herbs 000222|Minestrone 010212|Grilled fish with lemon 020112
 
-@neapolitan-pizza|italian|Neapolitan pizza|Pizza napoletana|Soft in the middle, puffy at the edge and charred in spots. Fork and knife are fine.
-! Fast fire|About 60 to 90 seconds at around 900°F.
-! Short list|Flour, water, salt, yeast, tomato, mozzarella.
-! Soupy center|It's meant to be wet. It isn't undercooked.
-+ Neapolitan pizza|Margherita|Tomato, mozzarella, basil.|010221
-* Pizza marinara|Marinara|Tomato, garlic, oregano and no cheese.|010202
-* Pizza fritta|Fried pizza|Dough stuffed and deep-fried.|000230
-* Calzone|Calzone|Pizza folded over ricotta and salami.|000231
-~ Pizza with sausage and greens 100231|Pizza with anchovies 010312
-
 @sicilian|italian|Sicilian|Cucina siciliana|Sun, sea and centuries of visitors. Sweet, sour and salty in the same dish.
 ! Arab legacy|Citrus, sugar, eggplant and raisins arrived over a thousand years ago.
 ! Fish and fennel|Sardines, tuna and swordfish.
