@@ -56,6 +56,9 @@ def size_controlled(df, m, k=50):
 def main():
     result = {}
     for c in json.loads((ROOT / "cuisines.json").read_text())["cuisines"]:
+        if not (ROOT / f"data/reputation/{c['id']}.json").exists():
+            print(c["name"], "| no write-ups collected yet, skipping")
+            continue
         df = pd.read_parquet(ROOT / f"work/{c['id']}_cells.parquet")
         rep = json.loads((ROOT / f"data/reputation/{c['id']}.json").read_text())
         m = pd.DataFrame(rep["mentions"])

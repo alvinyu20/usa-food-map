@@ -25,16 +25,16 @@ python scripts/fetch_restaurants.py work        # about 8 minutes
 python scripts/build_scores.py work/us_food.parquet
 python scripts/test_scores.py
 python scripts/build_scores.py work/us_food.parquet   # adds the test results to the page
-python -m http.server -d docs
+python -m http.server
 ```
 
-No API keys needed. The site is the `docs/` folder.
+No API keys needed. The site is `index.html`, `style.css` and `app.js` at the root, reading from `data/map/`.
 
 ## Add a cuisine
 
-1. Add an entry to `cuisines.json`: two Census columns (the group, and people born there), the Overture restaurant tag, and a name pattern.
-2. Add `data/reputation/<id>.json` with national write-ups. Search without naming a city, so no place gets a head start.
-3. Push both together. The "Rebuild map data" action does the rest.
+1. Add an entry to `cuisines.json`: region, well-known dishes (people can search by these), two Census columns (the group, and people born there), the Overture restaurant tag, and a name pattern.
+2. Optional: add `data/reputation/<id>.json` with national write-ups. Search without naming a city, so no place gets a head start. Without it, the write-up views stay hidden for that cuisine.
+3. Push. The "Rebuild map data" action does the rest.
 
 ## Data and credits
 

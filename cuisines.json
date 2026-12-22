@@ -3,6 +3,16 @@
     {
       "id": "vietnamese",
       "name": "Vietnamese",
+      "region": "Southeast Asia",
+      "dishes": [
+        "pho",
+        "banh mi",
+        "bun bo hue",
+        "bun cha",
+        "com tam",
+        "goi cuon",
+        "Viet-Cajun crawfish"
+      ],
       "born_in": "Vietnam",
       "community": [
         {

@@ -74,9 +74,8 @@ def main():
     tracts = tracts[~tracts.geoid.str.startswith("72")].fillna(0)
     rest = load_restaurants(sys.argv[1])
     print(len(tracts), "tracts;", len(rest), "restaurants after cleaning")
-    for c in cfg:
-        build(c, tracts, rest)
-    (ROOT / "docs/data/index.json").write_text(json.dumps([{"id": c["id"], "name": c["name"]} for c in cfg]))
+    index = [build(c, tracts, rest) for c in cfg]
+    (ROOT / "data/map/index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
 
 
 def build(c, tracts, rest):
@@ -112,7 +111,10 @@ def build(c, tracts, rest):
     hubs = find_hubs(df, c, mine, tracts, rest)
     (ROOT / "work").mkdir(exist_ok=True)
     df.to_parquet(ROOT / f"work/{c['id']}_cells.parquet")
-    export(c, df, hubs)
+    out = export(c, df, hubs)
+    # What the cuisine picker needs, so it never has to load every cuisine's full data
+    return {"id": c["id"], "name": c["name"], "region": c["region"], "dishes": c.get("dishes", []),
+            "top": [f"{h['name']}, {h['state']}" for h in out[:3]], "areas": len(out)}
 
 
 STREET = re.compile(r"^\s*\d+[\w-]*\s+(?:[NSEW]\.?\s+|North |South |East |West )?(.+?)"
@@ -194,7 +196,9 @@ def confidence(h):
 
 
 def export(c, df, hubs):
-    rep = json.loads((ROOT / f"data/reputation/{c['id']}.json").read_text())
+    rep_file = ROOT / f"data/reputation/{c['id']}.json"
+    rep = json.loads(rep_file.read_text()) if rep_file.exists() else \
+        {"sources": [], "mentions": [], "collected": None}
     hx = xyz(hubs.lat, hubs.lon)
     praise = [set() for _ in range(len(hubs))]
     near_praise = np.zeros(len(hubs), bool)
@@ -222,10 +226,11 @@ def export(c, df, hubs):
             "sources": rep["sources"], "collected": rep["collected"], "hubs": out, "cells": cells}
     if test_file.exists():
         data["test"] = json.loads(test_file.read_text()).get(c["id"])
-    folder = ROOT / "docs/data"
+    folder = ROOT / "data/map"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{c['id']}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print("exported", len(out), "areas,", len(cells), "cells")
+    return out
 
 
 if __name__ == "__main__":
