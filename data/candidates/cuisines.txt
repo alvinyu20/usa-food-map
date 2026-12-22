@@ -97,7 +97,7 @@ C|Gulf and Saudi|kabsa, machboos|arabian_restaurant|saudi|kabsa|riyadh|kuwait|qa
 C|Egyptian|koshari, ful, molokhia|egyptian_restaurant|egypt|cairo|koshar|alexandria\b.*(egypt)|B02024_040E+B05006_112E|
 C|Moroccan|tagine, couscous, pastilla|moroccan_restaurant|morocc|marrakes|casablanca|\btagine|B02024_046E+B05006_113E|
 C|Algerian and Tunisian|couscous, brik, chorba||algeria|tunisia|\btunis\b|\balger|B05006_111E|Tunisia has no count of its own
-C|Jewish deli and Ashkenazi|pastrami, matzo ball soup, bagels|jewish_restaurant|jewish|kosher deli|\blox\b|knish|appetizing|no|The Census does not ask religion, so there is no community count
+C|Jewish deli and Ashkenazi|pastrami, matzo ball soup, bagels|jewish_restaurant|jewish|kosher|\blox\b.*(bagel|deli)|bagels?.*\blox\b|knish|matzo|pastrami|no|The Census does not ask religion, so there is no community count
 @Africa
 C|Ethiopian|injera, doro wat, kitfo|ethiopian_restaurant|ethiopia|habesha|\baddis\b|injera|abyssinia|lalibela|B02023_006E+B05006_098E|
 C|Eritrean|zigni, injera, seafood||eritrea|asmara|massawa|B02023_005E+B05006_097E|Often shares restaurants with Ethiopian
@@ -127,17 +127,17 @@ C|Spanish|paella, tapas, jamon|spanish_restaurant|\btapas|paella|barcelona|madri
 S|Basque|pintxos, chorizo, lamb stew|basque_restaurant|\bbasque\b|pintxo|euskadi|B04006_020E|Boise, Bakersfield and northern Nevada
 C|Portuguese|bacalhau, caldo verde, piri-piri chicken|portuguese_restaurant|portug|lisbo|\bporto\b|bacalha|B02024_023E+B05006_024E|
 S|Azorean|alcatra, linguica, sweet bread||azore|acores|linguica|B05006_025E|Massachusetts, Rhode Island and California
-C|French|steak frites, coq au vin, croissants|french_restaurant|french (bistro|bakery|cafe)|\bparis\b|brasserie|creperie|\bprovence|lyon|B02024_014E+B05006_016E|More about chefs than communities
+C|French|steak frites, coq au vin, croissants|french_restaurant|french (bistro|bakery|cafe)|brasserie|creperie|\bprovence|cafe de paris|bistro paris|B02024_014E+B05006_016E|More about chefs than communities
 C|German|schnitzel, sausages, pretzels|german_restaurant|german\b|bavaria|schnitzel|biergarten|munich|B02024_015E+B05006_017E|
 C|Austrian and Swiss|tafelspitz, raclette, rosti|austrian_restaurant,swiss_restaurant|austria|vienna (cafe|coffee|bakery|restaurant)|swiss (house|chalet|restaurant)|B02024_004E+B02024_032E|
 C|Dutch and Belgian|pannenkoeken, moules frites, waffles|dutch_restaurant,belgian_restaurant|belgi(um|an)\b|dutch pancake|pannenkoek|holland house|B02024_011E+B02024_005E|
 C|British|fish and chips, pies, Sunday roast|british_restaurant,scottish_restaurant|british|english pub|meat pie|\bpasty|pasties|B05006_008E|Use birthplace only, since English ancestry is everywhere
 S|Cornish pasties|pasties||pasty|pasties|cornish|no|A Michigan Upper Peninsula story. Community long assimilated
-C|Irish|stew, boxty, soda bread|irish_restaurant|\birish|galway|B02024_018E+B05006_005E|Mostly pubs, which are filed as bars
+C|Irish|stew, boxty, soda bread|irish_restaurant|\birish|B02024_018E+B05006_005E|Mostly pubs, which are filed as bars
 C|Scandinavian and Finnish|smorrebrod, meatballs, lefse|scandinavian_restaurant|scandina|swedish|danish\b|norwegian|nordic|finnish|smorre|aebleskiver|B02024_031E+B02024_021E+B02024_010E+B02024_013E|
 C|Polish|pierogi, bigos, kielbasa|polish_restaurant|polish|polska|pierog|krakow|warsaw|B02024_022E+B05006_040E|
 C|Ukrainian|borscht, varenyky|ukrainian_restaurant|ukrain|kyiv|kiev|lviv|B02024_034E+B05006_044E|
-C|Russian|pelmeni, shashlik, blini|russian_restaurant|\brussian|moscow\b(?!.*(pa|id)\b)|pelmeni|\bblini|st\.? petersburg.*russ|B02024_025E+B05006_042E|
+C|Russian|pelmeni, shashlik, blini|russian_restaurant|\brussian|(cafe|restaurant) moscow|pelmeni|\bblini|st\.? petersburg.*russ|B02024_025E+B05006_042E|
 C|Hungarian|goulash, langos, chimney cake|hungarian_restaurant|hungarian|budapest|goulash|\blangos\b|chimney cake|B02024_017E+B05006_035E|
 C|Czech and Slovak|svickova, kolaches|czech_restaurant,slovakian_restaurant|czech|kolach|slovak|bohemian (cafe|restaurant)|prague|B02024_009E+B02024_030E+B05006_034E|
 S|Texas Czech kolaches|kolaches, klobasniky||kolach|B02024_009E|Popular far beyond Czech Texas. Many shops are Cambodian or Korean owned

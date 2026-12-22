@@ -195,15 +195,10 @@
    ]
   },
   {
-   "name": "Southeast Asian",
-   "people_picture": "Satay, laksa, nasi goreng, tea leaf salad",
-   "restaurants_found": 1464,
+   "name": "Malaysian, Singaporean and Indonesian",
+   "people_picture": "Laksa, satay, nasi goreng, roti canai",
+   "restaurants_found": 546,
    "subcategories": [
-    {
-     "name": "Indonesian",
-     "suggestion": "Own map",
-     "also_covers": null
-    },
     {
      "name": "Malaysian",
      "suggestion": "Own map",
@@ -215,17 +210,29 @@
      "also_covers": null
     },
     {
+     "name": "Indonesian",
+     "suggestion": "Own map",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Burmese, Cambodian and Lao",
+   "people_picture": "Tea leaf salad, amok, sticky rice, larb",
+   "restaurants_found": 906,
+   "subcategories": [
+    {
      "name": "Burmese",
      "suggestion": "Own map",
      "also_covers": "Karen, Chin, Shan"
     },
     {
-     "name": "Lao",
+     "name": "Cambodian",
      "suggestion": "Own map",
      "also_covers": null
     },
     {
-     "name": "Cambodian",
+     "name": "Lao",
      "suggestion": "Own map",
      "also_covers": null
     },
@@ -334,9 +341,9 @@
    ]
   },
   {
-   "name": "Middle Eastern and Central Asian",
+   "name": "Middle Eastern",
    "people_picture": "Hummus, falafel, kebabs, shawarma",
-   "restaurants_found": 9455,
+   "restaurants_found": 8698,
    "subcategories": [
     {
      "name": "Lebanese",
@@ -417,7 +424,14 @@
      "name": "Azerbaijani",
      "suggestion": "Own map later",
      "also_covers": null
-    },
+    }
+   ]
+  },
+  {
+   "name": "Central Asian",
+   "people_picture": "Plov, hand-pulled noodles, dumplings, lamb kebabs",
+   "restaurants_found": 798,
+   "subcategories": [
     {
      "name": "Afghan",
      "suggestion": "Own map",
@@ -639,7 +653,7 @@
    ]
   },
   {
-   "name": "African",
+   "name": "Other African",
    "people_picture": "Jollof rice, peanut stew, suya",
    "restaurants_found": 2220,
    "subcategories": [
@@ -849,7 +863,7 @@
    ]
   },
   {
-   "name": "South American",
+   "name": "Other South American",
    "people_picture": "Empanadas, arepas, grilled steak",
    "restaurants_found": 4959,
    "subcategories": [
