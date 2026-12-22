@@ -2229,7 +2229,7 @@
    "community": [],
    "restaurant_tags": [],
    "name_pattern": "",
-   "note": "German and Irish ancestry is common almost everywhere, so community says less here than on other maps. Most Irish and British food is in pubs, which are not counted.",
+   "note": "Most Irish and British food is in pubs, which are not counted.",
    "parts": [
     {
      "id": "german",
@@ -2256,7 +2256,8 @@
       "german_restaurant"
      ],
      "name_pattern": "german\\b|bavaria|schnitzel|biergarten|munich",
-     "map": true
+     "map": true,
+     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
      "id": "british",
@@ -2278,7 +2279,8 @@
       "scottish_restaurant"
      ],
      "name_pattern": "british|english pub|meat pie|\\bpasty|pasties",
-     "map": true
+     "map": true,
+     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
      "id": "irish",
@@ -2305,7 +2307,8 @@
       "irish_restaurant"
      ],
      "name_pattern": "\\birish",
-     "map": true
+     "map": true,
+     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
      "id": "scandinavian-and-finnish",
@@ -2341,7 +2344,8 @@
       "scandinavian_restaurant"
      ],
      "name_pattern": "scandina|swedish|danish\\b|norwegian|nordic|finnish|smorre|aebleskiver",
-     "map": true
+     "map": true,
+     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
      "id": "austrian-and-swiss",
@@ -2395,7 +2399,8 @@
      ],
      "name_pattern": "belgi(?:um|an)\\b|dutch pancake|pannenkoek|holland house"
     }
-   ]
+   ],
+   "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
   },
   {
    "id": "eastern-european",

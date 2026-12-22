@@ -1,9 +1,9 @@
 """Build the parts of the site that are made from the maps and the guides:
   food/<id>/index.html   one guide page per cuisine
-  data/explore.json      what the home page shows and searches: cuisines, dishes, cravings
-  data/places.json       what each city and state is best at
+  data/explore.json      what the home page shows and searches: cuisines, dishes, and the trips on its map
+  img/usa.svg            the outline map behind those trips
   credits.html           every photo and its license
-Run after build_scores.py. Needs only numpy.
+Run after build_scores.py and build_cities.py. Needs only numpy.
 """
 import html
 import json
@@ -11,7 +11,6 @@ import math
 import re
 import shutil
 import unicodedata
-from collections import defaultdict
 from pathlib import Path
 
 import guides
@@ -28,42 +27,69 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
         "bangladeshi": "Kala bhuna", "filipino": "Philippine adobo", "beijing-and-shandong": "Zhajiangmian",
         "cantonese-and-hong-kong": "Har gow", "izakaya-and-yakitori": "Karaage", "korean-barbecue": "Galbi",
         "viet-cajun": "Crayfish as food", "northeastern": "Di san xian", "hmong": "Larb", "kerala": "Sadhya",
-        "hakka": "Abacus seeds", "teochew": "Kway chap", "isan-and-northern-thai": "Green papaya salad", "lao": "Khao poon"}
+        "hakka": "Abacus seeds", "teochew": "Kway chap", "isan-and-northern-thai": "Green papaya salad", "lao": "Khao poon",
+        "central-asian": "Kabuli palaw", "afghan": "Kabuli palaw", "uzbek": "Pilaf", "middle-eastern": "Hummus",
+        "lebanese": "Tabbouleh", "syrian": "Muhammara", "palestinian": "Maqluba", "yemeni": "Saltah",
+        "persian": "Ghormeh sabzi", "turkish": "Lahmacun", "israeli": "Shakshouka", "egyptian": "Koshary",
+        "moroccan": "Tajine", "armenian": "Khorovats", "ethiopian-and-eritrean": "Injera", "ethiopian": "Doro wat",
+        "other-african": "Jollof rice", "nigerian": "Jollof rice", "senegalese-and-gambian": "Yassa (food)", "ghanaian": "Waakye",
+        "italian": "Lasagna", "neapolitan-pizza": "Neapolitan pizza", "roman": "Carbonara", "greek": "Greek salad",
+        "french": "Steak frites", "spanish-and-portuguese": "Paella", "spanish": "Paella", "portuguese": "Pastel de nata",
+        "british-german-and-nordic": "Fish and chips", "german": "Bratwurst", "british": "Fish and chips", "irish": "Irish stew",
+        "scandinavian-and-finnish": "Gravlax", "austrian-and-swiss": "Wiener schnitzel", "eastern-european": "Borscht", "polish": "Pierogi",
+        "ukrainian": "Borscht", "russian": "Pelmeni", "hungarian": "Goulash", "czech-and-slovak": "Svíčková",
+        "georgian": "Khachapuri", "jewish-deli": "Pastrami on rye", "mexican": "Taco", "oaxacan": "Tlayuda",
+        "guerrero": "Pozole", "central-american": "Pupusa", "salvadoran": "Pupusa", "guatemalan": "Kak'ik",
+        "honduran": "Baleada", "nicaraguan": "Vigorón", "costa-rican-and-panamanian": "Casado", "peruvian": "Ceviche",
+        "brazilian": "Feijoada", "other-south-american": "Bandeja paisa", "colombian": "Bandeja paisa", "venezuelan": "Pabellón criollo",
+        "ecuadorian": "Encebollado", "argentine": "Empanada", "cuban-puerto-rican-and-dominican": "Mofongo", "cuban": "Ropa vieja",
+        "puerto-rican": "Mofongo", "dominican": "Mangú", "jamaican-haitian-and-trinidadian": "Jerk (cooking)", "jamaican": "Jerk (cooking)",
+        "haitian": "Griot (food)", "trinidadian": "Doubles (food)", "bajan-and-eastern-caribbean": "Cou-cou", "hawaiian-and-pacific": "Poke (dish)",
+        "hawaiian": "Poke (dish)", "american-regional": "Gumbo", "soul-food": "Fried chicken", "cajun-and-creole": "Gumbo",
+        "kurdish": "Dolma", "iraqi": "Masgouf", "jordanian": "Mansaf", "gulf-and-saudi": "Kabsa",
+        "uyghur": "Dapanji", "mongolian": "Buuz", "kazakh-and-kyrgyz": "Beshbarmak", "azerbaijani": "Qutab",
+        "algerian-and-tunisian": "Chorba", "eritrean": "Zigni", "somali": "Sambusa", "sudanese": "Ful medames",
+        "kenyan-and-east-african": "Ugali", "ivorian-guinean-and-malian": "Attiéké", "liberian-and-sierra-leonean": "Groundnut stew", "cameroonian": "Ndolé",
+        "congolese": "Saka-saka", "cape-verdean": "Cachupa", "south-african": "Bobotie", "sicilian": "Arancini",
+        "northern-italian": "Risotto", "italian-american-red-sauce": "Spaghetti and meatballs", "basque": "Basque cheesecake", "dutch-and-belgian": "Moules-frites",
+        "romanian-and-moldovan": "Mititei", "bulgarian-and-macedonian": "Shopska salad", "bosnian": "Ćevapi", "serbian-and-croatian": "Pljeskavica",
+        "albanian-and-kosovar": "Tavë kosi", "lithuanian-and-latvian": "Šaltibarščiai", "pueblan": "Mole poblano", "jaliscan": "Birria",
+        "michoacan": "Carnitas", "sinaloan-and-mariscos": "Taco gobernador", "sonoran": "Sonoran hot dog", "yucatecan": "Papadzul",
+        "veracruz": "Huachinango a la Veracruzana", "mexico-city": "Chilaquiles", "northern-and-norteno": "Burrito", "baja": "Fish taco",
+        "tex-mex": "Fajita", "new-mexican": "Carne adovada", "belizean": "Rice and beans", "pollo-a-la-brasa": "Pollo a la brasa",
+        "chifa-and-nikkei": "Arroz chaufa", "brazilian-home-style": "Moqueca", "bolivian": "Silpancho", "uruguayan-and-paraguayan": "Chivito (sandwich)",
+        "chilean": "Pastel de choclo", "guyanese-and-surinamese": "Pepperpot", "bahamian": "Conch fritter", "traditional-hawaiian": "Laulau",
+        "samoan-and-tongan": "Oka iʻa", "chamorro": "Kelaguen", "fijian": "Kokoda (dish)", "marshallese-and-micronesian": "Breadfruit",
+        "australian-and-new-zealand": "Meat pie (Australia and New Zealand)",
+        }
 # Which script to show a dish name in
 LANG = {"chinese": "zh", "taiwanese": "zh", "japanese": "ja", "korean": "ko", "thai": "th", "burmese": "my", "cambodian": "km",
         "lao": "lo", "pakistani": "ur", "bangladeshi": "bn", "bengali": "bn", "gujarati": "gu", "tamil-and-chettinad": "ta",
         "telugu-andhra-and-hyderabadi": "te", "kerala": "ml", "karnataka-and-udupi": "kn", "sri-lankan": "si", "tibetan": "bo",
         "nepali": "hi", "indian": "hi", "indian-and-south-asian": "hi"}
 CRAVINGS = {
-    "Noodles": "Dandan noodles|Lanzhou beef noodle soup|Wonton noodles|Zhajiangmian|Biangbiang noodles|Liangpi|Hokkien mee|Misua|Kway chap|Crossing-the-bridge noodles|Mixian (noodle)|Luosifen|Guangxi cuisine|Beef noodle soup|Oyster vermicelli|Danzai noodles|Ramen|Tonkotsu ramen|Tsukemen|Udon|Soba|Sanuki udon|Japchae|Naengmyeon|Jajangmyeon|Jjamppong|Pho|Bún thịt nướng|Bún bò Huế|Mì Quảng|Cao lầu|Bún chả|Pad thai|Khao soi|Boat noodles|Nam ngiao|Pancit|La Paz Batchoy|Laksa|Char kway teow|Mie goreng|Mohinga|Kuyteav|Ohn no khao swè|Nan gyi thoke|Khao piak sen|Khao poon|Thukpa|Lasagna|Carbonara|Spaghetti alla puttanesca|Erkuai",
-    "Soup and stew": "Hot pot|Lanzhou beef noodle soup|Wonton noodles|Instant-boiled mutton|Paomo|Buddha Jumps Over the Wall|Suan cai|Miso soup|Kimchi-jjigae|Doenjang-jjigae|Samgyetang|Sundubu-jjigae|Seolleongtang|Gamjatang|Haejang-guk|Pho|Bún bò Huế|Canh chua|Tom yum|Sinigang|Bulalo|Dinengdeng|Papaitan|Bak kut teh|Soto ayam|Rawon|Samlar machu|Samlar kako|Or lam|Nihari|Haleem|Hyderabadi haleem|Manchow soup|Thukpa|Sambar (dish)|Saltah|Doro wat|Mafé|Ghormeh sabzi|Coq au vin|Caldo verde|Irish stew|Borscht|Goulash|Matzah ball soup|Pozole|Pepián|Feijoada|Moqueca|Encebollado|Sancocho|Gumbo|Tajine|Étouffée|Ramen",
-    "Dumplings": "Xiaolongbao|Jiaozi|Har gow|Dim sum|Shengjian mantou|Momo (food)|Bánh bột lọc|Manti (food)|Pierogi|Pelmeni|Khinkali|Yanpi",
-    "Rice": "Claypot rice|Congee|Teochew porridge|Cifantuan|Minced pork rice|Donburi|Unadon|Japanese curry|Bibimbap|Cơm tấm|Cơm hến|Phat kaphrao|Khao yam|Tapsilog|Bringhe|Nasi goreng|Hainanese chicken rice|Nasi lemak|Nasi kandar|Nasi padang|Nam khao|Biryani|Sindhi biryani|Kacchi biryani|Nepalese cuisine|Lamprais|Pongal (dish)|Hyderabadi biryani|Pulihora|Sadhya|Bisi bele bath|Kolkata biryani|Kabuli palaw|Pilaf|Maqluba|Mandi (food)|Tahdig|Koshary|Jollof rice|Paella|Gallo pinto|Arroz con gandules|Jambalaya|Bandeja paisa|Pabellón criollo|Plate lunch|Loco moco",
-    "Curry": "Japanese curry|Green curry|Massaman curry|Kaeng hang le|Kaeng som|Kaeng tai pla|Khua kling|Khao soi|Laksa|Roti canai|Rendang|Nasi kandar|Fish amok|Butter chicken|Chana masala|Palak paneer|Rogan josh|Chicken karahi|Shorshe ilish|Dal makhani|Sarson ka saag|Korma|Kosha mangsho|Machher jhol|Vindaloo|Xacuti|Chicken Chettinad|Dal|Curry goat|Doubles (food)|Kare-kare",
-    "Grilled": "Peking duck|Char siu|Yakitori|Korean barbecue|Galbi|Samgyeopsal|Bulgogi|Bún thịt nướng|Bún chả|Kai yang|Sai oua|Chicken inasal|Satay|Tandoori chicken|Seekh kebab|Chapli kebab|Galouti kebab|Sajji|Sekuwa|Shashlik|Chelow kabab|İskender kebap|Khorovats|Suya|Souvlaki|Gyros|Steak frites|Bratwurst|Asado|Jerk (cooking)|Tocino",
-    "Seafood": "Fish ball|Oyster omelette|Oyster vermicelli|Sushi|Sashimi|Unadon|Chả cá Lã Vọng|Crayfish as food|Kaeng som|Kinilaw|Chilli crab|Black pepper crab|Fish amok|Mohinga|Shorshe ilish|Machher jhol|Fish and chips|Gravlax|Bacalhau à Brás|Paella|Ceviche|Moqueca|Encebollado|Ackee and saltfish|Poke (dish)|Étouffée|Har gow|Gỏi cuốn",
-    "Bread and wraps": "Jianbing|Roujiamo|Gua bao|Popiah|Guangbing|Bánh mì|Bánh xèo|Roti canai|Kaya toast|Naan|Dosa (food)|Chatamari|Kottu roti|Appam|Chole bhature|Kulcha|Thepla|Vada pav|Pav bhaji|Pesarattu|Parotta|Masala dosa|Neer dosa|Kati roll|Lahmacun|Ful medames|Injera|Neapolitan pizza|Gyros|Smørrebrød|Khachapuri|Pastrami on rye|Bagel and cream cheese|Taco|Pupusa|Baleada|Arepa|Cuban sandwich|Doubles (food)|Shakshouka",
-    "Fried and crispy": "Laziji|Shengjian mantou|Stinky tofu|Chai tow kway|Ngo hiang|Taiwanese fried chicken|Tempura|Tonkatsu|Karaage|Kushikatsu|Agedashi dofu|Korean fried chicken|Yangnyeom chicken|Padak|Pajeon|Kkanpunggi|Tangsuyuk|Chả giò|Bánh xèo|Lumpiang Shanghai|Sisig|Bagnet|Samosa|Panipuri|Sel roti|Sha phaley|Kerala beef fry|Gobi manchurian|Chilli chicken|Kibbeh|Schnitzel|Wiener schnitzel|Patatas bravas|Fish and chips|Milanesa|Empanada|Griot (food)|Fried chicken|Vigorón",
-    "Sweet": "Tanghulu|Bubble tea|Red tortoise cake|Vietnamese iced coffee|Egg coffee|Mango sticky rice|Halo-halo|Cendol|Kaya toast|Masala chai|Pitha|Puran poli|Mysore pak|Rasgulla|Mishti doi|Bebinca|Knafeh|Pastel de nata|Kolach (cake)|Croissant",
+    "Noodles": "Dandan noodles|Lanzhou beef noodle soup|Wonton noodles|Zhajiangmian|Biangbiang noodles|Liangpi|Hokkien mee|Misua|Kway chap|Crossing-the-bridge noodles|Mixian (noodle)|Luosifen|Guangxi cuisine|Beef noodle soup|Oyster vermicelli|Danzai noodles|Ramen|Tonkotsu ramen|Tsukemen|Udon|Soba|Sanuki udon|Japchae|Naengmyeon|Jajangmyeon|Jjamppong|Pho|Bún thịt nướng|Bún bò Huế|Mì Quảng|Cao lầu|Bún chả|Pad thai|Khao soi|Boat noodles|Nam ngiao|Pancit|La Paz Batchoy|Laksa|Char kway teow|Mie goreng|Mohinga|Kuyteav|Ohn no khao swè|Nan gyi thoke|Khao piak sen|Khao poon|Thukpa|Lasagna|Carbonara|Spaghetti alla puttanesca|Erkuai|Laghman (food)|Tsuivan|Beshbarmak|Ash reshteh|Tallarín saltado|Sapasui|Saimin|Cacio e pepe|Amatriciana sauce|Pasta alla Norma|Pasta con le sarde|Tortellini|Tagliatelle|Bolognese sauce|Spaghetti and meatballs|Baked ziti|Pastitsio|Spätzle",
+    "Soup and stew": "Hot pot|Lanzhou beef noodle soup|Wonton noodles|Instant-boiled mutton|Paomo|Buddha Jumps Over the Wall|Suan cai|Miso soup|Kimchi-jjigae|Doenjang-jjigae|Samgyetang|Sundubu-jjigae|Seolleongtang|Gamjatang|Haejang-guk|Pho|Bún bò Huế|Canh chua|Tom yum|Sinigang|Bulalo|Dinengdeng|Papaitan|Bak kut teh|Soto ayam|Rawon|Samlar machu|Samlar kako|Or lam|Nihari|Haleem|Hyderabadi haleem|Manchow soup|Thukpa|Sambar (dish)|Saltah|Doro wat|Mafé|Ghormeh sabzi|Coq au vin|Caldo verde|Irish stew|Borscht|Goulash|Matzah ball soup|Pozole|Pepián|Feijoada|Moqueca|Encebollado|Sancocho|Gumbo|Tajine|Étouffée|Ramen|Mansaf|Chuchvara|Fahsa|Harira|Chorba|Mulukhiyah|Piti (food)|Zigni|Shiro (food)|Egusi|Groundnut stew|Peppersoup|Palm butter|Ndolé|Cachupa|Kedjenou|Saka-saka|Osso buco|Avgolemono|French onion soup|Beef bourguignon|Bouillabaisse|Cassoulet|Gazpacho|Marmitako|Carbonade flamande|Żurek|Shchi|Halászlé|Chicken paprikash|Šaltibarščiai|Kharcho|Tafelspitz|Birria|Carne en su jugo|Sopa de lima|Caldo de queso|Chilpachole|Chili con carne|Posole|Kak'ik|Sopa de caracol|Hudut|Ajiaco|Sopa de maní|Cazuela|Pepperpot|Oxtail|Soup joumou|Callaloo|Oil down|Cioppino|Tashrib|Begova čorba|Ciorbă de burtă|Tarator",
+    "Dumplings": "Xiaolongbao|Jiaozi|Har gow|Dim sum|Shengjian mantou|Momo (food)|Bánh bột lọc|Manti (food)|Pierogi|Pelmeni|Khinkali|Yanpi|Mantu (food)|Aushak|Chuchvara|Buuz|Khuushuur|Varenyky|Cepelinai|Tortellini|Samsa (food)",
+    "Rice": "Claypot rice|Congee|Teochew porridge|Cifantuan|Minced pork rice|Donburi|Unadon|Japanese curry|Bibimbap|Cơm tấm|Cơm hến|Phat kaphrao|Khao yam|Tapsilog|Bringhe|Nasi goreng|Hainanese chicken rice|Nasi lemak|Nasi kandar|Nasi padang|Nam khao|Biryani|Sindhi biryani|Kacchi biryani|Nepalese cuisine|Lamprais|Pongal (dish)|Hyderabadi biryani|Pulihora|Sadhya|Bisi bele bath|Kolkata biryani|Kabuli palaw|Pilaf|Maqluba|Mandi (food)|Tahdig|Koshary|Jollof rice|Paella|Gallo pinto|Arroz con gandules|Jambalaya|Bandeja paisa|Pabellón criollo|Plate lunch|Loco moco|Bariis|Pilau (food)|Kabsa|Machboos|Quzi|Zereshk polo|Polu|Waakye|Thieboudienne|Risotto|Arroz a la tumbada|Rice and beans|Casado|Arroz con pato|Arroz chaufa|Moros y cristianos|Pelau|Cook-up rice|Diri ak djon djon|Red beans and rice|Morisqueta|Chifrijo|Spam musubi",
+    "Curry": "Japanese curry|Green curry|Massaman curry|Kaeng hang le|Kaeng som|Kaeng tai pla|Khua kling|Khao soi|Laksa|Roti canai|Rendang|Nasi kandar|Fish amok|Butter chicken|Chana masala|Palak paneer|Rogan josh|Chicken karahi|Shorshe ilish|Dal makhani|Sarson ka saag|Korma|Kosha mangsho|Machher jhol|Vindaloo|Xacuti|Chicken Chettinad|Dal|Curry goat|Doubles (food)|Kare-kare|Bunny chow|Roti|Curry|Dhalpuri|Poulet à la moambe",
+    "Grilled": "Peking duck|Char siu|Yakitori|Korean barbecue|Galbi|Samgyeopsal|Bulgogi|Bún thịt nướng|Bún chả|Kai yang|Sai oua|Chicken inasal|Satay|Tandoori chicken|Seekh kebab|Chapli kebab|Galouti kebab|Sajji|Sekuwa|Shashlik|Chelow kabab|İskender kebap|Khorovats|Suya|Souvlaki|Gyros|Steak frites|Bratwurst|Asado|Jerk (cooking)|Tocino|Shawarma|Kebab|Masgouf|Merguez|Nyama choma|Boerewors|Tibs|Mititei|Kebapche|Ćevapi|Pljeskavica|Qofte|Mtsvadi|Carne asada|Al pastor|Pescado zarandeado|Poc chuc|Cabrito|Discada|Fajita|Pollo a la brasa|Anticucho|Churrasco|Provoleta|Barbecue in the United States|Jerusalem mixed grill|Piri piri|Kielbasa|Kālua",
+    "Seafood": "Fish ball|Oyster omelette|Oyster vermicelli|Sushi|Sashimi|Unadon|Chả cá Lã Vọng|Crayfish as food|Kaeng som|Kinilaw|Chilli crab|Black pepper crab|Fish amok|Mohinga|Shorshe ilish|Machher jhol|Fish and chips|Gravlax|Bacalhau à Brás|Paella|Ceviche|Moqueca|Encebollado|Ackee and saltfish|Poke (dish)|Étouffée|Har gow|Gỏi cuốn|Banku (dish)|Garba (food)|Taramasalata|Pulpo a la gallega|Gambas al ajillo|Bacalhau|Carne de porco à alentejana|Moules-frites|Crni rižot|Aguachile|Taco gobernador|Fish taco|Huachinango a la Veracruzana|Hudut|Tiradito|Conch fritter|Conch salad|Lomi salmon|Kokoda (dish)|Oka iʻa|Shrimp and grits|Lobster roll|Po' boy|Cioppino|Pickled herring|Acarajé|Vatapá|Cou-cou|Gefilte fish|Pasta con le sarde",
+    "Bread and wraps": "Jianbing|Roujiamo|Gua bao|Popiah|Guangbing|Bánh mì|Bánh xèo|Roti canai|Kaya toast|Naan|Dosa (food)|Chatamari|Kottu roti|Appam|Chole bhature|Kulcha|Thepla|Vada pav|Pav bhaji|Pesarattu|Parotta|Masala dosa|Neer dosa|Kati roll|Lahmacun|Ful medames|Injera|Neapolitan pizza|Gyros|Smørrebrød|Khachapuri|Pastrami on rye|Bagel and cream cheese|Taco|Pupusa|Baleada|Arepa|Cuban sandwich|Doubles (food)|Shakshouka|Bolani|Tandoor bread|Nan (bread)|Manakish|Pide|Qutab|Feteer meshaltet|Falafel|Shawarma|Canjeero|Kisra|Pizza marinara|Calzone|Quesadilla|Tlayuda|Memela|Cemita|Torta ahogada|Huarache (food)|Tlacoyo|Pambazo|Burrito|Breakfast taco|Puffy taco|Panucho|Cachapa|Pandebono|Chipa|Sopa paraguaya|Chivito (sandwich)|Completo|Francesinha|Pincho|Soda bread|Pretzel|Reuben sandwich|Cornbread|Po' boy|Lobster roll|Bake and shark|Börek|Byrek|Johnnycake|Sonoran hot dog|Boxty|Lefse",
+    "Fried and crispy": "Laziji|Shengjian mantou|Stinky tofu|Chai tow kway|Ngo hiang|Taiwanese fried chicken|Tempura|Tonkatsu|Karaage|Kushikatsu|Agedashi dofu|Korean fried chicken|Yangnyeom chicken|Padak|Pajeon|Kkanpunggi|Tangsuyuk|Chả giò|Bánh xèo|Lumpiang Shanghai|Sisig|Bagnet|Samosa|Panipuri|Sel roti|Sha phaley|Kerala beef fry|Gobi manchurian|Chilli chicken|Kibbeh|Schnitzel|Wiener schnitzel|Patatas bravas|Fish and chips|Milanesa|Empanada|Griot (food)|Fried chicken|Vigorón|Falafel|Samsa (food)|Khuushuur|Brik|Sambusa|Akara|Kelewele|Alloco|Arancini|Pizza fritta|Carciofi alla giudia|Chicken parmesan|Spanakopita|Croquette|Smažený sýr|Lángos|Chicken Kiev|Pirozhki|Potato pancake|Carnitas|Nachos|Pollo con tajadas|Fry jack|Coxinha|Acarajé|Tequeño|Tostones|Alcapurria|Vaca frita|Chicharrón|Pholourie|Conch fritter|French fries|Rösti|Fish taco|Silpancho|Tahdig|Banitsa",
+    "Sweet": "Tanghulu|Bubble tea|Red tortoise cake|Vietnamese iced coffee|Egg coffee|Mango sticky rice|Halo-halo|Cendol|Kaya toast|Masala chai|Pitha|Puran poli|Mysore pak|Rasgulla|Mishti doi|Bebinca|Knafeh|Pastel de nata|Kolach (cake)|Croissant|Baklava|Baursak|Loukoumades|Tiramisu|Cannoli|Crêpe|Churro|Basque cheesecake|Sticky toffee pudding|Cinnamon roll|Apple strudel|Belgian waffle|Pannenkoek|Stroopwafel|Pączki|Kürtőskalács|Papanași|Tufahija|Churchkhela|Mandazi|Melktert|Uchepo|Sopaipilla|Biscochito|Picarones|Brigadeiro|Alfajor|Torta frita|Flan|Tembleque|Habichuelas con dulce|Guava duff|Shave ice|Malasada|Haupia|Pavlova (dessert)|Lamington|Beignet|Sweet potato pie|Candied sweet potatoes",
 }
-STATES = dict(x.split(" ", 1) for x in "AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC Washington, DC|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming".split("|"))
-
 INDEX = {c["id"]: c for c in read("data/map/index.json")}
+KNOWN = read("data/cuisine-cities.json")
 PHOTOS = read("data/pages/photos.json")
 PAGES = guides.load()
 TASTE = guides.profiles(PAGES)
-PLATES = {}
-for line in (ROOT / "data/pages/plates.txt").read_text().splitlines():
-    if line and line[0] != "#":
-        i, rest = line.split(": ", 1)
-        PLATES[i] = [dict(zip(("wiki", "name"), x.split("="))) for x in rest.split(", ")]
-
 img = lambda wiki: PHOTOS.get(wiki, {}).get("img")
 kids = lambda i: [p for p in PAGES.values() if p["parent"] == i]
 
 
 def dishes(i):
-    return PAGES[i]["popular"] + PAGES[i]["deeper"] if i in PAGES else PLATES.get(i, [])
+    return PAGES[i]["popular"] + PAGES[i]["deeper"] if i in PAGES else []
 
 
 def hero(i):
@@ -109,7 +135,7 @@ def taste_words(i):
 
 
 def bars(i):
-    lv, where = dict(zip(guides.TASTES, TASTE[i]["levels"])), {k.lower(): v for k, v in PAGES[i]["from"]}
+    lv, where = dict(zip(guides.TASTES, TASTE[i]["levels"])), {{"umami": "savory", "fragrant": "aromatic"}.get(k.lower(), k.lower()): v for k, v in PAGES[i]["from"]}
     rows = ""
     for k, name in SHOWN:
         n = step(lv[k])
@@ -143,6 +169,8 @@ def page(i):
     plates = "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in sub if hero(s["id"]))
     to = f"{m}:{i}" if styled(i) else m
     where = "".join(f'<li><a href="../../#{i}/{x["id"]}"><b>{e(x["name"])}</b>, {e(x["state"])}</a></li>' for x in top)
+    if not where:
+        where = "".join(f'<li><a href="../../#city/{c}"><b>{e(n)}</b>, {e(st)}</a></li>' for c, n, st in KNOWN.get(i, []))
     used = {d["wiki"] for d in p["popular"] + p["deeper"] if img(d["wiki"])} | {hero(s["id"]) for s in sub if hero(s["id"])} | ({h} if h else set())
     credit = "".join(
         f'<li><a href="{e(c["source"])}">{e(w)}</a> by {e(c["author"])}, ' + (f'<a href="{e(c["licence_url"])}">{e(c["licence"])}</a>' if c.get("licence_url") else e(c["licence"])) + "</li>"
@@ -172,11 +200,11 @@ def page(i):
 {f'<section><h2>{"Then try" if cards else "What to try"}</h2><div class="rows">{rows}</div></section>' if rows else ""}
 {f'<section><h2>Go deeper</h2><div class="plates">{plates}</div></section>' if plates else ""}
 {f'<section class="eat"><h2>How to eat it</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in p["eat"])}</ul></section>' if p["eat"] else ""}
-{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol><a class="go" href="../../#{i}">Open the map</a></section>' if where else ""}
+{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">Open the map</a>' if top else ""}</section>' if where else ""}
 {f'<section><h2>More {e(up["name"])}</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
 </main>
 <footer>
-<details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, cuisines whose encyclopedia articles talk more about heat and sourness do tend to score higher here for both. Sweetness did not line up with the articles, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
+<details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul>{credit}{"".join(f'<li>{e(PHOTOS[hero(s["id"])]["img"])}: <a href="{e(PHOTOS[hero(s["id"])]["source"])}">{e(PHOTOS[hero(s["id"])]["author"])}</a>, {e(PHOTOS[hero(s["id"])]["licence"])}</li>' for s in siblings if hero(s["id"]) not in used)}</ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
 <script>
@@ -204,7 +232,7 @@ def explore():
         everything.setdefault(i, (p["name"], None, p["parent"]))
     for i, (name, region, parent) in everything.items():
         h = hero(i)
-        cuisines.append({"id": i, "name": name, "region": region or everything[parent][1], "parent": parent, "map": map_for(i), "style": styled(i),
+        cuisines.append({"id": i, "name": name, "short": PAGES[i]["name"] if i in PAGES else name, "region": region or everything[parent][1], "parent": parent, "map": map_for(i), "style": styled(i),
                          "img": img(h) if h else None, "dish": next((d["name"] for d in dishes(i) if d["wiki"] == h), None),
                          "guide": i in PAGES, "top": INDEX[i]["top"][0] if i in INDEX and INDEX[i]["top"] else None, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
     tags = {}
@@ -222,58 +250,100 @@ def explore():
     lost = set(tags) - set(by_dish)
     if lost:
         print("cravings without a dish:", sorted(lost))
-    return {"cravings": list(CRAVINGS), "cuisines": cuisines, "dishes": list(by_dish.values())}
+    return {"cravings": list(CRAVINGS), "cuisines": cuisines, "dishes": list(by_dish.values()), "trips": trips()}
 
 
 def credits():
     rows = "".join(f'<li><a href="{e(c["source"])}">{e(w)}</a> by {e(c["author"])}, ' + (f'<a href="{e(c["licence_url"])}">{e(c["licence"])}</a>' if c.get("licence_url") else e(c["licence"])) + "</li>"
-                   for w, c in sorted(PHOTOS.items()) if c.get("img"))
+                   for w, c in [*sorted(PHOTOS.items()), *((v["img"].replace("-", " ").title(), v) for v in read("data/pages/city-photos.json").values())] if c.get("img"))
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Photo credits</title><link rel="stylesheet" href="food/guide.css"></head>
 <body><header class="top"><a href="./">USA World Food Map</a></header><main><section><h2>Photo credits</h2><p>All photos come from Wikimedia Commons. They are resized, and round ones are cropped.</p><ul>{rows}</ul></section></main><footer></footer></body></html>
 """
 
 
-def miles(a, b):
-    r = math.pi / 180
-    h = math.sin((b[0] - a[0]) * r / 2) ** 2 + math.cos(a[0] * r) * math.cos(b[0] * r) * math.sin((b[1] - a[1]) * r / 2) ** 2
-    return 7918 * math.asin(math.sqrt(h))
+def cone(lat0, lat1, turn, center, scale, at):
+    """Equal-area conic projection, set up the way d3's geoAlbersUsa does it."""
+    s0, s1 = math.sin(math.radians(lat0)), math.sin(math.radians(lat1))
+    n, c = (s0 + s1) / 2, 1 + s0 * (s0 + s1 - s0)
+    r0 = math.sqrt(c) / n
+
+    def raw(lon, lat):
+        r, x = math.sqrt(max(0, c - 2 * n * math.sin(math.radians(lat)))) / n, math.radians(lon) * n
+        return r * math.sin(x), r0 - r * math.cos(x)
+    cx, cy = raw(*center)
+
+    def project(lon, lat):
+        x, y = raw((lon + turn + 540) % 360 - 180, lat)
+        return at[0] + scale * (x - cx), at[1] - scale * (y - cy)
+    return project
 
 
-def places():
-    """For every city with an area on any map, and every state: the cuisines it ranks best for."""
-    spots, towns = [], {}
-    for c in INDEX.values():
-        if c.get("pool") is False:
+K, X, Y = 1200, 480, 280
+LOWER = cone(29.5, 45.5, 96, (-.6, 38.7), K, (X, Y))
+ALASKA = cone(55, 65, 154, (-2, 58.5), K * .3, (X - .307 * K, Y + .201 * K))
+HAWAII = cone(8, 18, 157, (-3, 19.9), K, (X - .19 * K, Y + .212 * K))
+
+
+def spot(lon, lat):
+    return (ALASKA if lat > 50 else HAWAII if lat < 24 and lon < -140 else LOWER)(lon, lat)
+
+
+def outline():
+    """img/usa.svg from the same state shapes the map uses."""
+    t = read("data/map/states-10m.json")
+    (kx, ky), (tx, ty) = t["transform"]["scale"], t["transform"]["translate"]
+    arcs = []
+    for arc in t["arcs"]:
+        x = y = 0
+        pts = []
+        for dx, dy in arc:
+            x, y = x + dx, y + dy
+            pts.append((x * kx + tx, y * ky + ty))
+        arcs.append(pts)
+    d = []
+    for g in t["objects"]["states"]["geometries"]:
+        if g["id"] in ("60", "66", "69", "72", "78"):
             continue
-        broad = not c.get("parent") or INDEX[c["parent"]].get("pool") is False
-        for h in read(f"data/map/{c['id']}.json")["hubs"]:
-            key = (h["name"], h["state"])
-            if key not in towns or h["score"] > towns[key][2]:
-                towns[key] = (h["lat"], h["lon"], h["score"])
-            if broad:
-                spots.append((c["id"], h["rank"], h["id"], h["lat"], h["lon"], h["state"]))
-    grid = defaultdict(list)
-    for s in spots:
-        grid[int(s[3]), int(s[4])].append(s)
+        for poly in g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]]:
+            for ring in poly:
+                line = [p for a in ring for p in (arcs[a] if a >= 0 else arcs[~a][::-1])]
+                if any(lon > 0 for lon, _ in line) or g["id"] == "15" and max(lon for lon, _ in line) < -161:
+                    continue
+                out = []
+                for p in (spot(*q) for q in line):
+                    if not out or abs(p[0] - out[-1][0]) + abs(p[1] - out[-1][1]) > 1.6:
+                        out.append(p)
+                if len(out) > 3:
+                    d.append("M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in out) + "Z")
+    (ROOT / "img/usa.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610"><path d="{"".join(d)}" fill="#26314f" stroke="#141b2e" stroke-width="1.4" stroke-linejoin="round"/></svg>')
 
-    def best(found):
-        top = {}
-        for s in found:
-            if s[0] not in top or s[1] < top[s[0]][1]:
-                top[s[0]] = s
-        return [[s[0], s[1], s[2]] for s in sorted(top.values(), key=lambda s: s[1])[:10]]
 
-    out = []
-    for (name, state), (lat, lon, _) in sorted(towns.items()):
-        near = [s for a in (-1, 0, 1) for b in (-1, 0, 1) for s in grid[int(lat) + a, int(lon) + b] if miles((lat, lon), s[3:5]) <= 20]
-        out.append([f"{name}, {state}", best(near)])
-    for code, name in STATES.items():
-        mine = best([s for s in spots if s[5] == code])
-        if mine and code != "DC":
-            out.append([name, mine])
-    return [x for x in out if x[1]]
+LOCAL = {"basque", "new-mexican", "sonoran", "hmong", "samoan-and-tongan", "somali", "tex-mex"}  # no map of their own, but clearly tied to a place
+SKIP = {"Flushing", "Astoria", "Elmhurst", "Bronx", "Saint Albans", "Jacksonville"}  # parts of a bigger city
 
+
+def trips(limit=18):
+    """Places worth going to for one thing: near the top of the US for it, far above the usual share, spread out."""
+    options = []
+    for c in read("data/cities.json"):
+        for r in c["top"][:3] + c["punch"][:4]:
+            cuisine, rank, times, n = r[:4]
+            if times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and (rank or cuisine in LOCAL) and (rank or 99) <= (6 if times < 12 else 99) and hero(cuisine) and c["name"] not in SKIP:
+                sure = min(1, math.log1p(n) / math.log(13)) * (1 if rank == 1 else .9 if (rank or 99) <= 3 else .78)
+                options.append((math.log(min(times, 30)) * sure * (1.2 if c["kind"] == "town" else 1), c, r))
+    top = lambda i: next((x["id"] for x in INDEX.values() if any(p["id"] == i for p in x.get("parts", []))), i)
+    chosen, used = [], []
+    for score, c, r in sorted(options, key=lambda o: -o[0]):
+        x, y = spot(c["lon"], c["lat"])
+        if used.count(top(r[0])) >= (1 if top(r[0]) == "british-german-and-nordic" else 2) or any(q["c"] == r[0] for q in chosen) or any(abs(x - q["x"]) < 138 and abs(y - q["y"]) < 106 for q in chosen):
+            continue
+        used.append(top(r[0]))
+        chosen.append({"city": c["id"], "place": f'{c["name"]}, {c["state"]}', "c": r[0], "name": PAGES[r[0]]["name"].split(" and ")[0],
+                       "img": img(hero(r[0])), "x": round(x, 1), "y": round(y, 1)})
+        if len(chosen) == limit:
+            break
+    return chosen
 
 def main():
     food = ROOT / "food"
@@ -286,10 +356,10 @@ def main():
         (food / i / "index.html").write_text(page(i))
     dump = lambda p, d: (ROOT / p).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     (ROOT / "credits.html").write_text(credits())
-    x, pl = explore(), places()
+    outline()
+    x = explore()
     dump("data/explore.json", x)
-    dump("data/places.json", pl)
-    print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes,", len(pl), "places")
+    print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes,", len(x["trips"]), "trips")
     print("cuisines without a photo:", [c["id"] for c in x["cuisines"] if not c["img"]])
 
 

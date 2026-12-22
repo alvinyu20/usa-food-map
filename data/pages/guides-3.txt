@@ -1,0 +1,439 @@
+# Central Asia, the Middle East and Africa. The format is explained at the top of guides-1.txt
+
+@central-asian||Central Asian||Silk Road food. Lamb, dumplings, noodles and big pots of rice, with spices that stay gentle.
++ Pilaf|Plov|Rice cooked with lamb, carrots and onions in one heavy pot.|000132
++ Shashlik|Shashlik|Big cubes of meat grilled over coals.|010221
++ Manti (food)|Manti|Steamed dumplings, usually lamb and onion.|010221
++ Samsa (food)|Samsa|Meat pastry baked against the wall of a clay oven.|000221
+* Laghman (food)|Laghman|Pulled noodles with beef, peppers and broth.|110212
+* Kabuli palaw|Kabuli pulao|Afghan rice with lamb, carrots and raisins.|001132
+* Beshbarmak|Beshbarmak|Boiled meat over wide noodles, with a cup of broth.|000220
+* Tandoor bread|Clay oven bread|Round loaves stamped in the middle, torn and shared.|000000
+= Umami: slow-cooked lamb, rich broth
+= Sour: yogurt, vinegar on dumplings
+= Rich: lamb fat, butter
+= Fragrant: cumin, coriander seed, black pepper, dill
+> Order one big rice dish for the table and add grilled meat.
+> Drink hot tea with the meal. It cuts the fat.
+> Tear bread by hand and pass it around.
+~ Grilled lamb ribs 000221|Tomato and onion salad 020001|Lentil soup 010111|Carrot salad 121002|Yogurt soup 020111|Noodle soup 010212
+
+@afghan|central-asian|Afghan|غذای افغانی|Fragrant rice, grilled lamb and cool yogurt. Warm spices, very little heat.
+! Rice comes first|Long grains, parboiled and then steamed with stock and spices.
+! Yogurt on top|Garlic yogurt finishes dumplings and vegetables.
+! Crossroads|It borrows from Iran, India and Central Asia at once.
++ Kabuli palaw|Kabuli pulao|The national dish: rice, lamb, carrots and raisins.|001132
++ Mantu (food)|Mantu|Dumplings under garlic yogurt and split peas.|120222
++ Bolani|Bolani|Thin fried flatbread stuffed with potato or leeks.|110021
+* Aushak|Aushak|Leek dumplings with yogurt and dried mint.|120112
+* Borani|Borani banjan|Fried eggplant layered with tomato and garlic yogurt.|120122
+~ Lamb kebab 100222|Chapli kebab 200222|Spinach stew 010112|Green chutney 230002|Chicken korma 110123|Lentil soup 010112
+
+@uzbek|central-asian|Uzbek|Oʻzbek taomlari|The heart of Silk Road cooking: plov, clay-oven bread and lamb.
+! Plov is an event|It's made in a huge cauldron, often for weddings and guests.
+! The tandoor|Bread and samsa bake stuck to its walls.
+! Mild and meaty|Cumin and onion do most of the work.
++ Pilaf|Plov|Rice, lamb and yellow carrots, cooked in lamb fat.|000132
++ Samsa (food)|Samsa|Flaky pastry with lamb and onion.|000221
++ Shashlik|Shashlik|Skewers of lamb with raw onion.|010221
+* Laghman (food)|Lagman|Hand-pulled noodles in meaty broth.|110212
+* Chuchvara|Chuchvara|Small dumplings in broth with sour cream.|020221
+~ Tomato and onion salad 020001|Steamed dumplings 010221|Mung bean stew 010211|Stuffed peppers 010221|Lamb soup 000221
+
+@uyghur|central-asian|Uyghur|ئۇيغۇر تاماقلىرى|Cumin lamb and hand-pulled noodles from Xinjiang. Livelier and spicier than its neighbors.
+! Noodles by hand|One long strand, pulled and folded to order.
+! Cumin and chili|The pair goes on nearly every skewer.
+! Halal|No pork, and lots of lamb and beef.
++ Laghman (food)|Laghman|Chewy noodles with lamb, peppers and tomato.|210212
++ Dapanji|Big plate chicken|Chicken, potatoes and peppers in a spicy sauce over wide noodles.|301213
+* Polu|Polo|Rice with lamb and carrots.|000132
+* Nan (bread)|Nan|Dimpled bread with sesame or onion.|000001
+~ Lamb skewers 200223|Cumin lamb 200223|Baked lamb buns 000221|Cold noodles 220102|Noodle stir-fry 210212|Lamb dumplings 000221
+
+@kazakh-and-kyrgyz|central-asian|Kazakh and Kyrgyz|Қазақ тағамдары|Herders' food: boiled meat, fresh noodles, dairy and strong broth.
+! From the steppe|Nomads cooked what travels: meat and milk.
+! Horse and lamb|Horse meat is a delicacy there. US places use beef or lamb.
+! Hardly any spice|Salt, onion and pepper are enough.
++ Beshbarmak|Beshbarmak|Boiled meat on wide noodles. The name means five fingers.|000220
+* Kuurdak|Kuurdak|Fried meat with potatoes and onion.|000230
+* Baursak|Baursak|Puffy fried dough, served with tea.|001020
+~ Meat broth 000210|Dumplings 010220|Noodle soup 010211|Fermented milk 030010|Lamb pilaf 000131
+
+@mongolian|central-asian|Mongolian|Монгол хоол|Mutton, dumplings and milk tea. Not the stir-fry grill, which was invented in Taiwan.
+! Built for winter|Meat, fat and dough, with few vegetables.
+! Steam and stones|Some feasts cook meat with hot rocks inside the pot.
+! Milk tea|Salty, not sweet.
++ Buuz|Buuz|Steamed mutton dumplings, piled high at New Year.|000220
++ Khuushuur|Khuushuur|Flat fried meat pies.|000230
+* Tsuivan|Tsuivan|Fresh noodles steamed with meat and vegetables.|000220
+* Khorkhog|Khorkhog|Lamb cooked with hot stones.|000221
+~ Mutton soup 000210|Milk tea 000010|Boiled mutton 000220|Dried curd 030010
+
+@middle-eastern||Middle Eastern||Bread, dips, grilled meat and herbs by the handful. From Morocco to Iran, meals start with small plates.
++ Hummus|Hummus|Chickpeas blended with tahini, lemon and garlic.|020121
++ Falafel|Falafel|Crisp fritters of ground chickpeas or fava beans.|000022
++ Shawarma|Shawarma|Spiced meat shaved off a turning spit.|010223
++ Kebab|Kebabs|Skewered or ground meat over charcoal.|010222
++ Baba ghanoush|Baba ghanoush|Smoky mashed eggplant.|010111
+* Meze|Meze|A table full of small dishes, hot and cold.|020122
+* Tajine|Tagine|North African stew cooked under a cone lid.|011113
+* Ghormeh sabzi|Ghormeh sabzi|Persian herb stew with beans and dried lime.|020213
+* Koshary|Koshari|Egypt's lentils, rice, pasta and spicy tomato sauce.|220112
+* Mansaf|Mansaf|Jordan's lamb in tangy yogurt sauce.|030232
+= Spicy: Aleppo pepper, harissa, Yemen's green zhug
+= Sour: lemon, sumac, pomegranate molasses, yogurt
+= Rich: tahini, olive oil, nuts, lamb
+= Fragrant: parsley, mint, cumin, cinnamon, saffron, za'atar
+> Start with cold dips and hot bread, then order meat to share.
+> Bread is your fork.
+> Look for one country's name on the sign. The menus differ a lot.
+~ Tabbouleh 030002|Kibbeh 000122|Lamb and rice 000133|Fattoush 030002|Lentil soup 010112|Yogurt dip 020010
+
+@lebanese|middle-eastern|Lebanese|المطبخ اللبناني|Bright, lemony and full of fresh herbs. This is where many people meet Middle Eastern food.
+! Meze culture|Dozens of small plates before any main.
+! Parsley is a vegetable|Tabbouleh is mostly herbs, with a little bulgur.
+! Garlic sauce|Fluffy white toum comes with chicken.
++ Tabbouleh|Tabbouleh|Chopped parsley, tomato, mint and lemon.|030002
++ Shawarma|Shawarma|Shaved chicken or beef with pickles.|010223
++ Kibbeh|Kibbeh|Bulgur shells stuffed with spiced meat.|000122
+* Manakish|Manakish|Flatbread with za'atar, often for breakfast.|010013
+* Fattoush|Fattoush|Salad with fried bread and sumac.|030002
+~ Hummus 020121|Garlic sauce 020030|Grilled chicken 010122|Stuffed grape leaves 030111|Labneh 020020|Kafta 000222
+
+@syrian|middle-eastern|Syrian|المطبخ السوري|Close to Lebanese, but richer and a touch sweeter and hotter, especially from Aleppo.
+! Aleppo|A famous food city, with its own fruity red pepper.
+! Sweet meets sour|Cherries, pomegranate and tamarind go in with meat.
+! Kibbeh many ways|Fried, grilled, baked or simmered in sauce.
++ Muhammara|Muhammara|Red pepper and walnut dip with pomegranate.|121122
++ Kibbeh|Kibbeh|Bulgur and ground meat, in many forms.|000122
+* Fatteh|Fatteh|Toasted bread under chickpeas and warm yogurt.|020121
+* Kebab karaz|Cherry kebab|Meatballs in sour cherry sauce, from Aleppo.|022212
+~ Shawarma 010223|Hummus 020121|Aleppo kebab 200222|Lentils in pomegranate 022112|Stuffed zucchini 020112|Fattoush 030002
+
+@palestinian|middle-eastern|Palestinian|المطبخ الفلسطيني|Olive oil, sumac and big shared trays. Food for a full table.
+! Olive oil|Poured on, not brushed on.
+! Trays to share|Chicken on bread, or a pot of rice flipped upside down.
+! Sweet cheese|Nablus is famous for knafeh.
++ Musakhan|Musakhan|Roast chicken with onions and sumac on flatbread.|021132
++ Maqluba|Maqluba|Rice, meat and vegetables, flipped out of the pot.|000132
+* Knafeh|Knafeh|Warm cheese under crisp pastry and syrup.|003031
+* Dagga|Gaza salad|Hot tomato, chili and dill salad.|330002
+~ Hummus 020121|Falafel 000022|Grape leaves 030112|Za'atar bread 010013|Lamb and rice 000132|Freekeh soup 010211
+
+@jordanian|middle-eastern|Jordanian|المطبخ الأردني|Bedouin hospitality on a platter, led by lamb and tangy dried yogurt.
+! Mansaf|Served at weddings, holidays and to honor a guest.
+! Jameed|Dried yogurt gives the sauce its sour, salty depth.
+! Cooked underground|Desert cooks bury meat over coals.
++ Mansaf|Mansaf|Lamb and rice under hot yogurt sauce.|030232
+* Zarb|Zarb|Meat and vegetables cooked in a desert pit.|000222
+* Galayet bandora|Galayet bandora|Tomatoes fried down with garlic and chili.|220111
+~ Falafel 000022|Hummus 020121|Grilled lamb 010222|Maqluba 000132|Yogurt soup 030111
+
+@iraqi|middle-eastern|Iraqi|المطبخ العراقي|Rivers, rice and grilled fish. Hearty stews with dried lime and tomato.
+! Masgouf|Carp split open and grilled slowly beside a fire.
+! Diamond bread|Samoon has pointed ends and a hollow middle.
+! Stew and rice|The everyday lunch, with okra, eggplant or beans.
++ Masgouf|Masgouf|Grilled river fish with tamarind.|020221
++ Quzi|Quzi|Slow-roasted lamb over spiced rice.|000233
+* Samoon|Samoon|Puffy diamond bread for kebabs and eggs.|000000
+* Tashrib|Tashrib|Torn bread soaked in lamb broth.|010221
+~ Okra stew 020211|Iraqi kebab 010222|Stuffed onions and leaves 031112|Kubba soup 020212|Amba and falafel 220013
+
+@yemeni|middle-eastern|Yemeni|المطبخ اليمني|Bubbling stews and pit-cooked meat over rice, with a green chili sauce that bites.
+! Hot stone bowls|Stews arrive boiling, with bread to scoop.
+! Fenugreek foam|Whipped hulba sits on top of saltah.
+! Coffee country|Yemeni cafes serve spiced coffee and honeycomb bread late into the night.
++ Mandi (food)|Mandi|Meat slow-cooked over smoky, spiced rice.|000233
++ Saltah|Saltah|The national dish, a stew with a frothy top.|210213
++ Fahsa|Fahsa|Shredded lamb stew in a hot stone bowl.|210223
+* Zhug|Zhug|Green chilies, cilantro and cumin.|310013
+* Khaliat nahal|Honeycomb bread|Soft little buns with cheese and honey.|002020
+~ Haneeth lamb 100233|Tomato salsa 220001|Lamb broth 010212|Fish and bread 110212|Fava beans 110112|Grilled chicken 100222
+
+@gulf-and-saudi|middle-eastern|Gulf and Saudi|مطبخ الخليج|One great platter of spiced rice and meat, perfumed with dried lime, cardamom and cloves.
+! Rice platters|Nearly every country has its own version.
+! Indian Ocean trade|Spices and basmati came by sea.
+! Dates and coffee|Pale, cardamom-scented coffee welcomes guests.
++ Kabsa|Kabsa|Saudi rice with chicken or lamb.|110223
++ Machboos|Machboos|The Gulf version, with dried black lime.|120223
+* Harees|Harees|Wheat and meat beaten smooth.|000121
+* Saudi coffee|Arabic coffee|Light roast with cardamom, served with dates.|000003
+~ Mandi 000233|Grilled fish 110212|Lamb stew 010223|Tomato chili sauce 220001|Samboosa 100122|Date cakes 003021
+
+@persian|middle-eastern|Persian|غذاهای ایرانی|Perfumed rice, slow herb stews and tart fruit. Elegant and almost never hot.
+! Rice as an art|Steamed fluffy, with a golden crust fought over at the table.
+! Herbs as the base|Stews start with heaps of parsley, cilantro and fenugreek.
+! Tart, not spicy|Dried lime, barberries, pomegranate and sumac.
++ Chelow kabab|Chelow kabab|Grilled meat, buttered rice and a charred tomato.|010232
++ Ghormeh sabzi|Ghormeh sabzi|Herb stew with kidney beans and dried lime.|020213
++ Tahdig|Tahdig|The crisp rice from the bottom of the pot.|000021
+* Fesenjān|Fesenjan|Chicken in walnut and pomegranate sauce.|032232
+* Zereshk polo|Zereshk polo|Rice with tart red barberries and chicken.|021122
+* Ash reshteh|Ash reshteh|Thick noodle, bean and herb soup.|010213
+~ Eggplant and whey dip 020222|Yogurt and cucumber 020011|Split pea stew 020212|Jeweled rice 012023|Saffron chicken 020123|Fresh herbs and feta 020012
+
+@turkish|middle-eastern|Turkish|Türk mutfağı|Grills, breads, yogurt and buttery pastry, from Istanbul meze to fiery southeastern kebabs.
+! Kebab country|Every city claims a style. Adana's is hot, Iskender's is buttery.
+! Breakfast spread|Cheese, olives, eggs, jams and endless tea.
+! Yogurt everywhere|Under kebabs, over dumplings, in soup and in a glass.
++ İskender kebap|Iskender kebab|Shaved meat over bread with tomato, yogurt and hot butter.|120231
++ Lahmacun|Lahmacun|Paper-thin flatbread with spiced ground meat.|110112
+* Pide|Pide|Boat-shaped flatbread with cheese or meat.|000221
+* Manti (food)|Manti|Tiny dumplings with garlic yogurt and chili butter.|120221
+* Menemen (food)|Menemen|Soft eggs with tomato and peppers.|110111
+* Baklava|Baklava|Crisp layers with pistachio and syrup.|003021
+~ Adana kebab 200232|Lentil soup 110111|Stuffed grape leaves 030112|Yogurt and cucumber 020011|Shepherd's salad 020001|Köfte 000222
+
+@kurdish|middle-eastern|Kurdish|چێشتی کوردی|Mountain cooking with herbs, stuffed vegetables, bulgur and grilled meat.
+! One pot of dolma|Onions, peppers, chard and grape leaves, all stuffed together.
+! Wild greens|Mountain herbs go into stews and bread.
+! Nashville|Home to the largest Kurdish community in the US.
++ Dolma|Dolma|Mixed vegetables stuffed with rice and meat, sharp and saucy.|131112
+* Kubba|Kubba|Bulgur or rice shells with meat, often in soup.|020212
+* Tashrib|Tashreeb|Bread soaked in broth with meat.|010221
+~ Kebabs 010222|Rice and beans 010121|Yogurt drink 020010|Flatbread with greens 000011|Lamb and rice 000132
+
+@israeli|middle-eastern|Israeli|המטבח הישראלי|A young mix. Levantine staples meet dishes Jewish families brought from North Africa, Iraq, Yemen and Europe.
+! Many homelands|Shakshuka came from North Africa, sabich from Iraqi Jews.
+! Salads first|Tomato, cucumber and herbs at every meal, breakfast included.
+! Shared roots|Hummus and falafel are Arab dishes eaten across the region.
++ Shakshouka|Shakshuka|Eggs poached in spicy tomato sauce.|220111
++ Falafel|Falafel|In pita with salad, pickles and tahini.|120022
++ Hummus|Hummus|Warm and smooth, a meal by itself.|020121
+* Israeli salad|Israeli salad|Tomato and cucumber, diced small.|020001
+* Jerusalem mixed grill|Jerusalem mixed grill|Chicken and offal with onions and spices.|110223
+~ Fried eggplant in pita 220122|Schnitzel in pita 020121|Grilled skewers 010222|Pickles 030001|Amba sauce 231002
+
+@egyptian|middle-eastern|Egyptian|المطبخ المصري|Beans, greens, bread and rice. Filling street food with garlic and vinegar.
+! Ancient staples|Fava beans and wheat have fed Egypt for thousands of years.
+! Falafel is green|Ta'ameya uses fava beans and herbs, not chickpeas.
+! Carbs on carbs|Koshari stacks rice, pasta, lentils and fried onions.
++ Koshary|Koshari|Lentils, rice, pasta, tomato sauce and garlic vinegar.|220112
++ Ful medames|Ful medames|Slow-cooked fava beans with lemon and cumin.|020112
+* Mulukhiyah|Molokhia|Silky green soup with garlic and coriander.|010212
+* Feteer meshaltet|Feteer|Flaky layered pastry, sweet or savory.|001030
+~ Ta'ameya 000022|Fried eggplant 120011|Grilled kofta 000222|Stuffed cabbage 020112|Pickles 030001|Liver sandwich 210212
+
+@moroccan|middle-eastern|Moroccan|المطبخ المغربي|Sweet and savory in one pot. Slow tagines, preserved lemon and warm spice.
+! Fruit with meat|Prunes, apricots and raisins melt into the sauce.
+! Preserved lemon|Salty, soft and sour, next to green olives.
+! Mint tea|Poured from high up, very sweet.
++ Tajine|Tagine|Slow stew under a cone-shaped lid.|011123
++ Couscous|Couscous|Steamed semolina with vegetables and broth, a Friday tradition.|001112
+* Pastilla|Pastilla|Crisp pie of poultry, almonds and cinnamon sugar.|002123
+* Harira|Harira|Tomato, lentil and chickpea soup that breaks the Ramadan fast.|120212
+* Zaalouk|Zaalouk|Cooked eggplant and tomato salad.|110012
+~ Chicken with lemon and olives 030223|Lamb with prunes 003123|Grilled brochettes 100223|Carrot salad 022002|Fish with chermoula 120113|Harissa 310002
+
+@algerian-and-tunisian|middle-eastern|Algerian and Tunisian|المطبخ المغاربي|Couscous country with a hotter hand. Tunisia puts harissa on almost everything.
+! Harissa|Red chili paste with garlic, caraway and coriander.
+! Sea and semolina|Fish couscous on the coast, lamb inland.
+! Crisp pastry|Paper-thin sheets wrap egg, tuna and herbs.
++ Couscous|Couscous|With lamb, vegetables and a spicy red broth.|210122
++ Brik|Brik|Fried pastry with a runny egg inside.|010122
+* Chorba|Chorba|Tomato, lamb and herb soup.|120212
+* Merguez|Merguez|Thin red lamb sausage.|210233
+~ Tunisian shakshuka 310111|Grilled fish 210112|Tuna sandwich with harissa 320121|Slow-cooked beef with greens 000222|Grilled pepper salad 310112
+
+@armenian|middle-eastern|Armenian|Հայկական խոհանոց|Big grills, thin bread and herbs, shaped by the Caucasus and by families from across the Middle East.
+! Two kitchens|Eastern Armenian food leans Caucasian. Western Armenian food is closer to Lebanon and Turkey.
+! Lavash|Thin bread baked on the wall of a clay oven.
+! Cured beef|Basturma is dried under a thick coat of fenugreek and garlic.
++ Khorovats|Khorovats|Armenian barbecue, meat and vegetables over coals.|010221
++ Lahmacun|Lahmajun|Thin flatbread with ground meat and tomato.|110112
+* Dolma|Dolma|Grape leaves and vegetables stuffed with meat and rice.|020112
+* Lavash|Lavash|Soft, paper-thin flatbread.|000000
+* Pastirma|Basturma|Air-dried beef in a spicy crust.|100313
+~ Kebab 110222|Yogurt and wheat soup 030011|Eggplant salad 010112|Wheat and chicken porridge 000121|Pickles 030001|Manti 120221
+
+@azerbaijani|middle-eastern|Azerbaijani|Azərbaycan mətbəxi|Saffron rice, fresh herbs and lamb, with sweet and sour fruit in the pot.
+! Many plovs|Rice is steamed alone, then crowned with meat, fruit and nuts.
+! Herbs by the plate|Cilantro, dill, mint and tarragon arrive whole.
+! Turkic and Persian|The food shares roots with both.
++ Pilaf|Plov|Saffron rice with lamb, chestnuts and dried fruit.|012123
++ Dolma|Dolma|Grape leaves with lamb, rice and herbs.|020122
+* Qutab|Qutab|Thin folded flatbread with greens or meat.|010012
+* Piti (food)|Piti|Lamb and chickpea stew in its own clay pot.|010222
+~ Lyulya kebab 010222|Yogurt and herb soup 030012|Dumpling soup 010221|Eggplant with walnuts 020022|Tomato and herb salad 020002
+
+@ethiopian-and-eritrean||Ethiopian and Eritrean||Stews on a big sour flatbread, eaten with your hands. Deep, slow spice.
++ Injera|Injera|Spongy, tangy teff flatbread. Plate and utensil in one.|020000
++ Doro wat|Doro wat|Chicken and egg in a dark chili and onion stew.|310223
+* Tibs|Tibs|Meat seared with onions, peppers and rosemary.|210222
++ Shiro (food)|Shiro|Silky, spiced chickpea stew.|200112
+* Kitfo|Kitfo|Minced beef with spiced butter, raw or barely warm.|200233
+* Berbere|Berbere|Red spice mix with chili, ginger and fenugreek.|300003
+* Coffee ceremony|Coffee ceremony|Beans roasted, ground and brewed in front of you.|000003
+= Spicy: berbere, mitmita
+= Sour: fermented injera
+= Umami: onions cooked down for a long time
+= Rich: spiced clarified butter
+= Fragrant: cardamom, fenugreek, ginger, korarima
+> Eat with your right hand. Tear injera and pinch up a bite.
+> Order a vegetable combination to taste many stews at once.
+> On Wednesdays and Fridays many Ethiopians eat vegan, so those dishes are excellent.
+~ Red lentil stew 300112|Yellow split peas 000012|Collard greens 100012|Beef stew 200223|Cabbage and carrots 000011|Tomato salad 220001
+
+@ethiopian|ethiopian-and-eritrean|Ethiopian|የኢትዮጵያ ምግብ|Butter, berbere and beef, with a deep bench of vegan stews.
+! Fasting food|Orthodox fasting days made the lentils and greens special.
+! Spiced butter|Niter kibbeh perfumes almost every meat dish.
+! Raw beef|Kitfo and cubed tere siga are treats.
++ Doro wat|Doro wat|The holiday stew, cooked for hours.|310223
+* Tibs|Tibs|Sizzling beef or lamb.|210222
++ Kitfo|Kitfo|Minced beef, warm butter and hot mitmita.|200233
+* Shiro (food)|Shiro|Ground chickpeas, bubbling in clay.|200112
+* Azifa|Azifa|Cold green lentil salad with mustard.|220002
+~ Red lentil stew 300112|Yellow split peas 000012|Collard greens 100012|Injera 020000|Beef stew 200223|Cabbage 000011
+
+@eritrean|ethiopian-and-eritrean|Eritrean|ናይ ኤርትራ ምግቢ|Close to Ethiopian food, with more tomato, a little less butter, and an Italian streak.
+! Tomato|Stews are often lighter and brighter.
+! Italian years|Colonial rule left pasta, espresso and frittata behind.
+! Red Sea|Massawa grills fish with chili.
++ Zigni|Zigni|Beef or lamb in berbere and tomato.|310222
++ Injera|Taita|The Eritrean name for injera.|020000
+* Ga'at|Ga'at|Thick porridge with a well of butter and berbere.|210021
+* Ful medames|Ful|Fava beans with tomato, chili and yogurt.|220112
+~ Spicy pasta 210111|Grilled fish 210112|Lentils 200112|Sauteed lamb 110222|Greens 000011
+
+@other-african||Other African||A whole continent of grills, stews and starches. West African food is rich and hot, East African food mild and spiced.
++ Jollof rice|Jollof rice|Rice cooked in tomato, onion and chili. Every country says theirs wins.|211211
++ Mafé|Peanut stew|Meat in a thick peanut and tomato sauce.|211232
++ Suya|Suya|Beef skewers in a peanut and chili rub.|300223
++ Fufu|Fufu|Smooth, stretchy dough for scooping soup.|000000
+* Egusi|Egusi soup|Ground melon seeds with greens and stock.|200331
+* Thieboudienne|Thieboudienne|Senegal's fish, broken rice and vegetables.|220312
+* Nyama choma|Nyama choma|Kenyan charcoal-grilled meat.|100221
+* Bunny chow|Bunny chow|South African curry in a hollowed loaf.|200123
+= Spicy: Scotch bonnet, alligator pepper
+= Umami: dried fish, dried shrimp, fermented locust beans
+= Rich: palm oil, peanuts, melon seeds
+= Fragrant: ginger, cloves, cardamom on the east coast
+> For fufu, pinch a small ball, dent it, scoop and swallow.
+> Ask about the heat. Medium can mean very hot.
+> Choose a starch and a soup separately. That's how the menu works.
+~ Pepper soup 300212|Grilled fish 210211|Fried plantain 002010|Cassava leaves 200331|Black-eyed pea fritters 200021|Okra stew 200311
+
+@somali|other-african|Somali|Cunto Soomaali|Fragrant rice and tender goat, with a banana on the side. Yes, you eat it together.
+! Xawaash|A warm mix of cumin, coriander, cardamom and more.
+! Banana with rice|Sweet against savory in the same bite.
+! Pasta|Italian rule left suugo, a spiced meat sauce.
++ Bariis|Bariis|Long-grain rice with spices, raisins and meat.|001123
++ Sambusa|Sambusa|Crisp triangles of spiced meat.|100122
+* Suqaar|Suqaar|Small cubes of beef or goat, fried with vegetables.|000222
+* Canjeero|Canjeero|Soft, bubbly pancake, thinner than injera.|010000
+~ Roast goat 000222|Spiced spaghetti 100212|Green chili sauce 320002|Spiced tea 002003|Goat broth 010211
+
+@sudanese|other-african|Sudanese|المطبخ السوداني|Beans, sorghum bread and earthy stews, where Arab and African cooking meet.
+! Ful for breakfast|Mashed fava beans with sesame oil and cheese.
+! Peanuts and okra|Dried okra thickens stews, and peanuts dress salads.
+! Kisra|A thin sorghum crepe to scoop with.
++ Ful medames|Ful|Fava beans with sesame oil, onion and cheese.|010121
+* Kisra|Kisra|Paper-thin fermented sorghum bread.|010000
+* Asida|Asida|Soft dough with a stew poured around it.|000000
+~ Dried okra stew 100211|Eggplant and peanut salad 110022|Lamb stew 100222|Falafel 000022|Peanut chili sauce 220021
+
+@kenyan-and-east-african|other-african|Kenyan and East African|Vyakula vya Afrika Mashariki|Charcoal meat, cornmeal and coconut. Indian and Arab traders left their mark on the coast.
+! Nyama choma|Goat or beef, just salt and smoke.
+! Ugali|Firm cornmeal that goes with everything.
+! Swahili coast|Coconut, cardamom and clove.
++ Nyama choma|Nyama choma|Grilled goat or beef with tomato relish.|110221
++ Ugali|Ugali|Stiff cornmeal, rolled and dipped.|000000
+* Pilau (food)|Pilau|Rice browned with whole spices and meat.|000123
+* Mandazi|Mandazi|Lightly sweet fried dough.|002011
+* Githeri|Githeri|Corn and beans in one pot.|000101
+~ Collard greens 000011|Tomato and onion salad 120001|Coconut fish curry 110123|Chapati 000010|Beef stew 010211|Coconut beans 001021
+
+@nigerian|other-african|Nigerian||Bold, red and hot. Peppery stews, thick soups and smoky street meat.
+! Pepper is the base|Tomato, red pepper and Scotch bonnet, blended and fried down.
+! Swallow|Pounded yam, eba or fufu, made to carry soup.
+! Deep savor|Dried fish, crayfish and locust beans in one pot.
++ Jollof rice|Jollof rice|Smoky party rice.|211211
++ Suya|Suya|Thin beef with ground peanut and chili.|300223
+* Egusi|Egusi soup|Melon seed soup with greens.|200331
+* Pounded yam|Pounded yam|Smooth and stretchy. The classic partner for soup.|000000
+* Moin moin|Moin moin|Steamed bean pudding.|100111
+* Akara|Akara|Black-eyed pea fritters for breakfast.|100021
+~ Pepper soup 300212|Red stew 310221|Ogbono soup 200321|Fried plantain 002010|Grilled fish 310212|Vegetable soup 200331
+
+@ghanaian|other-african|Ghanaian||Fermented corn, smoky pepper sauce and plantain, with a softer jollof than next door.
+! Fermented corn|Banku and kenkey are pleasantly sour.
+! Shito|A black chili sauce with dried fish and shrimp.
+! Plantain|Kelewele is cubed, spiced with ginger and fried.
++ Waakye|Waakye|Rice and beans cooked with sorghum leaves, then loaded with toppings.|100211
++ Kelewele|Kelewele|Spicy ginger fried plantain.|202012
++ Fufu|Fufu|Pounded cassava and plantain in light soup.|200210
+* Banku (dish)|Banku|Sour corn dough with grilled tilapia.|120100
+* Kenkey|Kenkey|Fermented corn steamed in husks.|020000
+* Red red|Red red|Black-eyed peas in palm oil, with fried plantain.|102121
+~ Jollof rice 211211|Peanut soup 210231|Grilled tilapia 210212|Black pepper sauce 300331|Spinach stew 100321
+
+@senegalese-and-gambian|other-african|Senegalese and Gambian|Cuisine sénégalaise|Lemon, mustard, onions and fish. One of West Africa's brightest kitchens.
+! Fish and rice|The national dish feeds the family from one bowl.
+! Onions and lemon|Yassa cooks down piles of both.
+! French echo|Baguettes and mustard sit beside millet.
++ Thieboudienne|Thieboudienne|Stuffed fish, broken rice and vegetables in tomato.|220312
++ Yassa (food)|Yassa|Chicken or fish in lemony onion sauce.|132112
++ Mafé|Mafe|Meat in peanut sauce.|111231
+* Pastel (food)|Fataya|Fried turnovers with spicy fish.|200121
+* Attaya|Attaya|Strong green tea with mint, poured in three rounds.|002002
+~ Grilled fish 220112|Leaf stew 200321|Lamb and rice 100222|Millet couscous 000001|Hibiscus drink 023000
+
+@ivorian-guinean-and-malian|other-african|Ivorian, Guinean and Malian|Cuisine d'Afrique de l'Ouest|Grilled fish with cassava couscous, leaf sauces and fried plantain.
+! Attieke|Grated, fermented cassava that eats like couscous.
+! Leaf sauces|Cassava or sweet potato leaves, cooked soft in palm oil.
+! Maquis|Ivorian open-air grills, for fish, chicken and beer.
++ Attiéké|Attieke|Fluffy, slightly sour cassava grains.|010000
++ Alloco|Alloco|Fried ripe plantain with chili and onion.|202010
+* Garba (food)|Garba|Attieke with fried tuna.|210221
+* Kedjenou|Kedjenou|Chicken steamed in its own juices.|210212
+* Tigadeguena|Tigadeguena|Mali's peanut stew.|110231
+~ Grilled fish 220112|Cassava leaf sauce 200331|Okra sauce 200311|Jollof rice 211211|Grilled chicken 210212
+
+@liberian-and-sierra-leonean|other-african|Liberian and Sierra Leonean||Rice with a pot of greens, palm oil and serious pepper.
+! Rice every day|Many people say they haven't eaten until they've had rice.
+! Greens and palm oil|Cassava and potato leaves, stewed with meat and fish.
+! American threads|Freed Black Americans who settled Liberia brought cornbread and baking.
+* Cassava leaf soup|Cassava leaf|Pounded leaves with meat, fish and chili.|300331
+* Palm butter|Palm butter|Thick palm nut soup with chicken or crab.|300331
+* Groundnut stew|Groundnut stew|Peanut and tomato, with chicken.|210231
+* Peppersoup|Pepper soup|Clear, fiery broth.|300212
+~ Potato greens 200321|Jollof rice 211211|Dry rice with fish 200211|Rice bread 002020|Fried plantain 002010
+
+@cameroonian|other-african|Cameroonian|Cuisine camerounaise|Bitter greens, peanuts and grilled fish, with hundreds of local styles.
+! Ndolé|Bitterleaf softened with peanuts and shrimp.
+! Many regions|Coast, forest, grassland and dry north all eat differently.
+! Street grills|Fish and spiced beef over charcoal at night.
++ Ndolé|Ndole|Bitter greens, peanuts, shrimp and beef.|100332
+* Achu|Achu|Pounded cocoyam around a yellow palm oil soup.|200222
+* Poulet DG|Poulet DG|Chicken with fried plantain and vegetables. The boss's chicken.|111122
+~ Grilled fish 210212|Soya skewers 300222|Eru greens 200331|Black-eyed pea cakes 100011|Jollof rice 211211|Pepper soup 300213
+
+@congolese|other-african|Congolese|Cuisine congolaise|Cassava three ways: leaf, root and bread. Palm oil ties it together.
+! Pondu|Cassava leaves cooked for hours.
+! Moambe|Chicken in palm nut sauce, loved across the region.
+! Wrapped in leaves|Fish steams with herbs in banana leaf.
++ Saka-saka|Pondu|Stewed cassava leaves with palm oil and fish.|100331
++ Poulet à la moambe|Moambe chicken|Chicken in red palm nut sauce.|200231
+* Chikwanga|Chikwanga|Dense, sour cassava loaf wrapped in leaves.|020000
+* Liboke|Liboke|Fish or meat steamed in a leaf packet.|210212
+~ Fufu 000000|Fried plantain 002010|Grilled goat 210222|Beans in tomato 100111|Salt fish 200310
+
+@cape-verdean|other-african|Cape Verdean|Cozinha cabo-verdiana|Island stew and fried tuna pastries, with a Portuguese accent.
+! Corn and beans|Cachupa simmers for hours, then gets fried for breakfast.
+! Atlantic fish|Tuna shows up in stews and pastries.
+! New England|Boston, Brockton, Providence and New Bedford have big communities.
++ Cachupa|Cachupa|Slow stew of hominy, beans, sausage and greens.|100221
+* Pastel (food)|Pastel|Fried pastry filled with spicy tuna.|200121
+* Jagacida|Jagacida|Rice and beans with linguica.|100121
+~ Grilled tuna 020201|Goat stew 110222|Fish stew 110211|Fried moray eel 010120|Coconut sweets 003020
+
+@south-african|other-african|South African|Suid-Afrikaanse kos|Fire-grilled meat, Cape Malay sweet spice and Durban's fierce curries.
+! Braai|More than a barbecue. It's the national weekend.
+! Cape Malay|Fruit, turmeric and mild curry, from people enslaved and brought by the Dutch.
+! Durban|A large Indian community made the curry hot.
++ Bobotie|Bobotie|Spiced ground meat baked under egg custard.|112122
++ Bunny chow|Bunny chow|Durban curry in half a loaf of bread.|300123
+* Biltong|Biltong|Air-dried beef with vinegar and coriander.|010312
+* Boerewors|Boerewors|Coiled beef sausage for the grill.|000232
+* Melktert|Milk tart|Custard pie dusted with cinnamon.|002021
+~ Pap and tomato relish 110101|Peri-peri chicken 320112|Chakalaka 210002|Grilled lamb chops 000221|Pumpkin fritters 003010

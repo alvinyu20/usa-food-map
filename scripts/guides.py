@@ -23,7 +23,10 @@ RECIPES = {"chinese": "chinese", "japanese": "japanese", "korean": "korean", "vi
            "mughlai-and-awadhi": "IN Awadhi", "gujarati": "IN Gujarati", "mumbai-and-maharashtrian": "IN Maharashtrian",
            "tamil-and-chettinad": "IN Tamil Nadu", "telugu-andhra-and-hyderabadi": "IN Andhra", "kerala": "IN Kerala",
            "karnataka-and-udupi": "IN Karnataka", "bengali": "IN Bengali", "goan-and-konkani": "IN Goan",
-           "indo-chinese": "IN Indo Chinese"}
+           "indo-chinese": "IN Indo Chinese",
+           "italian": "italian", "greek": "greek", "french": "french", "spanish": "spanish", "british": "british",
+           "irish": "irish", "russian": "russian", "mexican": "mexican", "brazilian": "brazilian", "jamaican": "jamaican",
+           "moroccan": "moroccan", "cajun-and-creole": "cajun_creole", "soul-food": "southern_us"}
 
 
 def marks(s):
@@ -86,6 +89,6 @@ if __name__ == "__main__":
     pages, shares = load(), recipe_shares()
     a = np.array([dish_average(pages[i])[0] for i in RECIPES])
     b = np.array([shares[r][0] for r in RECIPES.values()])
-    print("Agreement between dishes and recipes, 18 cuisines (1 is perfect):")
+    print(f"Agreement between dishes and recipes, {len(RECIPES)} cuisines (1 is perfect):")
     for k, t in enumerate(TASTES):
         print(f"  {t:9} {np.corrcoef(a[:, k], b[:, k])[0, 1]:.2f}")

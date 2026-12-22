@@ -1,5 +1,6 @@
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
 import { explorer } from "./explore.js";
+import { atlas, miles, STATES } from "./cities.js";
 import { cellToParent, cellToBoundary } from "./vendor/h3-js.mjs";
 
 /* ---------- helpers ---------- */
@@ -15,15 +16,10 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth <= 760;
 const chip = (v) => `<span class="chip" style="background:${color(v)};color:${v >= 60 ? "#141b2e" : "#fff"}">${Math.round(v)}</span>`;
 const fetchJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
-const miles = (a, b, c, d) => {
-  const r = Math.PI / 180, h = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
-  return 7918 * Math.asin(Math.sqrt(h));
-};
-const STATES = Object.fromEntries("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming".split("|").map((x) => [x.slice(0, 2), x.slice(3)]));
 
 /* ---------- state ---------- */
 let index = [], data = null, map = null, mapReady = false;
-let view = "best", min = 30, query = "", me = null, open = null, hot = null, style = null;
+let view = "best", min = 30, query = "", me = null, open = null, hot = null, style = null, city = null;
 const cache = new Map();
 const title = (h) => `${h.name}, ${h.state}`;
 const and = (list) => (list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0] || "");
@@ -114,7 +110,15 @@ function detail(h) {
     ${go.length ? `<h3>${known.length >= 2 ? "Stands out for" : "Order this"}</h3><div class="go-for">${go.map((g) => `<${g.to ? `a href="${g.to}"` : "div"}><span class="dish">${g.img ? `<img src="img/plates/${g.img}.webp" alt="">` : ""}</span><b>${esc(g.name)}</b>${g.sub ? `<small>${g.sub}</small>` : ""}</${g.to ? "a" : "div"}>`).join("")}</div>` : ""}
     <div class="facts"><div><b>${short(style ? spots(h, style) : h.restaurants)}</b>${style ? esc(about(style).name.length > 14 ? "" : about(style).name) + " spots" : "restaurants"}</div>${people && !data.supply_only ? `<div><b>${short(Math.round(h.residents / 10) * 10)}</b>${esc(data.name.length > 18 ? "" : data.name)} residents</div>` : ""}
       <div class="sure" title="${sure[1]}"><b aria-hidden="true">${[1, 2, 3].map((k) => `<i${k <= sure[0] ? ' class="on"' : ""}></i>`).join("")}</b>${sure[1]}</div></div>
+    <a id="whole" hidden></a>
     <details><summary>See the numbers</summary>${numbers(h, groups, styles)}</details>`;
+  atlas.load().then(() => {
+    const c = atlas.near(h.lat, h.lon), box = $("#whole");
+    if (!c || !box || open?.id !== h.id) return;
+    box.hidden = false;
+    box.href = `#city/${c.id}`;
+    box.innerHTML = `${c.photo ? `<img src="img/cities/${c.photo}.webp" alt="">` : ""}<span>What else ${esc(c.name)} does best</span>`;
+  }).catch(() => {});
   $("#back").onclick = () => { location.hash = link(); };
   $("#prev").onclick = () => { location.hash = link(list[at - 1]); };
   $("#next").onclick = () => { location.hash = link(list[at + 1]); };
@@ -145,9 +149,12 @@ function numbers(h, groups, styles) {
 async function route() {
   const asked = location.hash;
   const [first, hid] = decodeURIComponent(location.hash.slice(1)).split("/"), [cid, sid] = first.split(":");
+  if (cid === "city" && hid) return showCity(hid);
+  const left = city;
+  if (city) leaveCity();
   let entry = index.find((c) => c.id === cid);
   document.body.classList.toggle("exploring", !entry);
-  if (!entry) { document.title = "USA World Food Map"; explorer.show(); return; }
+  if (!entry) { document.title = "USA World Food Map"; explorer.show(cid === "cities" ? "cities" : "cuisines"); return; }
   if (entry.pool === false) entry = index.find((c) => c.parent === entry.id);  // a heading, so open its first map
   const changed = data?.id !== entry.id, restyled = (sid || null) !== style;
   style = sid || null;
@@ -156,6 +163,7 @@ async function route() {
   open = h;
   $("#browse").hidden = !!h;
   $("#detail").hidden = !h;
+  if (left && !changed && mapReady) paintHexes();
   $("#panel").classList.toggle("deep", !!h);
   startMap();
   if (h) {
@@ -164,12 +172,103 @@ async function route() {
     $("#detail h2").focus({ preventScroll: true });
     if (phone() && sheet.at !== 1) sheet.to(1);
     fly(h);
-  } else if (had || changed || restyled) {
+  } else if (had || changed || restyled || left) {
     if (changed || restyled) $("#scroll").scrollTop = 0;
     if (had) document.querySelector(`#list [data-id="${had.id}"]`)?.focus();
-    if (had) home();
+    if (had || left) home();
   }
   if (mapReady) map.setFilter("hub-on", ["==", ["get", "id"], h ? h.id : ""]);
+}
+
+/* ---------- one city: what it is best at, on a map of its own ---------- */
+let pins = [];
+const cityLink = (r) => (!r.hub ? explorer.link(explorer.byId.get(r.id)) : r.hub.includes("/") ? `#${r.hub}` : `#${r.id}/${r.hub}`);
+async function showCity(id) {
+  const asked = location.hash;
+  await atlas.load();
+  if (asked !== location.hash) return;
+  const c = atlas.byId.get(id);
+  if (!c) { location.hash = "#cities"; return; }
+  city = c; open = null;
+  document.body.classList.remove("exploring");
+  document.body.classList.add("in-city");
+  document.title = `Food in ${c.title}`;
+  $("#panel").classList.remove("deep");
+  $("#browse").hidden = $("#detail").hidden = true;
+  $("#city").hidden = false;
+  $("#all").href = "#cities";
+  $("#all span").textContent = "All cities";
+  const kind = (r) => explorer.byId.get(r.id), to = (r) => cityLink(r);
+  const spot = (r) => (r.place && r.place !== c.name ? `<small>${esc(r.place)}</small>` : "");
+  const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
+  const near = c.near ? [atlas.byId.get(c.near)].filter(Boolean) : atlas.list.filter((t) => t.near === c.id).sort((a, b) => a.top[0].rank - b.top[0].rank).slice(0, 6);
+  const plates = c.top.map((r, i) => `<a href="${to(r)}" data-pin="${r.id}" ${i > 5 ? "hidden" : ""}><span class="dish"><img src="img/plates/${kind(r).img}.webp" alt=""></span>${r.rank && r.rank <= 60 ? `<em>#${r.rank}</em>` : ""}<b>${esc(kind(r).name)}</b>${spot(r)}</a>`);
+  $("#city").innerHTML = `
+    ${c.photo ? `<div class="shot"><img src="img/cities/${c.photo}.webp" alt=""></div>` : ""}
+    <h2 tabindex="-1">${esc(c.title)}</h2>
+    ${c.with?.length ? `<p class="soft">With ${and(c.with.map(esc))}</p>` : ""}
+    <h3>Best cuisines</h3><p class="soft">Ranked against the rest of the US</p>
+    <div class="go-for">${plates.join("")}</div>${plates.length > 6 ? `<button id="more">Show ${plates.length - 6} more</button>` : ""}
+    ${c.punch.length ? `<h3>Punches above its weight</h3><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
+    ${near.length ? `<h3>${c.near ? "Part of a bigger food city" : "Known for one thing"}</h3><div class="near">${near.map((t) => `<a href="#city/${t.id}">${esc(t.name)}${c.near ? "" : `<small>${esc(explorer.byId.get(t.top[0].id).short)}</small>`}</a>`).join("")}</div>` : ""}
+    <button class="how">How it works</button>`;
+  if ($("#more")) $("#more").onclick = () => { $("#city").querySelectorAll(".go-for [hidden]").forEach((x) => { x.hidden = false; }); $("#more").remove(); };
+  $("#city .how").onclick = explainCity;
+  const glow = (e) => { const p = e.type === "pointerover" && e.target.closest("[data-pin]"); document.querySelectorAll(".plates a").forEach((x) => x.classList.toggle("lit", !!p && x.dataset.pin === p.dataset.pin)); };
+  $("#city").onpointerover = glow; $("#city").onpointerleave = glow;
+  $("#scroll").scrollTop = 0;
+  $("#city h2").focus({ preventScroll: true });
+  if (phone() && sheet.at !== 1) sheet.to(1);
+  startMap();
+  if (mapReady) mapCity(c);
+}
+
+function leaveCity() {
+  city = null;
+  document.body.classList.remove("in-city");
+  $("#city").hidden = true;
+  $("#all").href = "#";
+  $("#all span").textContent = "All cuisines";
+  pins.forEach((p) => p.remove());
+  pins = [];
+}
+
+function mapCity(c) {
+  pins.forEach((p) => p.remove());
+  for (const res of Object.keys(LEVELS)) map.getSource(`hex-${res}`).setData(empty);
+  map.getSource("hubs").setData(empty);
+  const rows = [...c.top.slice(0, 6), ...c.punch].filter((r, i, l) => l.findIndex((x) => x.id === r.id) === i);
+  const box = new maplibregl.LngLatBounds();
+  rows.forEach((r) => box.extend([r.lon, r.lat]));
+  box.extend([c.lon, c.lat]);
+  const wide = miles(box.getSouth(), box.getWest(), box.getNorth(), box.getEast()), near = phone() ? Math.max(1, wide / 3.4) : Math.max(1.2, wide / 5.5);
+  // Plates that would land on top of each other share one spot
+  const groups = [];
+  for (const r of rows) {
+    const g = groups.find((x) => miles(x[0].lat, x[0].lon, r.lat, r.lon) < near);
+    if (g) g.push(r); else groups.push([r]);
+  }
+  pins = groups.map((g) => {
+    const el = document.createElement("div");
+    el.className = "plates";
+    const names = g.map((r) => explorer.byId.get(r.id)), told = names.filter((n) => !names.some((x) => x.id === n.parent));
+    el.innerHTML = `<div>${g.map((r, i) => `<a href="${cityLink(r)}" data-pin="${r.id}" title="${esc(names[i].name)}" aria-label="${esc(names[i].name)}"><img src="img/plates/${names[i].img}.webp" alt=""></a>`).join("")}</div><span>${esc(told.slice(0, told.length > 3 ? 1 : 2).map((n) => n.short).join(", "))}${told.length > 3 ? ` and ${told.length - 1} more` : told.length > 2 ? " and 1 more" : ""}</span>`;
+    return new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([g[0].lon, g[0].lat]).addTo(map);
+  });
+  const p = room();
+  map.fitBounds(box, { padding: { top: p.top + 60, left: p.left + 50, right: p.right + 50, bottom: p.bottom + 40 }, maxZoom: 13, animate: !calm, duration: 1400 });
+}
+
+function explainCity() {
+  $("#about-body").innerHTML = `
+    <h2>How city pages work</h2>
+    <p><b>Best cuisines</b> uses each cuisine's own map. #4 for Thai means the city's best Thai area ranks fourth in the US.</p>
+    <p><b>Punches above its weight</b> compares the city with the whole country. 5× means that people from that culture and restaurants cooking the food are, together, about five times as common here as nationwide. Where the census doesn't count a group, it goes by restaurants alone.</p>
+    <p>Cities are metro areas, so Bellevue counts toward Seattle. A town gets its own page when it is near the top of the US for something.</p>
+    <p>Small counts are shaky. A handful of restaurants can put a small city high on a list.</p>
+    <p class="soft">US Census Bureau, American Community Survey 2020-2024. Restaurants from <a href="https://overturemaps.org">Overture Maps Foundation</a>. <a href="credits.html">Photo credits</a>.</p>`;
+  $("#about").showModal();
+  $("#about").scrollTop = 0;
 }
 
 async function load(entry) {
@@ -389,7 +488,7 @@ async function drawMap() {
   });
   addTiles();
   mapReady = true;
-  await paintHexes();
+  if (!city) await paintHexes();
 }
 
 /* ---------- about ---------- */
@@ -443,7 +542,8 @@ async function startMap() {
   begun = true;
   try {
     await drawMap();
-    if (open) { map.setFilter("hub-on", ["==", ["get", "id"], open.id]); fly(open); }
+    if (city) mapCity(city);
+    else if (open) { map.setFilter("hub-on", ["==", ["get", "id"], open.id]); fly(open); }
   } catch (e) {
     console.error(e);
     mapReady = false; map = null;
@@ -456,9 +556,9 @@ async function startMap() {
 function explainAll() {
   $("#about-body").innerHTML = `
     <h2>How it works</h2>
-    <p>Pick a cuisine and the map predicts where in the US it is likely to be at its best. It scores areas, not restaurants.</p>
+    <p>Pick a cuisine to see where in the US it is likely to be at its best, or pick a city to see what it does best. These are predictions about places, not lists of restaurants.</p>
     <p>A place scores high when many people from that culture live nearby and many restaurants there cook the food. National chains are left out. Each cuisine is scored on its own, so compare ranks between cuisines, not scores.</p>
-    <p>Thai, French and Jewish deli go by restaurants alone, because their food spread without big communities.</p>
+    <p>Thai, French, Jewish deli, and German, British and Nordic food go by restaurants alone, because community says little about where that food is.</p>
     <p>Treat it as a good guess. People are counted from census surveys, restaurants from an open map that misses some and keeps a few that have closed.</p>
     <p class="soft">US Census Bureau, American Community Survey 2020-2024. Restaurants from <a href="https://overturemaps.org">Overture Maps Foundation</a>. Photos from Wikimedia Commons, credited <a href="credits.html">here</a> and on each food guide.</p>`;
   $("#about").showModal();
@@ -488,7 +588,7 @@ async function start() {
   addEventListener("keydown", (e) => {
     if (e.target.matches("input") || $("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") { e.preventDefault(); location.hash = "#"; setTimeout(() => $("#search").focus(), 30); }
-    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = open ? link() : "#";
+    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = city ? "#cities" : open ? link() : "#";
   });
   sheet.init();
   [index] = await Promise.all([fetchJSON("data/map/index.json"), explorer.init()]);

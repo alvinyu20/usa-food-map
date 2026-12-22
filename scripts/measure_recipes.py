@@ -4,7 +4,7 @@ KW={
 "spicy":r"chil[ei]|chilli|jalape|serrano|cayenne|thai pepper|bird'?s? eye|sriracha|gochu|red pepper flake|hot pepper|hot sauce|sambal|crushed red pepper|szechwan pepper|sichuan pepper|sichuan peppercorn|red pepper powder|green chil|mirch|doubanjiang|chili bean|wasabi|korean chile",
 "sour":r"\blimes?\b|lemon(?!grass| grass)|vinegar|tamarind|kalamansi|calamansi|ponzu|yuzu|yogurt|yoghurt|curd|kimchi|sauerkraut|pickled|kokum|amchur|dry mango|sour cream|sour orange|raw mango|buttermilk",
 "sweet":r"sugar|honey|mirin|jaggery|syrup|hoisin|sweetened|molasses|pineapple|oyster sauce|kecap manis|sweet soy|teriyaki|ketchup|coconut cream|mango(?! powder)|dates?\b",
-"savory":r"soy sauce|soya sauce|tamari|fish sauce|shrimp paste|miso|dashi|oyster sauce|bean paste|bean sauce|fermented|kombu|konbu|bonito|anchov|doenjang|gochujang|hoisin|dried shrimp|bagoong|shoyu|dried fish|shiitake",
+"savory":r"soy sauce|soya sauce|tamari|fish sauce|shrimp paste|miso|dashi|oyster sauce|bean paste|bean sauce|fermented|kombu|konbu|bonito|anchov|doenjang|gochujang|hoisin|dried shrimp|bagoong|shoyu|dried fish|shiitake|parmes|parmig|pecorino|romano cheese|asiago|worcestershire|prosciutto|pancetta|bacon|\bham\b|chorizo|salami|andouille|sausage|porcini|dried mushroom|tomato paste|sun-dried|stock\b|broth|bouillon",
 "rich":r"coconut (milk|cream)|cream\b|ghee|butter\b|cashew|peanut butter|cheese|paneer|pork belly|lard|mayonnaise|condensed milk|tahini|almond|sesame paste|coconut\b|bacon|khoya|egg yolk",
 "aromatic":r"cumin|coriander|cilantro|cardamom|cinnamon|clove(?!s? garlic)|star anise|five.spice|turmeric|garam masala|basil|mint|lemon ?grass|galangal|kaffir|lime lea|curry (powder|paste|lea)|fennel|fenugreek|nutmeg|mace\b|mustard seed|bay lea|shiso|perilla|asafoetida|masala|saffron|pandan|dill"}
 def score(R):
@@ -19,4 +19,4 @@ if __name__=="__main__":
     for c,g in d.groupby("c"):
         R=[x.lower() for x in g.TranslatedIngredients.dropna()]
         if len(R)>=10: out["IN "+c]=score(R)
-    t=pd.DataFrame(out).T; t["n"]=t.n.astype(int); print(t.sort_index().to_string()); t.to_csv("measured.csv")
+    t=pd.DataFrame(out).T; t["n"]=t.n.astype(int); print(t.sort_index().to_string()); t.to_csv("data/taste/recipes.csv")

@@ -16,11 +16,18 @@
 <main id="home">
   <div class="wrap">
     <div class="top"><b>USA World Food Map</b><button class="how">How it works</button></div>
-    <h1>What are you hungry for?</h1>
+    <div class="hero">
+      <div><h1>Food worth the trip</h1>
+        <p>See where each cuisine is at its best in the US, and what every city does best.</p></div>
+      <div id="tour" role="group" aria-label="A few places worth the trip"><img src="img/usa.svg" alt=""></div>
+    </div>
     <div class="bar-search">
-      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-        <input id="search" type="search" placeholder="A cuisine, a dish or your city" aria-label="Search a cuisine, a dish or a city" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
-      <div id="cravings" role="group" aria-label="Filter by what you are craving"></div>
+      <div class="line">
+        <nav class="tabs" aria-label="Browse by"><a href="#" data-tab="cuisines">Cuisines</a><a href="#cities" data-tab="cities">Cities</a></nav>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          <input id="search" type="search" placeholder="Search a cuisine, a dish or a city" aria-label="Search a cuisine, a dish or a city" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+      </div>
+      <div id="chips" role="group" aria-label="Filter"></div>
     </div>
     <div id="results" aria-live="polite"></div>
   </div>
@@ -29,7 +36,7 @@
 <main id="panel">
   <button id="handle" aria-label="Resize list"><i></i></button>
   <header id="head">
-    <div class="crumb"><a id="all" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>All cuisines</a><a id="guide" hidden>Food guide</a></div>
+    <div class="crumb"><a id="all" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>All cuisines</span></a><a id="guide" hidden>Food guide</a></div>
     <div class="who"><img id="face" alt="" hidden><h1 id="cuisine-name">Loading</h1></div>
     <p id="lead" hidden></p>
     <nav id="parts" aria-label="Cuisines and styles in this category" hidden></nav>
@@ -50,6 +57,7 @@
       <button class="how">How it works</button>
     </section>
     <section id="detail" hidden></section>
+    <section id="city" hidden></section>
   </div>
 </main>
 

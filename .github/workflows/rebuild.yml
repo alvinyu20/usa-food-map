@@ -24,6 +24,7 @@ jobs:
       - run: python scripts/fetch_restaurants.py work
       - run: python scripts/build_scores.py work/us_food.parquet
       - run: python scripts/test_scores.py
+      - run: python scripts/build_cities.py work/us_food.parquet
       - run: python scripts/build_site.py
       - name: Save changed data and republish
         env:
@@ -31,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data food credits.html
+          git add data food credits.html img/usa.svg
           if ! git diff --cached --quiet; then
             git commit -m "Rebuild map data"
             git pull --rebase

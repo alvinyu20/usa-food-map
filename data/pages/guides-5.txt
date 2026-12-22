@@ -1,0 +1,710 @@
+# The Americas and the Pacific. The format is explained at the top of guides-1.txt
+
+@mexican||Mexican|Cocina mexicana|Corn, chilies and beans, handled a different way in every state. Much deeper than tacos, though the tacos are great.
++ Taco|Tacos|Corn tortilla, meat, onion, cilantro, salsa.|210212
++ Enchilada|Enchiladas|Tortillas rolled in chili sauce.|211222
++ Guacamole|Guacamole|Avocado, lime, onion and chili.|120022
++ Tamale|Tamales|Steamed corn dough with a filling.|100121
++ Quesadilla|Quesadillas|A folded tortilla, usually with melted cheese.|100130
+* Mole (sauce)|Mole|Chilies, seeds, spices and sometimes chocolate.|212133
+* Pozole|Pozole|Hominy soup with a garden of toppings.|210212
+* Chiles en nogada|Chiles en nogada|Stuffed chili in walnut sauce with pomegranate.|102132
+* Aguachile|Aguachile|Raw shrimp in lime and green chili.|330101
+* Barbacoa|Barbacoa|Lamb or beef, slow-cooked in a pit.|200233
+= Spicy: fresh serrano and jalapeño, dried guajillo, ancho and chipotle
+= Sour: lime, tomatillo, pickled onion
+= Umami: slow-cooked meat, aged cheese, toasted chilies
+= Rich: lard, avocado, crema
+= Fragrant: cilantro, Mexican oregano, cumin, cinnamon, epazote
+> Find the one thing a place is known for. Specialists beat long menus.
+> Fresh tortillas made on site change everything.
+> Weekend mornings are for barbacoa, birria and menudo.
+~ Carnitas 000231|Al pastor 212122|Chilaquiles 220121|Refried beans 000121|Chile relleno 200131|Shrimp cocktail 121101|Salsa verde 220002|Carne asada 110221
+
+@oaxacan|mexican|Oaxacan|Cocina oaxaqueña|Dark moles, stringy cheese, giant tortillas and mezcal.
+! Seven moles|A popular count. Cooks make many more.
+! Corn first|Local varieties, ground fresh.
+! Los Angeles|The biggest Oaxacan community in the US.
++ Tlayuda|Tlayuda|A plate-sized crisp tortilla with beans, cheese and meat.|100221
++ Mole negro|Mole negro|Nearly black, smoky and faintly bitter.|212133
+* Memela|Memelas|Thick corn bases with beans and cheese.|100120
+* Chapulines|Chapulines|Toasted grasshoppers with lime and chili.|220201
+* Tejate|Tejate|A foamy cold drink of corn and cacao.|001011
+~ Cecina 210221|Yellow mole 200112|Tamales in banana leaf 201122|Quesillo 010130|Tasajo 100221|Beef soup 110211
+
+@pueblan|mexican|Pueblan|Cocina poblana|Home of mole poblano and of a very tall sandwich. New York's Mexican food speaks Pueblan.
+! Convent kitchens|Legend credits nuns with mole poblano.
+! Lebanese link|Tacos arabes come from Middle Eastern immigrants.
+! New York|Most of the city's early Mexican immigrants came from Puebla.
++ Mole poblano|Mole poblano|Chilies, spices, nuts and a little chocolate.|212133
++ Cemita|Cemita|Sesame roll with milanesa, avocado, cheese and papalo.|110232
+* Taco árabe|Tacos arabes|Spit-roasted pork in soft wheat bread.|110222
+* Chiles en nogada|Chiles en nogada|In the colors of the flag, for early fall.|102132
+* Chalupa (food)|Chalupas|Small fried tortillas with salsa and shredded meat.|210121
+~ Barbacoa 200233|Tinga 211212|Pipian 200132|Pozole 210212|Quesadilla with squash blossom 000121
+
+@jaliscan|mexican|Jaliscan|Cocina jalisciense|Birria, drowned sandwiches and tequila. Big, brothy and made for mornings after.
+! Birria|Goat first. The cheesy beef taco version grew up in Tijuana.
+! Drowned on purpose|The bread is crusty enough to survive the sauce.
+! Also from here|Tequila and mariachi.
++ Birria|Birria|Goat or beef in a deep chili broth.|210223
++ Torta ahogada|Torta ahogada|Carnitas sandwich soaked in tomato and chili.|320221
+* Carne en su jugo|Carne en su jugo|Beef in its own juices with beans and bacon.|110321
+* Pozole|Red pozole|Pork and hominy in red chili broth.|210212
+~ Quesabirria 210233|Carnitas 000231|Red salsa 310001|Tortas 110221|Jericalla custard 003021
+
+@michoacan|mexican|Michoacan|Cocina michoacana|The capital of carnitas, with corn dishes older than Spain in Mexico.
+! Carnitas|Pork cooked slowly in its own fat in copper pots.
+! Purepecha kitchens|Traditional cooks here helped win Mexican food its UNESCO listing.
+! Ice cream|La Michoacana paleta shops trace back to one small town, Tocumbo.
++ Carnitas|Carnitas|Crisp outside, soft inside. Ask for mixed cuts.|000231
+* Corunda|Corundas|Triangular tamales with cream and salsa.|110121
+* Uchepo|Uchepos|Sweet fresh corn tamales.|002021
+* Sopa tarasca|Sopa tarasca|Bean and tomato soup with chili strips.|110121
+* Morisqueta|Morisqueta|Rice and beans with pork in salsa.|210211
+~ Birria 210223|Churipo beef soup 210211|Enchiladas placeras 210121|Avocado salsa 120022
+
+@sinaloan-and-mariscos|mexican|Sinaloan and mariscos|Mariscos|Raw shrimp, grilled fish and seafood towers, cold beer nearby.
+! Lime and chili|Cooked by acid, minutes before you eat.
+! Trucks and tostadas|Some of the best places have wheels.
+! Party food|Loud music and platters for the table.
+* Aguachile|Aguachile|Shrimp in lime, chili and cucumber.|330101
++ Ceviche|Ceviche tostadas|Lime-cured fish on a crisp tortilla.|230101
+* Pescado zarandeado|Zarandeado fish|Whole fish, split, rubbed with chili and grilled.|210212
+* Taco gobernador|Tacos gobernador|Shrimp and melted cheese.|100231
+* Chilorio|Chilorio|Shredded pork in dried chili.|210222
+~ Seafood cocktail 121201|Smoked marlin tacos 110321|Shrimp in chili sauce 310111|Oysters with salsa 230201
+
+@sonoran|mexican|Sonoran|Cocina sonorense|Beef, mesquite smoke and see-through flour tortillas.
+! Flour country|Wheat has grown here since the 1600s.
+! Tucson|A UNESCO City of Gastronomy, an hour from the border.
+! Simple|Good beef, salt and fire.
++ Carne asada|Carne asada|Thin beef over mesquite.|110221
++ Sonoran hot dog|Sonoran hot dog|Wrapped in bacon, in a soft bun, with beans and everything else.|111231
+* Tortilla de harina|Flour tortillas|Paper-thin, soft and huge.|000020
+* Caldo de queso|Caldo de queso|Potato, chili and cheese soup.|100131
+* Machaca|Machaca|Dried shredded beef, often with egg.|100320
+~ Chimichanga 100130|Bean burrito 000121|Red chili beef 200222|Grilled green onions 010001|Chiltepin salsa 310001
+
+@yucatecan|mexican|Yucatecan|Cocina yucateca|Sour orange, achiote and habanero. Maya cooking with Caribbean and Lebanese turns.
+! Achiote|Brick-red seed paste that colors the pork.
+! Habanero|On the side, and very hot.
+! Pickled onions|Bright pink, on nearly everything.
++ Cochinita pibil|Cochinita pibil|Pork in achiote and sour orange, wrapped in banana leaf.|120223
++ Panucho|Panuchos|Bean-stuffed tortillas, fried and topped.|120121
+* Papadzul|Papadzules|Egg-filled tortillas in pumpkin seed sauce.|100122
+* Sopa de lima|Sopa de lima|Chicken soup with local lime and crisp tortilla.|130212
+* Poc chuc|Poc chuc|Grilled pork marinated in sour orange.|120211
+~ Habanero salsa 320001|Relleno negro 200213|Salbutes 120121|Pumpkin seed dip 210022|Kibis 100122
+
+@guerrero|mexican|Guerrero|Cocina guerrerense|Pozole verde on Thursdays, slow-roasted pork and coastal seafood.
+! Pozole Thursday|A weekly ritual, with avocado and pork rind on top.
+! Pumpkin seeds|They give green pozole its body.
+! Chicago|A big Guerrero community cooks here.
++ Pozole|Pozole verde|Green, with pumpkin seed and tomatillo.|220222
+* Relleno de puerco|Relleno|Whole pig roasted with potato and chili, eaten in a roll.|111221
+* Pescado a la talla|Pescado a la talla|Grilled fish painted with red chili.|210212
+~ Green mole 210122|Chilate drink 001001|Tamales nejos 100111|Shrimp in garlic 100121|Barbacoa 200233
+
+@veracruz|mexican|Veracruz|Cocina veracruzana|Gulf seafood with olives, capers and tomatoes. Mexico with a Spanish and Afro-Caribbean accent.
+! The port|Olives, capers and rice came through here.
+! Vanilla|Papantla grew the world's first commercial vanilla.
+! Coffee|Mountains behind the coast supply the cup.
++ Huachinango a la Veracruzana|Huachinango|Red snapper with tomato, olives and capers.|120212
+* Arroz a la tumbada|Arroz a la tumbada|Brothy rice with seafood.|110211
+* Picada (Mexican food)|Picadas|Thick corn rounds with salsa and cheese.|210120
+* Chilpachole|Chilpachole|Crab soup with chipotle and epazote.|210213
+~ Garlic fish 110112|Black bean empanadas 000121|Plantain with cream 002020|Seafood cocktail 121201|Tamales in banana leaf 100122
+
+@mexico-city|mexican|Mexico City|Cocina chilanga|The best street food in the country, gathered in one place.
+! Al pastor|Lebanese spit, Mexican pork, pineapple on top.
+! Blue corn|Tlacoyos and quesadillas off the griddle.
+! Quesadilla debate|Here you have to ask for the cheese.
++ Al pastor|Tacos al pastor|Pork shaved from a spit, with pineapple.|212122
++ Huarache (food)|Huaraches|Sandal-shaped corn base, loaded.|210121
+* Tlacoyo|Tlacoyos|Blue corn ovals filled with beans or fava.|110111
+* Chilaquiles|Chilaquiles|Tortilla chips simmered in salsa.|220121
+* Pambazo|Pambazo|Bread dipped in red chili, with potato and chorizo.|210121
+~ Suadero tacos 110231|Tortas 110221|Esquites corn cup 121021|Barbacoa 200233|Churros 002020
+
+@northern-and-norteno|mexican|Norteño|Cocina norteña|Ranch food from Nuevo León, Chihuahua and Coahuila: fire, beef and flour.
+! Grills all weekend|Carne asada is a party as much as a dish.
+! Cabrito|Milk-fed goat over coals, a Monterrey specialty.
+! Burritos|Thin, with one filling, from Ciudad Juarez.
++ Burrito|Burritos|One stew, one tortilla.|100121
++ Carne asada|Carne asada|Grilled beef with charro beans.|110221
+* Cabrito|Cabrito|Roast young goat.|000221
+* Machaca|Machaca|Dried beef with egg for breakfast.|100320
+* Frijoles charros|Charro beans|Brothy beans with bacon and chili.|100221
+* Discada|Discada|Mixed meats cooked on a plow disk.|100331
+~ Chile con queso 200131|Flour tortillas 000020|Pork in red chili 200222|Beef ribs 000231
+
+@baja|mexican|Baja|Baja California|Fish tacos, fresh clams and wine country cooking, just past San Diego.
+! Fish tacos|Battered, with cabbage and crema. Ensenada claims them.
+! Baja Med|Local seafood meets olive oil and Asian touches.
+! Caesar salad|Invented in Tijuana.
++ Fish taco|Fish tacos|Crisp fish, cabbage, crema, lime.|120121
++ Caesar salad|Caesar salad|Romaine, egg, anchovy and Parmesan.|010321
+* Clam cocktail|Clams|Raw or smoked, with lime and salsa.|230201
+* Birria|Birria tacos|Tijuana-style, dipped in broth and griddled.|210233
+~ Grilled octopus 110212|Shrimp tacos 120121|Tuna tostada 121201|Carne asada tacos 110221|Lobster with beans 100121
+
+@tex-mex|mexican|Tex-Mex|Tex-Mex|Tejano home cooking that conquered America. Cumin, chili gravy and yellow cheese.
+! Older than the border|Tejanos were cooking here before Texas was a state.
+! Chili gravy|The brown-red sauce that defines the enchilada.
+! Breakfast tacos|Flour tortillas, eggs and an argument between Austin and San Antonio.
++ Fajita|Fajitas|Grilled skirt steak with peppers and onions.|110221
++ Chile con queso|Queso|Melted cheese with chilies.|200230
++ Nachos|Nachos|First made in Piedras Negras, just across the border.|210130
+* Chili con carne|Chili con carne|San Antonio's beef and chili stew. No beans, say Texans.|200223
+* Breakfast taco|Breakfast tacos|Egg, potato, bacon or chorizo.|100121
+* Puffy taco|Puffy tacos|Fried until they balloon, from San Antonio.|100121
+~ Cheese enchiladas with chili gravy 200232|Refried beans 000121|Tamales 100121|Carne guisada 100222|Salsa 220001
+
+@new-mexican|mexican|New Mexican|New Mexican|Red or green? That's the state question, and it's about chili.
+! Hatch and Chimayo|Local chilies with names like wine regions.
+! Pueblo and Spanish|Corn, beans, squash and lamb over 400 years.
+! Christmas|The way to order both sauces.
+* Green chile stew|Green chile stew|Pork, potato and roasted green chili.|300211
++ Carne adovada|Carne adovada|Pork braised in red chili.|310222
++ Sopaipilla|Sopaipillas|Fried pillows for honey, or for stuffing.|002020
+* Posole|Posole|Hominy stew for the holidays.|200211
+* Biscochito|Biscochitos|Anise cookies, the state cookie.|002022
+~ Stacked enchiladas with red chili 300131|Green chile cheeseburger 200230|Breakfast burrito with green chili 200121|Blue corn atole 001000|Calabacitas 100021
+
+@central-american||Central American||Corn, beans, plantains and handmade tortillas. Milder than Mexican food, and cozier.
++ Pupusa|Pupusas|Stuffed corn cakes with pickled cabbage.|020120
++ Tamale|Tamales|Bigger and softer than Mexican ones, wrapped in banana leaf.|000121
++ Baleada|Baleadas|Honduran flour tortilla with beans, cream and cheese.|000130
++ Fried plantain|Fried plantains|Sweet when ripe, with cream and beans.|002020
+* Pepián|Pepian|Guatemala's roasted seed and chili stew.|200223
+* Gallo pinto|Gallo pinto|Rice and beans for breakfast.|010111
+* Vigorón|Vigoron|Nicaraguan yuca, pork rind and slaw.|020120
+* Hudut|Hudut|Garifuna fish in coconut broth with mashed plantain.|101222
+= Sour: pickled cabbage, sour orange, lime
+= Sweet: ripe plantain
+= Umami: beans, grilled meat, salty cheese
+= Rich: crema, pork rind, coconut milk
+= Fragrant: achiote, cilantro, toasted seeds
+> Eat pupusas with your hands and pile on the cabbage.
+> Look inside markets and bakeries. The kitchen is often in the back.
+> Weekends bring soups and tamales.
+~ Grilled beef with beans 010211|Chicken soup 010111|Yuca with pork 010121|Fried fish 010110|Cabbage slaw 130000|Beef soup 010211
+
+@salvadoran|central-american|Salvadoran|Cocina salvadoreña|The home of the pupusa, and the most common Central American kitchen in the US.
+! Curtido|Tangy cabbage that makes the pupusa work.
+! Loroco|A green flower bud with a nutty, herby taste.
+! Where to look|Los Angeles, the DC suburbs, Houston and Long Island.
++ Pupusa|Pupusas|Cheese, beans, pork or loroco inside.|020120
+* Yuca con chicharrón|Yuca con chicharron|Cassava with fried pork and slaw.|020121
+* Tamale|Tamales|Soft and silky, often with chicken.|000121
+* Atol de elote|Atol de elote|Warm sweet corn drink.|003011
+* Quesadilla (Salvadoran cuisine)|Salvadoran quesadilla|A sweet, cheesy pound cake.|003020
+~ Beef soup 010211|Fried plantain with cream 002020|Chicken sandwich 110211|Grilled shrimp 010111|Curtido 130001
+
+@guatemalan|central-american|Guatemalan|Cocina guatemalteca|Maya stews thickened with toasted seeds, chilies and tomato.
+! Recados|Charred, ground sauces close to mole, but lighter.
+! Highland corn|Tamales come in many shapes, some made with rice or potato.
+! Fiambre|A huge cold salad for the Day of the Dead.
++ Pepián|Pepian|Chicken in roasted pumpkin seed sauce.|200223
+* Kak'ik|Kak'ik|Red turkey soup from the Maya highlands.|210212
+* Shuco|Shucos|Guatemalan hot dogs with guacamole and cabbage.|121230
+* Jocon|Jocon|Chicken in green tomatillo and herb sauce.|120112
+* Chuchito|Chuchitos|Small firm tamales with tomato sauce.|110111
+~ Hilachas 110212|Black beans 000121|Fried plantain with chocolate sauce 002021|Garnachas 110111|Rellenitos 003010
+
+@honduran|central-american|Honduran|Cocina hondureña|Flour tortillas, coconut and fried fish. The Caribbean coast sets the tone.
+! Baleadas|Breakfast, lunch or midnight snack.
+! Coconut|Garifuna cooks use it in soup, bread and rice.
+! Where to look|New Orleans, Houston, Miami and the Bronx.
++ Baleada|Baleadas|Thick flour tortilla with beans, cream and cheese.|000130
++ Sopa de caracol|Conch soup|Conch, coconut milk and green banana.|111222
+* Pollo con tajadas|Pollo con tajadas|Fried chicken on green banana chips with cabbage.|021121
+* Pastelito|Pastelitos|Fried meat turnovers.|010120
+* Pan de coco|Pan de coco|Soft coconut rolls.|002010
+~ Fried fish 010110|Grilled beef plate 010221|Beef soup 010211|Enchiladas hondureñas 110121|Yuca with pork 020121
+
+@nicaraguan|central-american|Nicaraguan|Cocina nicaragüense|Grill smoke, sour orange, corn and a lot of plantain.
+! Fritanga|Street grills, and the name of the shops in Miami.
+! Nacatamal|A weekend breakfast the size of a brick.
+! Corn drinks|Pinolillo mixes corn with cacao.
++ Gallo pinto|Gallo pinto|Red beans and rice, fried together.|000111
++ Vigorón|Vigoron|Yuca, pork rind and cabbage on a leaf.|030120
+* Nacatamal|Nacatamales|Large pork and rice tamales.|020121
+* Indio viejo|Indio viejo|Shredded beef thickened with corn, mint and sour orange.|020112
+* Quesillo (Nicaragua)|Quesillo|Soft cheese in a tortilla with onion and cream.|020130
+~ Churrasco with chimichurri 010222|Fried cheese 000130|Fried pork 020220|Cabbage salad 130000|Fried plantain 002010
+
+@costa-rican-and-panamanian|central-american|Costa Rican and Panamanian||Gentle, homey plates: rice, beans, chicken soup and a little salsa on the side.
+! Casado|The everyday lunch. The name means married man.
+! Lizano|Costa Rica's sweet, tangy brown sauce.
+! Caribbean side|Coconut rice, jerk spice and patties.
++ Gallo pinto|Gallo pinto|Black beans and rice with a splash of Lizano.|011111
++ Casado|Casado|Rice, beans, salad, plantain and a protein.|011111
+* Sancocho|Sancocho|Panama's chicken and root soup with culantro.|010212
+* Carimañola|Carimanolas|Fried yuca torpedoes with meat.|000120
+* Chifrijo|Chifrijo|Rice, beans, pork cracklings and salsa in a bowl.|120121
+~ Ceviche 230001|Tamales 000111|Rice with chicken 000111|Hojaldres 001020|Coconut rice and beans 101022
+
+@belizean|central-american|Belizean|Belizean food|Caribbean rice and beans next to Maya tamales and Garifuna fish stew.
+! A small mix of many|Creole, Garifuna, Maya, Mestizo and more.
+! Recado|Red achiote paste seasons the chicken.
+! Hot sauce|Habanero and carrot, on every table.
++ Rice and beans|Rice and beans|Cooked together in coconut milk, with stew chicken.|101122
++ Fry jack|Fry jacks|Puffy fried dough for breakfast.|001020
+* Hudut|Hudut|Fish in coconut broth with pounded plantain.|101222
+* Stew chicken|Stew chicken|Browned with recado and a little sugar.|111213
+* Garnache|Garnaches|Crisp tortillas with beans, cabbage and cheese.|110110
+~ Potato salad 011020|Fried plantain 002010|Conch soup 210212|Pickled onion soup 230202|Meat pies 100121
+
+@peruvian||Peruvian|Cocina peruana|Lime, chilies, potatoes and soy sauce. Andean, Spanish, Chinese, Japanese and African cooking on one table.
++ Ceviche|Ceviche|Fish cured in lime with chili and red onion.|230201
++ Lomo saltado|Lomo saltado|Beef stir-fried with onions, tomato and fries.|110321
++ Pollo a la brasa|Pollo a la brasa|Rotisserie chicken with green sauce.|110222
++ Papa a la huancaína|Papa a la huancaina|Potatoes in creamy yellow chili sauce.|200130
+* Ají de gallina|Aji de gallina|Shredded chicken in chili, nut and milk sauce.|200232
+* Causa limeña|Causa|Cold layered mashed potato with lime and chili.|120021
+* Anticucho|Anticuchos|Grilled beef heart skewers.|210223
+* Arroz con pato|Arroz con pato|Duck with cilantro rice and beer.|110223
+* Picarones|Picarones|Squash and sweet potato doughnuts in syrup.|003022
+= Spicy: aji amarillo, rocoto
+= Sour: lime, vinegar
+= Umami: soy sauce, seafood, slow-cooked onions
+= Rich: evaporated milk, cheese, nuts
+= Fragrant: cilantro, huacatay, cumin
+> Start with ceviche, then share a stir-fry or a stew.
+> Eat ceviche at lunch, as Peruvians traditionally do.
+> Drink chicha morada, made from purple corn.
+~ Seafood rice 210212|Chicken soup with cilantro 100212|Fried seafood 120110|Tacu tacu 100121|Green sauce 310022|Fried rice 100311
+
+@pollo-a-la-brasa|peruvian|Pollo a la brasa|Pollo a la brasa|Charcoal chicken in a dark spice rub, and the green sauce everybody asks about.
+! Born near Lima|Created in the 1950s by Swiss hoteliers.
+! The green sauce|Creamy, herbal and hotter than it looks.
+! DC's favorite|Virginia and Maryland are full of these places.
++ Pollo a la brasa|Rotisserie chicken|Soy, garlic and cumin under crisp skin.|110322
+* Peruvian green sauce|Green sauce|Chili, cilantro, garlic and mayo or cheese.|310022
+* Anticucho|Anticuchos|Skewers from the same fire.|210223
+~ Fries 000020|Fried yuca 000010|Yellow chili sauce 210020|Chicken soup 000111|Salad with lime 020001
+
+@chifa-and-nikkei|peruvian|Chifa and Nikkei|Chifa y nikkei|Peru's Chinese and Japanese kitchens. Both are over a century old.
+! Chifa|Cantonese cooks met Peruvian ingredients. Lima has thousands of these restaurants.
+! Nikkei|Japanese knives changed ceviche.
+! In the US|You'll mostly find both as sections of a Peruvian menu.
++ Arroz chaufa|Arroz chaufa|Peruvian Chinese fried rice.|100311
++ Tiradito|Tiradito|Sliced raw fish in chili and lime sauce.|230201
+* Lomo saltado|Lomo saltado|The stir-fry that became a national dish.|110321
+* Tallarín saltado|Tallarin saltado|Stir-fried noodles with beef.|100321
+* Aeropuerto (food)|Aeropuerto|Fried rice and noodles on one plate.|100321
+~ Wonton soup 000210|Sweet and sour chicken 022210|Octopus in olive sauce 010221|Nikkei rolls 121221|Soy-glazed pork 001321
+
+@brazilian||Brazilian|Cozinha brasileira|Black beans, grilled beef, cassava and coconut. Generous, salty and rarely hot.
++ Feijoada|Feijoada|Black beans with pork, rice, greens and orange.|010331
++ Churrasco|Churrasco|Grilled beef, salt and nothing else.|000221
++ Pão de queijo|Pao de queijo|Chewy cassava and cheese puffs.|000120
++ Coxinha|Coxinha|Teardrop croquettes with chicken.|000120
++ Brigadeiro|Brigadeiro|Fudgy chocolate balls.|003020
+* Moqueca|Moqueca|Fish stew with coconut milk and palm oil.|111223
+* Acarajé|Acaraje|Bahian bean fritters with shrimp.|200222
+* Vatapá|Vatapa|Creamy shrimp, bread and nut paste.|100232
+* Farofa|Farofa|Toasted cassava flour with butter and bacon.|000121
+= Sour: lime, vinegar salsa
+= Umami: beans with cured pork, dried shrimp
+= Rich: palm oil, coconut milk, cheese
+= Fragrant: cilantro, garlic, bay
+> At a rodizio, skip the salad bar and wait for the picanha.
+> Buffets sold by weight are the everyday way to eat.
+> Try guarana soda or a lime caipirinha.
+~ Rice and beans 000211|Collard greens 000011|Vinegar tomato salsa 130001|Garlic shrimp 010122|Grilled sausage 100231|Chicken stroganoff 010231|Fried cassava 000010
+
+@brazilian-home-style|brazilian|Brazilian home style|Comida caseira|Rice, beans, meat, greens and farofa. The plate most Brazilians eat at lunch.
+! By the kilo|Fill a plate, weigh it, sit down.
+! Minas Gerais|Cheese, pork and slow-cooked beans.
+! Where to look|Framingham, Danbury, Newark, Pompano Beach and Orlando.
++ Feijoada|Feijoada|The Saturday lunch.|010331
+* Picadinho|Picadinho|Diced beef in gravy with egg and plantain.|010211
+* Moqueca|Moqueca|Coconut fish stew from the coast.|111223
+* Tutu de feijão|Tutu de feijao|Mashed beans with cassava flour and pork.|000221
+* Escondidinho|Escondidinho|Dried beef hidden under cassava and cheese.|000331
+~ Rice and beans 000211|Collard greens 000011|Farofa 000121|Chicken with okra 010112|Fried plantain 002010|Chicken pie 000121
+
+@other-south-american||Other South American||Grills in the south, corn in the north, potatoes in the Andes. Mostly mild, with sauce on the side.
++ Empanada|Empanadas|Stuffed pastry, baked or fried. Every country has a style.|000121
++ Arepa|Arepas|Griddled corn cakes, split and filled.|000110
++ Asado|Asado|Slow barbecue over wood or coals.|000221
++ Milanesa|Milanesa|Thin breaded steak.|010120
+* Bandeja paisa|Bandeja paisa|Colombia's mountain platter.|001331
+* Encebollado|Encebollado|Ecuador's tuna soup, good for hangovers.|120212
+* Salteña|Saltenas|Bolivian baked pastry with soupy filling.|102121
+* Chivito (sandwich)|Chivito|Uruguay's steak sandwich with everything.|011331
+= Sour: lime, vinegar, pickled onion
+= Umami: grilled beef, broth, cured sausage
+= Rich: cheese, pork, fried corn
+= Fragrant: oregano, cumin, cilantro, parsley in chimichurri
+> Ask for the house sauce. That's where the flavor is.
+> Bakeries are the best first stop for empanadas and coffee.
+> At a grill, start with sausage and sweetbreads before the steak.
+~ Chimichurri steak 010222|Chicken and potato soup 010212|Rice and beans 000211|Fried plantain 002010|Shredded beef 011211|Potato cakes 000120
+
+@colombian|other-south-american|Colombian|Cocina colombiana|Arepas, hearty soups and platters that fill the table.
+! By region|Beans in the mountains, coconut rice on the coast, soup in Bogota.
+! Hogao|Tomato and scallion sauce that goes on everything.
+! Bakeries|Warm cheese breads and good coffee.
++ Bandeja paisa|Bandeja paisa|Beans, rice, meats, egg, avocado and arepa.|001331
++ Arepa|Arepas|Thinner here, often with cheese.|000110
++ Empanada|Empanadas|Crisp corn shells with spicy aji.|110121
+* Ajiaco|Ajiaco|Bogota's chicken soup with three potatoes.|010222
+* Lechona|Lechona|Whole pig stuffed with rice and peas.|000231
+* Pandebono|Pandebono|Chewy cheese bread.|001120
+~ Sancocho 010212|Fried fish with coconut rice 011121|Aji salsa 230001|Beans 000221|Chicharron 000230
+
+@venezuelan|other-south-american|Venezuelan|Cocina venezolana|Stuffed arepas, sweet corn pancakes and shredded beef. Sweet and salty together.
+! Arepas are sandwiches|Split and packed with fillings.
+! Sweet and salty|Plantain with cheese, corn with ham.
+! Doral|The Miami suburb nicknamed Doralzuela.
++ Arepa|Arepas|Try the reina pepiada, with chicken and avocado.|010121
++ Pabellón criollo|Pabellon|Shredded beef, black beans, rice and plantain.|012221
++ Tequeño|Tequenos|Fried cheese sticks in dough.|000130
+* Cachapa|Cachapas|Sweet corn pancakes folded over cheese.|002130
+* Hallaca|Hallacas|Christmas tamales with stew, olives and raisins.|011121
+~ Guasacaca 120022|Black beans 001121|Empanadas 000121|Pork leg sandwich 010221|Garlic sauce 010021
+
+@ecuadorian|other-south-american|Ecuadorian|Cocina ecuatoriana|Potatoes and roast pork in the mountains, tuna soup and shrimp on the coast.
+! Hornado|Whole roast pig, sold by the plate.
+! Aji on the table|Tomato and tree tomato hot sauce, add your own.
+! Where to look|Queens, Newark, and Danbury in Connecticut.
++ Encebollado|Encebollado|Tuna, cassava and pickled onion.|120212
++ Llapingacho|Llapingachos|Potato cakes with cheese and peanut sauce.|000121
+* Hornado|Hornado|Slow-roasted pork with crisp skin.|010222
+* Bolón de verde|Bolon de verde|Mashed green plantain with cheese or pork.|000120
+* Ceviche|Shrimp ceviche|Soupy, with tomato and orange. Popcorn on the side.|132101
+~ Goat stew 110212|Beef and rice plate 010211|Potato soup 000121|Corvina fish soup 110212|Fried pork 000230|Aji sauce 220001
+
+@bolivian|other-south-american|Bolivian|Cocina boliviana|Potatoes in dozens of forms, juicy pastries and big plates of meat.
+! Saltenas|A mid-morning snack. Sip the broth first.
+! Llajwa|Fresh tomato and locoto chili salsa.
+! Northern Virginia|The center of Bolivian life in the US.
++ Salteña|Saltenas|Sweet crust, spicy soupy filling.|102121
++ Silpancho|Silpancho|Thin breaded beef over rice and potato, with egg.|110121
+* Pique macho|Pique macho|Beef, sausage, fries and hot peppers in a pile.|210321
+* Sopa de maní|Sopa de mani|Creamy peanut soup.|000221
+* Anticucho|Anticuchos|Beef heart skewers with peanut sauce.|200223
+~ Llajwa 320001|Fried pork 010230|Chicken in chili sauce 200212|Freeze-dried potato stew 100211|Charque 000310
+
+@argentine|other-south-american|Argentine|Cocina argentina|Beef, fire and salt, with Italian pasta and pizza close behind.
+! Asado|Low heat, long time, whole afternoon.
+! Italian half|Milanesa, gnocchi on the 29th, thick cheesy pizza.
+! Dulce de leche|In cookies, crepes and ice cream.
++ Asado|Asado|Ribs, sausage and flank from a wood grill.|000221
++ Empanada|Empanadas|Baked, with crimped edges that mark the filling.|100121
++ Milanesa|Milanesa|Breaded steak, plain or under ham and cheese.|010120
+* Chimichurri|Chimichurri|Parsley, garlic, oregano and vinegar.|130013
+* Provoleta|Provoleta|Grilled provolone with oregano.|010331
+* Alfajor|Alfajores|Cookies filled with dulce de leche.|003020
+~ Choripan 120232|Gnocchi 010220|Locro stew 100221|Sweetbreads 010130|Tomato and onion salad 020001
+
+@uruguayan-and-paraguayan|other-south-american|Uruguayan and Paraguayan||Uruguay grills and stacks sandwiches. Paraguay bakes corn and cheese.
+! Chivito|Named after a goat, made with steak.
+! Corn and cheese|Paraguay's soup is a bread.
+! Mate and terere|The same herb, hot in Uruguay, ice cold in Paraguay.
++ Chivito (sandwich)|Chivito|Steak, ham, cheese, egg, olives and mayo.|011331
++ Sopa paraguaya|Sopa paraguaya|Moist cornbread with cheese and onion.|001130
+* Chipa|Chipa|Chewy cassava and cheese rings.|000120
+* Mbejú|Mbeju|Crisp starch and cheese pancake.|000120
+* Torta frita|Tortas fritas|Fried dough for rainy days.|001020
+~ Asado 000221|Beef and corn dumpling soup 000211|Milanesa 010120|Grilled sausage 010231|Dulce de leche crepes 003020
+
+@chilean|other-south-american|Chilean|Cocina chilena|Corn pies, seafood, avocado and serious hot dogs.
+! Long coast|Shellfish, conger eel and seaweed.
+! Merken|Smoked chili from Mapuche cooks.
+! Once|A late tea with bread and avocado instead of dinner.
++ Pastel de choclo|Pastel de choclo|Sweet corn crust over beef, chicken, egg and olives.|003121
++ Completo|Completos|Hot dogs buried in avocado, tomato and mayo.|020130
+* Pebre|Pebre|Cilantro, onion and chili salsa.|220002
+* Cazuela|Cazuela|Clear soup with meat, corn and pumpkin.|000211
+* Curanto|Curanto|Shellfish, meat and potatoes steamed over hot stones.|000321
+~ Baked empanadas 001121|Steak sandwich 110221|Seafood stew 110212|Corn tamales 001011|Conger eel soup 010211
+
+@cuban-puerto-rican-and-dominican||Cuban, Puerto Rican and Dominican||Garlic, sour orange, pork and plantains, with rice and beans every day. Full of flavor, rarely hot.
++ Cuban sandwich|Cuban sandwich|Ham, roast pork, Swiss, pickles and mustard, pressed.|020321
++ Mofongo|Mofongo|Fried green plantain mashed with garlic and pork.|000232
++ Ropa vieja|Ropa vieja|Shredded beef in tomato and pepper sauce.|011212
++ Pernil|Pernil|Slow-roasted pork shoulder with crackling.|020223
++ Tostones|Tostones|Green plantain, smashed and fried twice.|000010
+* Arroz con gandules|Arroz con gandules|Puerto Rican rice with pigeon peas.|000222
+* Mangú|Mangu|Dominican mashed plantain with pickled onions.|010011
+* Sancocho|Sancocho|Thick soup of meats and root vegetables.|010222
+* Flan|Flan|Silky custard and caramel.|003020
+= Sour: sour orange, lime, vinegar
+= Sweet: ripe plantain
+= Umami: slow-cooked pork, ham, beans
+= Rich: fried plantain, pork skin
+= Fragrant: garlic, oregano, cumin, culantro, bay
+> Order a plate with rice, beans and plantain, then pick the meat.
+> Ask for the pork with skin.
+> Finish with strong, sweet coffee.
+~ Black beans 010122|Roast chicken with garlic 010122|Pasteles 000121|Garlic yuca 020021|Fried pork chunks 010231|Beef stew 010212|Codfish fritters 000221
+
+@cuban|cuban-puerto-rican-and-dominican|Cuban|Cocina cubana|Mojo, black beans and pressed sandwiches. Sour orange and garlic run through it all.
+! Tampa or Miami|Tampa adds salami to the sandwich. Miami says no.
+! Ventanitas|Walk-up windows for coffee and pastries.
+! Mojo|Garlic, sour orange and oil.
++ Cuban sandwich|Cuban sandwich|Pressed until crisp.|020321
++ Ropa vieja|Ropa vieja|Shredded beef, tomato, peppers.|011212
+* Lechon asado|Lechon asado|Mojo-marinated roast pork.|020223
+* Vaca frita|Vaca frita|Shredded beef fried crisp with lime and onion.|020221
+* Croquette|Croquetas|Ham croquettes at any hour.|000230
+* Moros y cristianos|Moros y cristianos|Black beans and rice cooked together.|000112
+~ Black beans 010122|Yuca with mojo 020021|Picadillo 021212|Sweet plantains 003010|Garlic chicken 020122
+
+@puerto-rican|cuban-puerto-rican-and-dominican|Puerto Rican|Cocina criolla|Sofrito, pork and plantains, with crisp fritters from roadside stands.
+! Sofrito|Peppers, onion, garlic and culantro start nearly every pot.
+! Lechoneras|Mountain roadsides that roast whole pigs.
+! Christmas|Pasteles take a family assembly line.
++ Mofongo|Mofongo|Plantain, garlic and pork cracklings.|000232
++ Pernil|Pernil|Pork shoulder with crisp skin.|010223
++ Arroz con gandules|Arroz con gandules|Rice with pigeon peas and sofrito.|000222
+* Pasteles|Pasteles|Green banana dough and pork, boiled in a leaf.|000122
+* Alcapurria|Alcapurrias|Fritters of green banana and crab or beef.|000121
+* Tembleque|Tembleque|Coconut pudding with cinnamon.|003021
+~ Beef stew 010212|Chicken and rice soup 010212|Codfish fritters 000221|Jibarito sandwich 010121|Stewed beans 000112
+
+@dominican|cuban-puerto-rican-and-dominican|Dominican|Cocina dominicana|Stewed meats, plantains for breakfast and big weekend soups.
+! La bandera|Rice, red beans, meat and salad, named after the flag.
+! Los tres golpes|Mangu with fried cheese, salami and eggs.
+! Where to look|Washington Heights, the Bronx, Lawrence and Providence.
++ Mangú|Mangu|Mashed plantain with tangy red onions.|010011
+* La bandera|La bandera|The everyday lunch plate.|010211
+* Sancocho|Sancocho|Seven-meat soup for celebrations.|010222
+* Chicharrón|Chicharron|Fried pork belly with lime.|020230
+* Habichuelas con dulce|Habichuelas con dulce|Sweet creamed beans for Easter.|003022
+~ Stewed chicken 011212|Fried salami 000330|Fried fish 010110|Chimi burger 021221|Goat stew 110213|Tostones 000010
+
+@jamaican-haitian-and-trinidadian||Jamaican, Haitian and Trinidadian||Scotch bonnet heat, thyme, allspice and curry. African, Indian, French and British threads in one region.
++ Jerk (cooking)|Jerk chicken|Allspice, chili and smoke.|311213
++ Jamaican patty|Beef patties|Flaky yellow pastry with spicy filling.|200122
++ Curry goat|Curry goat|Tender, on the bone, with rice and peas.|200223
++ Griot (food)|Griot|Haitian fried pork in sour orange.|220222
++ Doubles (food)|Doubles|Trinidad's soft bread with curried chickpeas.|211013
+* Ackee and saltfish|Ackee and saltfish|Jamaica's national dish, for breakfast.|100221
+* Roti|Roti|Curry wrapped in soft flatbread.|200123
+* Callaloo|Callaloo|Leafy greens, sometimes with coconut and crab.|100122
+* Pepperpot|Pepperpot|Guyana's dark, sweet, spicy meat stew.|202323
+= Spicy: Scotch bonnet pepper
+= Sour: lime, sour orange, vinegar pickles
+= Sweet: brown sugar, coconut, ripe plantain
+= Umami: browned meat, salt cod
+= Fragrant: allspice, thyme, scallion, curry powder, clove
+> Get there early. The oxtail sells out.
+> Ask for gravy on the rice.
+> Heat is on the side in many places. Taste the pepper sauce first.
+~ Oxtail stew 101322|Rice and peas 000022|Pickled slaw 330001|Fried plantain 002010|Curry chicken 200113|Fried fish with peppers 230111
+
+@jamaican|jamaican-haitian-and-trinidadian|Jamaican|Jamaican food|Smoke, allspice and Scotch bonnet, with slow brown stews behind them.
+! Jerk|Maroons, who had escaped slavery, are credited with creating it.
+! Pimento|The local name for allspice. Its wood makes the smoke.
+! Brown stew|Meat seared with sugar, then simmered.
++ Jerk (cooking)|Jerk chicken|Charred, spicy, a little sweet.|311213
++ Oxtail|Oxtail|Braised with butter beans until sticky.|101322
++ Jamaican patty|Patties|Beef, chicken or callaloo.|200122
+* Ackee and saltfish|Ackee and saltfish|A soft fruit that cooks like scrambled eggs.|100221
+* Curry goat|Curry goat|Party food, slow-cooked.|200223
+* Escovitch fish|Escovitch fish|Fried fish under hot pickled vegetables.|330111
+~ Rice and peas 000022|Festival fried dough 002010|Callaloo 100011|Brown stew chicken 111212|Pepper soup 200112
+
+@haitian|jamaican-haitian-and-trinidadian|Haitian|Manje ayisyen|Marinated fried pork, black mushroom rice and a spicy slaw that ties the plate together.
+! Epis|Green blend of herbs, garlic, scallion and pepper.
+! Pikliz|Fiery pickled cabbage, always on the side.
+! Soup joumou|Squash soup every January 1, for independence.
++ Griot (food)|Griot|Pork, marinated, boiled and fried.|220222
+* Diri ak djon djon|Diri djon djon|Rice blackened by Haitian mushrooms.|000222
+* Légume|Legume|Mashed vegetable stew with meat or crab.|100222
+* Soup joumou|Soup joumou|Squash, beef and noodles.|110212
+* Pikliz|Pikliz|Cabbage, carrot and Scotch bonnet in vinegar.|330001
+~ Fried plantain 000010|Fried goat 220221|Red snapper 220112|Bean sauce 000112|Stewed chicken 120212|Pate 200221
+
+@trinidadian|jamaican-haitian-and-trinidadian|Trinidadian|Trini food|Indian and African roots, with the best street breakfast in the Caribbean.
+! Doubles|Order them slight pepper your first time.
+! Roti shops|Dhalpuri has ground split peas inside. Buss up shut is torn and flaky.
+! Chutneys|Tamarind, mango and chadon beni.
++ Doubles (food)|Doubles|Two soft baras with curried chickpeas.|211013
++ Dhalpuri|Roti|Wrapped around curried chicken, goat or shrimp.|200123
+* Pelau|Pelau|Rice, pigeon peas and chicken browned in sugar.|102212
+* Bake and shark|Bake and shark|Fried fish in fried bread, from Maracas beach.|221121
+* Callaloo|Callaloo|Greens with coconut and okra.|100122
+~ Curry crab and dumplings 200223|Macaroni pie 000130|Pholourie 121011|Geera pork 300213|Tamarind sauce 232001
+
+@guyanese-and-surinamese|jamaican-haitian-and-trinidadian|Guyanese and Surinamese||South America by map, Caribbean by plate. Indian, African, Chinese, Javanese and Indigenous cooks share a kitchen.
+! Cassareep|Black cassava syrup that flavors and preserves pepperpot.
+! Little Guyana|Richmond Hill in Queens.
+! Suriname|Adds Javanese noodles and Dutch snacks.
++ Pepperpot|Pepperpot|Christmas morning stew with fresh bread.|202323
++ Roti|Roti|Oil roti with curry.|200123
+* Cook-up rice|Cook-up rice|Rice, peas, meat and coconut milk in one pot.|100222
+* Pholourie|Pholourie|Split pea fritters with mango sauce.|121011
+* Metemgee|Metemgee|Roots and dumplings in coconut broth.|100222
+~ Chow mein 000221|Chicken curry 200113|Egg balls 100121|Pine tarts 002010|Fried fish and bakes 100120|Cassava bread 000000
+
+@bajan-and-eastern-caribbean|jamaican-haitian-and-trinidadian|Bajan and Eastern Caribbean||Small islands, lots of fish. Herb seasoning, breadfruit, salt cod and rum.
+! Barbados|Flying fish is on the coins as well as the plate.
+! Oistins|The Friday night fish fry that visitors plan around.
+! Green seasoning|Thyme, scallion and marjoram, blended and rubbed in.
++ Cou-cou|Cou-cou and flying fish|Cornmeal and okra with fish in gravy.|110112
+* Fish cake|Fish cakes|Salt cod fritters with pepper sauce.|200221
+* Macaroni pie|Macaroni pie|Baked, sharp and firm enough to slice.|010130
+* Oil down|Oil down|Grenada's breadfruit and salted meat in coconut milk.|100232
+* Pudding and souse|Pudding and souse|Pickled pork with sweet potato, on Saturdays.|221111
+~ Saltfish stew 110212|Rice and peas 000022|Bakes 001020|Grilled fish 110112|Pepper sauce 320001
+
+@bahamian|jamaican-haitian-and-trinidadian|Bahamian|Bahamian food|Conch every way, peas and rice, and Southern-style sides. An hour from Florida and it shows.
+! Conch|Raw, fried, stewed or in fritters.
+! Boiled breakfast|Souse and stew fish with johnnycake.
+! Miami|Coconut Grove was built by Bahamian settlers.
++ Conch fritter|Conch fritters|Crisp and peppery, with pink sauce.|210121
+* Cracked conch|Cracked conch|Pounded, battered and fried.|110120
+* Conch salad|Conch salad|Raw, with lime, orange and hot pepper.|231101
+* Johnnycake|Johnnycake|Dense, slightly sweet pan bread.|001010
+* Guava duff|Guava duff|Steamed dough rolled with guava and butter sauce.|003021
+~ Peas and rice 000112|Chicken souse 230112|Baked macaroni 100130|Fried snapper 210110|Stew fish 110212
+
+@hawaiian-and-pacific||Hawaiian and Pacific||Raw fish, roast pork, taro and coconut, plus the plantation-era mix that gave Hawaii its plate lunch.
++ Poke (dish)|Poke|Cubed raw fish with soy, sesame or sea salt.|101310
++ Plate lunch|Plate lunch|Two scoops rice, macaroni salad and a main.|011220
++ Kālua|Kalua pork|Smoky shredded pork.|000321
++ Spam musubi|Spam musubi|Grilled Spam on rice with seaweed.|002310
++ Loco moco|Loco moco|Burger patty, egg and gravy on rice.|000320
+* Laulau|Laulau|Pork and fish steamed in taro leaves.|000221
+* Palusami|Palusami|Taro leaves baked with coconut cream.|000131
+* Kelaguen|Kelaguen|Chamorro chicken with lemon and coconut.|230112
+* Shave ice|Shave ice|Fine snow with syrup, not a snow cone.|003000
+= Spicy: chili pepper water, Guam's donne' peppers
+= Sour: lemon, vinegar, finadene sauce
+= Sweet: teriyaki, coconut, pineapple
+= Umami: soy sauce, smoked pork, Spam
+= Rich: coconut cream, macaroni salad
+> Plate lunch is a takeout habit. Eat it at the beach or in the car.
+> Look for poke at the fish counter, not only in bowls.
+> Las Vegas is called the ninth island for a reason.
+~ Teriyaki beef 003311|Garlic shrimp 100122|Macaroni salad 011020|Lomi salmon 020201|Taro greens 000121|Short ribs 002321
+
+@hawaiian|hawaiian-and-pacific|Hawaiian|Local food|What Hawaii eats every day: Japanese, Chinese, Filipino, Korean, Portuguese and Native Hawaiian food on one plate.
+! Plantation roots|Workers from many countries shared their lunches.
+! Two scoops|Rice, always. Macaroni salad, almost always.
+! Local grocery stores|Often the best poke in town.
++ Poke (dish)|Poke|Ahi with soy, onion and sesame.|101310
++ Plate lunch|Plate lunch|Chicken katsu, short ribs or kalua pork.|011220
++ Loco moco|Loco moco|Rice, burger, egg, gravy.|000320
+* Spam musubi|Spam musubi|The snack at every corner store.|002310
+* Saimin|Saimin|Hawaii's own noodle soup.|000310
+* Malasada|Malasadas|Portuguese doughnuts without a hole.|003010
+~ Garlic shrimp 100122|Teriyaki beef 003311|Huli huli chicken 012311|Macaroni salad 011020|Kimchi 330301|Manapua 002210
+
+@traditional-hawaiian|hawaiian-and-pacific|Native Hawaiian|ʻAi Hawaiʻi|Taro, pork, fish and seaweed, cooked in an underground oven. Older than the plate lunch by centuries.
+! Imu|Hot stones, banana leaves and hours of patience.
+! Kalo|Taro is family in Hawaiian tradition, not just a crop.
+! Salt and seaweed|The original way to season fish.
++ Kālua|Kalua pork|Whole pig, smoked underground.|000321
++ Laulau|Laulau|Pork wrapped in taro leaf.|000221
+* Poi|Poi|Pounded taro, fresh or slightly sour.|010000
+* Lomi salmon|Lomi salmon|Salted salmon with tomato and onion.|020201
+* Haupia|Haupia|Coconut pudding cut in squares.|002020
+* Squid lūʻau|Squid luau|Taro leaves and squid in coconut milk.|001221
+~ Chicken long rice 000211|Dried beef 000310|Poke with seaweed 000300|Sweet potato 002000
+
+@samoan-and-tongan|hawaiian-and-pacific|Samoan and Tongan|Mea'ai Samoa|Coconut cream, taro and roast meat from the earth oven, usually after church.
+! Umu|An above-ground oven of hot stones.
+! Sunday lunch|The big meal of the week.
+! Where to look|Utah, Southern California, Tacoma and the Bay Area.
++ Palusami|Palusami|Young taro leaves in coconut cream.|000131
+* Lū sipi|Lu sipi|Tongan lamb in taro leaf.|000231
+* Oka iʻa|Oka|Raw fish in coconut and lime.|120121
+* Sapasui|Sapasui|Samoan chop suey with glass noodles.|000311
+* Panikeke|Panikeke|Round fried dough balls.|002010
+* Kava|Kava|Earthy root drink, shared in ceremony.|000001
+~ Roast pork 000221|Taro in coconut cream 001020|Corned beef with greens 000330|Banana in coconut cream 002020|Grilled chicken 000211
+
+@chamorro|hawaiian-and-pacific|Chamorro|Nengkånno' Chamoru|Food from Guam and the Marianas: red rice, barbecue and lemony chopped meat.
+! Fiesta table|Red rice at one end, desserts at the other.
+! Finadene|Soy, lemon or vinegar, onion and hot pepper.
+! Spanish and Filipino traces|Three centuries of trade and rule.
++ Kelaguen|Kelaguen|Chopped chicken with lemon, coconut and chili.|230112
+* Red rice|Red rice|Colored with achiote seeds.|000111
+* Finadene|Finadene|The sauce for everything.|230300
+* Kadon pika|Kadon pika|Spicy chicken in soy and coconut.|311322
+* Latiya|Latiya|Cake under vanilla custard and cinnamon.|003021
+~ Barbecue ribs 012311|Shrimp fritters 000120|Spinach in coconut 010121|Flour tortillas 001020|Eggplant in coconut 120121
+
+@fijian|hawaiian-and-pacific|Fijian|Kakana vaka-Viti|Indigenous earth-oven food beside Indo-Fijian curry. Coconut meets cumin.
+! Two traditions|Indian workers arrived under British rule and stayed.
+! Lovo|Meat, taro and fish cooked underground.
+! Where to look|Sacramento, Modesto and the Bay Area.
++ Kokoda (dish)|Kokoda|Raw fish in lime and coconut milk.|120121
++ Curry|Indo-Fijian curry|Thinner and hotter than most US Indian curries.|300113
+* Lovo (food)|Lovo|A mixed feast from the pit.|000221
+* Roti|Roti|Soft and rolled around curry.|000010
+~ Lamb curry 300123|Duck curry 300123|Taro leaves in coconut 000131|Tamarind chutney 232001|Dal soup 110013|Fried fish 110110
+
+@marshallese-and-micronesian|hawaiian-and-pacific|Marshallese and Micronesian||Coconut, breadfruit, pandanus and fish from the smallest islands on this map.
+! Springdale|The Arkansas city with the biggest Marshallese community on the mainland.
+! Mostly at home|Few restaurants exist. Look for church events and markets.
+! Breadfruit|Roasted whole, or fermented to last.
++ Breadfruit|Breadfruit|Starchy, like potato and fresh bread.|001000
+* Rice ball|Coconut rice balls|Sticky rice rolled in grated coconut.|001010
+* Pandanus tectorius|Pandanus|A fibrous, sweet fruit.|002001
+~ Grilled fish 010200|Raw fish with lime 030200|Fish in coconut milk 010221|Fried chicken 000120|Banana pancakes 002010|Taro 000000
+
+@australian-and-new-zealand|hawaiian-and-pacific|Australian and New Zealand||Meat pies, excellent coffee and relaxed brunch.
+! Flat white|Both countries claim it.
+! Bakery culture|Hot pies and sausage rolls for lunch.
+! Hangi|Maori earth-oven cooking in New Zealand.
++ Meat pie (Australia and New Zealand)|Meat pies|Hand-sized, with gravy and tomato sauce.|001321
++ Flat white|Flat white|Espresso with thin, silky milk.|001010
+* Sausage roll|Sausage rolls|Seasoned pork in flaky pastry.|000231
+* Pavlova (dessert)|Pavlova|Meringue, cream and fruit. Both claim this too.|013020
+* Lamington|Lamingtons|Sponge cake in chocolate and coconut.|003021
+* Vegemite|Vegemite|Salty yeast spread. Use very little, with butter.|000300
+~ Fish and chips 010120|Avocado toast 010021|Grilled lamb 000222|Chicken parma 010231|Barbecue shrimp 010112|Beetroot burger 021221
+
+@american-regional||American regional||Home cooking with deep roots. These are regional American cuisines with a clear birthplace and people behind them.
++ Fried chicken|Fried chicken|Seasoned, dredged and fried in a skillet.|100121
++ Gumbo|Gumbo|Louisiana's dark, thick stew over rice.|200322
++ Barbecue in the United States|Barbecue|Low heat, wood smoke, long hours.|112221
++ Collard greens|Collard greens|Simmered with smoked pork.|110211
+* Shrimp and grits|Shrimp and grits|A Lowcountry breakfast that became dinner.|100221
+* Jambalaya|Jambalaya|Rice with sausage, chicken and seafood.|200222
+* Mac and cheese|Mac and cheese|Baked, with a crust.|000230
+* Lobster roll|Lobster roll|Cold with mayo or warm with butter.|010121
+= Spicy: cayenne, black pepper, hot sauce
+= Sour: vinegar, pickles
+= Umami: smoked pork, browned roux, shellfish
+= Rich: butter, lard, cheese
+= Fragrant: thyme, bay, celery, scallion
+> Go where the sides matter as much as the meat.
+> Meat-and-three means one main and three sides.
+> Barbecue places close when the meat runs out, so go early.
+~ Catfish 100120|Red beans and rice 100221|Cornbread 001010|Pulled pork 022221|Potato salad 011020|Black-eyed peas 000211
+
+@soul-food|american-regional|Soul food|Soul food|African American cooking, carried from the South to every big city. Slow greens, crisp chicken and cornbread.
+! African roots|Okra, black-eyed peas, yams and rice traditions crossed with enslaved people.
+! Great Migration|Families took the food to Chicago, Detroit, Harlem and Oakland.
+! Sunday dinner|After church, with everyone.
++ Fried chicken|Fried chicken|Crisp, peppery and juicy.|100121
++ Collard greens|Collards|Long-cooked with smoked turkey or pork. Drink the broth.|120211
++ Mac and cheese|Mac and cheese|Always baked.|000230
+* Candied sweet potatoes|Candied yams|Sweet potatoes in butter and sugar.|003021
+* Cornbread|Cornbread|Hot from an iron skillet.|001010
+* Chitterlings|Chitlins|Pork intestines, a holiday tradition.|120121
+* Sweet potato pie|Sweet potato pie|The Thanksgiving pie.|003022
+~ Smothered pork chops 100321|Fried catfish 100120|Black-eyed peas 000211|Oxtails 000321|Red rice 100111|Hot water cornbread 000010
+
+@cajun-and-creole|american-regional|Cajun and Creole|Cuisine louisianaise|Roux, peppers, sausage and seafood. Louisiana's two great kitchens, cooked side by side.
+! Cajun or Creole|Cajun is country cooking. Creole is New Orleans, with more tomato and butter.
+! The trinity|Onion, celery and green pepper.
+! Many hands|French, Spanish, West African and Choctaw cooks shaped it.
++ Gumbo|Gumbo|With seafood, or chicken and andouille.|200322
++ Jambalaya|Jambalaya|Brown in Cajun country, red in New Orleans.|200222
++ Étouffée|Etouffee|Crawfish smothered in buttery sauce.|200231
++ Po' boy|Po'boys|Fried shrimp or roast beef on airy bread.|110221
+* Red beans and rice|Red beans and rice|Monday's dish.|100221
+* Boudin|Boudin|Rice and pork sausage. Squeeze it out of the casing.|200221
+* Beignet|Beignets|Square doughnuts under powdered sugar.|003010
+~ Crawfish boil 310112|Shrimp Creole 210112|Blackened fish 200122|Muffuletta 020331|Dirty rice 200221|Oysters Rockefeller 010222|Remoulade shrimp 120121

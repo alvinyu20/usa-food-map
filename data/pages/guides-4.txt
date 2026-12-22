@@ -1,0 +1,432 @@
+# Europe. The format is explained at the top of guides-1.txt
+
+@italian||Italian|Cucina italiana|A few good ingredients, left alone. Every region cooks differently, and most Italians will tell you theirs is right.
++ Neapolitan pizza|Pizza|Soft, blistered crust from a very hot oven.|010221
++ Lasagna|Lasagna|Layers of pasta, meat sauce and cheese.|010331
++ Carbonara|Carbonara|Egg, aged cheese, black pepper and cured pork. No cream.|100330
++ Risotto|Risotto|Rice stirred with stock until creamy.|000221
++ Tiramisu|Tiramisu|Coffee-soaked cookies and mascarpone.|003030
+* Bolognese sauce|Ragu|Meat simmered for hours, served on tagliatelle.|010321
+* Cacio e pepe|Cacio e pepe|Pecorino, pepper and pasta water.|100320
+* Polenta|Polenta|Soft cornmeal under stew or mushrooms.|000110
+* Osso buco|Ossobuco|Braised veal shank with lemon and parsley.|010322
+* Caprese salad|Caprese|Tomato, mozzarella and basil.|010112
+= Sour: tomato, wine, lemon
+= Umami: aged cheese, anchovies, cured pork, slow-cooked tomato
+= Rich: olive oil, butter, cheese
+= Fragrant: basil, rosemary, sage, garlic
+> Pasta is a course before the meat, not a side dish.
+> Match the menu to a region. Butter and rice point north, tomato and chili south.
+> Order the special with the fewest ingredients.
+~ Spaghetti with tomato 010212|Pasta with clams 010202|Pesto pasta 000223|Roast pork with herbs 000222|Minestrone 010212|Grilled fish with lemon 020112
+
+@neapolitan-pizza|italian|Neapolitan pizza|Pizza napoletana|Soft in the middle, puffy at the edge and charred in spots. Fork and knife are fine.
+! Fast fire|About 60 to 90 seconds at around 900°F.
+! Short list|Flour, water, salt, yeast, tomato, mozzarella.
+! Soupy center|It's meant to be wet. It isn't undercooked.
++ Neapolitan pizza|Margherita|Tomato, mozzarella, basil.|010221
+* Pizza marinara|Marinara|Tomato, garlic, oregano and no cheese.|010202
+* Pizza fritta|Fried pizza|Dough stuffed and deep-fried.|000230
+* Calzone|Calzone|Pizza folded over ricotta and salami.|000231
+~ Pizza with sausage and greens 100231|Pizza with anchovies 010312
+
+@sicilian|italian|Sicilian|Cucina siciliana|Sun, sea and centuries of visitors. Sweet, sour and salty in the same dish.
+! Arab legacy|Citrus, sugar, eggplant and raisins arrived over a thousand years ago.
+! Fish and fennel|Sardines, tuna and swordfish.
+! Dessert island|Cannoli, cassata and granita.
++ Arancini|Arancini|Fried rice balls stuffed with ragu or cheese.|000231
++ Cannoli|Cannoli|Crisp shells filled with sweet ricotta.|003020
+* Caponata|Caponata|Sweet and sour eggplant with capers.|022111
+* Pasta alla Norma|Pasta alla Norma|Tomato, fried eggplant and salted ricotta.|010221
+* Pasta con le sarde|Pasta con le sarde|Sardines, wild fennel, raisins and pine nuts.|001213
+~ Sicilian pizza 010221|Grilled swordfish 020112|Chickpea fritters 000021|Orange and fennel salad 021002|Fish couscous 010212
+
+@roman|italian|Roman|Cucina romana|Four famous pastas, crisp pizza by the slice and artichokes. Blunt and salty.
+! Pecorino and pork|Sheep's cheese and cured jowl run through the classics.
+! Fifth quarter|Offal dishes from the old slaughterhouse district.
+! Jewish quarter|Fried artichokes, crisp as chips.
++ Carbonara|Carbonara|Egg, pecorino, pepper and guanciale.|100330
++ Cacio e pepe|Cacio e pepe|Cheese, pepper and pasta water.|100320
+* Amatriciana sauce|Amatriciana|Tomato, guanciale and pecorino.|110320
+* Saltimbocca|Saltimbocca|Veal with prosciutto and sage.|000322
+* Carciofi alla giudia|Fried artichokes|Opened like a flower and fried twice.|000120
+~ Pizza al taglio 010221|Suppli 000230|Oxtail stew 010322|Gnocchi 010220
+
+@northern-italian|italian|Northern Italian|Cucina del Nord Italia|Butter, rice, corn and egg pasta. Cooler weather and richer sauces.
+! Emilia-Romagna|Home of Parmigiano, prosciutto, balsamic and stuffed pasta.
+! Rice country|The Po valley grows the grain for risotto.
+! Piedmont|White truffles, hazelnuts and Barolo.
++ Risotto|Risotto|Try the Milan version, with saffron.|000222
++ Tortellini|Tortellini|Small filled pasta, best in broth.|000321
+* Polenta|Polenta|Under braised meat or melted cheese.|000120
+* Tagliatelle|Tagliatelle al ragu|Egg noodles with slow meat sauce.|010321
+* Vitello tonnato|Vitello tonnato|Cold veal in tuna and caper sauce.|010320
+~ Pesto pasta 000223|Osso buco 010322|Veal cutlet Milan style 010120|Gnocchi with gorgonzola 010330|Bean and pasta soup 010212
+
+@italian-american-red-sauce|italian|Italian American|Red sauce|Big portions, long-cooked tomato sauce and melted cheese. A cuisine of its own, made by immigrants in the Northeast.
+! Meat got cheap|What was a Sunday treat in Italy became weekly food here.
+! Sunday gravy|Sauce that simmers all day with meatballs and sausage.
+! Red-checked tablecloths|Look in New York, New Jersey, Philadelphia and Providence.
++ Chicken parmesan|Chicken parm|Breaded chicken, red sauce, mozzarella.|010331
++ Spaghetti and meatballs|Spaghetti and meatballs|An American invention with southern Italian roots.|010321
+* Baked ziti|Baked ziti|Pasta, ricotta and sauce from the oven.|010331
+* Cioppino|Cioppino|San Francisco's tomato seafood stew.|110212
+* Garlic bread|Garlic bread|Butter, garlic, more garlic.|000022
+~ Penne alla vodka 010231|Fried calamari 010120|Sausage and peppers 110222|Clams casino 010221|Chicken marsala 001221|Italian sub 020221
+
+@greek||Greek|Ελληνική κουζίνα|Lemon, oregano and olive oil over grilled meat and fish. Simple, bright and salty.
++ Gyros|Gyros|Pork or chicken from a spit, in warm pita.|010222
++ Souvlaki|Souvlaki|Small skewers off the charcoal.|010222
++ Greek salad|Greek salad|Tomato, cucumber, olives and a slab of feta.|020121
++ Moussaka|Moussaka|Eggplant and ground meat under white sauce.|010232
++ Spanakopita|Spanakopita|Spinach and feta in crisp pastry.|010122
+* Avgolemono|Avgolemono|Silky egg and lemon chicken soup.|020211
+* Dolma|Dolmades|Stuffed grape leaves.|020112
+* Pastitsio|Pastitsio|Baked pasta with meat sauce and cinnamon.|010232
+* Taramasalata|Taramasalata|Creamy cured fish roe dip.|020220
+* Loukoumades|Loukoumades|Honey doughnuts.|003021
+= Sour: lemon, yogurt, feta brine, wine vinegar
+= Umami: feta, olives, cured roe
+= Rich: olive oil, feta, bechamel
+= Fragrant: oregano, dill, mint, a little cinnamon
+> Fill the table with small plates, then share a whole grilled fish.
+> Dip bread in the salad juice. Everyone does.
+> For regional cooking, look for Crete, Macedonia or the islands on the menu.
+~ Tzatziki 020011|Grilled octopus 020102|Lamb chops with lemon 020122|Grilled fish 020102|Fried cheese 010230|Giant baked beans 010112|Lemon potatoes 020112
+
+@french||French|Cuisine française|Butter, wine, stock and patience. Bistro classics on one side, bakeries on the other.
++ Steak frites|Steak frites|Steak, fries and a good sauce.|000231
++ Croissant|Croissant|Layers of butter and dough.|001030
++ French onion soup|French onion soup|Sweet onions, beef broth, melted cheese.|001331
++ Quiche|Quiche|Custard tart with bacon and cheese.|000231
++ Crêpe|Crepes|Thin pancakes, sweet or savory.|001020
+* Coq au vin|Coq au vin|Chicken braised in red wine.|010322
+* Beef bourguignon|Beef bourguignon|Beef, wine, mushrooms and bacon.|010322
+* Ratatouille|Ratatouille|Provençal summer vegetables.|010112
+* Bouillabaisse|Bouillabaisse|Marseille's saffron fish stew.|010213
+* Cassoulet|Cassoulet|White beans with duck and sausage.|000331
+= Sour: wine, mustard, cornichons, crème fraîche
+= Sweet: slowly browned onions, fruit
+= Umami: long-cooked stock, aged cheese, mushrooms
+= Rich: butter, cream, duck fat
+= Fragrant: thyme, bay, tarragon, shallot
+> Look at the region. Butter and cream mean north, olive oil and tomato mean south.
+> A short handwritten menu is a good sign.
+> Go to a bakery early. Croissants are at their best in the morning.
+~ Mussels in white wine 010212|Duck confit 000231|Roast chicken 000222|Salade nicoise 020211|Pâté 000231|Sole in butter 010120|Leek and potato soup 000121
+
+@spanish-and-portuguese||Spanish and Portuguese||Seafood, ham, garlic and olive oil. Similar pantries, different rhythms: Spain snacks, Portugal simmers.
++ Paella|Paella|Saffron rice, cooked wide and thin.|000222
++ Tapas|Tapas|Small plates to share, one round at a time.|010221
++ Pastel de nata|Pastel de nata|Blistered custard tart.|002021
++ Churro|Churros|Fried dough for dipping in chocolate.|002020
+* Jamón ibérico|Jamon iberico|Cured ham from black pigs, sliced thin.|000330
+* Bacalhau|Bacalhau|Salt cod, cooked hundreds of ways.|010221
+* Pulpo a la gallega|Galician octopus|Tender octopus with paprika and oil.|100121
+* Gazpacho|Gazpacho|Cold tomato soup.|020112
+= Spicy: piri-piri, hot paprika
+= Umami: cured ham, salt cod, sausage
+= Rich: olive oil, egg yolk
+= Fragrant: smoked paprika, saffron, garlic, bay
+> In a tapas bar, order two or three plates, then order again.
+> Portuguese portions are big. One plate often feeds two.
+> Dinner runs late, and lunch is the main event.
+~ Garlic shrimp 100122|Piri-piri chicken 310112|Grilled sardines 010201|Kale soup 000211|Potato omelette 000120|Clams with garlic 010202
+
+@spanish|spanish-and-portuguese|Spanish|Cocina española|Great ingredients, little fuss. Ham, seafood, eggs, potatoes and very good olive oil.
+! Many Spains|Rice in Valencia, octopus in Galicia, cold soups in Andalusia.
+! Smoked paprika|Pimenton gives chorizo its color and smoke.
+! Mild|Hardly anything is hot, though people often expect it.
++ Paella|Paella|From Valencia, where the classic has chicken and rabbit.|000222
++ Jamón ibérico|Jamon iberico|Nutty, silky cured ham.|000330
++ Patatas bravas|Patatas bravas|Fried potatoes with a lightly spicy sauce.|110021
+* Spanish omelette|Tortilla|Thick potato and egg omelette.|000120
+* Gambas al ajillo|Garlic shrimp|Sizzling in oil with garlic and chili.|100122
+* Croquette|Croquetas|Crisp outside, creamy ham filling.|000230
+~ Gazpacho 020112|Grilled squid 010111|Bean and sausage stew 000331|Octopus with paprika 100121|Tomato bread 010111
+
+@basque|spanish-and-portuguese|Basque|Euskal sukaldaritza|Pintxos on toothpicks in Spain. Boardinghouse feasts in Nevada, Idaho and California.
+! Pintxos|One perfect bite on bread, eaten standing up.
+! Sheepherders|Basque immigrants opened boardinghouses across the American West.
+! Family style|Soup, salad, beans, stew and then the steak.
++ Pincho|Pintxos|Small bites on bread.|010221
+* Marmitako|Marmitako|Tuna and potato stew.|110211
+* Piperade|Piperade|Peppers, tomato and egg, with Espelette chili.|111111
+* Basque cheesecake|Burnt cheesecake|Dark on top, creamy inside.|003030
+* Picon punch|Picon punch|The bittersweet cocktail of Basque American bars.|012001
+~ Lamb stew 010222|Grilled steak 000221|Cod in green sauce 010212|Garlic soup 100211|Chorizo sandwich 100231|Squid in ink 010310
+
+@portuguese|spanish-and-portuguese|Portuguese|Cozinha portuguesa|Salt cod, grilled fish, garlic and wine. Home cooking in generous portions.
+! Bacalhau|People say there's a recipe for every day of the year.
+! Empire of spice|Piri-piri came back from Africa, with chilies from the Americas.
+! Where to look|Newark, Fall River, New Bedford and San Jose.
++ Pastel de nata|Pastel de nata|Crisp, blistered and best warm.|002021
++ Bacalhau à Brás|Bacalhau à Brás|Shredded cod with egg and thin fries.|000221
++ Piri piri|Piri-piri chicken|Grilled with hot chili and lemon.|310112
+* Caldo verde|Caldo verde|Potato and kale soup with sausage.|000211
+* Carne de porco à alentejana|Pork and clams|Pork marinated in wine and pepper, with clams.|110212
+* Francesinha|Francesinha|Porto's meat sandwich under cheese and beer sauce.|110331
+~ Grilled sardines 010201|Octopus rice 010211|Clams with garlic and cilantro 010203|Seafood stew 110212|Steak with egg 010221
+
+@british-german-and-nordic||British, German and Nordic||Northern comfort: roasts, sausages, potatoes, pies and good bread. Mustard and pickles do the seasoning.
++ Fish and chips|Fish and chips|Battered cod, thick fries and malt vinegar.|010120
++ Bratwurst|Bratwurst|Grilled sausage in a roll with mustard.|010231
++ Schnitzel|Schnitzel|Pounded thin, breaded and fried.|010120
++ Pretzel|Soft pretzels|Dark crust, chewy middle, coarse salt.|000010
++ Swedish meatballs|Swedish meatballs|With cream sauce and lingonberries.|012131
+* Sauerbraten|Sauerbraten|Beef marinated for days in vinegar.|031212
+* Smørrebrød|Smorrebrod|Danish open sandwiches on dark rye.|020211
+* Irish stew|Irish stew|Lamb, potatoes and onions.|000211
+* Meat pie|Meat pies|Gravy and beef in pastry.|000231
+= Sour: vinegar, sauerkraut, pickled fish, mustard
+= Umami: gravy, sausages, smoked fish, aged cheese
+= Rich: butter, cream, frying
+= Fragrant: caraway, dill, juniper, allspice
+> Pubs and beer halls serve the classics. Bakeries and delis hide the best bits.
+> Mustard, horseradish and pickles are part of the dish.
+> Old German and Nordic towns cook for festivals, so check the calendar.
+~ Roast beef 000221|Sauerkraut 030100|Potato salad 020020|Herring 021110|Shepherd's pie 000221|Smoked salmon 010211
+
+@german|british-german-and-nordic|German|Deutsche Küche|Sausages, roast pork, cabbage and bread, with beer to match.
+! Hundreds of sausages|Every region has its own.
+! Sweet and sour|Red cabbage, sauerbraten and potato salad all balance both.
+! Where to look|Wisconsin, Cincinnati, and Fredericksburg and New Braunfels in Texas.
++ Bratwurst|Bratwurst|Pork sausage, usually grilled.|010231
++ Schnitzel|Schnitzel|Pork cutlet, often with mushroom gravy.|010220
++ Pretzel|Pretzel|With mustard or cheese dip.|000010
+* Sauerbraten|Sauerbraten|Tangy pot roast with red cabbage.|031212
+* Spätzle|Spaetzle|Soft egg noodles with cheese or gravy.|000120
+* Currywurst|Currywurst|Berlin's sausage with curried ketchup.|112122
+~ Roast pork knuckle 000231|Sauerkraut 030100|Potato pancakes 001020|Warm potato salad 020120|Beef rolls 010321
+
+@british|british-german-and-nordic|British|British food|Roasts, pies, fried fish and a proper breakfast. Better than its reputation.
+! Pub food|The best cooking often hides behind the bar.
+! Curry counts|Chicken tikka masala is a British favorite.
+! Afternoon tea|Scones, clotted cream and small sandwiches.
++ Fish and chips|Fish and chips|With malt vinegar and mushy peas.|010120
++ Sunday roast|Sunday roast|Beef, potatoes, gravy and Yorkshire pudding.|000321
++ Full breakfast|Full breakfast|Eggs, bacon, sausage, beans, toast and tomato.|001221
+* Shepherd's pie|Shepherd's pie|Ground lamb under mashed potato.|000221
+* Pasty|Cornish pasty|Hand pie with beef and potato. Miners took it to Michigan.|000121
+* Sticky toffee pudding|Sticky toffee pudding|Date cake in warm toffee sauce.|003031
+~ Steak and ale pie 010321|Bangers and mash 000231|Scotch egg 000230|Cheddar and pickle sandwich 021220|Leek soup 000111
+
+@irish|british-german-and-nordic|Irish|Bia na hÉireann|Lamb, potatoes, butter and brown bread. Gentle food for wet weather.
+! Butter and dairy|Some of the best grass in the world.
+! Not corned beef|That's Irish American, learned from Jewish butchers in New York.
+! Seafood|Oysters, salmon and chowder on the coast.
++ Irish stew|Irish stew|Lamb, potatoes, onions and little else.|000211
++ Soda bread|Soda bread|Quick bread with buttermilk.|010010
++ Corned beef|Corned beef and cabbage|The Irish American classic.|000220
+* Boxty|Boxty|Potato pancake, crisp at the edges.|000020
+* Colcannon|Colcannon|Mashed potato with kale and butter.|000021
+* Irish breakfast|Irish breakfast|With black and white pudding.|000231
+~ Seafood chowder 000121|Beef and stout stew 010311|Smoked salmon 010211|Bacon and cabbage 000220|Fish and chips 010120
+
+@scandinavian-and-finnish|british-german-and-nordic|Scandinavian and Finnish||Cured fish, rye bread, dill and berries. Clean, cool and a little sour.
+! Preserving|Long winters mean salting, smoking and pickling.
+! Open sandwiches|Dark rye, butter and one perfect topping.
+! Where to look|Minnesota, the Dakotas, Seattle and Michigan's Upper Peninsula.
++ Swedish meatballs|Swedish meatballs|Cream sauce, lingonberries, potatoes.|012131
++ Gravlax|Gravlax|Salmon cured with salt, sugar and dill.|011222
+* Smørrebrød|Smorrebrod|Danish rye with herring, beef or egg.|020211
+* Lefse|Lefse|Soft Norwegian potato flatbread.|001010
+* Pickled herring|Pickled herring|Sweet, sour and salty.|032200
+* Cinnamon roll|Cinnamon buns|With cardamom in the dough.|003022
+~ Salmon soup 000122|Karelian pasties 000010|Split pea soup 000211|Roast pork with crackling 000231|Pickled cucumber 031001|Shrimp toast 010121
+
+@austrian-and-swiss|british-german-and-nordic|Austrian and Swiss|Alpenküche|Alpine cheese, veal, potatoes and serious pastry.
+! Melted cheese|Fondue and raclette come from the Swiss mountains.
+! Imperial kitchen|Vienna cooked for an empire, so goulash and dumplings belong here too.
+! Coffeehouses|Cake is a meal of its own.
++ Wiener schnitzel|Wiener schnitzel|Veal, by law. Lemon on the side.|010120
++ Fondue|Fondue|Bread dipped in melted cheese and wine.|010330
+* Raclette|Raclette|Melted cheese scraped over potatoes.|010330
+* Rösti|Rosti|Crisp shredded potato cake.|000020
+* Tafelspitz|Tafelspitz|Boiled beef with horseradish.|110211
+* Apple strudel|Apple strudel|Thin pastry around spiced apples.|012012
+~ Goulash 110222|Spaetzle with cheese 000230|Veal in cream sauce 010231|Bread dumplings 000110|Cucumber salad 021002
+
+@dutch-and-belgian|british-german-and-nordic|Dutch and Belgian||Fries, mussels, waffles and pancakes. Snack food taken seriously.
+! Fries with mayo|Fried twice, served in a cone.
+! Beer as an ingredient|Belgian stews simmer in dark ale.
+! Indonesian echo|The Netherlands loves satay and rijsttafel.
++ Belgian waffle|Waffles|Crisp and light, or dense and sugary.|003020
++ French fries|Belgian fries|With mayonnaise, not ketchup.|010030
+* Moules-frites|Moules-frites|A pot of mussels with fries.|010222
+* Carbonade flamande|Flemish beef stew|Beef braised in ale and onions.|012322
+* Pannenkoek|Pannenkoeken|Plate-sized Dutch pancakes.|002010
+* Stroopwafel|Stroopwafel|Thin waffles glued with syrup.|003021
+~ Croquettes 000230|Raw herring with onion 010210|Chicken stew with cream 000121|Endive with ham and cheese 010230|Pea soup 000221
+
+@eastern-european||Eastern European||Dumplings, cabbage, beets, smoked meat and sour cream. Winter food with a tart edge.
++ Pierogi|Pierogi|Filled dumplings, boiled and then fried in butter.|010120
++ Borscht|Borscht|Beet soup with sour cream and dill.|021212
++ Cabbage roll|Stuffed cabbage|Meat and rice rolled in leaves, in tomato sauce.|021221
++ Goulash|Goulash|Beef and paprika soup or stew.|110222
+* Khachapuri|Khachapuri|Georgian bread boat of cheese and egg.|010230
+* Ćevapi|Cevapi|Little grilled sausages in warm flatbread.|010231
+* Pelmeni|Pelmeni|Russian meat dumplings.|020220
+* Bigos|Bigos|Hunter's stew of sauerkraut and meats.|030321
+= Sour: sauerkraut, sour cream, pickles, fermented rye
+= Umami: smoked meats, dried mushrooms
+= Rich: butter, sour cream, sausage
+= Fragrant: dill, paprika, caraway, and Georgian herbs
+> Church halls and delis often beat restaurants. Look for frozen dumplings to take home.
+> Sour cream goes on nearly everything. Say yes.
+> Balkan grills, Georgian bakeries and Polish delis are three separate trips.
+~ Grilled sausage 010231|Potato pancakes 010020|Cucumber salad 020012|Mushroom soup 010211|Pickles 030001|Beef dumplings 000220
+
+@polish|eastern-european|Polish|Kuchnia polska|Pierogi, sausage, sour soups and wild mushrooms. Filling and proudly homemade.
+! Sour soups|Zurek starts with fermented rye.
+! Milk bars|Cheap canteens that feed students and grandparents.
+! Where to look|Chicago, Greenpoint in Brooklyn, Buffalo and Hamtramck.
++ Pierogi|Pierogi|Potato and cheese, meat, or cabbage and mushroom.|010120
++ Kielbasa|Kielbasa|Smoked garlic sausage.|000331
+* Bigos|Bigos|Sauerkraut, cabbage and several meats.|030321
+* Żurek|Zurek|Sour rye soup with sausage and egg.|030321
+* Pączki|Paczki|Jam-filled doughnuts, lined up for before Lent.|003020
+~ Stuffed cabbage 021221|Pork cutlet 010120|Potato pancakes 010020|Beet salad 022001|Dill cucumber salad 020012|Mushroom soup 010211
+
+@ukrainian|eastern-european|Ukrainian|Українська кухня|Borscht, dumplings and garlic bread. Generous, with dill on everything.
+! Borscht|UNESCO lists Ukrainian borscht cooking as heritage in need of safeguarding.
+! Breadbasket|Wheat, buckwheat and millet run through the menu.
+! Stuffed everything|Dumplings, cabbage, pancakes.
++ Borscht|Borscht|Beets, cabbage, potato and often pork.|021212
++ Varenyky|Varenyky|Dumplings with potato, cabbage or cherries.|010120
+* Chicken Kiev|Chicken Kyiv|Breaded chicken with a pocket of herb butter.|000131
+* Pampushka|Pampushky|Soft garlic rolls for soup.|000012
+* Holubtsi|Holubtsi|Stuffed cabbage in tomato or cream.|021221
+~ Potato pancakes 010020|Cured pork fat 000230|Pickles 030001|Cabbage salad 020001|Meat in aspic 010310
+
+@russian|eastern-european|Russian|Русская кухня|Dumplings, salads bound with mayo, smoked fish and hot soup.
+! Zakuski|A long parade of cold snacks opens a feast.
+! Sour soups|Cabbage, pickle and sorrel.
+! Soviet mix|Uzbek plov and Georgian grills became everyday Russian food.
++ Pelmeni|Pelmeni|Meat dumplings with sour cream or vinegar.|020220
++ Blini|Blini|Thin pancakes with salmon, caviar or jam.|010110
++ Beef Stroganoff|Beef Stroganoff|Strips of beef in sour cream sauce.|010331
+* Olivier salad|Olivier salad|Potato, egg, pickles and mayonnaise.|020120
+* Shchi|Shchi|Cabbage soup, fresh or sour.|020211
+* Pirozhki|Pirozhki|Small baked or fried stuffed buns.|000120
+~ Shashlik 010221|Herring under beets 021120|Pickle soup 030212|Smoked fish 010310|Buckwheat with mushrooms 000211
+
+@hungarian|eastern-european|Hungarian|Magyar konyha|Paprika, onions and pork fat. The warmest flavors in the region.
+! Paprika|Sweet, smoky or hot, and always generous.
+! Soup or stew|At home, gulyas is a soup. The thick stew is porkolt.
+! Layer cakes|Dobos torte and esterhazy in grand cafes.
++ Goulash|Goulash|Beef soup with paprika and potato.|110222
++ Chicken paprikash|Chicken paprikash|Chicken in creamy paprika sauce.|110232
+* Lángos|Langos|Fried dough with garlic, sour cream and cheese.|010131
+* Kürtőskalács|Chimney cake|Sweet dough baked on a spit until it crackles.|003021
+* Halászlé|Fisherman's soup|River fish in hot red broth.|310212
+~ Stuffed peppers 011221|Sausage 200232|Cold cherry soup 022010|Cucumber salad 021001|Stuffed cabbage 020231
+
+@czech-and-slovak|eastern-european|Czech and Slovak|Česká a slovenská kuchyně|Roast pork, bread dumplings and creamy gravy, with the world's best lager.
+! Dumplings for sauce|Sliced and spongy, made to mop.
+! Kolaches|Czech settlers in Texas and Nebraska still bake them.
+! Beer cheese|Pickled, fried or aged in oil.
++ Svíčková|Svickova|Beef in creamy root vegetable sauce with cranberries.|022231
++ Kolach (cake)|Kolaches|Round pastries with fruit, poppy seed or cheese.|003010
+* Vepřo knedlo zelo|Pork, dumplings and cabbage|The national plate.|021221
+* Bryndzové halušky|Bryndzove halusky|Slovak potato dumplings with sheep cheese and bacon.|010330
+* Smažený sýr|Fried cheese|Breaded, with tartar sauce.|010130
+~ Garlic soup 000212|Goulash 110222|Potato pancakes 000021|Schnitzel 010120|Sauerkraut soup 030221
+
+@romanian-and-moldovan|eastern-european|Romanian and Moldovan|Bucătăria românească|Cornmeal, garlic, grilled meat and sour soups, between the Balkans and the steppe.
+! Ciorba|Soups soured with fermented bran, lemon or vinegar.
+! Mamaliga|Cornmeal instead of bread.
+! Garlic sauce|Mujdei goes on meat, fish and potatoes.
++ Mititei|Mici|Skinless garlic sausages from the grill.|010232
++ Sarmale|Sarmale|Small cabbage rolls, slow-cooked with smoked pork.|020321
+* Mămăligă|Mamaliga|Cornmeal with cheese and sour cream.|010120
+* Ciorbă de burtă|Tripe soup|Creamy, garlicky and sour.|020222
+* Papanași|Papanasi|Cheese doughnuts with sour cream and jam.|013030
+~ Eggplant spread 010011|Sour meatball soup 020211|Grilled pork neck 000221|Bean spread with onions 001011|Placinta pie 010020
+
+@bulgarian-and-macedonian|eastern-european|Bulgarian and Macedonian|Българска и македонска кухня|Yogurt, white cheese, roasted peppers and savory pastry.
+! Yogurt|Bulgaria is famous for it. One of its bacteria is named bulgaricus.
+! Peppers|Roasted in autumn and jarred for winter.
+! Summer savory|The herb that seasons beans and grills.
++ Banitsa|Banitsa|Coiled pastry with eggs and white cheese.|010130
++ Shopska salad|Shopska salad|Tomato, cucumber, pepper and grated cheese.|020110
+* Kebapche|Kebapche|Grilled minced meat with cumin.|000222
+* Ajvar|Ajvar|Roasted red pepper spread.|111021
+* Tarator|Tarator|Cold yogurt and cucumber soup with dill.|020012
+* Tavče gravče|Tavce gravce|Macedonian beans baked in a clay dish.|100112
+~ Moussaka 010221|Pork stew with peppers 110222|Stuffed peppers 010211|Tripe soup 120212|Grilled cheese 010220
+
+@bosnian|eastern-european|Bosnian|Bosanska kuhinja|Charcoal sausages, flaky pies and strong coffee, with Ottoman roots.
+! St. Louis|Home to one of the largest Bosnian communities outside Bosnia.
+! Burek means meat|Cheese or spinach pies have their own names.
+! Coffee|Unfiltered, in a copper pot, never rushed.
++ Ćevapi|Cevapi|Grilled beef sausages in soft flatbread with onion.|000231
++ Börek|Burek|Coiled meat pie with a cup of yogurt.|010131
+* Begova čorba|Bey's soup|Creamy chicken and okra soup.|010211
+* Klepe|Klepe|Small dumplings with garlic yogurt.|020121
+* Tufahija|Tufahija|Poached apple stuffed with walnuts.|003021
+~ Stuffed onions 010221|Bosnian pot stew 000212|Smoked beef 000320|Cheese pie 010130|Kajmak 010030
+
+@serbian-and-croatian|eastern-european|Serbian and Croatian|Srpska i hrvatska kuhinja|Serious grilling inland, Adriatic seafood on the coast.
+! Two coasts of flavor|Serbia grills. Dalmatia cooks with wine, olive oil and fish.
+! Kajmak|Something between butter and clotted cream.
+! Rakija|Fruit brandy opens the meal.
++ Ćevapi|Cevapi|Grilled sausages with onion and ajvar.|010231
++ Sarma (food)|Sarma|Sour cabbage leaves stuffed with meat.|020321
+* Pljeskavica|Pljeskavica|The big Balkan burger.|010231
+* Crni rižot|Black risotto|Rice with cuttlefish and ink.|010311
+* Pašticada|Pasticada|Dalmatian beef in sweet and sour wine sauce.|022322
+~ Burek 010130|Grilled fish 010112|Shopska salad 020110|Roast lamb 000221|Bean stew 000221|Blitva 010011
+
+@albanian-and-kosovar|eastern-european|Albanian and Kosovar|Kuzhina shqiptare|Baked lamb and yogurt, thin pies, peppers and olive oil.
+! Between three kitchens|Ottoman, Italian and Greek flavors meet.
+! Hidden in plain sight|Many pizzerias and diners in the Northeast are Albanian-owned.
+! Where to look|The Bronx, Waterbury, Worcester and metro Detroit.
++ Byrek|Byrek|Thin pastry with cheese, spinach or meat.|010120
++ Qofte|Qofte|Herbed meatballs, grilled or fried.|010222
+* Tavë kosi|Tave kosi|Lamb baked under tangy yogurt and egg.|030231
+* Fërgesë|Fergese|Peppers, tomato and curd cheese in a hot dish.|110121
+* Flia|Flia|Crepe-like layers brushed with cream.|010020
+~ Grilled lamb 000221|Stuffed peppers 010111|White beans 000111|Village salad 020110|Suxhuk sausage 100332
+
+@lithuanian-and-latvian|eastern-european|Lithuanian and Latvian||Potatoes, dark rye, beets and smoked fish from the Baltic.
+! Potato mastery|Grated, stuffed, baked and fried.
+! Shocking pink|Cold beet soup is as bright as it looks.
+! Where to look|The Chicago area has the biggest Lithuanian community.
++ Cepelinai|Cepelinai|Big potato dumplings with meat and bacon sauce.|010230
++ Šaltibarščiai|Cold beet soup|Beets, kefir, cucumber and dill.|030011
+* Kugelis|Kugelis|Baked potato pudding with bacon.|010230
+* Rye bread|Rye bread|Dark, dense and slightly sour.|020001
+* Grey peas|Grey peas and bacon|A Latvian Christmas dish.|000220
+~ Smoked fish 000310|Herring 021110|Potato pancakes 010020|Sauerkraut soup 030211|Caraway cheese 010121
+
+@georgian|eastern-european|Georgian|ქართული სამზარეულო|Cheese bread, soup dumplings, walnuts and wild herbs. Unlike any of its neighbors.
+! Walnuts|Ground into sauces for eggplant, chicken and greens.
+! The feast|A toastmaster leads the table through many rounds of wine.
+! Ancient wine|People have made it here for about 8,000 years, in buried clay jars.
++ Khachapuri|Khachapuri|Bread filled with cheese. The boat-shaped one has an egg.|010230
++ Khinkali|Khinkali|Soup dumplings. Hold the knot, bite, sip.|100221
+* Kharcho|Kharcho|Beef soup with walnuts, rice and sour plum.|220223
+* Badrijani|Eggplant with walnuts|Fried slices rolled around garlicky paste.|020123
+* Mtsvadi|Mtsvadi|Meat grilled over vine cuttings.|010221
+* Churchkhela|Churchkhela|Walnuts dipped in thick grape juice.|002010
+~ Chicken in garlic sauce 010122|Bean stew 010113|Walnut and herb greens 020123|Tomato and cucumber with walnut 020012|Sour plum sauce 230002|Spicy beef stew 310223
+
+@jewish-deli||Jewish deli||Cured beef, sour pickles, rye bread and chicken soup. Eastern European Jewish cooking, reborn in New York.
++ Pastrami on rye|Pastrami on rye|Peppery smoked beef, mustard, rye bread.|110332
++ Matzah ball soup|Matzo ball soup|Chicken broth, dill and a big soft dumpling.|000211
++ Bagel and cream cheese|Bagel with lox|Chewy bagel, cream cheese and cured salmon.|010220
++ Reuben sandwich|Reuben|Corned beef, sauerkraut, Swiss cheese and dressing. Not kosher, but on most menus.|021331
+* Brisket|Brisket|Braised until it falls apart.|002321
+* Potato pancake|Latkes|Fried potato pancakes with applesauce or sour cream.|011020
+* Knish|Knish|Baked dough with potato or kasha.|000120
+* Gefilte fish|Gefilte fish|Poached fish patties with horseradish.|111200
+* Pickled cucumber|Kosher pickles|Brined with garlic and dill, half sour or full sour.|030002
+= Sour: brined pickles, sauerkraut, rye, mustard
+= Umami: cured and smoked beef, chicken broth, lox
+= Rich: chicken fat, cream cheese, brisket
+= Fragrant: dill, garlic, black pepper, coriander seed
+> Ask for hand-sliced, and get the fattier cut.
+> Split a sandwich, then add soup.
+> Bagels are a separate shop. So is smoked fish.
+~ Corned beef sandwich 010320|Chopped liver 001230|Whitefish salad 010220|Coleslaw 021010|Noodle kugel 002020|Hot dog with mustard 010230

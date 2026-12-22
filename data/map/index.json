@@ -1849,8 +1849,8 @@
   ],
   "top": [
    "New York, NY",
-   "Chicago, IL",
-   "Seattle, WA"
+   "Leavenworth, WA",
+   "Helen, GA"
   ],
   "areas": 160
  },
@@ -1865,11 +1865,11 @@
   ],
   "parent": "british-german-and-nordic",
   "top": [
-   "Brooklyn, NY",
-   "Chicago, IL",
-   "Milwaukee, WI"
+   "Helen, GA",
+   "Leavenworth, WA",
+   "Brooklyn, NY"
   ],
-  "areas": 129
+  "areas": 126
  },
  {
   "id": "british",
@@ -1882,11 +1882,11 @@
   ],
   "parent": "british-german-and-nordic",
   "top": [
+   "Saint Ignace, MI",
    "Brooklyn, NY",
-   "Chicago, IL",
-   "Pacific Palisades, CA"
+   "Butte, MT"
   ],
-  "areas": 29
+  "areas": 33
  },
  {
   "id": "irish",
@@ -1901,9 +1901,9 @@
   "top": [
    "New York, NY",
    "South Yarmouth, MA",
-   "Dedham, MA"
+   "Troy, NY"
   ],
-  "areas": 16
+  "areas": 14
  },
  {
   "id": "scandinavian-and-finnish",
@@ -1916,9 +1916,9 @@
   ],
   "parent": "british-german-and-nordic",
   "top": [
-   "Brooklyn, NY",
    "Solvang, CA",
-   "Racine, WI"
+   "Brooklyn, NY",
+   "Sister Bay, WI"
   ],
   "areas": 13
  },
