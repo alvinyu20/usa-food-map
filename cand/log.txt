@@ -1,1 +1,1 @@
-14 ['CITY south-richmond-hill-ny', 'CITY jackson-heights-ny', 'CITY iselin-nj', 'CITY garden-grove-ca', 'CITY santa-clara-ca', 'CITY antioch-tn', 'CITY college-point-ny', 'CITY pompano-beach-fl', 'CITY rosemead-ca', 'CITY newark-ca', 'CITY cary-nc', 'CITY west-palm-beach-fl', 'CITY newcastle-wa', 'CITY southgate-mi'] 91 {}
+21 [] 116 {}
