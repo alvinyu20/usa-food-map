@@ -1,0 +1,13 @@
+{
+  "cuisines": [
+    {
+      "id": "vietnamese",
+      "name": "Vietnamese",
+      "community": [
+        {"column": "B02018_019E", "label": "Vietnamese residents (alone or in combination)", "weight": 1.0},
+        {"column": "B05006_077E", "label": "Residents born in Vietnam", "weight": 1.0}
+      ],
+      "restaurant_tags": ["vietnamese_restaurant"]
+    }
+  ]
+}

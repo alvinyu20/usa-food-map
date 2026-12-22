@@ -1,0 +1,91 @@
+"""Download the Census tables the map needs. Uses the public bulk files, so no API key.
+
+Writes small CSVs to data/census/:
+  tracts.csv    one row per census tract: location, population, one pair of columns per group
+  counties.csv  same for counties
+Which columns to pull is set in cuisines.json.
+"""
+import csv
+import io
+import json
+import sys
+import urllib.request
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "census"
+YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else 2024
+SF = ("https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/"
+      "data/5YRData/acsdt5y{y}-{t}.dat")
+GAZ = ("https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{y}_Gazetteer/"
+       "{y}_Gaz_{k}_national.zip")
+LEVELS = {"0500000US": "counties", "1400000US": "tracts"}
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "usa-food-map (personal project)"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        data = r.read()
+    print(f"{len(data) / 1e6:8.1f} MB  {url}", flush=True)
+    return data
+
+
+def table_rows(table, columns):
+    """Yield (level, geoid, [values]) from a pipe-delimited ACS table file."""
+    text = io.TextIOWrapper(io.BytesIO(get(SF.format(y=YEAR, t=table.lower()))), "utf-8-sig")
+    reader = csv.reader(text, delimiter="|")
+    head = next(reader)
+    # B02018_019E in the API is B02018_E019 in the bulk files
+    names = [f"{c.split('_')[0]}_{c[-1]}{c.split('_')[1][:-1]}" for c in columns]
+    pos = [head.index(n) for n in names]
+    for row in reader:
+        level = LEVELS.get(row[0][:9])
+        if level:
+            yield level, row[0][9:], [row[p] for p in pos]
+
+
+def gazetteer(kind):
+    z = zipfile.ZipFile(io.BytesIO(get(GAZ.format(y=YEAR, k=kind))))
+    text = z.read(z.namelist()[0]).decode("utf-8-sig").splitlines()
+    sep = "|" if "|" in text[0] else "\t"
+    head = [h.strip() for h in text[0].split(sep)]
+    for line in text[1:]:
+        r = dict(zip(head, [v.strip() for v in line.split(sep)]))
+        yield r["GEOID"], r["INTPTLAT"], r["INTPTLONG"], r["ALAND"], r.get("NAME", "")
+
+
+def main():
+    cuisines = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
+    wanted = ["B01003_001E"]
+    for c in cuisines:
+        for g in c["community"]:
+            wanted += [g["column"], g["column"][:-1] + "M"]
+    wanted = list(dict.fromkeys(wanted))
+    by_table = {}
+    for col in wanted:
+        by_table.setdefault(col.split("_")[0], []).append(col)
+
+    data = {"counties": {}, "tracts": {}}
+    for table, cols in by_table.items():
+        for level, geoid, vals in table_rows(table, cols):
+            data[level].setdefault(geoid, {}).update(zip(cols, vals))
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    for level in data:
+        n = 0
+        with open(OUT / f"{level}.csv", "w", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["geoid", "lat", "lon", "aland", "name", *wanted])
+            for geoid, lat, lon, aland, name in gazetteer(level):
+                row = data[level].get(geoid)
+                if row:
+                    w.writerow([geoid, lat, lon, aland, name, *[row.get(c, "") for c in wanted]])
+                    n += 1
+        print(level, n, "rows written;", len(data[level]), "in ACS")
+    (OUT / "source.json").write_text(json.dumps(
+        {"dataset": f"American Community Survey 5-year, {YEAR - 4}-{YEAR}", "year": YEAR}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
