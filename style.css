@@ -17,6 +17,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 #head{padding:20px 22px 12px}
 h1{margin:0;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.02em}
 #cuisine{display:inline-flex;align-items:center;gap:8px;font-weight:inherit;letter-spacing:inherit;line-height:1.05;border-radius:8px;overflow-wrap:anywhere}
+#cuisine.long{font-size:29px;line-height:1.1}
 #cuisine svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--glow);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease);margin-top:-6px}
 #cuisine:hover svg{transform:translateY(3px)}
 #lead{margin:8px 0 0;color:var(--soft)}
@@ -132,6 +133,7 @@ mark{background:none;color:var(--glow)}
   #handle i{display:block;width:42px;height:5px;border-radius:3px;background:var(--line);margin:auto}
   #head{padding:6px 18px 8px;touch-action:none}
   h1{font-size:32px}
+  #cuisine.long{font-size:25px}
   #lead{margin-top:3px;font-size:15px}
   #parts{margin:9px -18px 0;padding:2px 18px 4px;touch-action:pan-x}
   #scroll{padding:0 18px calc(18px + var(--y,44dvh))}

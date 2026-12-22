@@ -81,7 +81,11 @@ function drawList() {
 function detail(h) {
   const list = picked(), at = list.findIndex((x) => x.id === h.id);
   const pct = (100 * h.restaurants) / Math.max(h.all_restaurants, 1);
-  const trust = {
+  const trust = data.supply_only ? {
+    high: "High for the count: there are plenty of restaurants. It says nothing about how good each one is.",
+    medium: "Medium. There are only a few dozen restaurants to go on.",
+    low: "Low. There are fewer than ten restaurants to go on.",
+  }[h.confidence] : {
     high: "High. The population estimate is solid and both signals agree.",
     medium: "Medium. The population estimate is a bit noisy here, or the two signals disagree somewhat.",
     low: "Low. There are few people or restaurants to go on, or the two signals disagree.",
@@ -102,10 +106,10 @@ function detail(h) {
     <div class="total">${chip(h.score)}<span>Ranked ${h.rank} in the US for ${esc(data.name)} food</span></div>
     ${mix}
     <h3>Why it scores this way</h3>
-    ${bar("Community", h.community)}${bar("Restaurants", h.supply)}
+    ${data.supply_only ? `<p>${esc(data.supply_only)}</p>` : bar("Community", h.community)}${bar("Restaurants", h.supply)}
     <p>Within about 6 miles:</p>
     <ul>
-      <li>About ${about10(h.residents)} ${esc(data.name)} residents (give or take ${about10(h.moe)}), or 1 in ${num(Math.max(1, Math.round(h.population / Math.max(h.residents, 1))))} people</li>
+      ${!data.counted ? "" : `<li>About ${about10(h.residents)} ${esc(data.name)} residents (give or take ${about10(h.moe)}), or 1 in ${num(Math.max(1, Math.round(h.population / Math.max(h.residents, 1))))} people${data.supply_only ? " (not part of the score)" : ""}</li>`}
       ${h.born == null ? "" : `<li>About ${about10(h.born)} people born in ${esc(data.born_in)}</li>`}
       <li>${num(h.restaurants)} ${esc(data.name)} restaurants, ${pct < 1 ? pct.toFixed(1) : Math.round(pct)}% of all places to eat</li>
     </ul>
@@ -123,7 +127,8 @@ function detail(h) {
 /* ---------- moving around: #vietnamese or #vietnamese/westminster-ca ---------- */
 async function route() {
   const [cid, hid] = decodeURIComponent(location.hash.slice(1)).split("/");
-  const entry = index.find((c) => c.id === cid) || index[0];
+  let entry = index.find((c) => c.id === cid) || index[0];
+  if (entry.pool === false) entry = index.find((c) => c.parent === entry.id);  // a heading, so open its first map
   const changed = data?.id !== entry.id;
   if (changed) await load(entry);
   const h = data.hubs.find((x) => x.id === hid) || null, had = open;
@@ -149,6 +154,7 @@ async function load(entry) {
   try { next = await cache.get(entry.id); } catch (e) { cache.delete(entry.id); throw e; }
   data = next;
   $("#cuisine-name").textContent = data.name;
+  $("#cuisine").classList.toggle("long", data.name.length > 18);
   $("#cuisine").setAttribute("aria-label", `${data.name}. Change cuisine`);
   $("#lead").textContent = `Where ${data.name} food is likely at its best`;
   document.title = `${data.name} food in the US`;
@@ -161,7 +167,7 @@ async function load(entry) {
 function drawParts() {
   const f = family(), maps = (f?.parts || []).filter((p) => p.map), box = $("#parts");
   box.hidden = !maps.length;
-  box.innerHTML = maps.length ? [{ id: f.id, name: "All" }, ...maps].map((p) =>
+  box.innerHTML = maps.length ? [...(f.pool === false ? [] : [{ id: f.id, name: "All" }]), ...maps].map((p) =>
     `<a href="#${p.id}" ${p.id === data.id ? 'aria-current="page"' : ""}>${esc(p.name)}</a>`).join("") : "";
   const on = box.querySelector("[aria-current]");
   if (on) box.scrollLeft = on.offsetLeft - box.offsetLeft - 40;
@@ -190,6 +196,7 @@ const picker = {
     };
     const best = (c) => {
       if (!q) return [1];
+      if (c.pool === false) return [rate(c.name)[0]];  // its parts all have maps, so they turn up themselves
       const own = rate(c.name, c.dishes);
       if (own[0]) return own;
       for (const p of (c.parts || []).filter((x) => !x.map)) {
@@ -202,7 +209,7 @@ const picker = {
     const found = index.filter((c) => q || !c.parent).map((c) => { const [s, w] = best(c); if (w) why.set(c.id, w); return { c, s }; }).filter((x) => x.s);
     const groups = new Map();
     if (q) groups.set("", found.sort((a, b) => b.s - a.s || a.c.name.localeCompare(b.c.name)).map((x) => x.c));
-    else for (const { c } of found.sort((a, b) => a.c.region.localeCompare(b.c.region) || a.c.name.localeCompare(b.c.name))) {
+    else for (const { c } of found) {
       groups.set(c.region, [...(groups.get(c.region) || []), c]);
     }
     this.hits = [...groups.values()].flat();
@@ -426,10 +433,10 @@ function about() {
     ${data.note ? `<p>${esc(data.note)}</p>` : ""}
     ${data.hubs.some((h) => h.parts) ? `<p>This map puts several cuisines or styles together, then shows which ones stand behind each area. The percentages under Who is behind it average each group's share of people and of restaurants.</p>` : ""}
     <h3>The score</h3>
-    <p>Every spot gets two marks, then the two are combined so it needs both.</p>
+    ${data.supply_only ? `<p>${esc(data.supply_only)} Most other maps also count the community.</p><ul>` : `<p>Every spot gets two marks, then the two are combined so it needs both.</p>
     <ul>
-      <li><b>Community:</b> how many ${esc(data.name)} residents live nearby, and what share of people they are.${data.born_in ? ` People born in ${esc(data.born_in)} count double.` : ""}</li>
-      <li><b>Restaurants:</b> how many ${esc(data.name)} restaurants are nearby, and what share of all places to eat they are.</li>
+      <li><b>Community:</b> how many ${esc(data.name)} residents live nearby, and what share of people they are.${data.born_in ? ` People born in ${esc(data.born_in)} count double.` : ""}</li>`}
+      <li><b>Restaurants:</b> how many ${esc(data.name)} restaurants are nearby, and what share of all places to eat they are. National chains are left out.</li>
     </ul>
     <p>The top area in the country is set to 100. A 50 is not half as tasty. Scores for different cuisines are not comparable.</p>
     ${t ? `<h3>Does it work?</h3>
