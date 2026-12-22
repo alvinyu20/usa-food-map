@@ -14,6 +14,8 @@ h3{font-size:22px;line-height:1.2}
 .top,main>section,.band>div,footer{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
 .top a:first-child{color:var(--ink);font-weight:700;text-decoration:none;padding:10px 0}
+.top .lib{margin-left:auto;font-weight:650;text-decoration:none;padding:10px 6px}
+.top .lib:hover{text-decoration:underline}
 .go{display:inline-block;background:var(--glow);color:var(--night);font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px 9px}
 .go:hover{background:#ffd792}
 main>section{padding-top:72px}
@@ -70,6 +72,7 @@ summary{cursor:pointer;font-weight:600}
 footer p{max-width:46em;margin-top:10px}
 footer ul{padding-left:18px;overflow-wrap:anywhere}
 @media (max-width:760px){
+  .top a{white-space:nowrap}.top .go span{display:none}.top .go{text-transform:capitalize}
   main>section{padding-top:56px}
   main>.hero{display:flex;flex-direction:column-reverse;gap:28px;align-items:stretch}
   .hero .plate{max-width:290px;align-self:center;margin-top:12px}

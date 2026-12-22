@@ -154,7 +154,7 @@ async function route() {
   if (city) leaveCity();
   let entry = index.find((c) => c.id === cid);
   document.body.classList.toggle("exploring", !entry);
-  if (!entry) { document.title = "USA World Food Map"; explorer.show(cid === "cities" ? "cities" : "cuisines"); return; }
+  if (!entry) { document.title = "USA World Food Map"; explorer.show(cid === "cities" || cid === "library" ? cid : "cuisines", hid); return; }
   if (entry.pool === false) entry = index.find((c) => c.parent === entry.id);  // a heading, so open its first map
   const changed = data?.id !== entry.id, restyled = (sid || null) !== style;
   style = sid || null;

@@ -28,7 +28,7 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
         "cantonese-and-hong-kong": "Har gow", "izakaya-and-yakitori": "Karaage", "korean-barbecue": "Galbi",
         "viet-cajun": "Crayfish as food", "northeastern": "Di san xian", "hmong": "Larb", "kerala": "Sadhya",
         "hakka": "Abacus seeds", "teochew": "Kway chap", "isan-and-northern-thai": "Green papaya salad", "lao": "Khao poon",
-        "central-asian": "Kabuli palaw", "afghan": "Kabuli palaw", "uzbek": "Pilaf", "middle-eastern": "Hummus",
+        "central-asian": "Kabuli palaw", "afghan": "Kabuli palaw", "uzbek": "Samsa (food)", "indian": "Tandoori chicken", "middle-eastern": "Hummus",
         "lebanese": "Tabbouleh", "syrian": "Muhammara", "palestinian": "Maqluba", "yemeni": "Saltah",
         "persian": "Ghormeh sabzi", "turkish": "Lahmacun", "israeli": "Shakshouka", "egyptian": "Koshary",
         "moroccan": "Tajine", "armenian": "Khorovats", "ethiopian-and-eritrean": "Injera", "ethiopian": "Doro wat",
@@ -187,7 +187,7 @@ def page(i):
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<header class="top"><a href="../../">USA World Food Map</a>{f'<a class="go" href="../../#{to}">{e(p["name"] if styled(i) else map_name)} map</a>' if m else ""}</header>
+<header class="top"><a href="../../">USA World Food Map</a><a class="lib" href="../../#library/{i}">Library</a>{f'<a class="go" href="../../#{to}"><span>{e(p["name"] if styled(i) else map_name)} </span>map</a>' if m else ""}</header>
 <main>
 <section class="hero">
 <div>{f'<a class="up" href="../{up["id"]}/">{e(up["name"])}</a>' if up else ""}
@@ -234,7 +234,7 @@ def explore():
         h = hero(i)
         cuisines.append({"id": i, "name": name, "short": PAGES[i]["name"] if i in PAGES else name, "region": region or everything[parent][1], "parent": parent, "map": map_for(i), "style": styled(i),
                          "img": img(h) if h else None, "dish": next((d["name"] for d in dishes(i) if d["wiki"] == h), None),
-                         "guide": i in PAGES, "top": INDEX[i]["top"][0] if i in INDEX and INDEX[i]["top"] else None, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
+                         "guide": i in PAGES, "say": PAGES[i]["intro"] if i in PAGES else "", "top": INDEX[i]["top"][0] if i in INDEX and INDEX[i]["top"] else None, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
     tags = {}
     for t, names in CRAVINGS.items():
         for w in names.split("|"):

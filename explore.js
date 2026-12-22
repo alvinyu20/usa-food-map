@@ -1,8 +1,9 @@
-/* The home page: every cuisine as a plate, every city as a postcard, one search for both */
+/* The home page: every cuisine as a plate, every city as a postcard, a library to browse, one search for all of it */
 import { atlas, fit, plain } from "./cities.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const get = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
+const PARTS_OF_WORLD = { "Latin America and the Caribbean": "Latin America and Caribbean", "United States and Pacific": "US and Pacific" };
 const REGIONS = ["Big cities", "Small places", "West", "Midwest", "South", "Northeast"];
 
 let all = null, tab = "cuisines", chip = null;
@@ -31,7 +32,26 @@ function mix(dishes) {
 }
 
 function chips() {
-  $("#chips").innerHTML = (tab === "cities" ? REGIONS : all.cravings).map((c) => `<button aria-pressed="${c === chip}">${c}</button>`).join("");
+  const list = tab === "cities" ? REGIONS : tab === "library" ? [...new Set(all.cuisines.map(world))] : all.cravings;
+  $("#chips").innerHTML = (tab === "library" ? `<button id="luck">Surprise me</button>` : "") + list.map((c) => `<button aria-pressed="${c === chip}">${c}</button>`).join("");
+}
+
+/* The library: every category with everything inside it, each with a line on what it is */
+const world = (c) => PARTS_OF_WORLD[c.region] || c.region;
+const book = (c, lead) => `<a class="${lead ? "lead" : "book"}" id="lib-${c.id}" href="food/${c.id}/"><span class="dish"><img src="img/plates/${c.img}.webp" alt="" loading="lazy" width="280" height="280"></span><span>${lead ? `<h2>${esc(c.name)}</h2>` : `<b>${esc(c.short)}</b>`}<small>${esc(c.say)}</small></span></a>`;
+const shelf = (top, inside) => `<section class="shelf">${book(top, true)}${inside.length ? `<div class="books">${inside.map((c) => book(c)).join("")}</div>` : ""}</section>`;
+function library(q) {
+  const tops = all.cuisines.filter((c) => !c.parent && c.guide && (!chip || world(c) === chip)), inside = (t) => all.cuisines.filter((c) => c.parent === t.id && c.guide);
+  if (!q) return tops.map((t) => shelf(t, inside(t))).join("");
+  // Names, descriptions and dishes all count, so "lamb" finds every cuisine known for it
+  const hit = (c) => [c.name, c.short, c.say, ...c.also, ...all.dishes.filter((d) => d.c === c.id).map((d) => d.n)].some((x) => fit(x, q) >= 5);
+  return tops.map((t) => { const l = inside(t).filter(hit); return l.length || hit(t) ? shelf(t, l) : ""; }).join("");
+}
+// A few cuisines most people have not met, picked fresh on each visit
+let strangers = null;
+function meet() {
+  strangers ||= all.cuisines.filter((c) => c.parent && c.guide).map((c) => [Math.random(), c]).sort((a, b) => a[0] - b[0]).slice(0, 6).map((x) => x[1]);
+  return `<section class="meet"><h2>Ones you may not have met</h2><div class="books">${strangers.map((c) => book(c)).join("")}</div><a class="all" href="#library">See all ${all.cuisines.length} in the library</a></section>`;
 }
 
 function cityPage() {
@@ -47,9 +67,14 @@ function draw() {
   const box = $("#results"), typed = $("#search").value.trim(), q = plain(typed);
   document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
   chips();
+  $("#search").placeholder = tab === "library" ? "Try lamb or noodles" : "Search a cuisine, a dish or a city";
+  if (tab === "library") {
+    const found = library(q);
+    if (found) { box.innerHTML = found; return; }
+  }
   if (!q) {
     box.innerHTML = tab === "cities" ? cityPage() : chip ? section("", mix(all.dishes.filter((d) => d.t.includes(chip))).map(dishTile))
-      : section("", all.cuisines.filter((c) => !c.parent).map(cuisineTile));
+      : section("", all.cuisines.filter((c) => !c.parent).map(cuisineTile)) + meet();
     return;
   }
   const cuisines = all.cuisines.map((c) => ({ c, s: fit(c.name, q) + (c.parent ? 0 : 0.5) })).filter((x) => x.s >= 1).sort((a, b) => b.s - a.s).map((x) => x.c);
@@ -71,7 +96,8 @@ function draw() {
   box.innerHTML = parts.sort((a, b) => b.s - a.s).map((x) => x.html).join("") || `<p class="none">Nothing for “${esc(typed)}” yet. Try a cuisine, a dish or a bigger city nearby.</p>`;
 }
 
-const toBar = () => { const b = $(".bar-search").offsetTop; if ($("#home").scrollTop < b || $("#home").scrollTop > b + 400) $("#home").scrollTop = b; };
+// The bar sticks, so its own offset moves with the page: measure from what follows it
+const toBar = () => { const b = $("#results").offsetTop - $(".bar-search").offsetHeight; if ($("#home").scrollTop < b || $("#home").scrollTop > b + 400) $("#home").scrollTop = b; };
 const wantCities = () => atlas.load().then(draw).catch(() => { if (tab === "cities") $("#results").innerHTML = `<p class="none">The cities couldn't load. Refresh the page to try again.</p>`; });
 
 export const explorer = {
@@ -83,9 +109,13 @@ export const explorer = {
     const under = (c) => { for (let x = c; x; x = this.byId.get(this.byId.get(x)?.parent)?.id) if (x === id) return true; return false; };
     return all.dishes.filter((d) => under(d.c)).sort((a, b) => (b.c === id) - (a.c === id));
   },
-  show(next) {
+  show(next, id) {
     if (next !== tab) { tab = next; chip = null; draw(); }
     if (tab === "cities") wantCities();
+    // Coming back from a guide lands on that cuisine, not at the top
+    const at = tab === "library" && id && document.getElementById(`lib-${id}`);
+    if (at) { at.scrollIntoView({ block: "center" }); at.focus({ preventScroll: true }); at.classList.add("here"); setTimeout(() => at.classList.remove("here"), 1800); }
+    else if (tab === "library" && $("#home").scrollTop > 0) toBar();
   },
   async init() {
     all = await get("data/explore.json");
@@ -99,6 +129,7 @@ export const explorer = {
     };
     $("#chips").onclick = (e) => {
       const b = e.target.closest("button"); if (!b) return;
+      if (b.id === "luck") { const l = all.cuisines.filter((c) => c.parent && c.guide); location.href = `food/${l[Math.floor(Math.random() * l.length)].id}/`; return; }
       const at = $("#chips").scrollLeft;
       chip = chip === b.textContent ? null : b.textContent;
       $("#search").value = "";

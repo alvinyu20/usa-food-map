@@ -163,6 +163,28 @@ a{color:#ffd08a}
 .card i{font-style:normal;font-weight:500;color:var(--soft)}
 .card small{display:block;font-size:15px;color:var(--soft);margin-top:3px}
 
+/* library */
+#results .shelf+.shelf{margin-top:56px;padding-top:52px;border-top:1px solid var(--line)}
+.lead,.book{display:grid;align-items:center;color:var(--ink);text-decoration:none;border-radius:16px}
+.lead{grid-template-columns:132px minmax(0,1fr);gap:28px}
+.book{grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}
+.lead .dish,.book .dish{margin:0;box-shadow:0 0 0 4px var(--night),0 0 0 5px var(--line)}
+.lead:hover .dish,.book:hover .dish{box-shadow:0 0 0 4px var(--night),0 0 0 6px var(--glow)}
+.lead:hover>.dish,.book:hover>.dish{transform:rotate(9deg) scale(1.03)}
+.lead h2{font-size:38px!important;letter-spacing:-.025em!important}
+.lead small{display:block;font-size:19px;line-height:1.4;color:var(--soft);margin-top:8px;max-width:36em}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:30px 34px}
+.shelf .books{margin-top:36px}
+.book b{display:block;font-size:20px;line-height:1.2;font-weight:700;padding-top:6px}
+.book small{display:block;font-size:15.5px;line-height:1.4;color:var(--soft);margin-top:3px}
+.book:hover b,.lead:hover h2{color:var(--glow)}
+.here{background:var(--hover);box-shadow:0 0 0 14px var(--hover)}
+.book,.lead{transition:background .5s,box-shadow .5s;outline-offset:8px}
+#luck{color:var(--glow);border-color:var(--glow)!important}
+#results .meet{margin-top:72px}
+.all{display:inline-block;margin-top:32px;background:var(--glow);color:var(--night);font-weight:700;text-decoration:none;border-radius:12px;padding:13px 20px 10px}
+.all:hover{background:#ffd792}
+
 /* one city */
 .in-city .who,.in-city #parts,.in-city #guide,.in-city #lead,.in-city #legend{display:none!important}
 .in-city .crumb{margin-bottom:0}
@@ -280,6 +302,13 @@ dialog[open]{animation:rise .22s var(--ease)}
   .tile b{font-size:15px;overflow-wrap:anywhere}.tile small{font-size:13px}
   .tile em{font-size:15px;padding:5px 8px 1px;border-radius:10px}
   .tile .dish{margin-bottom:12px;box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--line)}
+  .lead{grid-template-columns:84px minmax(0,1fr);gap:18px}
+  .lead h2{font-size:28px!important}.lead small{font-size:16px;margin-top:4px}
+  .books{grid-template-columns:minmax(0,1fr);gap:22px}
+  .shelf .books{margin-top:26px}
+  .book{grid-template-columns:68px minmax(0,1fr)}
+  .book b{font-size:18px;padding-top:3px}.book small{font-size:15px}
+  #results .shelf+.shelf{margin-top:38px;padding-top:36px}
   .views{gap:16px}
   .find input,.find button{font-size:16px}
   #about{padding:22px 20px}

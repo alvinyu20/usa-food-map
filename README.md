@@ -53,10 +53,11 @@ No API keys needed. The site is `index.html`, `style.css`, `app.js`, `explore.js
 
 ## Home page, cities and food guides
 
-- `explore.js` is the home page. It switches between cuisines and cities and searches both. `cities.js` loads what each city is best at.
+- `explore.js` is the home page. It switches between cuisines, cities and the library, and searches all of them. `cities.js` loads what each city is best at.
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
 - `scripts/build_site.py` makes the guides, `data/explore.json`, the credits and the small US map. It needs only numpy.
-- Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side.
+- Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, `#library` opens the library and `#library/uyghur` jumps to one entry.
+- The library lists every cuisine under its category, using the intro line from its guide. Add a guide in `data/pages/` and it appears there.
 
 ### Cities
 
