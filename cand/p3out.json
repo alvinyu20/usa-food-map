@@ -1,0 +1,3287 @@
+{
+"files_for": {
+"Hudut": "Garifuna Hudutu by Ted Obermayer.jpg",
+"Conch salad": "Conch salad 2022 3.jpg",
+"Kokoda (dish)": "Kokodafood.jpg",
+"Lovo (food)": "Lovo.jpg",
+"Sopa de caracol": "Sopa de Caracol.jpg",
+"Ga'at": "Ga'at food.jpg",
+"Tigadeguena": "Mafe.malien.jpg",
+"Poi": "Bowl of poi.jpg",
+"Fish taco": "Tacos de Pescado.jpg",
+"Pandanus tectorius": "Pandanus tectorius fruit.jpg",
+"Breadfruit": "Breadfruit 1.jpg",
+"Machboos": "Machboos.JPG",
+"UyLaghman": "Uyghur Lagman.jpg",
+"Nan (bread)": "Uyghur nan.jpg",
+"Kālua": "Preparing Hawaiian imu, to cook pig overnight, on Oahu, Hawaii.jpg",
+"Kāluab": "Hawaiian-dishes-01.jpg",
+"Pique macho": "Disfruta un buen Pique Macho.jpg",
+"Pikliz": "Haitian Pikliz.jpg",
+"Griot": "Griot haïtien (42675563925).jpg",
+"Ndolé": "Ndolè à la viande, morue et crevettes.jpg",
+"Tibs": "Gomen besiga.jpg",
+"Oil": "Ayiti&DR 2007 085.jpg",
+"Bandera": "Mangú with Veggie Meat.JPG"
+},
+"towns": {
+"flushing-ny": {
+"wiki": "Flushing, Queens",
+"item": "Q1058775",
+"page": "Flushing, Queens, NY, USA - panoramio (1).jpg",
+"banner": "Mainst Flushing IRT eastern sta jeh (wikivoyage banner edit).jpg",
+"image": "Flushing Town Hall jeh.JPG"
+},
+"brooklyn-ny": {
+"wiki": "Brooklyn",
+"item": "Q18419",
+"page": "Brooklyn skyline.jpg",
+"banner": "Brooklyn Bridge banner.jpg",
+"image": "Bedstuybrownstone1.jpg"
+},
+"westminster-ca": {
+"wiki": "Westminster, California",
+"item": "Q838759",
+"page": "WestminsterCityHall.webp",
+"banner": "Wikivoyage Banner Westminster California.jpg",
+"image": "Interstate 405 Through Fountain Valley and Westminster, California (6013793940).jpg"
+},
+"sunnyvale-ca": {
+"wiki": "Sunnyvale, California",
+"item": "Q208459",
+"page": "Historic Murphy Avenue, Sunnyvale (May 2025) (cropped).jpg",
+"banner": "Sunnyvale Banner.jpg",
+"image": "Saturday at Sunnyvale - panoramio (cropped).jpg"
+},
+"astoria-ny": {
+"wiki": "Astoria, Queens",
+"item": "Q121765",
+"page": "View of Hell Gate Bridge from Astoria Park, Queens New York.jpg",
+"image": "ResidentialAstoria2.JPG"
+},
+"paterson-nj": {
+"wiki": "Paterson, New Jersey",
+"item": "Q138391",
+"page": "Paterson, New Jersey with NYC skyline in background.jpg",
+"image": "Downtown-paterson-nj2.jpg"
+},
+"dearborn-mi": {
+"wiki": "Dearborn, Michigan",
+"item": "Q430464",
+"page": "Former city hall during Memorial Day Parade, Dearborn, Michigan.jpg",
+"banner": "Greenfield Village -- Liberty Craftworks 1 (Wikivoyage).jpg",
+"image": "Dearborn, Michigan skyline.jpg"
+},
+"cliffside-park-nj": {
+"wiki": "Cliffside Park, New Jersey",
+"item": "Q1087360",
+"page": "Trinity Episcopal Church, Cliffside Park, NJ 2009 jeh.jpg",
+"image": "Trinity Episcopal Church, Cliffside Park, NJ 2009 jeh.jpg"
+},
+"silver-spring-md": {
+"wiki": "Silver Spring, Maryland",
+"item": "Q755741",
+"page": "Silver Spring Montage.jpg",
+"banner": "Silver Spring banner.JPG",
+"image": "Eleven55 Ripley.JPG"
+},
+"bronx-ny": {
+"wiki": "The Bronx",
+"item": "Q18426",
+"page": "Yankee Stadium overhead 2010.jpg",
+"banner": "Yankee Stadium banner.jpg",
+"image": "Yankee Stadium 001.JPG"
+},
+"rowland-heights-ca": {
+"wiki": "Rowland Heights, California",
+"item": "Q1251747",
+"page": "Rowland education district.jpg",
+"image": "Rowland education district.jpg"
+},
+"elmhurst-ny": {
+"wiki": "Elmhurst, Queens",
+"item": "Q2180242",
+"page": "Woodhaven Bl Qns Bl td 06 - Queens Center.jpg",
+"image": "Queens Boulevard at 57th Avenue.jpg"
+},
+"north-miami-fl": {
+"wiki": "North Miami, Florida",
+"item": "Q980428",
+"page": "North Miami FL city hall01.jpg",
+"image": "North Miami FL city hall01.jpg"
+},
+"miami-beach-fl": {
+"wiki": "Miami Beach, Florida",
+"item": "Q201516",
+"page": "Ocean drive day 2009j.JPG",
+"banner": "Miami-Beach-banner.jpg",
+"image": "Miamimetroarea.jpg"
+},
+"deerfield-beach-fl": {
+"wiki": "Deerfield Beach, Florida",
+"item": "Q584849",
+"page": "Deerfield Resort Photo Don Ramey Logan.jpg",
+"banner": "Deerfield Beach WV banner.jpg",
+"image": "Deerfield Resort Photo Don Ramey Logan.jpg"
+},
+"glendale-ca": {
+"wiki": "Glendale, California",
+"item": "Q485716",
+"page": "Glendale, California skyline.jpg",
+"banner": "Glendale, Ca Wikivoyage banner.jpg",
+"image": "Glendale California From Forest Lawn.jpg"
+},
+"waipahu-hi": {
+"wiki": "Waipahu, Hawaii",
+"item": "Q637246",
+"page": "Honolulu County Hawaii Incorporated and Unincorporated areas Waipahu Highlighted.svg",
+"image": "Rainbow over Waipahu '58 Farrington Hwy.jpg"
+},
+"sugar-land-tx": {
+"wiki": "Sugar Land, Texas",
+"item": "Q93340",
+"page": "Sugarland Town Square.jpg",
+"image": "Sugarland Town Square.jpg"
+},
+"tarzana-ca": {
+"wiki": "Tarzana, Los Angeles",
+"item": "Q2708222",
+"page": "2007 Muhlholland Park Gate.JPG",
+"image": "2007 Muhlholland Park Gate.JPG"
+},
+"kissimmee-fl": {
+"wiki": "Kissimmee, Florida",
+"item": "Q583894",
+"page": "Kissimmee Lighthouse (Close-up).jpg",
+"banner": "Kissimmee Banner.jpg",
+"image": "Kissimmee City Hall (East face).jpg"
+},
+"fall-river-ma": {
+"wiki": "Fall River, Massachusetts",
+"item": "Q49194",
+"page": "Bank Street Fall River.jpg",
+"banner": "Battleship Cove 7x1 Aspect.jpg",
+"image": "Downtown Fall River.jpg"
+},
+"lowell-ma": {
+"wiki": "Lowell, Massachusetts",
+"item": "Q49162",
+"page": "Lowell, Massachusetts.jpg",
+"banner": "'The Worker' monument; west side; Lowell, MA; 2012-05-19 (cropped).JPG",
+"image": "Lowell skyline.jpg"
+},
+"saint-albans-ny": {
+"wiki": "St. Albans, Queens",
+"item": "Q62295",
+"page": "Merrick Boulevard.jpg",
+"image": "Merrick Boulevard.jpg"
+},
+"helen-ga": {
+"wiki": "Helen, Georgia",
+"item": "Q1601823",
+"page": "Downtown Helen, Georgia, designed to resemble a Bavarian alpine village 46.jpg",
+"banner": "Helen GA WV banner.JPG",
+"image": "HelenGAstreet01.JPG"
+},
+"solvang-ca": {
+"wiki": "Solvang, California",
+"item": "Q822559",
+"page": "Tivoli Square Solvang.jpg",
+"banner": "Solvang banner.jpg",
+"image": "Danish-land!.jpg"
+},
+"saint-ignace-mi": {
+"wiki": "St. Ignace, Michigan",
+"item": "Q1946253",
+"page": "St. Ignace, Michigan, 2026.jpg",
+"image": "St. Ignace, Michigan, 2026.jpg"
+},
+"bridgeview-il": {
+"wiki": "Bridgeview, Illinois",
+"item": "Q913915",
+"page": "Bridgeview City Hall.jpg",
+"image": "Bridgeview City Hall.jpg"
+},
+"haltom-city-tx": {
+"wiki": "Haltom City, Texas",
+"item": "Q26500",
+"page": "Haltom City, Texas Montage.jpg",
+"image": "Haltom Road.jpg"
+},
+"monterey-park-ca": {
+"wiki": "Monterey Park, California",
+"item": "Q927213",
+"page": "Monterey Park January 2013 002.jpg",
+"image": "Monterey Park January 2013 002.jpg"
+},
+"staten-island-ny": {
+"wiki": "Staten Island",
+"item": "Q18432",
+"page": "Look out point (cropped).jpg",
+"banner": "Verbridge banner1.jpg",
+"image": "USS Leyte Gulf (CG 55) under the Verrazano Narrows Bridge.jpg"
+},
+"buena-park-ca": {
+"wiki": "Buena Park, California",
+"item": "Q838762",
+"page": "Knott's Gate.jpg",
+"banner": "Buena-Park banner-01.jpg",
+"image": "Knott's Gate.jpg"
+},
+"lauderhill-fl": {
+"wiki": "Lauderhill, Florida",
+"item": "Q1001267",
+"page": "Lauderhill City Hall.jpg",
+"image": "Lauderhill City Hall.jpg"
+},
+"edison-nj": {
+"wiki": "Edison, New Jersey",
+"item": "Q746801",
+"page": "TheEdisonTower.jpg",
+"banner": "Edison Banner.jpg",
+"image": "TheEdisonTower.jpg"
+},
+"hyattsville-md": {
+"wiki": "Hyattsville, Maryland",
+"item": "Q754367",
+"page": "Prince Georges Plaza, Hyattsville, Maryland (2893471197).jpg",
+"banner": "Hyattsville Maryland banner.jpg",
+"image": "Prince Georges Plaza, Hyattsville, Maryland (2893471197).jpg"
+},
+"newark-nj": {
+"wiki": "Newark, New Jersey",
+"item": "Q25395",
+"page": "2025-09-12 12 24 59 Aerial view of downtown in Newark, Essex County, New Jersey from an aircraft which just departed from Newark Liberty International Airport.jpg",
+"banner": "Newark banner buses and taxis.jpg",
+"image": "2021-09-25 10 50 38 View of downtown Newark from the intersection of Essex County Route 510 (Market Street) and Mulberry Street in Newark, Essex County, New Jersey.jpg"
+},
+"van-nuys-ca": {
+"wiki": "Van Nuys",
+"item": "Q769446",
+"page": "Valley Municipal Building.JPG",
+"banner": "Van Nuys Banner.jpg",
+"image": "Valley Municipal Building.JPG"
+},
+"daly-city-ca": {
+"wiki": "Daly City, California",
+"item": "Q370925",
+"page": "Daly City.jpg",
+"banner": "Daly City Banner.JPG",
+"image": "Daly City.jpg"
+},
+"san-gabriel-ca": {
+"wiki": "San Gabriel, California",
+"item": "Q953437",
+"page": "I Like a Place with Benches (6315511083) (cropped).jpg",
+"banner": "Mission San Gabriel banner.JPG",
+"image": "Sangarbriel cityhall.jpg"
+},
+"coral-gables-fl": {
+"wiki": "Coral Gables, Florida",
+"item": "Q427559",
+"page": "Coral Gables skyline 20100403.jpg",
+"banner": "Coral Gables banner Coral Way.jpg",
+"image": "Coral Gables skyline 20100403.jpg"
+},
+"hilo-hi": {
+"wiki": "Hilo, Hawaii",
+"item": "Q216258",
+"page": "Hawaii County Hawaii Incorporated and Unincorporated areas Hilo Highlighted.svg",
+"banner": "Hilo Park page banner.jpg",
+"image": "Hilo Montage.png"
+},
+"tarpon-springs-fl": {
+"wiki": "Tarpon Springs, Florida",
+"item": "Q647103",
+"page": "Dodecanese Avenue in Tarpon Springs.jpg",
+"banner": "Tarpon Springs banner.jpg",
+"image": "Tarpon Springs hist dist sign01.jpg"
+},
+"stone-mountain-ga": {
+"wiki": "Stone Mountain, Georgia",
+"item": "Q2073622",
+"page": "Stone Mountain, Georgia downtown.JPG",
+"banner": "Stone Mountain banner.jpg",
+"image": "Stone Mountain, Georgia downtown.JPG"
+},
+"irving-tx": {
+"wiki": "Irving, Texas",
+"item": "Q51690",
+"page": "Irving Montage.jpg",
+"banner": "Irving Convention Center View of Las Colinas (cropped).jpg",
+"image": "View of the \"Mustangs of Las Colinas\" sculpture in the upscale Las Colinas neighborhood of Irving, Texas LCCN2015630710.jpg"
+},
+"long-beach-ca": {
+"wiki": "Long Beach, California",
+"item": "Q16739",
+"page": "Long beach3 (cropped).jpg",
+"banner": "Rms queen mary banner.jpg",
+"image": "Long Beach 06.jpg"
+},
+"lawrence-ma": {
+"wiki": "Lawrence, Massachusetts",
+"item": "Q49163",
+"page": "Lawrence, Massachusetts.jpg",
+"banner": "Lawrence Street Congregational Church - Lawrence, MA - DSC03581 (cropped).JPG",
+"image": "Ayer Mill View.jpg"
+},
+"leavenworth-wa": {
+"wiki": "Leavenworth, Washington",
+"item": "Q1025813",
+"page": "Main street in Leavenworth, Washington (2023-06-18) (cropped).jpg",
+"banner": "Leavenworth, WA — Front Street at night (banner).jpg",
+"image": "Leavenworth Washington.jpg"
+},
+"fremont-ca": {
+"wiki": "Fremont, California",
+"item": "Q49220",
+"page": "Mission Peak over Lake Elizabeth, in Fremont, California (cropped).JPG",
+"banner": "Fremont banner Mission Peak.jpg",
+"image": "Mission-Peak-2006.jpg"
+},
+"west-tx": {
+"wiki": "West, Texas",
+"item": "Q982230",
+"page": "CollageWest,TX.JPG",
+"image": "CollageWest,TX.JPG"
+},
+"revere-ma": {
+"wiki": "Revere, Massachusetts",
+"item": "Q54154",
+"page": "RevereMA CityHall.jpg",
+"banner": "WV banner Revere Beach.jpg",
+"image": "Revere Beach - IMG 0862.JPG"
+},
+"parma-oh": {
+"wiki": "Parma, Ohio",
+"item": "Q862711",
+"page": "Parma, OH - Cleveland Skyline from State Rd.png",
+"image": "Parma, OH - Cleveland Skyline from State Rd.png"
+},
+"south-yarmouth-ma": {
+"wiki": "Yarmouth, Massachusetts",
+"item": "Q2305730",
+"page": "Yarmouth MA Town Offices.jpg",
+"image": "Yarmouth MA Town Offices.jpg"
+},
+"jersey-city-nj": {
+"wiki": "Jersey City, New Jersey",
+"item": "Q26339",
+"page": "Journal Square Jersey City November 2021 003.jpg",
+"banner": "Newport Jersey City June 2015 panorama (cropped).jpg",
+"image": "Jersey City from a helicopter.jpg"
+},
+"gardena-ca": {
+"wiki": "Gardena, California",
+"item": "Q846409",
+"page": "Post office Gardena Boulevard California 1939 New Deal Treasury Art Deco Section of Fine Arts 08.jpg",
+"image": "Rosecrans Avenue, Gardena, California (6027121998).jpg"
+},
+"seaford-ny": {
+"wiki": "Seaford, New York",
+"item": "Q3451999",
+"page": "Welcome to Seaford sign.jpg",
+"image": "Welcome to Seaford sign.jpg"
+},
+"miramar-fl": {
+"wiki": "Miramar, Florida",
+"item": "Q745168",
+"page": "Miramar, Florida neighborhood.png",
+"image": "Miramar, Florida neighborhood.png"
+},
+"plano-tx": {
+"wiki": "Plano, Texas",
+"item": "Q51689",
+"page": "South West Legacy West Plano - 20261103 134603.jpg"
+},
+"union-city-nj": {
+"wiki": "Union City, New Jersey",
+"item": "Q588834",
+"page": "6.3.25UnionCityByLuigiNovi.jpg",
+"banner": "West Riverside - panoramio (cropped).jpg",
+"image": "9.19.11MustoCenterByLuigiNovi1.jpg"
+},
+"elizabeth-nj": {
+"wiki": "Elizabeth, New Jersey",
+"item": "Q138311",
+"page": "Skyline of Elizabeth, New Jersey (cropped).jpg",
+"banner": "StJohnsParsonageElizabethNJ (cropped).jpg",
+"image": "35412Elizabethfromabove.jpg"
+},
+"falls-church-va": {
+"wiki": "Falls Church, Virginia",
+"item": "Q408744",
+"page": "Condo building in downtown Falls Church.jpg",
+"banner": "Falls Church Banner.jpg",
+"image": "Falls Church.jpg"
+},
+"bellmore-ny": {
+"wiki": "Bellmore, New York",
+"item": "Q17399831",
+"page": "Bellmore Village.jpg"
+},
+"national-city-ca": {
+"wiki": "National City, California",
+"item": "Q430316",
+"page": "National City.webp",
+"banner": "National City Banner.jpg",
+"image": "San Diego Freeway 805 - panoramio.jpg"
+},
+"cupertino-ca": {
+"wiki": "Cupertino, California",
+"item": "Q189471",
+"page": "Cupertino City Center.jpg",
+"banner": "StevensCreekReservoir (cropped).jpg",
+"image": "Cupertinocitycenter.jpg"
+},
+"cumberland-ri": {
+"wiki": "Cumberland, Rhode Island",
+"item": "Q1143667",
+"page": "Cumberland Town Hall RI.jpg",
+"banner": "Cumberland RI Banner.jpg",
+"image": "Cumberland Town Hall RI.jpg"
+},
+"weston-fl": {
+"wiki": "Weston, Florida",
+"item": "Q990644",
+"page": "Weston, Florida - Aerial.jpg",
+"image": "Weston, Florida - Aerial.jpg"
+},
+"new-bedford-ma": {
+"wiki": "New Bedford, Massachusetts",
+"item": "Q49147",
+"page": "New Bedford, Massachusetts-view from harbor.jpeg",
+"banner": "NewBedfordbanner.jpg",
+"image": "New Bedford, Massachusetts-view from harbor.jpeg"
+},
+"framingham-ma": {
+"wiki": "Framingham, Massachusetts",
+"item": "Q988568",
+"page": "Framingham Memorial - Framingham, MA -DSC00228.JPG",
+"banner": "Framingham MA Wikivoyage banner.jpg",
+"image": "Framingham Memorial Building, Framingham MA.jpg"
+},
+"fairfax-va": {
+"wiki": "Fairfax, Virginia",
+"item": "Q501785",
+"page": "Old Town Hall (Fairfax, Virginia) (53890424273).jpg",
+"image": "Fairfax, Virginia - panoramio.jpg"
+},
+"mclean-va": {
+"wiki": "McLean, Virginia",
+"item": "Q963138",
+"page": "Hickory Hill, circa 1870, McLean, VA (25091801775).jpg",
+"image": "Hickory Hill, circa 1870, McLean, VA (25091801775).jpg"
+},
+"lakewood-nj": {
+"wiki": "Lakewood, New Jersey",
+"item": "Q1088792",
+"page": "The old Beis Madrash Building of BMG.jpg",
+"banner": "Lakewood (New Jersey) banner Lake Shenandoah.jpg",
+"image": "Lake Shenandoah gangway.jpg"
+},
+"pasadena-ca": {
+"wiki": "Pasadena, California",
+"item": "Q485176",
+"page": "Pasadena City Hall David Wakely (cropped).jpg",
+"banner": "Pasadena Wikivoyage banner.jpg",
+"image": "Pasadena City Hall 2.jpg"
+},
+"danbury-ct": {
+"wiki": "Danbury, Connecticut",
+"item": "Q49198",
+"page": "Danbury, Connecticut downtown aerial view.jpg",
+"banner": "Meeker's Hardware (cropped).jpg",
+"image": "Danbury Hospital (53563760592).jpg"
+},
+"sterling-va": {
+"wiki": "Sterling, Virginia",
+"item": "Q994379",
+"page": "Houses in Sterling Park.jpg",
+"banner": "Wv Sterling banner.jpg",
+"image": "Houses in Sterling Park.jpg"
+},
+"arlington-va": {
+"wiki": "Arlington, Virginia",
+"item": "Q107126",
+"page": "Rosslyn from Georgetown 1.jpg",
+"banner": "Arlington House 2 banner.jpg",
+"image": "Rosslyn Skyline from Theodore Roosevelt Bridge.png"
+},
+"woodbridge-va": {
+"wiki": "Woodbridge, Virginia",
+"item": "Q1375929",
+"page": "Woodbridge, Virginia Railway Station.jpg",
+"image": "Woodbridge, Virginia Railway Station.jpg"
+},
+"irvington-nj": {
+"wiki": "Irvington, New Jersey",
+"item": "Q1086276",
+"page": "Frank H Morrell HS Irvington jeh.JPG",
+"image": "Frank H Morrell HS Irvington jeh.JPG"
+},
+"new-britain-ct": {
+"wiki": "New Britain, Connecticut",
+"item": "Q49172",
+"page": "West Main Street, Downtown New Britain, Connecticut.jpg",
+"image": "New Britain.jpg"
+},
+"sunny-isles-beach-fl": {
+"wiki": "Sunny Isles Beach, Florida",
+"item": "Q2151584",
+"page": "Jade Signature, Jade Beach, Jade Ocean, Muse, Ocean 4, Chateau Beach March 2018 Sunny Isles.jpg",
+"image": "Sunny Isles Beach from above.jpg"
+},
+"englewood-nj": {
+"wiki": "Englewood, New Jersey",
+"item": "Q986210",
+"page": "Downtown Englewood, NJ.jpg",
+"image": "JOHN G. BENSON HOUSE, ENGLEWOOD, BERGEN COUNTY, NJ.jpg"
+},
+"duarte-ca": {
+"wiki": "Duarte, California",
+"item": "Q927189",
+"page": "Helford Hospital City of Hope.jpg",
+"image": "CItyofHope2021.jpg"
+},
+"west-chester-oh": {
+"wiki": "West Chester Township, Butler County, Ohio",
+"item": "Q924675",
+"page": "Spread Eagle Tavern.jpg",
+"image": "Spread Eagle Tavern.jpg"
+},
+"encino-ca": {
+"wiki": "Encino, Los Angeles",
+"item": "Q1190590",
+"page": "Encino Commons, Valley's Miracle Mile.JPG",
+"image": "Encino Commons, Valley's Miracle Mile.JPG"
+},
+"anaheim-ca": {
+"wiki": "Anaheim, California",
+"item": "Q49247",
+"page": "Sleeping beauty castle dlr 2019.jpg",
+"banner": "Anaheim Angel A banner.jpg",
+"image": "Anaheimcityhall.jpg"
+},
+"butte-mt": {
+"wiki": "Butte, Montana",
+"item": "Q467664",
+"page": "Butte uptown.jpg",
+"banner": "Butte banner.jpg",
+"image": "Butte-Panorama 01.jpg"
+},
+"east-orange-nj": {
+"wiki": "East Orange, New Jersey",
+"item": "Q988515",
+"page": "2025-09-12 12 26 42 Aerial view centered on East Orange in Essex County, New Jersey, seen from an aircraft which just departed from Newark Liberty International Airport.jpg",
+"image": "East Orange City Hall Lincoln jeh.jpg"
+},
+"fredericksburg-tx": {
+"wiki": "Fredericksburg, Texas",
+"item": "Q973923",
+"page": "Downtown Fredericksburg, TX IMG 0406.JPG",
+"banner": "Fredericksburg Texas Banner.jpg",
+"image": "ChrisLitherlandFredericksburg.jpg"
+},
+"monticello-ny": {
+"wiki": "Monticello, New York",
+"item": "Q432255",
+"page": "Broadway, Monticello.jpg",
+"image": "Monticello-raceway.jpg"
+},
+"kailua-kona-hi": {
+"wiki": "Kailua-Kona, Hawaii",
+"item": "Q627970",
+"page": "Kona Mauka.jpg",
+"banner": "Kailua-Kona Wikivoyage banner.jpg",
+"image": "Kona Mauka.jpg"
+},
+"kapaa-hi": {
+"wiki": "Kapaa, Hawaii",
+"item": "Q658046",
+"page": "Kapaa Kauai Hawaii.jpg",
+"image": "Kapaa Kauai Hawaii.jpg"
+},
+"eunice-la": {
+"wiki": "Eunice, Louisiana",
+"item": "Q1153939",
+"page": "LibertyWM.JPG",
+"banner": "Faquetigue Mardi Gras Courir - 16573054380 (cropped).jpg",
+"image": "LibertyWM.JPG"
+},
+"key-west-fl": {
+"wiki": "Key West, Florida",
+"item": "Q485186",
+"page": "Southernmost point buoy, NE view.jpg",
+"banner": "Bannerkeywest.jpg",
+"image": "Key west 2001.JPG"
+},
+"waikoloa-hi": {
+"wiki": "Waikoloa, Hawaii",
+"item": "Q2502583",
+"page": "Waikoloavillagesign.jpg",
+"banner": "Waikoloa banner.jpg",
+"image": "UPSTREAM ELEVATION OF BRIDGE AND SUBSTRUCTURE; VIEW TO NORTH-NORTHWEST. - Auwaiakeakua Bridge, Spanning Auwaiakekua Gulch at Mamalahoa Highway, Waikoloa, Hawaii County, HI HAER HI,1-WAIK,1-3.tif"
+},
+"calumet-mi": {
+"wiki": "Calumet, Michigan",
+"item": "Q2645447",
+"page": "Calumet MI Downtown 5th St C 2009.jpg",
+"image": "Calumet, Michigan panorama c1900.jpg"
+},
+"pahoa-hi": {
+"wiki": "Pahoa, Hawaii",
+"item": "Q2529053",
+"page": "Hawaii County Hawaii Incorporated and Unincorporated areas Pahoa Highlighted.svg"
+}
+},
+"files": {
+"'The Worker' monument; west side; Lowell, MA; 2012-05-19 (cropped).JPG": {
+"author": "Emw",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:%27The_Worker%27_monument;_west_side;_Lowell,_MA;_2012-05-19_(cropped).JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/%27The_Worker%27_monument%3B_west_side%3B_Lowell%2C_MA%3B_2012-05-19_%28cropped%29.JPG/960px-%27The_Worker%27_monument%3B_west_side%3B_Lowell%2C_MA%3B_2012-05-19_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "the-worker-monument-west-side-lowell-ma-2012-05-19-cropped",
+"size": [
+960,
+137
+]
+},
+"2007 Muhlholland Park Gate.JPG": {
+"author": "Cbl62 (talk)",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:2007_Muhlholland_Park_Gate.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/2007_Muhlholland_Park_Gate.JPG/960px-2007_Muhlholland_Park_Gate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "2007-muhlholland-park-gate",
+"size": [
+960,
+498
+]
+},
+"2021-09-25 10 50 38 View of downtown Newark from the intersection of Essex County Route 510 (Market Street) and Mulberry Street in Newark, Essex County, New Jersey.jpg": {
+"author": "Famartin",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:2021-09-25_10_50_38_View_of_downtown_Newark_from_the_intersection_of_Essex_County_Route_510_(Market_Street)_and_Mulberry_Street_in_Newark,_Essex_County,_New_Jersey.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/2021-09-25_10_50_38_View_of_downtown_Newark_from_the_intersection_of_Essex_County_Route_510_%28Market_Street%29_and_Mulberry_Street_in_Newark%2C_Essex_County%2C_New_Jersey.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "2021-09-25-10-50-38-view-of-downtown-newark-from-the-interse",
+"size": [
+960,
+720
+]
+},
+"2025-09-12 12 24 59 Aerial view of downtown in Newark, Essex County, New Jersey from an aircraft which just departed from Newark Liberty International Airport.jpg": {
+"author": "Famartin",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:2025-09-12_12_24_59_Aerial_view_of_downtown_in_Newark,_Essex_County,_New_Jersey_from_an_aircraft_which_just_departed_from_Newark_Liberty_International_Airport.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2025-09-12_12_24_59_Aerial_view_of_downtown_in_Newark%2C_Essex_County%2C_New_Jersey_from_an_aircraft_which_just_departed_from_Newark_Liberty_International_Airport.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "2025-09-12-12-24-59-aerial-view-of-downtown-in-newark-essex-",
+"size": [
+960,
+720
+]
+},
+"2025-09-12 12 26 42 Aerial view centered on East Orange in Essex County, New Jersey, seen from an aircraft which just departed from Newark Liberty International Airport.jpg": {
+"author": "Famartin",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:2025-09-12_12_26_42_Aerial_view_centered_on_East_Orange_in_Essex_County,_New_Jersey,_seen_from_an_aircraft_which_just_departed_from_Newark_Liberty_International_Airport.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/2025-09-12_12_26_42_Aerial_view_centered_on_East_Orange_in_Essex_County%2C_New_Jersey%2C_seen_from_an_aircraft_which_just_departed_from_Newark_Liberty_International_Airport.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "2025-09-12-12-26-42-aerial-view-centered-on-east-orange-in-e",
+"size": [
+960,
+720
+]
+},
+"35412Elizabethfromabove.jpg": {
+"author": "Robshazaamz",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:35412Elizabethfromabove.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/35412Elizabethfromabove.jpg/960px-35412Elizabethfromabove.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "35412elizabethfromabove",
+"size": [
+960,
+583
+]
+},
+"6.3.25UnionCityByLuigiNovi.jpg": {
+"author": "Luigi Novi",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:6.3.25UnionCityByLuigiNovi.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/6.3.25UnionCityByLuigiNovi.jpg/960px-6.3.25UnionCityByLuigiNovi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "6-3-25unioncitybyluiginovi",
+"size": [
+960,
+532
+]
+},
+"9.19.11MustoCenterByLuigiNovi1.jpg": {
+"author": "Luigi Novi",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:9.19.11MustoCenterByLuigiNovi1.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/9.19.11MustoCenterByLuigiNovi1.jpg/960px-9.19.11MustoCenterByLuigiNovi1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "9-19-11mustocenterbyluiginovi1",
+"size": [
+960,
+685
+]
+},
+"Anaheim Angel A banner.jpg": {
+"author": "Downtowngal",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Anaheim_Angel_A_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Anaheim_Angel_A_banner.jpg/960px-Anaheim_Angel_A_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "anaheim-angel-a-banner",
+"size": [
+960,
+137
+]
+},
+"Anaheimcityhall.jpg": {
+"author": "(Buchanan-Hermit)",
+"licence": "Attribution",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Anaheimcityhall.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Anaheimcityhall.jpg/960px-Anaheimcityhall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "anaheimcityhall",
+"size": [
+960,
+720
+]
+},
+"Arlington House 2 banner.jpg": {
+"author": "Arlington_House.jpg: Protoant derivative work: Eco84",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Arlington_House_2_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Arlington_House_2_banner.jpg/960px-Arlington_House_2_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "arlington-house-2-banner",
+"size": [
+960,
+137
+]
+},
+"Ayer Mill View.jpg": {
+"author": "Marcbela (Marc N. Belanger)",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Ayer_Mill_View.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Ayer_Mill_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "ayer-mill-view",
+"size": [
+500,
+345
+]
+},
+"Ayiti&DR 2007 085.jpg": {
+"author": "Coolsarahs at English Wikipedia",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Ayiti%26DR_2007_085.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Ayiti%26DR_2007_085.jpg/960px-Ayiti%26DR_2007_085.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ayiti-dr-2007-085",
+"size": [
+960,
+630
+]
+},
+"Bank Street Fall River.jpg": {
+"author": "Marcbela (Marc N. Belanger)",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Bank_Street_Fall_River.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bank_Street_Fall_River.jpg/960px-Bank_Street_Fall_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "bank-street-fall-river",
+"size": [
+960,
+643
+]
+},
+"Bannerkeywest.jpg": {
+"author": "Averette",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Bannerkeywest.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Bannerkeywest.jpg/960px-Bannerkeywest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "bannerkeywest",
+"size": [
+960,
+137
+]
+},
+"Battleship Cove 7x1 Aspect.jpg": {
+"author": "Carol M. Highsmith",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Battleship_Cove_7x1_Aspect.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Battleship_Cove_7x1_Aspect.jpg/960px-Battleship_Cove_7x1_Aspect.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "battleship-cove-7x1-aspect",
+"size": [
+960,
+137
+]
+},
+"Bedstuybrownstone1.jpg": {
+"author": "Newyork10r at English Wikipedia",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Bedstuybrownstone1.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Bedstuybrownstone1.jpg/960px-Bedstuybrownstone1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "bedstuybrownstone1",
+"size": [
+960,
+720
+]
+},
+"Bellmore Village.jpg": {
+"author": "LongIslandProud",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bellmore_Village.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Bellmore_Village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "bellmore-village",
+"size": [
+720,
+479
+]
+},
+"Bowl of poi.jpg": {
+"author": "Bshams",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Bowl_of_poi.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Bowl_of_poi.jpg/960px-Bowl_of_poi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "bowl-of-poi",
+"size": [
+960,
+720
+]
+},
+"Breadfruit 1.jpg": {
+"author": "Ashay vb",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Breadfruit_1.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Breadfruit_1.jpg/960px-Breadfruit_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "breadfruit-1",
+"size": [
+960,
+642
+]
+},
+"Bridgeview City Hall.jpg": {
+"author": "Larry D. Moore",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bridgeview_City_Hall.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bridgeview_City_Hall.jpg/960px-Bridgeview_City_Hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "bridgeview-city-hall",
+"size": [
+960,
+540
+]
+},
+"Broadway, Monticello.jpg": {
+"author": "Maxmod11",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Broadway,_Monticello.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Broadway%2C_Monticello.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "broadway-monticello",
+"size": [
+512,
+340
+]
+},
+"Brooklyn Bridge banner.jpg": {
+"author": "Suiseiseki",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Brooklyn_Bridge_banner.jpg/960px-Brooklyn_Bridge_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "brooklyn-bridge-banner",
+"size": [
+960,
+137
+]
+},
+"Brooklyn skyline.jpg": {
+"author": "Sashimi-b",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Brooklyn_skyline.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brooklyn_skyline.jpg/960px-Brooklyn_skyline.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "brooklyn-skyline",
+"size": [
+960,
+640
+]
+},
+"Buena-Park banner-01.jpg": {
+"author": "Traveler100",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Buena-Park_banner-01.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Buena-Park_banner-01.jpg/960px-Buena-Park_banner-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "buena-park-banner-01",
+"size": [
+960,
+137
+]
+},
+"Butte-Panorama 01.jpg": {
+"author": "Montanabw",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Butte-Panorama_01.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Butte-Panorama_01.jpg/960px-Butte-Panorama_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "butte-panorama-01",
+"size": [
+960,
+282
+]
+},
+"Butte banner.jpg": {
+"author": "Montanabw (original); Thatotherperson (derivative)",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Butte_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Butte_banner.jpg/960px-Butte_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "butte-banner",
+"size": [
+960,
+137
+]
+},
+"Butte uptown.jpg": {
+"author": "WikiCapa (talk) (Uploads)",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Butte_uptown.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Butte_uptown.jpg/960px-Butte_uptown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "butte-uptown",
+"size": [
+960,
+612
+]
+},
+"CItyofHope2021.jpg": {
+"author": "Platinummedia",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:CItyofHope2021.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/CItyofHope2021.jpg/960px-CItyofHope2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cityofhope2021",
+"size": [
+960,
+502
+]
+},
+"Calumet, Michigan panorama c1900.jpg": {
+"author": "Detroit Publishing Co.",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Calumet,_Michigan_panorama_c1900.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Calumet%2C_Michigan_panorama_c1900.jpg/960px-Calumet%2C_Michigan_panorama_c1900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "calumet-michigan-panorama-c1900",
+"size": [
+960,
+121
+]
+},
+"Calumet MI Downtown 5th St C 2009.jpg": {
+"author": "Andrew Jameson",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Calumet_MI_Downtown_5th_St_C_2009.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Calumet_MI_Downtown_5th_St_C_2009.jpg/960px-Calumet_MI_Downtown_5th_St_C_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "calumet-mi-downtown-5th-st-c-2009",
+"size": [
+960,
+652
+]
+},
+"ChrisLitherlandFredericksburg.jpg": {
+"author": "Photolitherland Chris Litherland",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:ChrisLitherlandFredericksburg.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/ChrisLitherlandFredericksburg.jpg/960px-ChrisLitherlandFredericksburg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "chrislitherlandfredericksburg",
+"size": [
+960,
+669
+]
+},
+"CollageWest,TX.JPG": {
+"author": "Texasfebruary2008_004.jpg: Bernardino Trevilla Langer CzechStopFFF2010_4kpx.jpg: Lm13700 Aerial_view_of_town_of_West,_TX",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:CollageWest,TX.JPG",
+"url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/CollageWest%2CTX.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "collagewest-tx",
+"size": [
+770,
+444
+]
+},
+"Conch salad 2022 3.jpg": {
+"author": "Hannah On The Go",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Conch_salad_2022_3.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Conch_salad_2022_3.jpg/960px-Conch_salad_2022_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "conch-salad-2022-3",
+"size": [
+960,
+571
+]
+},
+"Condo building in downtown Falls Church.jpg": {
+"author": "Ser Amantio di Nicolao",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Condo_building_in_downtown_Falls_Church.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Condo_building_in_downtown_Falls_Church.jpg/960px-Condo_building_in_downtown_Falls_Church.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "condo-building-in-downtown-falls-church",
+"size": [
+960,
+720
+]
+},
+"Coral Gables banner Coral Way.jpg": {
+"author": "Averette",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Coral_Gables_banner_Coral_Way.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Coral_Gables_banner_Coral_Way.jpg/960px-Coral_Gables_banner_Coral_Way.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "coral-gables-banner-coral-way",
+"size": [
+960,
+137
+]
+},
+"Coral Gables skyline 20100403.jpg": {
+"author": "Averette",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Coral_Gables_skyline_20100403.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Coral_Gables_skyline_20100403.jpg/960px-Coral_Gables_skyline_20100403.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "coral-gables-skyline-20100403",
+"size": [
+960,
+714
+]
+},
+"Cumberland RI Banner.jpg": {
+"author": "Kenneth C. Zirkel",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cumberland_RI_Banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Cumberland_RI_Banner.jpg/960px-Cumberland_RI_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cumberland-ri-banner",
+"size": [
+960,
+137
+]
+},
+"Cumberland Town Hall RI.jpg": {
+"author": "Marcbela (Marc N Belanger)",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Cumberland_Town_Hall_RI.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Cumberland_Town_Hall_RI.jpg/960px-Cumberland_Town_Hall_RI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "cumberland-town-hall-ri",
+"size": [
+960,
+819
+]
+},
+"Cupertino City Center.jpg": {
+"author": "Coolcaesar at en.wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Cupertino_City_Center.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Cupertino_City_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "cupertino-city-center",
+"size": [
+800,
+410
+]
+},
+"Cupertinocitycenter.jpg": {
+"author": "Coolcaesar at English Wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Cupertinocitycenter.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Cupertinocitycenter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "cupertinocitycenter",
+"size": [
+700,
+300
+]
+},
+"Daly City.jpg": {
+"author": "User:Stilfehler",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Daly_City.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Daly_City.jpg/960px-Daly_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "daly-city",
+"size": [
+960,
+649
+]
+},
+"Daly City Banner.JPG": {
+"author": "BrokenSphere",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Daly_City_Banner.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Daly_City_Banner.JPG/960px-Daly_City_Banner.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "daly-city-banner",
+"size": [
+960,
+137
+]
+},
+"Danbury, Connecticut downtown aerial view.jpg": {
+"author": "Quintin Soloviev",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Danbury,_Connecticut_downtown_aerial_view.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Danbury%2C_Connecticut_downtown_aerial_view.jpg/960px-Danbury%2C_Connecticut_downtown_aerial_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "danbury-connecticut-downtown-aerial-view",
+"size": [
+960,
+640
+]
+},
+"Danbury Hospital (53563760592).jpg": {
+"author": "ajay_suresh",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Danbury_Hospital_(53563760592).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Danbury_Hospital_%2853563760592%29.jpg/960px-Danbury_Hospital_%2853563760592%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "danbury-hospital-53563760592",
+"size": [
+960,
+540
+]
+},
+"Danish-land!.jpg": {
+"author": "Peter Merholz from Berkeley, CA, United States",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Danish-land!.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Danish-land%21.jpg/960px-Danish-land%21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "danish-land",
+"size": [
+960,
+495
+]
+},
+"Dearborn, Michigan skyline.jpg": {
+"author": "WMrapids",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Dearborn,_Michigan_skyline.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Dearborn%2C_Michigan_skyline.jpg/960px-Dearborn%2C_Michigan_skyline.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "dearborn-michigan-skyline",
+"size": [
+960,
+419
+]
+},
+"Deerfield Beach WV banner.jpg": {
+"author": "Don Ramey Logan",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Deerfield_Beach_WV_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Deerfield_Beach_WV_banner.jpg/960px-Deerfield_Beach_WV_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "deerfield-beach-wv-banner",
+"size": [
+960,
+137
+]
+},
+"Deerfield Resort Photo Don Ramey Logan.jpg": {
+"author": "Don Ramey Logan",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Deerfield_Resort_Photo_Don_Ramey_Logan.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Deerfield_Resort_Photo_Don_Ramey_Logan.jpg/960px-Deerfield_Resort_Photo_Don_Ramey_Logan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "deerfield-resort-photo-don-ramey-logan",
+"size": [
+960,
+640
+]
+},
+"Disfruta un buen Pique Macho.jpg": {
+"author": "Jocelyn Abigail Vera",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Disfruta_un_buen_Pique_Macho.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Disfruta_un_buen_Pique_Macho.jpg/960px-Disfruta_un_buen_Pique_Macho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "disfruta-un-buen-pique-macho",
+"size": [
+960,
+720
+]
+},
+"Dodecanese Avenue in Tarpon Springs.jpg": {
+"author": "AbeEzekowitz at English Wikipedia",
+"licence": "CC BY 2.5",
+"licence_url": "https://creativecommons.org/licenses/by/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Dodecanese_Avenue_in_Tarpon_Springs.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Dodecanese_Avenue_in_Tarpon_Springs.jpg/960px-Dodecanese_Avenue_in_Tarpon_Springs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "dodecanese-avenue-in-tarpon-springs",
+"size": [
+960,
+696
+]
+},
+"Downtown-paterson-nj2.jpg": {
+"author": "BJT11091",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Downtown-paterson-nj2.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Downtown-paterson-nj2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "downtown-paterson-nj2",
+"size": [
+818,
+555
+]
+},
+"Downtown Englewood, NJ.jpg": {
+"author": "Dinker022089",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Downtown_Englewood,_NJ.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Downtown_Englewood%2C_NJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "downtown-englewood-nj",
+"size": [
+960,
+847
+]
+},
+"Downtown Fall River.jpg": {
+"author": "Marcbela (Marc N. Belanger)",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Downtown_Fall_River.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Downtown_Fall_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "downtown-fall-river",
+"size": [
+600,
+450
+]
+},
+"Downtown Fredericksburg, TX IMG 0406.JPG": {
+"author": "Hot Furnace",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Downtown_Fredericksburg,_TX_IMG_0406.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Downtown_Fredericksburg%2C_TX_IMG_0406.JPG/960px-Downtown_Fredericksburg%2C_TX_IMG_0406.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "downtown-fredericksburg-tx-img-0406",
+"size": [
+960,
+640
+]
+},
+"Downtown Helen, Georgia, designed to resemble a Bavarian alpine village 46.jpg": {
+"author": "Harrison Keely",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Downtown_Helen,_Georgia,_designed_to_resemble_a_Bavarian_alpine_village_46.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Downtown_Helen%2C_Georgia%2C_designed_to_resemble_a_Bavarian_alpine_village_46.jpg/960px-Downtown_Helen%2C_Georgia%2C_designed_to_resemble_a_Bavarian_alpine_village_46.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "downtown-helen-georgia-designed-to-resemble-a-bavarian-alpin",
+"size": [
+960,
+720
+]
+},
+"East Orange City Hall Lincoln jeh.jpg": {
+"author": "Jim.henderson",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:East_Orange_City_Hall_Lincoln_jeh.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/East_Orange_City_Hall_Lincoln_jeh.jpg/960px-East_Orange_City_Hall_Lincoln_jeh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "east-orange-city-hall-lincoln-jeh",
+"size": [
+960,
+824
+]
+},
+"Edison Banner.jpg": {
+"author": "Sujit kumar",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Edison_Banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Edison_Banner.jpg/960px-Edison_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "edison-banner",
+"size": [
+960,
+137
+]
+},
+"Eleven55 Ripley.JPG": {
+"author": "Farragutful",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Eleven55_Ripley.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Eleven55_Ripley.JPG/960px-Eleven55_Ripley.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "eleven55-ripley",
+"size": [
+827,
+960
+]
+},
+"Encino Commons, Valley's Miracle Mile.JPG": {
+"author": "JGKlein",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Encino_Commons,_Valley%27s_Miracle_Mile.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Encino_Commons%2C_Valley%27s_Miracle_Mile.JPG/960px-Encino_Commons%2C_Valley%27s_Miracle_Mile.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "encino-commons-valley-s-miracle-mile",
+"size": [
+960,
+516
+]
+},
+"Fairfax, Virginia - panoramio.jpg": {
+"author": "Idawriter",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Fairfax,_Virginia_-_panoramio.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Fairfax%2C_Virginia_-_panoramio.jpg/960px-Fairfax%2C_Virginia_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "fairfax-virginia-panoramio",
+"size": [
+960,
+720
+]
+},
+"Falls Church.jpg": {
+"author": "Payton Chung",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Falls_Church.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Falls_Church.jpg/960px-Falls_Church.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "falls-church",
+"size": [
+960,
+540
+]
+},
+"Falls Church Banner.jpg": {
+"author": "Payton Chung",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Falls_Church_Banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Falls_Church_Banner.jpg/960px-Falls_Church_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "falls-church-banner",
+"size": [
+960,
+137
+]
+},
+"Faquetigue Mardi Gras Courir - 16573054380 (cropped).jpg": {
+"author": "coffee shop soulja",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Faquetigue_Mardi_Gras_Courir_-_16573054380_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Faquetigue_Mardi_Gras_Courir_-_16573054380_%28cropped%29.jpg/960px-Faquetigue_Mardi_Gras_Courir_-_16573054380_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "faquetigue-mardi-gras-courir-16573054380-cropped",
+"size": [
+960,
+137
+]
+},
+"Flushing, Queens, NY, USA - panoramio (1).jpg": {
+"author": "Raman Patel",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Flushing,_Queens,_NY,_USA_-_panoramio_(1).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flushing%2C_Queens%2C_NY%2C_USA_-_panoramio_%281%29.jpg/960px-Flushing%2C_Queens%2C_NY%2C_USA_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "flushing-queens-ny-usa-panoramio-1",
+"size": [
+960,
+540
+]
+},
+"Flushing Town Hall jeh.JPG": {
+"author": "MyName (Jim.henderson (talk))",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Flushing_Town_Hall_jeh.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Flushing_Town_Hall_jeh.JPG/960px-Flushing_Town_Hall_jeh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "flushing-town-hall-jeh",
+"size": [
+960,
+718
+]
+},
+"Former city hall during Memorial Day Parade, Dearborn, Michigan.jpg": {
+"author": "Rmhermen",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Former_city_hall_during_Memorial_Day_Parade,_Dearborn,_Michigan.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Former_city_hall_during_Memorial_Day_Parade%2C_Dearborn%2C_Michigan.jpg/960px-Former_city_hall_during_Memorial_Day_Parade%2C_Dearborn%2C_Michigan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "former-city-hall-during-memorial-day-parade-dearborn-michiga",
+"size": [
+960,
+540
+]
+},
+"Framingham MA Wikivoyage banner.jpg": {
+"author": "John Phelan",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Framingham_MA_Wikivoyage_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Framingham_MA_Wikivoyage_banner.jpg/960px-Framingham_MA_Wikivoyage_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "framingham-ma-wikivoyage-banner",
+"size": [
+960,
+137
+]
+},
+"Framingham Memorial - Framingham, MA -DSC00228.JPG": {
+"author": "Daderot",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Framingham_Memorial_-_Framingham,_MA_-DSC00228.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Framingham_Memorial_-_Framingham%2C_MA_-DSC00228.JPG/960px-Framingham_Memorial_-_Framingham%2C_MA_-DSC00228.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "framingham-memorial-framingham-ma-dsc00228",
+"size": [
+960,
+720
+]
+},
+"Framingham Memorial Building, Framingham MA.jpg": {
+"author": "John Phelan",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Framingham_Memorial_Building,_Framingham_MA.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Framingham_Memorial_Building%2C_Framingham_MA.jpg/960px-Framingham_Memorial_Building%2C_Framingham_MA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "framingham-memorial-building-framingham-ma",
+"size": [
+960,
+720
+]
+},
+"Frank H Morrell HS Irvington jeh.JPG": {
+"author": "Jim.henderson",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Frank_H_Morrell_HS_Irvington_jeh.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Frank_H_Morrell_HS_Irvington_jeh.JPG/960px-Frank_H_Morrell_HS_Irvington_jeh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "frank-h-morrell-hs-irvington-jeh",
+"size": [
+960,
+721
+]
+},
+"Fredericksburg Texas Banner.jpg": {
+"author": "Jackpaylor",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Fredericksburg_Texas_Banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Fredericksburg_Texas_Banner.jpg/960px-Fredericksburg_Texas_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "fredericksburg-texas-banner",
+"size": [
+960,
+137
+]
+},
+"Fremont banner Mission Peak.jpg": {
+"author": "David Ball, cropped by Jjtkk",
+"licence": "CC BY 2.5",
+"licence_url": "https://creativecommons.org/licenses/by/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Fremont_banner_Mission_Peak.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Fremont_banner_Mission_Peak.jpg/960px-Fremont_banner_Mission_Peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "fremont-banner-mission-peak",
+"size": [
+960,
+137
+]
+},
+"Ga'at food.jpg": {
+"author": "Stefan Alfons Tzeggai",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Ga%27at_food.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Ga%27at_food.jpg/960px-Ga%27at_food.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ga-at-food",
+"size": [
+960,
+643
+]
+},
+"Garifuna Hudutu by Ted Obermayer.jpg": {
+"author": "Ted Obermayer",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Garifuna_Hudutu_by_Ted_Obermayer.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Garifuna_Hudutu_by_Ted_Obermayer.jpg/960px-Garifuna_Hudutu_by_Ted_Obermayer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "garifuna-hudutu-by-ted-obermayer",
+"size": [
+960,
+640
+]
+},
+"Glendale, Ca Wikivoyage banner.jpg": {
+"author": "Tony the Marine (talk)",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Glendale,_Ca_Wikivoyage_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Glendale%2C_Ca_Wikivoyage_banner.jpg/960px-Glendale%2C_Ca_Wikivoyage_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "glendale-ca-wikivoyage-banner",
+"size": [
+960,
+137
+]
+},
+"Glendale, California skyline.jpg": {
+"author": "Quintin Soloviev",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Glendale,_California_skyline.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Glendale%2C_California_skyline.jpg/960px-Glendale%2C_California_skyline.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "glendale-california-skyline",
+"size": [
+960,
+540
+]
+},
+"Glendale California From Forest Lawn.jpg": {
+"author": "Unknown",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Glendale_California_From_Forest_Lawn.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Glendale_California_From_Forest_Lawn.jpg/960px-Glendale_California_From_Forest_Lawn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "glendale-california-from-forest-lawn",
+"size": [
+960,
+720
+]
+},
+"Gomen besiga.jpg": {
+"author": "Traininteriorguy",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Gomen_besiga.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Gomen_besiga.jpg/960px-Gomen_besiga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "gomen-besiga",
+"size": [
+960,
+443
+]
+},
+"Greenfield Village -- Liberty Craftworks 1 (Wikivoyage).jpg": {
+"author": "Applesnonions",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Greenfield_Village_--_Liberty_Craftworks_1_(Wikivoyage).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Greenfield_Village_--_Liberty_Craftworks_1_%28Wikivoyage%29.jpg/960px-Greenfield_Village_--_Liberty_Craftworks_1_%28Wikivoyage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "greenfield-village-liberty-craftworks-1-wikivoyage",
+"size": [
+960,
+137
+]
+},
+"Griot haïtien (42675563925).jpg": {
+"author": "Lëa-Kim Châteauneuf",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Griot_ha%C3%AFtien_(42675563925).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Griot_ha%C3%AFtien_%2842675563925%29.jpg/960px-Griot_ha%C3%AFtien_%2842675563925%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "griot-haitien-42675563925",
+"size": [
+960,
+640
+]
+},
+"Haitian Pikliz.jpg": {
+"author": "Aliceba",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Haitian_Pikliz.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Haitian_Pikliz.jpg/960px-Haitian_Pikliz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "haitian-pikliz",
+"size": [
+720,
+960
+]
+},
+"Haltom City, Texas Montage.jpg": {
+"author": "Smarty9108",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Haltom_City,_Texas_Montage.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Haltom_City%2C_Texas_Montage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "haltom-city-texas-montage",
+"size": [
+959,
+660
+]
+},
+"Haltom Road.jpg": {
+"author": "Non-dropframe",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Haltom_Road.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Haltom_Road.jpg/960px-Haltom_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "haltom-road",
+"size": [
+960,
+640
+]
+},
+"Hawaiian-dishes-01.jpg": {
+"author": "takaokun",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hawaiian-dishes-01.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hawaiian-dishes-01.jpg/960px-Hawaiian-dishes-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "hawaiian-dishes-01",
+"size": [
+960,
+720
+]
+},
+"HelenGAstreet01.JPG": {
+"author": "Thomsonmg2000",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:HelenGAstreet01.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/HelenGAstreet01.JPG/960px-HelenGAstreet01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "helengastreet01",
+"size": [
+960,
+640
+]
+},
+"Helen GA WV banner.JPG": {
+"author": "Thomson200",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Helen_GA_WV_banner.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Helen_GA_WV_banner.JPG/960px-Helen_GA_WV_banner.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "helen-ga-wv-banner",
+"size": [
+960,
+137
+]
+},
+"Helford Hospital City of Hope.jpg": {
+"author": "w:User:matthewstringer",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Helford_Hospital_City_of_Hope.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Helford_Hospital_City_of_Hope.jpg/960px-Helford_Hospital_City_of_Hope.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "helford-hospital-city-of-hope",
+"size": [
+960,
+718
+]
+},
+"Hickory Hill, circa 1870, McLean, VA (25091801775).jpg": {
+"author": "Beltway Photos",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hickory_Hill,_circa_1870,_McLean,_VA_(25091801775).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Hickory_Hill%2C_circa_1870%2C_McLean%2C_VA_%2825091801775%29.jpg/960px-Hickory_Hill%2C_circa_1870%2C_McLean%2C_VA_%2825091801775%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "hickory-hill-circa-1870-mclean-va-25091801775",
+"size": [
+960,
+640
+]
+},
+"Hilo Montage.png": {
+"author": "Please click on the links above to see the authorship and license",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hilo_Montage.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Hilo_Montage.png/960px-Hilo_Montage.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "hilo-montage",
+"size": [
+552,
+960
+]
+},
+"Hilo Park page banner.jpg": {
+"author": "Footwarrior",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hilo_Park_page_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Hilo_Park_page_banner.jpg/960px-Hilo_Park_page_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "hilo-park-page-banner",
+"size": [
+960,
+137
+]
+},
+"Historic Murphy Avenue, Sunnyvale (May 2025) (cropped).jpg": {
+"author": "The Sands of Time 0",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Historic_Murphy_Avenue,_Sunnyvale_(May_2025)_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Historic_Murphy_Avenue%2C_Sunnyvale_%28May_2025%29_%28cropped%29.jpg/960px-Historic_Murphy_Avenue%2C_Sunnyvale_%28May_2025%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "historic-murphy-avenue-sunnyvale-may-2025-cropped",
+"size": [
+960,
+490
+]
+},
+"Houses in Sterling Park.jpg": {
+"author": "Ser Amantio di Nicolao",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Houses_in_Sterling_Park.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Houses_in_Sterling_Park.jpg/960px-Houses_in_Sterling_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "houses-in-sterling-park",
+"size": [
+960,
+720
+]
+},
+"Hyattsville Maryland banner.jpg": {
+"author": "Bohemian Baltimore",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hyattsville_Maryland_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Hyattsville_Maryland_banner.jpg/960px-Hyattsville_Maryland_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "hyattsville-maryland-banner",
+"size": [
+960,
+137
+]
+},
+"I Like a Place with Benches (6315511083) (cropped).jpg": {
+"author": "Unknown",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:I_Like_a_Place_with_Benches_(6315511083)_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/I_Like_a_Place_with_Benches_%286315511083%29_%28cropped%29.jpg/960px-I_Like_a_Place_with_Benches_%286315511083%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "i-like-a-place-with-benches-6315511083-cropped",
+"size": [
+960,
+503
+]
+},
+"Interstate 405 Through Fountain Valley and Westminster, California (6013793940).jpg": {
+"author": "Ken Lund from Reno, Nevada, USA",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Interstate_405_Through_Fountain_Valley_and_Westminster,_California_(6013793940).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Interstate_405_Through_Fountain_Valley_and_Westminster%2C_California_%286013793940%29.jpg/960px-Interstate_405_Through_Fountain_Valley_and_Westminster%2C_California_%286013793940%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "interstate-405-through-fountain-valley-and-westminster-calif",
+"size": [
+960,
+720
+]
+},
+"Irving Convention Center View of Las Colinas (cropped).jpg": {
+"author": "Irvingtexas",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Irving_Convention_Center_View_of_Las_Colinas_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Irving_Convention_Center_View_of_Las_Colinas_%28cropped%29.jpg/960px-Irving_Convention_Center_View_of_Las_Colinas_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "irving-convention-center-view-of-las-colinas-cropped",
+"size": [
+960,
+137
+]
+},
+"Irving Montage.jpg": {
+"author": "Av9",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Irving_Montage.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Irving_Montage.jpg/960px-Irving_Montage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "irving-montage",
+"size": [
+686,
+960
+]
+},
+"JOHN G. BENSON HOUSE, ENGLEWOOD, BERGEN COUNTY, NJ.jpg": {
+"author": "JERRYE & ROY KLOTZ, M.D.",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:JOHN_G._BENSON_HOUSE,_ENGLEWOOD,_BERGEN_COUNTY,_NJ.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/JOHN_G._BENSON_HOUSE%2C_ENGLEWOOD%2C_BERGEN_COUNTY%2C_NJ.jpg/960px-JOHN_G._BENSON_HOUSE%2C_ENGLEWOOD%2C_BERGEN_COUNTY%2C_NJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "john-g-benson-house-englewood-bergen-county-nj",
+"size": [
+960,
+603
+]
+},
+"Jade Signature, Jade Beach, Jade Ocean, Muse, Ocean 4, Chateau Beach March 2018 Sunny Isles.jpg": {
+"author": "Jimmy Baikovicius",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Jade_Signature,_Jade_Beach,_Jade_Ocean,_Muse,_Ocean_4,_Chateau_Beach_March_2018_Sunny_Isles.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Jade_Signature%2C_Jade_Beach%2C_Jade_Ocean%2C_Muse%2C_Ocean_4%2C_Chateau_Beach_March_2018_Sunny_Isles.jpg/960px-Jade_Signature%2C_Jade_Beach%2C_Jade_Ocean%2C_Muse%2C_Ocean_4%2C_Chateau_Beach_March_2018_Sunny_Isles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "jade-signature-jade-beach-jade-ocean-muse-ocean-4-chateau-be",
+"size": [
+960,
+640
+]
+},
+"Jersey City from a helicopter.jpg": {
+"author": "David Jones",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Jersey_City_from_a_helicopter.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Jersey_City_from_a_helicopter.jpg/960px-Jersey_City_from_a_helicopter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "jersey-city-from-a-helicopter",
+"size": [
+960,
+540
+]
+},
+"Journal Square Jersey City November 2021 003.jpg": {
+"author": "King of Hearts",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Journal_Square_Jersey_City_November_2021_003.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Journal_Square_Jersey_City_November_2021_003.jpg/960px-Journal_Square_Jersey_City_November_2021_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "journal-square-jersey-city-november-2021-003",
+"size": [
+960,
+600
+]
+},
+"Kailua-Kona Wikivoyage banner.jpg": {
+"author": "Skarz",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kailua-Kona_Wikivoyage_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Kailua-Kona_Wikivoyage_banner.jpg/960px-Kailua-Kona_Wikivoyage_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kailua-kona-wikivoyage-banner",
+"size": [
+960,
+137
+]
+},
+"Kapaa Kauai Hawaii.jpg": {
+"author": "Travis.Thurston",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kapaa_Kauai_Hawaii.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Kapaa_Kauai_Hawaii.jpg/960px-Kapaa_Kauai_Hawaii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kapaa-kauai-hawaii",
+"size": [
+960,
+720
+]
+},
+"Key west 2001.JPG": {
+"author": "Tore Sætre",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Key_west_2001.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Key_west_2001.JPG/960px-Key_west_2001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "key-west-2001",
+"size": [
+960,
+547
+]
+},
+"Kissimmee Banner.jpg": {
+"author": "Fredlyfish4",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kissimmee_Banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Kissimmee_Banner.jpg/960px-Kissimmee_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kissimmee-banner",
+"size": [
+960,
+137
+]
+},
+"Kissimmee City Hall (East face).jpg": {
+"author": "Michael Rivera",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kissimmee_City_Hall_(East_face).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Kissimmee_City_Hall_%28East_face%29.jpg/960px-Kissimmee_City_Hall_%28East_face%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kissimmee-city-hall-east-face",
+"size": [
+960,
+640
+]
+},
+"Kissimmee Lighthouse (Close-up).jpg": {
+"author": "Freeholdman12",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kissimmee_Lighthouse_(Close-up).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Kissimmee_Lighthouse_%28Close-up%29.jpg/960px-Kissimmee_Lighthouse_%28Close-up%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kissimmee-lighthouse-close-up",
+"size": [
+960,
+640
+]
+},
+"Knott's Gate.jpg": {
+"author": "Phydend at English Wikipedia",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Knott%27s_Gate.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Knott%27s_Gate.jpg/960px-Knott%27s_Gate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "knott-s-gate",
+"size": [
+960,
+720
+]
+},
+"Kokodafood.jpg": {
+"author": "yuko_ppp2501",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kokodafood.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Kokodafood.jpg/960px-Kokodafood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kokodafood",
+"size": [
+960,
+720
+]
+},
+"Kona Mauka.jpg": {
+"author": "Travisthurston",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kona_Mauka.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Kona_Mauka.jpg/960px-Kona_Mauka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "kona-mauka",
+"size": [
+960,
+667
+]
+},
+"Lake Shenandoah gangway.jpg": {
+"author": "Stinkie Pinkie",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lake_Shenandoah_gangway.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Lake_Shenandoah_gangway.jpg/960px-Lake_Shenandoah_gangway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "lake-shenandoah-gangway",
+"size": [
+960,
+640
+]
+},
+"Lakewood (New Jersey) banner Lake Shenandoah.jpg": {
+"author": "Stinkie Pinkie, cropped by Ypnypn",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lakewood_(New_Jersey)_banner_Lake_Shenandoah.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Lakewood_%28New_Jersey%29_banner_Lake_Shenandoah.jpg/960px-Lakewood_%28New_Jersey%29_banner_Lake_Shenandoah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "lakewood-new-jersey-banner-lake-shenandoah",
+"size": [
+960,
+137
+]
+},
+"Lauderhill City Hall.jpg": {
+"author": "RTMGterra",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lauderhill_City_Hall.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Lauderhill_City_Hall.jpg/960px-Lauderhill_City_Hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "lauderhill-city-hall",
+"size": [
+960,
+720
+]
+},
+"Lawrence, Massachusetts.jpg": {
+"author": "Quintin Soloviev",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lawrence,_Massachusetts.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Lawrence%2C_Massachusetts.jpg/960px-Lawrence%2C_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "lawrence-massachusetts",
+"size": [
+960,
+640
+]
+},
+"Lawrence Street Congregational Church - Lawrence, MA - DSC03581 (cropped).JPG": {
+"author": "Daderot",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Lawrence_Street_Congregational_Church_-_Lawrence,_MA_-_DSC03581_(cropped).JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Lawrence_Street_Congregational_Church_-_Lawrence%2C_MA_-_DSC03581_%28cropped%29.JPG/960px-Lawrence_Street_Congregational_Church_-_Lawrence%2C_MA_-_DSC03581_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "lawrence-street-congregational-church-lawrence-ma-dsc03581-c",
+"size": [
+960,
+137
+]
+},
+"Leavenworth, WA — Front Street at night (banner).jpg": {
+"author": "Steven Pavlov",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Leavenworth,_WA_%E2%80%94_Front_Street_at_night_(banner).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Leavenworth%2C_WA_%E2%80%94_Front_Street_at_night_%28banner%29.jpg/960px-Leavenworth%2C_WA_%E2%80%94_Front_Street_at_night_%28banner%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "leavenworth-wa-front-street-at-night-banner",
+"size": [
+960,
+137
+]
+},
+"Leavenworth Washington.jpg": {
+"author": "No machine-readable author provided. Mattes assumed (based on copyright claims).",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Leavenworth_Washington.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Leavenworth_Washington.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "leavenworth-washington",
+"size": [
+795,
+596
+]
+},
+"LibertyWM.JPG": {
+"author": "Z28scrambler",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:LibertyWM.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/LibertyWM.JPG/960px-LibertyWM.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "libertywm",
+"size": [
+960,
+638
+]
+},
+"Long Beach 06.jpg": {
+"author": "Christophe.Finot",
+"licence": "CC BY-SA 2.5",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Long_Beach_06.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Long_Beach_06.jpg/960px-Long_Beach_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "long-beach-06",
+"size": [
+960,
+660
+]
+},
+"Long beach3 (cropped).jpg": {
+"author": "himefrias",
+"licence": "Copyrighted free use",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Long_beach3_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Long_beach3_%28cropped%29.jpg/960px-Long_beach3_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+"Look out point (cropped).jpg": {
+"author": "Jesse Vega",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Look_out_point_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Look_out_point_%28cropped%29.jpg/960px-Look_out_point_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "look-out-point-cropped",
+"size": [
+960,
+591
+]
+},
+"Lovo.jpg": {
+"author": "Jaejay77",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lovo.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Lovo.jpg/960px-Lovo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "lovo",
+"size": [
+960,
+636
+]
+},
+"Lowell, Massachusetts.jpg": {
+"author": "Quintin Soloviev",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lowell,_Massachusetts.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Lowell%2C_Massachusetts.jpg/960px-Lowell%2C_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "lowell-massachusetts",
+"size": [
+960,
+640
+]
+},
+"Lowell skyline.jpg": {
+"author": "Van Ton",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Lowell_skyline.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Lowell_skyline.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "lowell-skyline",
+"size": [
+500,
+333
+]
+},
+"Machboos.JPG": {
+"author": "Miansari66",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Machboos.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Machboos.JPG/960px-Machboos.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "machboos",
+"size": [
+960,
+720
+]
+},
+"Mafe.malien.jpg": {
+"author": "Marshiayers",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Mafe.malien.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Mafe.malien.jpg/960px-Mafe.malien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "mafe-malien",
+"size": [
+960,
+738
+]
+},
+"Main street in Leavenworth, Washington (2023-06-18) (cropped).jpg": {
+"author": "Roc0ast3r",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Main_street_in_Leavenworth,_Washington_(2023-06-18)_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Main_street_in_Leavenworth%2C_Washington_%282023-06-18%29_%28cropped%29.jpg/960px-Main_street_in_Leavenworth%2C_Washington_%282023-06-18%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "main-street-in-leavenworth-washington-2023-06-18-cropped",
+"size": [
+960,
+665
+]
+},
+"Mainst Flushing IRT eastern sta jeh (wikivoyage banner edit).jpg": {
+"author": "Jim henderson",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Mainst_Flushing_IRT_eastern_sta_jeh_(wikivoyage_banner_edit).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Mainst_Flushing_IRT_eastern_sta_jeh_%28wikivoyage_banner_edit%29.jpg/960px-Mainst_Flushing_IRT_eastern_sta_jeh_%28wikivoyage_banner_edit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "mainst-flushing-irt-eastern-sta-jeh-wikivoyage-banner-edit",
+"size": [
+960,
+137
+]
+},
+"Mangú with Veggie Meat.JPG": {
+"author": "Caballero1967",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Mang%C3%BA_with_Veggie_Meat.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Mang%C3%BA_with_Veggie_Meat.JPG/960px-Mang%C3%BA_with_Veggie_Meat.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "mangu-with-veggie-meat",
+"size": [
+960,
+720
+]
+},
+"Meeker's Hardware (cropped).jpg": {
+"author": "Daniel Case",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Meeker%27s_Hardware_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Meeker%27s_Hardware_%28cropped%29.jpg/960px-Meeker%27s_Hardware_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "meeker-s-hardware-cropped",
+"size": [
+960,
+137
+]
+},
+"Merrick Boulevard.jpg": {
+"author": "Pacific Coast Highway",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Merrick_Boulevard.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Merrick_Boulevard.jpg/960px-Merrick_Boulevard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "merrick-boulevard",
+"size": [
+960,
+540
+]
+},
+"Miami-Beach-banner.jpg": {
+"author": "Armigo",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Miami-Beach-banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Miami-Beach-banner.jpg/960px-Miami-Beach-banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "miami-beach-banner",
+"size": [
+960,
+137
+]
+},
+"Miamimetroarea.jpg": {
+"author": "Miamiboyz (talk)",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Miamimetroarea.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Miamimetroarea.jpg/960px-Miamimetroarea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "miamimetroarea",
+"size": [
+960,
+565
+]
+},
+"Miramar, Florida neighborhood.png": {
+"author": "AccuTour Digital Media Solutions",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Miramar,_Florida_neighborhood.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Miramar%2C_Florida_neighborhood.png/960px-Miramar%2C_Florida_neighborhood.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "miramar-florida-neighborhood",
+"size": [
+960,
+488
+]
+},
+"Mission-Peak-2006.jpg": {
+"author": "David Ball",
+"licence": "CC BY 2.5",
+"licence_url": "https://creativecommons.org/licenses/by/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Mission-Peak-2006.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Mission-Peak-2006.jpg/960px-Mission-Peak-2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "mission-peak-2006",
+"size": [
+960,
+640
+]
+},
+"Mission Peak over Lake Elizabeth, in Fremont, California (cropped).JPG": {
+"author": "Oleg Alexandrov",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Mission_Peak_over_Lake_Elizabeth,_in_Fremont,_California_(cropped).JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Mission_Peak_over_Lake_Elizabeth%2C_in_Fremont%2C_California_%28cropped%29.JPG/960px-Mission_Peak_over_Lake_Elizabeth%2C_in_Fremont%2C_California_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "mission-peak-over-lake-elizabeth-in-fremont-california-cropp",
+"size": [
+960,
+640
+]
+},
+"Mission San Gabriel banner.JPG": {
+"author": "Robert A. Estremo",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Mission_San_Gabriel_banner.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mission_San_Gabriel_banner.JPG/960px-Mission_San_Gabriel_banner.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "mission-san-gabriel-banner",
+"size": [
+960,
+137
+]
+},
+"Monterey Park January 2013 002.jpg": {
+"author": "King of Hearts",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Monterey_Park_January_2013_002.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Monterey_Park_January_2013_002.jpg/960px-Monterey_Park_January_2013_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "monterey-park-january-2013-002",
+"size": [
+960,
+640
+]
+},
+"Monticello-raceway.jpg": {
+"author": "Americasroof",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Monticello-raceway.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Monticello-raceway.jpg/960px-Monticello-raceway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "monticello-raceway",
+"size": [
+960,
+377
+]
+},
+"National City.webp": {
+"author": "ChatGPT",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:National_City.webp",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/National_City.webp/960px-National_City.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "national-city",
+"size": [
+960,
+719
+]
+},
+"National City Banner.jpg": {
+"author": "Pacific Southwest Region USFWS from Sacramento, US",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:National_City_Banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/National_City_Banner.jpg/960px-National_City_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "national-city-banner",
+"size": [
+960,
+138
+]
+},
+"Ndolè à la viande, morue et crevettes.jpg": {
+"author": "Coco lago",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Ndol%C3%A8_%C3%A0_la_viande,_morue_et_crevettes.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Ndol%C3%A8_%C3%A0_la_viande%2C_morue_et_crevettes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "ndole-a-la-viande-morue-et-crevettes",
+"size": [
+960,
+723
+]
+},
+"NewBedfordbanner.jpg": {
+"author": "Lukascb",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:NewBedfordbanner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/NewBedfordbanner.jpg/960px-NewBedfordbanner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "newbedfordbanner",
+"size": [
+960,
+137
+]
+},
+"New Bedford, Massachusetts-view from harbor.jpeg": {
+"author": "C. Pesch; original uploader was Kevin Saff at en.wikipedia",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:New_Bedford,_Massachusetts-view_from_harbor.jpeg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/New_Bedford%2C_Massachusetts-view_from_harbor.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "new-bedford-massachusetts-view-from-harbor",
+"size": [
+750,
+486
+]
+},
+"New Britain.jpg": {
+"author": "Bmr1987",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:New_Britain.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/New_Britain.jpg/960px-New_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "new-britain",
+"size": [
+960,
+768
+]
+},
+"Newark banner buses and taxis.jpg": {
+"author": "Hudconja (original); Thatotherperson (this version)",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Newark_banner_buses_and_taxis.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Newark_banner_buses_and_taxis.jpg/960px-Newark_banner_buses_and_taxis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "newark-banner-buses-and-taxis",
+"size": [
+960,
+137
+]
+},
+"Newport Jersey City June 2015 panorama (cropped).jpg": {
+"author": "King of Hearts",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Newport_Jersey_City_June_2015_panorama_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Newport_Jersey_City_June_2015_panorama_%28cropped%29.jpg/960px-Newport_Jersey_City_June_2015_panorama_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "newport-jersey-city-june-2015-panorama-cropped",
+"size": [
+960,
+137
+]
+},
+"North Miami FL city hall01.jpg": {
+"author": "Ebyabe",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:North_Miami_FL_city_hall01.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/North_Miami_FL_city_hall01.jpg/960px-North_Miami_FL_city_hall01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "north-miami-fl-city-hall01",
+"size": [
+960,
+720
+]
+},
+"Ocean drive day 2009j.JPG": {
+"author": "chensiyuan",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Ocean_drive_day_2009j.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ocean_drive_day_2009j.JPG/960px-Ocean_drive_day_2009j.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "ocean-drive-day-2009j",
+"size": [
+960,
+553
+]
+},
+"Old Town Hall (Fairfax, Virginia) (53890424273).jpg": {
+"author": "ajay_suresh",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Old_Town_Hall_(Fairfax,_Virginia)_(53890424273).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Old_Town_Hall_%28Fairfax%2C_Virginia%29_%2853890424273%29.jpg/960px-Old_Town_Hall_%28Fairfax%2C_Virginia%29_%2853890424273%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "old-town-hall-fairfax-virginia-53890424273",
+"size": [
+960,
+720
+]
+},
+"Pandanus tectorius fruit.jpg": {
+"author": "Amos T Fairchild",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Pandanus_tectorius_fruit.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Pandanus_tectorius_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "pandanus-tectorius-fruit",
+"size": [
+667,
+960
+]
+},
+"Parma, OH - Cleveland Skyline from State Rd.png": {
+"author": "JSmetana",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Parma,_OH_-_Cleveland_Skyline_from_State_Rd.png",
+"url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Parma%2C_OH_-_Cleveland_Skyline_from_State_Rd.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "parma-oh-cleveland-skyline-from-state-rd",
+"size": [
+632,
+390
+]
+},
+"Pasadena City Hall 2.jpg": {
+"author": "Oleknutlee",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Pasadena_City_Hall_2.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Pasadena_City_Hall_2.jpg/960px-Pasadena_City_Hall_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "pasadena-city-hall-2",
+"size": [
+960,
+720
+]
+},
+"Pasadena City Hall David Wakely (cropped).jpg": {
+"author": "David Wakely",
+"licence": "CC BY-SA 2.5",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Pasadena_City_Hall_David_Wakely_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Pasadena_City_Hall_David_Wakely_%28cropped%29.jpg/960px-Pasadena_City_Hall_David_Wakely_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "pasadena-city-hall-david-wakely-cropped",
+"size": [
+960,
+524
+]
+},
+"Pasadena Wikivoyage banner.jpg": {
+"author": "RBerteig from Monrovia, California, USA",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Pasadena_Wikivoyage_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Pasadena_Wikivoyage_banner.jpg/960px-Pasadena_Wikivoyage_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "pasadena-wikivoyage-banner",
+"size": [
+960,
+137
+]
+},
+"Paterson, New Jersey with NYC skyline in background.jpg": {
+"author": "Quintin Soloviev",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Paterson,_New_Jersey_with_NYC_skyline_in_background.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Paterson%2C_New_Jersey_with_NYC_skyline_in_background.jpg/960px-Paterson%2C_New_Jersey_with_NYC_skyline_in_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "paterson-new-jersey-with-nyc-skyline-in-background",
+"size": [
+960,
+640
+]
+},
+"Post office Gardena Boulevard California 1939 New Deal Treasury Art Deco Section of Fine Arts 08.jpg": {
+"author": "Jengod",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Post_office_Gardena_Boulevard_California_1939_New_Deal_Treasury_Art_Deco_Section_of_Fine_Arts_08.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Post_office_Gardena_Boulevard_California_1939_New_Deal_Treasury_Art_Deco_Section_of_Fine_Arts_08.jpg/960px-Post_office_Gardena_Boulevard_California_1939_New_Deal_Treasury_Art_Deco_Section_of_Fine_Arts_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "post-office-gardena-boulevard-california-1939-new-deal-treas",
+"size": [
+960,
+625
+]
+},
+"Preparing Hawaiian imu, to cook pig overnight, on Oahu, Hawaii.jpg": {
+"author": "The Eloquent Peasant",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Preparing_Hawaiian_imu,_to_cook_pig_overnight,_on_Oahu,_Hawaii.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Preparing_Hawaiian_imu%2C_to_cook_pig_overnight%2C_on_Oahu%2C_Hawaii.jpg/960px-Preparing_Hawaiian_imu%2C_to_cook_pig_overnight%2C_on_Oahu%2C_Hawaii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "preparing-hawaiian-imu-to-cook-pig-overnight-on-oahu-hawaii",
+"size": [
+960,
+635
+]
+},
+"Prince Georges Plaza, Hyattsville, Maryland (2893471197).jpg": {
+"author": "Ken Lund from Las Vegas, Nevada, USA",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Prince_Georges_Plaza,_Hyattsville,_Maryland_(2893471197).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Prince_Georges_Plaza%2C_Hyattsville%2C_Maryland_%282893471197%29.jpg/960px-Prince_Georges_Plaza%2C_Hyattsville%2C_Maryland_%282893471197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "prince-georges-plaza-hyattsville-maryland-2893471197",
+"size": [
+960,
+720
+]
+},
+"Queens Boulevard at 57th Avenue.jpg": {
+"author": "DoomDan515 at English Wikipedia",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Queens_Boulevard_at_57th_Avenue.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Queens_Boulevard_at_57th_Avenue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "queens-boulevard-at-57th-avenue",
+"size": [
+640,
+480
+]
+},
+"Rainbow over Waipahu '58 Farrington Hwy.jpg": {
+"author": "Father of JGKlein",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Rainbow_over_Waipahu_%2758_Farrington_Hwy.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Rainbow_over_Waipahu_%2758_Farrington_Hwy.jpg/960px-Rainbow_over_Waipahu_%2758_Farrington_Hwy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "rainbow-over-waipahu-58-farrington-hwy",
+"size": [
+960,
+486
+]
+},
+"ResidentialAstoria2.JPG": {
+"author": "Dinker022089",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:ResidentialAstoria2.JPG",
+"url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/ResidentialAstoria2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "residentialastoria2",
+"size": [
+640,
+470
+]
+},
+"RevereMA CityHall.jpg": {
+"author": "User:Magicpiano",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:RevereMA_CityHall.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/RevereMA_CityHall.jpg/960px-RevereMA_CityHall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "reverema-cityhall",
+"size": [
+960,
+637
+]
+},
+"Revere Beach - IMG 0862.JPG": {
+"author": "Daderot",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Revere_Beach_-_IMG_0862.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Revere_Beach_-_IMG_0862.JPG/960px-Revere_Beach_-_IMG_0862.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "revere-beach-img-0862",
+"size": [
+960,
+720
+]
+},
+"Rms queen mary banner.jpg": {
+"author": "Matthew Field",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Rms_queen_mary_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Rms_queen_mary_banner.jpg/960px-Rms_queen_mary_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "rms-queen-mary-banner",
+"size": [
+960,
+137
+]
+},
+"Rosecrans Avenue, Gardena, California (6027121998).jpg": {
+"author": "Ken Lund from Reno, Nevada, USA",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Rosecrans_Avenue,_Gardena,_California_(6027121998).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rosecrans_Avenue%2C_Gardena%2C_California_%286027121998%29.jpg/960px-Rosecrans_Avenue%2C_Gardena%2C_California_%286027121998%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "rosecrans-avenue-gardena-california-6027121998",
+"size": [
+960,
+720
+]
+},
+"Rosslyn Skyline from Theodore Roosevelt Bridge.png": {
+"author": "Ejsamps",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Rosslyn_Skyline_from_Theodore_Roosevelt_Bridge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Rosslyn_Skyline_from_Theodore_Roosevelt_Bridge.png/960px-Rosslyn_Skyline_from_Theodore_Roosevelt_Bridge.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "rosslyn-skyline-from-theodore-roosevelt-bridge",
+"size": [
+960,
+525
+]
+},
+"Rosslyn from Georgetown 1.jpg": {
+"author": "Theodore Christopher",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Rosslyn_from_Georgetown_1.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Rosslyn_from_Georgetown_1.jpg/960px-Rosslyn_from_Georgetown_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "rosslyn-from-georgetown-1",
+"size": [
+960,
+531
+]
+},
+"Rowland education district.jpg": {
+"author": "Victorrocha",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Rowland_education_district.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Rowland_education_district.jpg/960px-Rowland_education_district.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "rowland-education-district",
+"size": [
+960,
+353
+]
+},
+"San Diego Freeway 805 - panoramio.jpg": {
+"author": "JulezSD",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:San_Diego_Freeway_805_-_panoramio.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/San_Diego_Freeway_805_-_panoramio.jpg/960px-San_Diego_Freeway_805_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "san-diego-freeway-805-panoramio",
+"size": [
+960,
+720
+]
+},
+"Sangarbriel cityhall.jpg": {
+"author": "The original uploader was Geographer at English Wikipedia.",
+"licence": "CC BY 1.0",
+"licence_url": "https://creativecommons.org/licenses/by/1.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sangarbriel_cityhall.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Sangarbriel_cityhall.jpg/960px-Sangarbriel_cityhall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "sangarbriel-cityhall",
+"size": [
+960,
+720
+]
+},
+"Saturday at Sunnyvale - panoramio (cropped).jpg": {
+"author": "Vadim Manuylov",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Saturday_at_Sunnyvale_-_panoramio_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Saturday_at_Sunnyvale_-_panoramio_%28cropped%29.jpg/960px-Saturday_at_Sunnyvale_-_panoramio_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "saturday-at-sunnyvale-panoramio-cropped",
+"size": [
+960,
+406
+]
+},
+"Silver Spring Montage.jpg": {
+"author": "Farragutful",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Silver_Spring_Montage.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Silver_Spring_Montage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "silver-spring-montage",
+"size": [
+334,
+485
+]
+},
+"Silver Spring banner.JPG": {
+"author": "Farragutful",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Silver_Spring_banner.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Silver_Spring_banner.JPG/960px-Silver_Spring_banner.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "silver-spring-banner",
+"size": [
+960,
+137
+]
+},
+"Skyline of Elizabeth, New Jersey (cropped).jpg": {
+"author": "Quintin Soloviev",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Elizabeth,_New_Jersey_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Skyline_of_Elizabeth%2C_New_Jersey_%28cropped%29.jpg/960px-Skyline_of_Elizabeth%2C_New_Jersey_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "skyline-of-elizabeth-new-jersey-cropped",
+"size": [
+960,
+538
+]
+},
+"Sleeping beauty castle dlr 2019.jpg": {
+"author": "CrispyCream27",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sleeping_beauty_castle_dlr_2019.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Sleeping_beauty_castle_dlr_2019.jpg/960px-Sleeping_beauty_castle_dlr_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "sleeping-beauty-castle-dlr-2019",
+"size": [
+960,
+720
+]
+},
+"Solvang banner.jpg": {
+"author": "Annette Teng",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Solvang_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Solvang_banner.jpg/960px-Solvang_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "solvang-banner",
+"size": [
+960,
+137
+]
+},
+"Sopa de Caracol.jpg": {
+"author": "Jislorimers",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sopa_de_Caracol.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Sopa_de_Caracol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "sopa-de-caracol",
+"size": [
+552,
+311
+]
+},
+"South West Legacy West Plano - 20261103 134603.jpg": {
+"author": "매일 누군가가 도둑맞을 때마다",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:South_West_Legacy_West_Plano_-_20261103_134603.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/South_West_Legacy_West_Plano_-_20261103_134603.jpg/960px-South_West_Legacy_West_Plano_-_20261103_134603.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "south-west-legacy-west-plano-20261103-134603",
+"size": [
+960,
+540
+]
+},
+"Southernmost point buoy, NE view.jpg": {
+"author": "Radomianin",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Southernmost_point_buoy,_NE_view.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Southernmost_point_buoy%2C_NE_view.jpg/960px-Southernmost_point_buoy%2C_NE_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "southernmost-point-buoy-ne-view",
+"size": [
+960,
+640
+]
+},
+"Spread Eagle Tavern.jpg": {
+"author": "Nyttend",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Spread_Eagle_Tavern.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Spread_Eagle_Tavern.jpg/960px-Spread_Eagle_Tavern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "spread-eagle-tavern",
+"size": [
+960,
+540
+]
+},
+"St. Ignace, Michigan, 2026.jpg": {
+"author": "WMrapids",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:St._Ignace,_Michigan,_2026.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/St._Ignace%2C_Michigan%2C_2026.jpg/960px-St._Ignace%2C_Michigan%2C_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "st-ignace-michigan-2026",
+"size": [
+960,
+540
+]
+},
+"StJohnsParsonageElizabethNJ (cropped).jpg": {
+"author": "KForce",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:StJohnsParsonageElizabethNJ_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/StJohnsParsonageElizabethNJ_%28cropped%29.jpg/960px-StJohnsParsonageElizabethNJ_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "stjohnsparsonageelizabethnj-cropped",
+"size": [
+960,
+137
+]
+},
+"StevensCreekReservoir (cropped).jpg": {
+"author": "Elf",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:StevensCreekReservoir_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/StevensCreekReservoir_%28cropped%29.jpg/960px-StevensCreekReservoir_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "stevenscreekreservoir-cropped",
+"size": [
+960,
+137
+]
+},
+"Stone Mountain, Georgia downtown.JPG": {
+"author": "Daniel Mayer",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Stone_Mountain,_Georgia_downtown.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Stone_Mountain%2C_Georgia_downtown.JPG/960px-Stone_Mountain%2C_Georgia_downtown.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "stone-mountain-georgia-downtown",
+"size": [
+960,
+771
+]
+},
+"Stone Mountain banner.jpg": {
+"author": "ChrisYunker (original); Thatotherperson (this version)",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Stone_Mountain_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Stone_Mountain_banner.jpg/960px-Stone_Mountain_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "stone-mountain-banner",
+"size": [
+960,
+138
+]
+},
+"Sugarland Town Square.jpg": {
+"author": "Ed Schipul (https://www.flickr.com/people/eschipul/)",
+"licence": "CC BY-SA 2.5",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Sugarland_Town_Square.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Sugarland_Town_Square.jpg/960px-Sugarland_Town_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "sugarland-town-square",
+"size": [
+960,
+640
+]
+},
+"Sunny Isles Beach from above.jpg": {
+"author": "Ron Reiring",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sunny_Isles_Beach_from_above.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Sunny_Isles_Beach_from_above.jpg/960px-Sunny_Isles_Beach_from_above.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "sunny-isles-beach-from-above",
+"size": [
+960,
+638
+]
+},
+"Sunnyvale Banner.jpg": {
+"author": "Alexey Komarov",
+"licence": "CC BY 3.0",
+"licence_url": "https://creativecommons.org/licenses/by/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sunnyvale_Banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Sunnyvale_Banner.jpg/960px-Sunnyvale_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "sunnyvale-banner",
+"size": [
+960,
+137
+]
+},
+"Tacos de Pescado.jpg": {
+"author": "RightCowLeftCoast",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Tacos_de_Pescado.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tacos_de_Pescado.jpg/960px-Tacos_de_Pescado.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tacos-de-pescado",
+"size": [
+960,
+720
+]
+},
+"Tarpon Springs banner.jpg": {
+"author": "ZcarstvnzOriginal author: joanne roiland",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Tarpon_Springs_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tarpon_Springs_banner.jpg/960px-Tarpon_Springs_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tarpon-springs-banner",
+"size": [
+960,
+137
+]
+},
+"Tarpon Springs hist dist sign01.jpg": {
+"author": "Ebyabe",
+"licence": "CC BY 2.5",
+"licence_url": "https://creativecommons.org/licenses/by/2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Tarpon_Springs_hist_dist_sign01.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Tarpon_Springs_hist_dist_sign01.jpg/960px-Tarpon_Springs_hist_dist_sign01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tarpon-springs-hist-dist-sign01",
+"size": [
+960,
+720
+]
+},
+"TheEdisonTower.jpg": {
+"author": "KForce at en.wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:TheEdisonTower.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/TheEdisonTower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "theedisontower",
+"size": [
+720,
+960
+]
+},
+"The old Beis Madrash Building of BMG.jpg": {
+"author": "Unknown",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:The_old_Beis_Madrash_Building_of_BMG.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/The_old_Beis_Madrash_Building_of_BMG.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "the-old-beis-madrash-building-of-bmg",
+"size": [
+800,
+600
+]
+},
+"Tivoli Square Solvang.jpg": {
+"author": "Allie_Caulfield",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Tivoli_Square_Solvang.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Tivoli_Square_Solvang.jpg/960px-Tivoli_Square_Solvang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "tivoli-square-solvang",
+"size": [
+960,
+720
+]
+},
+"Trinity Episcopal Church, Cliffside Park, NJ 2009 jeh.jpg": {
+"author": "Jim.henderson",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Cliffside_Park,_NJ_2009_jeh.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Trinity_Episcopal_Church%2C_Cliffside_Park%2C_NJ_2009_jeh.jpg/960px-Trinity_Episcopal_Church%2C_Cliffside_Park%2C_NJ_2009_jeh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "trinity-episcopal-church-cliffside-park-nj-2009-jeh",
+"size": [
+960,
+870
+]
+},
+"UPSTREAM ELEVATION OF BRIDGE AND SUBSTRUCTURE; VIEW TO NORTH-NORTHWEST. - Auwaiakeakua Bridge, Spanning Auwaiakekua Gulch at Mamalahoa Highway, Waikoloa, Hawaii County, HI HAER HI,1-WAIK,1-3.tif": {
+"author": "Franzen, David, creator",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:UPSTREAM_ELEVATION_OF_BRIDGE_AND_SUBSTRUCTURE;_VIEW_TO_NORTH-NORTHWEST._-_Auwaiakeakua_Bridge,_Spanning_Auwaiakekua_Gulch_at_Mamalahoa_Highway,_Waikoloa,_Hawaii_County,_HI_HAER_HI,1-WAIK,1-3.tif",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/UPSTREAM_ELEVATION_OF_BRIDGE_AND_SUBSTRUCTURE%3B_VIEW_TO_NORTH-NORTHWEST._-_Auwaiakeakua_Bridge%2C_Spanning_Auwaiakekua_Gulch_at_Mamalahoa_Highway%2C_Waikoloa%2C_Hawaii_County%2C_HI_HAER_HI%2C1-WAIK%2C1-3.tif/lossy-page1-960px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "upstream-elevation-of-bridge-and-substructure-view-to-north-",
+"size": [
+960,
+766
+]
+},
+"USS Leyte Gulf (CG 55) under the Verrazano Narrows Bridge.jpg": {
+"author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Jonathan Snyder",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:USS_Leyte_Gulf_(CG_55)_under_the_Verrazano_Narrows_Bridge.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/USS_Leyte_Gulf_%28CG_55%29_under_the_Verrazano_Narrows_Bridge.jpg/960px-USS_Leyte_Gulf_%28CG_55%29_under_the_Verrazano_Narrows_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "uss-leyte-gulf-cg-55-under-the-verrazano-narrows-bridge",
+"size": [
+686,
+960
+]
+},
+"Uyghur Lagman.jpg": {
+"author": "Mizu basyo at Japanese Wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Uyghur_Lagman.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Uyghur_Lagman.jpg/960px-Uyghur_Lagman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "uyghur-lagman",
+"size": [
+960,
+720
+]
+},
+"Uyghur nan.jpg": {
+"author": "Mizu basyo",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Uyghur_nan.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Uyghur_nan.jpg/960px-Uyghur_nan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "uyghur-nan",
+"size": [
+960,
+720
+]
+},
+"Valley Municipal Building.JPG": {
+"author": "Cbl62 (talk)",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Valley_Municipal_Building.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Valley_Municipal_Building.JPG/960px-Valley_Municipal_Building.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "valley-municipal-building",
+"size": [
+960,
+666
+]
+},
+"Van Nuys Banner.jpg": {
+"author": "Los Angeles",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Van_Nuys_Banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Van_Nuys_Banner.jpg/960px-Van_Nuys_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "van-nuys-banner",
+"size": [
+960,
+137
+]
+},
+"Verbridge banner1.jpg": {
+"author": "Dogma5, cropped by Jjtkk",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Verbridge_banner1.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Verbridge_banner1.jpg/960px-Verbridge_banner1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "verbridge-banner1",
+"size": [
+960,
+137
+]
+},
+"View of Hell Gate Bridge from Astoria Park, Queens New York.jpg": {
+"author": "Kenneth C. Zirkel",
+"licence": "CC BY 4.0",
+"licence_url": "https://creativecommons.org/licenses/by/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:View_of_Hell_Gate_Bridge_from_Astoria_Park,_Queens_New_York.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/View_of_Hell_Gate_Bridge_from_Astoria_Park%2C_Queens_New_York.jpg/960px-View_of_Hell_Gate_Bridge_from_Astoria_Park%2C_Queens_New_York.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "view-of-hell-gate-bridge-from-astoria-park-queens-new-york",
+"size": [
+960,
+720
+]
+},
+"View of the \"Mustangs of Las Colinas\" sculpture in the upscale Las Colinas neighborhood of Irving, Texas LCCN2015630710.jpg": {
+"author": "Carol M. Highsmith",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:View_of_the_%22Mustangs_of_Las_Colinas%22_sculpture_in_the_upscale_Las_Colinas_neighborhood_of_Irving,_Texas_LCCN2015630710.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/View_of_the_%22Mustangs_of_Las_Colinas%22_sculpture_in_the_upscale_Las_Colinas_neighborhood_of_Irving%2C_Texas_LCCN2015630710.jpg/960px-View_of_the_%22Mustangs_of_Las_Colinas%22_sculpture_in_the_upscale_Las_Colinas_neighborhood_of_Irving%2C_Texas_LCCN2015630710.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "view-of-the-mustangs-of-las-colinas-sculpture-in-the-upscale",
+"size": [
+960,
+641
+]
+},
+"WV banner Revere Beach.jpg": {
+"author": "Daderot",
+"licence": "CC0",
+"licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"source": "https://commons.wikimedia.org/wiki/File:WV_banner_Revere_Beach.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/WV_banner_Revere_Beach.jpg/960px-WV_banner_Revere_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "wv-banner-revere-beach",
+"size": [
+960,
+137
+]
+},
+"Waikoloa banner.jpg": {
+"author": "Travis.Thurston",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Waikoloa_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Waikoloa_banner.jpg/960px-Waikoloa_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "waikoloa-banner",
+"size": [
+960,
+137
+]
+},
+"Welcome to Seaford sign.jpg": {
+"author": "Sullynyflhi",
+"licence": "Public domain",
+"licence_url": null,
+"source": "https://commons.wikimedia.org/wiki/File:Welcome_to_Seaford_sign.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Welcome_to_Seaford_sign.jpg/960px-Welcome_to_Seaford_sign.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "welcome-to-seaford-sign",
+"size": [
+960,
+928
+]
+},
+"West Main Street, Downtown New Britain, Connecticut.jpg": {
+"author": "Kenneth C. Zirkel",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:West_Main_Street,_Downtown_New_Britain,_Connecticut.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/West_Main_Street%2C_Downtown_New_Britain%2C_Connecticut.jpg/960px-West_Main_Street%2C_Downtown_New_Britain%2C_Connecticut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "west-main-street-downtown-new-britain-connecticut",
+"size": [
+960,
+591
+]
+},
+"West Riverside - panoramio (cropped).jpg": {
+"author": "Pablo Costa Tirado (…",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:West_Riverside_-_panoramio_(cropped).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/West_Riverside_-_panoramio_%28cropped%29.jpg/960px-West_Riverside_-_panoramio_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "west-riverside-panoramio-cropped",
+"size": [
+960,
+137
+]
+},
+"WestminsterCityHall.webp": {
+"author": "Deathlock97",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:WestminsterCityHall.webp",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/WestminsterCityHall.webp/960px-WestminsterCityHall.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "westminstercityhall",
+"size": [
+960,
+540
+]
+},
+"Weston, Florida - Aerial.jpg": {
+"author": "formulanone",
+"licence": "CC BY-SA 2.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Weston,_Florida_-_Aerial.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Weston%2C_Florida_-_Aerial.jpg/960px-Weston%2C_Florida_-_Aerial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "weston-florida-aerial",
+"size": [
+960,
+640
+]
+},
+"Wikivoyage Banner Westminster California.jpg": {
+"author": "Zcarstvnz",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Wikivoyage_Banner_Westminster_California.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Wikivoyage_Banner_Westminster_California.jpg/960px-Wikivoyage_Banner_Westminster_California.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "wikivoyage-banner-westminster-california",
+"size": [
+960,
+137
+]
+},
+"Woodbridge, Virginia Railway Station.jpg": {
+"author": "Khalid Mahmood",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Woodbridge,_Virginia_Railway_Station.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Woodbridge%2C_Virginia_Railway_Station.jpg/960px-Woodbridge%2C_Virginia_Railway_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "woodbridge-virginia-railway-station",
+"size": [
+960,
+640
+]
+},
+"Woodhaven Bl Qns Bl td 06 - Queens Center.jpg": {
+"author": "Tdorante10",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Woodhaven_Bl_Qns_Bl_td_06_-_Queens_Center.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Woodhaven_Bl_Qns_Bl_td_06_-_Queens_Center.jpg/960px-Woodhaven_Bl_Qns_Bl_td_06_-_Queens_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "woodhaven-bl-qns-bl-td-06-queens-center",
+"size": [
+960,
+640
+]
+},
+"Wv Sterling banner.jpg": {
+"author": "Famartin",
+"licence": "CC BY-SA 4.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Wv_Sterling_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Wv_Sterling_banner.jpg/960px-Wv_Sterling_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "wv-sterling-banner",
+"size": [
+960,
+137
+]
+},
+"Yankee Stadium 001.JPG": {
+"author": "Gryffindor",
+"licence": "CC BY-SA 3.0",
+"licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_001.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Yankee_Stadium_001.JPG/960px-Yankee_Stadium_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "yankee-stadium-001",
+"size": [
+960,
+720
+]
+},
+"Yankee Stadium banner.jpg": {
+"author": "eviltomthai",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_banner.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Yankee_Stadium_banner.jpg/960px-Yankee_Stadium_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "yankee-stadium-banner",
+"size": [
+960,
+137
+]
+},
+"Yankee Stadium overhead 2010.jpg": {
+"author": "vtravelled.com",
+"licence": "CC BY 2.0",
+"licence_url": "https://creativecommons.org/licenses/by/2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_overhead_2010.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Yankee_Stadium_overhead_2010.jpg/960px-Yankee_Stadium_overhead_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"name": "yankee-stadium-overhead-2010",
+"size": [
+960,
+643
+]
+},
+"Yarmouth MA Town Offices.jpg": {
+"author": "T.S. Custadio aka ToddC4176 at en.wikipedia",
+"licence": "CC BY-SA 3.0",
+"licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"source": "https://commons.wikimedia.org/wiki/File:Yarmouth_MA_Town_Offices.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Yarmouth_MA_Town_Offices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"name": "yarmouth-ma-town-offices",
+"size": [
+900,
+600
+]
+}
+}
+}
