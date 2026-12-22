@@ -10,7 +10,7 @@ def api(host,**p):
         if r.ok and "error" not in r.json(): return r.json()
         time.sleep(3*(i+1))
     return {}
-Q={"General Tso's chicken": "General Tso's chicken", 'Orange chicken': 'orange chicken Chinese American', 'Crab rangoon': 'crab rangoon', 'Egg foo young': 'egg foo young', 'Chop suey': 'chop suey', 'Fortune cookie': 'fortune cookie', 'Sesame chicken': 'sesame chicken Chinese', 'Lo mein': 'lo mein', 'Egg roll': 'egg roll American Chinese', 'Cashew chicken': 'Springfield style cashew chicken', 'St. Paul sandwich': 'St. Paul sandwich egg foo young', 'Beef with broccoli': 'beef and broccoli Chinese', 'Sweet and sour pork': 'sweet and sour pork American Chinese', 'Teriyaki': 'chicken teriyaki Seattle rice salad', 'California roll': 'California roll sushi', 'Teppanyaki': 'hibachi teppanyaki onion volcano', 'Spicy tuna roll': 'spicy tuna roll', 'Philadelphia roll': 'Philadelphia roll sushi', 'Dragon roll': 'dragon roll sushi avocado eel', 'Spider roll': 'spider roll sushi', 'Sushi burrito': 'sushi burrito'}
+Q={'Teppanyaki A': 'teppanyaki chef cooking', 'Teppanyaki B': 'hibachi grill chef flame restaurant', 'Teppanyaki C': 'Benihana food', 'Teppanyaki D': '鉄板焼き', 'Teriyaki A': 'chicken teriyaki rice', 'Teriyaki B': 'teriyaki chicken plate'}
 out={}; meta={}
 def info(p):
     n=p["imageinfo"][0]; e={k:re.sub(r"\s+"," ",html.unescape(re.sub("<[^>]+>","",str(v["value"])))).strip() for k,v in n.get("extmetadata",{}).items()}
@@ -43,5 +43,5 @@ def get(f):
     except Exception: return
     im.thumbnail((960,960)); im.save(f"cand/img4/{n}.webp",quality=78,method=4); m["name"],m["size"]=n,im.size
 with ThreadPoolExecutor(3) as ex: list(ex.map(get,meta))
-json.dump({"pages":out,"files":meta,"articles":A},open("cand/wiki7.json","w"),ensure_ascii=False,indent=0)
+json.dump({"pages":out,"files":meta,"articles":A},open("cand/wiki8.json","w"),ensure_ascii=False,indent=0)
 print(len(out),[t for t,v in out.items() if not v["title"]],len(meta),{k:len(v) for k,v in A.items()})
