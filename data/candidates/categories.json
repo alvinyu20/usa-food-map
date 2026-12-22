@@ -1,10 +1,10 @@
 {
- "note": "Draft for review, not used by the site yet. Subcategory names match the entries in cuisines.txt, which hold the matching rules.",
+ "note": "Agreed categories, 21 Dec 2026. Subcategory names match the entries in cuisines.txt, which hold the matching rules.",
  "categories": [
   {
-   "name": "Chinese and Taiwanese",
+   "name": "Chinese",
    "people_picture": "Dumplings, fried rice, dim sum",
-   "restaurants_found": 47634,
+   "restaurants_found": 46875,
    "subcategories": [
     {
      "name": "Cantonese and Hong Kong",
@@ -70,13 +70,14 @@
      "name": "Guizhou and Guangxi",
      "suggestion": "Label only",
      "also_covers": null
-    },
-    {
-     "name": "Taiwanese",
-     "suggestion": "Own map",
-     "also_covers": null
     }
    ]
+  },
+  {
+   "name": "Taiwanese",
+   "people_picture": "Beef noodle soup, popcorn chicken, lu rou fan",
+   "restaurants_found": 855,
+   "subcategories": []
   },
   {
    "name": "Japanese",
@@ -177,15 +178,27 @@
    ]
   },
   {
-   "name": "Southeast Asian",
-   "people_picture": "Satay, adobo, laksa, noodle soups",
-   "restaurants_found": 3614,
+   "name": "Filipino",
+   "people_picture": "Adobo, lumpia, lechon, pancit",
+   "restaurants_found": 2298,
    "subcategories": [
     {
-     "name": "Filipino",
-     "suggestion": "Own map",
-     "also_covers": "Ilocano, Kapampangan, Visayan"
+     "name": "Kapampangan",
+     "suggestion": "Label only",
+     "also_covers": null
     },
+    {
+     "name": "Visayan and Cebuano",
+     "suggestion": "Own map later",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Southeast Asian",
+   "people_picture": "Satay, laksa, nasi goreng, tea leaf salad",
+   "restaurants_found": 1464,
+   "subcategories": [
     {
      "name": "Indonesian",
      "suggestion": "Own map",
@@ -499,10 +512,30 @@
    ]
   },
   {
-   "name": "German and neighbors",
-   "people_picture": "Bratwurst, pretzels, schnitzel",
-   "restaurants_found": 1656,
+   "name": "British, German and Nordic",
+   "people_picture": "Fish and chips, bratwurst, Swedish meatballs",
+   "restaurants_found": 2579,
    "subcategories": [
+    {
+     "name": "German",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "British",
+     "suggestion": "Own map",
+     "also_covers": "Cornish pasties"
+    },
+    {
+     "name": "Irish",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
+    {
+     "name": "Scandinavian and Finnish",
+     "suggestion": "Own map",
+     "also_covers": null
+    },
     {
      "name": "Austrian and Swiss",
      "suggestion": "Own map",
@@ -514,29 +547,6 @@
      "also_covers": null
     }
    ]
-  },
-  {
-   "name": "British and Irish",
-   "people_picture": "Fish and chips, shepherd's pie",
-   "restaurants_found": 713,
-   "subcategories": [
-    {
-     "name": "British",
-     "suggestion": "Own map",
-     "also_covers": "Cornish pasties"
-    },
-    {
-     "name": "Irish",
-     "suggestion": "Own map",
-     "also_covers": null
-    }
-   ]
-  },
-  {
-   "name": "Scandinavian",
-   "people_picture": "Swedish meatballs, smoked salmon",
-   "restaurants_found": 211,
-   "subcategories": []
   },
   {
    "name": "Eastern European",
@@ -612,9 +622,9 @@
    "subcategories": []
   },
   {
-   "name": "African",
-   "people_picture": "Injera, jollof rice, peanut stew",
-   "restaurants_found": 3261,
+   "name": "Ethiopian and Eritrean",
+   "people_picture": "Injera, doro wat, coffee ceremony",
+   "restaurants_found": 1064,
    "subcategories": [
     {
      "name": "Ethiopian",
@@ -625,7 +635,14 @@
      "name": "Eritrean",
      "suggestion": "Own map later",
      "also_covers": null
-    },
+    }
+   ]
+  },
+  {
+   "name": "African",
+   "people_picture": "Jollof rice, peanut stew, suya",
+   "restaurants_found": 2220,
+   "subcategories": [
     {
      "name": "Somali",
      "suggestion": "Own map later",
@@ -803,15 +820,39 @@
    ]
   },
   {
-   "name": "South American",
-   "people_picture": "Empanadas, ceviche, steakhouse grills",
-   "restaurants_found": 10197,
+   "name": "Peruvian",
+   "people_picture": "Ceviche, lomo saltado, rotisserie chicken",
+   "restaurants_found": 3549,
    "subcategories": [
     {
-     "name": "Peruvian",
-     "suggestion": "Own map",
-     "also_covers": "Pollo a la brasa, Chifa, Nikkei"
+     "name": "Pollo a la brasa",
+     "suggestion": "Own map later",
+     "also_covers": null
     },
+    {
+     "name": "Chifa and Nikkei",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "Brazilian",
+   "people_picture": "Steakhouse grills, feijoada, pao de queijo",
+   "restaurants_found": 2084,
+   "subcategories": [
+    {
+     "name": "Brazilian home-style (not steakhouse)",
+     "suggestion": "Label only",
+     "also_covers": null
+    }
+   ]
+  },
+  {
+   "name": "South American",
+   "people_picture": "Empanadas, arepas, grilled steak",
+   "restaurants_found": 4959,
+   "subcategories": [
     {
      "name": "Colombian",
      "suggestion": "Own map",
@@ -846,18 +887,13 @@
      "name": "Chilean",
      "suggestion": "Own map later",
      "also_covers": null
-    },
-    {
-     "name": "Brazilian",
-     "suggestion": "Own map",
-     "also_covers": "Mineiro, Bahian"
     }
    ]
   },
   {
-   "name": "Caribbean",
-   "people_picture": "Jerk chicken, Cuban sandwiches, rice and beans",
-   "restaurants_found": 14261,
+   "name": "Cuban, Puerto Rican and Dominican",
+   "people_picture": "Cuban sandwiches, mofongo, ropa vieja",
+   "restaurants_found": 5650,
    "subcategories": [
     {
      "name": "Cuban",
@@ -873,7 +909,14 @@
      "name": "Dominican",
      "suggestion": "Own map",
      "also_covers": null
-    },
+    }
+   ]
+  },
+  {
+   "name": "Jamaican, Haitian and Trinidadian",
+   "people_picture": "Jerk chicken, griot, roti, doubles",
+   "restaurants_found": 8695,
+   "subcategories": [
     {
      "name": "Jamaican",
      "suggestion": "Own map",
@@ -944,7 +987,7 @@
    ]
   },
   {
-   "name": "American regional (optional)",
+   "name": "American regional",
    "people_picture": "Fried chicken, gumbo, collard greens",
    "restaurants_found": 16215,
    "subcategories": [
