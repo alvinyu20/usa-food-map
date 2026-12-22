@@ -47,3 +47,4 @@ with ThreadPoolExecutor(3) as ex: list(ex.map(get,meta))
 json.dump({"pages":out,"files":meta,"articles":A},open("cand/wiki11.json","w"),ensure_ascii=False,indent=0)
 print(len(out),[t for t,v in out.items() if not v["title"]],len(meta),{k:len(v) for k,v in A.items()})
 # Tue Dec 22 13:13:38 PST 2026
+# again
