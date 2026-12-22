@@ -709,49 +709,220 @@
    "group": true
   },
   {
-   "id": "indian-and-south-asian",
-   "name": "Indian and South Asian",
+   "id": "indian",
+   "name": "Indian",
    "region": "South Asia",
    "dishes": [
-    "curry",
-    "naan",
+    "curries",
+    "dosas",
     "biryani",
     "chaat"
    ],
-   "born_in": "one of these countries",
-   "community": [],
-   "restaurant_tags": [
-    "=south_asian_restaurant"
+   "community": [
+    {
+     "column": "B02018_021E",
+     "label_ends_with": "!!Asian Indian",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_060E",
+     "label_ends_with": "!!India",
+     "kind": "born"
+    }
    ],
-   "name_pattern": "",
+   "born_in": "India",
+   "restaurant_tags": [
+    "indian_restaurant"
+   ],
+   "name_pattern": "\\bindia|tandoor|curry house",
    "parts": [
     {
-     "id": "indian",
-     "name": "Indian",
+     "id": "punjabi-and-north-indian",
+     "name": "Punjabi and North Indian",
      "dishes": [
-      "curries",
-      "dosas",
-      "biryani",
-      "chaat"
+      "butter chicken",
+      "chole bhature",
+      "tandoori breads"
      ],
-     "community": [
-      {
-       "column": "B02018_021E",
-       "label_ends_with": "!!Asian Indian",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_060E",
-       "label_ends_with": "!!India",
-       "kind": "born"
-      }
-     ],
-     "born_in": "India",
+     "short": "Punjabi",
      "restaurant_tags": [
-      "indian_restaurant"
+      "north_indian_restaurant"
      ],
-     "name_pattern": "\\bindia|tandoor|curry house"
+     "name_pattern": "punjab|amritsar|\\bdhaba|chandigarh|delhi|tandoor",
+     "mix": [
+      "Punjabi speakers born in India"
+     ],
+     "who": "Punjabi speakers born in India"
     },
+    {
+     "id": "mughlai-and-awadhi",
+     "name": "Mughlai and Awadhi",
+     "dishes": [
+      "korma",
+      "nihari",
+      "kebabs"
+     ],
+     "short": "Mughlai",
+     "restaurant_tags": [],
+     "name_pattern": "mughal|mughlai|moghul|lucknow|awadh|nawab"
+    },
+    {
+     "id": "gujarati",
+     "name": "Gujarati",
+     "dishes": [
+      "thali",
+      "dhokla",
+      "undhiyu"
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "gujarat|surati|kathiawad|rajwadi|dhokla|swaminarayan|ahmedabad",
+     "speaks": [
+      "Gujarati"
+     ],
+     "who": "Gujarati speakers"
+    },
+    {
+     "id": "mumbai-and-maharashtrian",
+     "name": "Mumbai and Maharashtrian",
+     "dishes": [
+      "vada pav",
+      "pav bhaji",
+      "misal"
+     ],
+     "short": "Mumbai",
+     "restaurant_tags": [],
+     "name_pattern": "mumbai|bombay|maratha|marathi|vada ?pav|pune\\b",
+     "speaks": [
+      "Marathi"
+     ],
+     "who": "Marathi speakers"
+    },
+    {
+     "id": "tamil-and-chettinad",
+     "name": "Tamil and Chettinad",
+     "dishes": [
+      "dosa",
+      "idli",
+      "Chettinad chicken"
+     ],
+     "short": "Tamil",
+     "restaurant_tags": [],
+     "name_pattern": "chettinad|madras|tamil|madurai|\\bdosa|idli|anjappar|saravana",
+     "speaks": [
+      "Tamil"
+     ],
+     "who": "Tamil speakers"
+    },
+    {
+     "id": "telugu-andhra-and-hyderabadi",
+     "name": "Telugu, Andhra and Hyderabadi",
+     "dishes": [
+      "Hyderabadi biryani",
+      "gongura",
+      "spicy curries"
+     ],
+     "short": "Telugu",
+     "restaurant_tags": [],
+     "name_pattern": "hyderabad|andhra|telugu|telangana|vijayawada|guntur|bawarchi|paradise biryani",
+     "speaks": [
+      "Telugu"
+     ],
+     "who": "Telugu speakers"
+    },
+    {
+     "id": "kerala",
+     "name": "Kerala (Malayali)",
+     "dishes": [
+      "appam",
+      "fish curry",
+      "beef fry"
+     ],
+     "short": "Kerala",
+     "restaurant_tags": [],
+     "name_pattern": "kerala|malabar|\\bcochin\\b|kumarakom|malayal|\\bthattukada",
+     "speaks": [
+      "Malayalam"
+     ],
+     "who": "Malayalam speakers"
+    },
+    {
+     "id": "karnataka-and-udupi",
+     "name": "Karnataka and Udupi",
+     "dishes": [
+      "Mysore masala dosa",
+      "bisi bele bath"
+     ],
+     "short": "Karnataka",
+     "restaurant_tags": [],
+     "name_pattern": "udupi|mysore|bangalore|bengaluru|karnataka|mangalore",
+     "speaks": [
+      "Kannada"
+     ],
+     "who": "Kannada speakers"
+    },
+    {
+     "id": "bengali",
+     "name": "Bengali (Kolkata)",
+     "dishes": [
+      "kathi rolls",
+      "mustard fish",
+      "mishti"
+     ],
+     "short": "Bengali",
+     "restaurant_tags": [],
+     "name_pattern": "kolkata|calcutta|bengal|kathi|kati roll",
+     "mix": [
+      "Bengali speakers born in India"
+     ],
+     "who": "Bengali speakers born in India"
+    },
+    {
+     "id": "goan-and-konkani",
+     "name": "Goan and Konkani",
+     "dishes": [
+      "vindaloo",
+      "fish curry rice",
+      "xacuti"
+     ],
+     "short": "Goan",
+     "restaurant_tags": [],
+     "name_pattern": "\\bgoan?\\b|konkan|vindaloo",
+     "speaks": [
+      "Konkani"
+     ],
+     "who": "Konkani speakers"
+    },
+    {
+     "id": "indo-chinese",
+     "name": "Indo-Chinese",
+     "dishes": [
+      "gobi manchurian",
+      "hakka noodles",
+      "chili chicken"
+     ],
+     "restaurant_tags": [
+      "indo_chinese_restaurant"
+     ],
+     "name_pattern": "indo[ -]?chinese|indian chinese|manchurian|chinese.*(?:halal|desi)|tangra"
+    }
+   ]
+  },
+  {
+   "id": "other-south-asian",
+   "name": "Other South Asian",
+   "region": "South Asia",
+   "dishes": [
+    "momo",
+    "nihari",
+    "kottu",
+    "kacchi biryani"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "group": true,
+   "parts": [
     {
      "id": "pakistani",
      "name": "Pakistani",
@@ -896,180 +1067,8 @@
       "Tibetan"
      ],
      "who": "Tibetan speakers"
-    },
-    {
-     "id": "punjabi-and-north-indian",
-     "name": "Punjabi and North Indian",
-     "dishes": [
-      "butter chicken",
-      "chole bhature",
-      "tandoori breads"
-     ],
-     "short": "Punjabi",
-     "restaurant_tags": [
-      "north_indian_restaurant"
-     ],
-     "name_pattern": "punjab|amritsar|\\bdhaba|chandigarh|delhi|tandoor",
-     "mix": [
-      "Punjabi speakers born in India"
-     ],
-     "who": "Punjabi speakers born in India"
-    },
-    {
-     "id": "mughlai-and-awadhi",
-     "name": "Mughlai and Awadhi",
-     "dishes": [
-      "korma",
-      "nihari",
-      "kebabs"
-     ],
-     "short": "Mughlai",
-     "restaurant_tags": [],
-     "name_pattern": "mughal|mughlai|moghul|lucknow|awadh|nawab",
-     "people_of": "indian"
-    },
-    {
-     "id": "gujarati",
-     "name": "Gujarati",
-     "dishes": [
-      "thali",
-      "dhokla",
-      "undhiyu"
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "gujarat|surati|kathiawad|rajwadi|dhokla|swaminarayan|ahmedabad",
-     "speaks": [
-      "Gujarati"
-     ],
-     "who": "Gujarati speakers"
-    },
-    {
-     "id": "mumbai-and-maharashtrian",
-     "name": "Mumbai and Maharashtrian",
-     "dishes": [
-      "vada pav",
-      "pav bhaji",
-      "misal"
-     ],
-     "short": "Mumbai",
-     "restaurant_tags": [],
-     "name_pattern": "mumbai|bombay|maratha|marathi|vada ?pav|pune\\b",
-     "speaks": [
-      "Marathi"
-     ],
-     "who": "Marathi speakers"
-    },
-    {
-     "id": "tamil-and-chettinad",
-     "name": "Tamil and Chettinad",
-     "dishes": [
-      "dosa",
-      "idli",
-      "Chettinad chicken"
-     ],
-     "short": "Tamil",
-     "restaurant_tags": [],
-     "name_pattern": "chettinad|madras|tamil|madurai|\\bdosa|idli|anjappar|saravana",
-     "speaks": [
-      "Tamil"
-     ],
-     "who": "Tamil speakers"
-    },
-    {
-     "id": "telugu-andhra-and-hyderabadi",
-     "name": "Telugu, Andhra and Hyderabadi",
-     "dishes": [
-      "Hyderabadi biryani",
-      "gongura",
-      "spicy curries"
-     ],
-     "short": "Telugu",
-     "restaurant_tags": [],
-     "name_pattern": "hyderabad|andhra|telugu|telangana|vijayawada|guntur|bawarchi|paradise biryani",
-     "speaks": [
-      "Telugu"
-     ],
-     "who": "Telugu speakers"
-    },
-    {
-     "id": "kerala",
-     "name": "Kerala (Malayali)",
-     "dishes": [
-      "appam",
-      "fish curry",
-      "beef fry"
-     ],
-     "short": "Kerala",
-     "restaurant_tags": [],
-     "name_pattern": "kerala|malabar|\\bcochin\\b|kumarakom|malayal|\\bthattukada",
-     "speaks": [
-      "Malayalam"
-     ],
-     "who": "Malayalam speakers"
-    },
-    {
-     "id": "karnataka-and-udupi",
-     "name": "Karnataka and Udupi",
-     "dishes": [
-      "Mysore masala dosa",
-      "bisi bele bath"
-     ],
-     "short": "Karnataka",
-     "restaurant_tags": [],
-     "name_pattern": "udupi|mysore|bangalore|bengaluru|karnataka|mangalore",
-     "speaks": [
-      "Kannada"
-     ],
-     "who": "Kannada speakers"
-    },
-    {
-     "id": "bengali",
-     "name": "Bengali (Kolkata)",
-     "dishes": [
-      "kathi rolls",
-      "mustard fish",
-      "mishti"
-     ],
-     "short": "Bengali",
-     "restaurant_tags": [],
-     "name_pattern": "kolkata|calcutta|bengal|kathi|kati roll",
-     "mix": [
-      "Bengali speakers born in India"
-     ],
-     "who": "Bengali speakers born in India"
-    },
-    {
-     "id": "goan-and-konkani",
-     "name": "Goan and Konkani",
-     "dishes": [
-      "vindaloo",
-      "fish curry rice",
-      "xacuti"
-     ],
-     "short": "Goan",
-     "restaurant_tags": [],
-     "name_pattern": "\\bgoan?\\b|konkan|vindaloo",
-     "speaks": [
-      "Konkani"
-     ],
-     "who": "Konkani speakers"
-    },
-    {
-     "id": "indo-chinese",
-     "name": "Indo-Chinese",
-     "dishes": [
-      "gobi manchurian",
-      "hakka noodles",
-      "chili chicken"
-     ],
-     "restaurant_tags": [
-      "indo_chinese_restaurant"
-     ],
-     "name_pattern": "indo[ -]?chinese|indian chinese|manchurian|chinese.*(?:halal|desi)|tangra",
-     "people_of": "indian"
     }
-   ],
-   "group": true
+   ]
   },
   {
    "id": "central-asian",
@@ -2114,48 +2113,33 @@
    "supply_only": "French food in the US is more about chefs than communities, so this map is scored on restaurants alone."
   },
   {
-   "id": "spanish-and-portuguese",
-   "name": "Spanish and Portuguese",
+   "id": "spanish",
+   "name": "Spanish",
    "region": "Europe",
    "dishes": [
-    "tapas",
     "paella",
-    "piri-piri chicken"
+    "tapas",
+    "jamon"
    ],
-   "born_in": "one of these countries",
-   "community": [],
+   "born_in": "Spain",
+   "community": [
+    {
+     "column": "B03001_028E",
+     "label_ends_with": "!!Spaniard",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_026E",
+     "label_ends_with": "!!Spain",
+     "kind": "born"
+    }
+   ],
    "restaurant_tags": [
-    "=iberian_restaurant"
+    "spanish_restaurant"
    ],
-   "name_pattern": "",
+   "name_pattern": "\\btapas|paella|barcelona|madrid|\\bspain\\b|sevilla",
    "note": "Many tapas bars are filed as bars, so they are not counted.",
    "parts": [
-    {
-     "id": "spanish",
-     "name": "Spanish",
-     "dishes": [
-      "paella",
-      "tapas",
-      "jamon"
-     ],
-     "born_in": "Spain",
-     "community": [
-      {
-       "column": "B03001_028E",
-       "label_ends_with": "!!Spaniard",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_026E",
-       "label_ends_with": "!!Spain",
-       "kind": "born"
-      }
-     ],
-     "restaurant_tags": [
-      "spanish_restaurant"
-     ],
-     "name_pattern": "\\btapas|paella|barcelona|madrid|\\bspain\\b|sevilla"
-    },
     {
      "id": "basque",
      "name": "Basque",
@@ -2175,35 +2159,35 @@
       "basque_restaurant"
      ],
      "name_pattern": "\\bbasque\\b|pintxo|euskadi"
+    }
+   ]
+  },
+  {
+   "id": "portuguese",
+   "name": "Portuguese",
+   "region": "Europe",
+   "dishes": [
+    "bacalhau",
+    "caldo verde",
+    "piri-piri chicken"
+   ],
+   "born_in": "Portugal",
+   "community": [
+    {
+     "column": "B02024_023E",
+     "label_ends_with": "!!Portuguese",
+     "kind": "group"
     },
     {
-     "id": "portuguese",
-     "name": "Portuguese",
-     "dishes": [
-      "bacalhau",
-      "caldo verde",
-      "piri-piri chicken"
-     ],
-     "born_in": "Portugal",
-     "community": [
-      {
-       "column": "B02024_023E",
-       "label_ends_with": "!!Portuguese",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_024E",
-       "label_ends_with": "!!Portugal",
-       "kind": "born"
-      }
-     ],
-     "restaurant_tags": [
-      "portuguese_restaurant"
-     ],
-     "name_pattern": "portug|lisbo|\\bporto\\b|bacalha"
+     "column": "B05006_024E",
+     "label_ends_with": "!!Portugal",
+     "kind": "born"
     }
    ],
-   "group": true
+   "restaurant_tags": [
+    "portuguese_restaurant"
+   ],
+   "name_pattern": "portug|lisbo|\\bporto\\b|bacalha"
   },
   {
    "id": "british-german-and-nordic",
@@ -3785,8 +3769,7 @@
       "caribbean",
       "indian",
       "hot_pot"
-     ],
-     "size_weight": 0.66
+     ]
     },
     {
      "id": "soul-food",

@@ -18,7 +18,7 @@ BASE = "https://overturemaps-us-west-2.s3.amazonaws.com/"
 # Contiguous US, Alaska, Hawaii (rough boxes; the address country does the real filtering)
 BOXES = [(-125, 24, -66, 50), (-180, 51, -129, 72), (-161, 18, -154, 23)]
 COLUMNS = ["id", "bbox", "names.primary", "taxonomy", "confidence",
-           "operating_status", "addresses"]
+           "operating_status", "addresses", "websites"]
 
 
 def listing(prefix, delimiter=""):
@@ -69,7 +69,7 @@ def one_file(key):
                     "alternates": "|".join(tax["alternates"] or []),
                     "confidence": r["confidence"], "status": r["operating_status"],
                     "locality": a.get("locality"), "region": a.get("region"),
-                    "street": a.get("freeform"),
+                    "street": a.get("freeform"), "web": (r["websites"] or [None])[0],
                 })
     print(key[-60:-40], len(groups), "row groups,", len(out), "US places", flush=True)
     return pa.Table.from_pylist(out) if out else None

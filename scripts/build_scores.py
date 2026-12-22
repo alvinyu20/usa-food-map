@@ -7,7 +7,8 @@ The formula was first fixed before it was compared with what food writers praise
   community = size and local share of the ethnic group nearby (immigrants count double)
   supply    = number and local share of that cuisine's restaurants nearby
   score     = geometric mean of the two, then put on one scale for the whole site (see one_scale)
-"Nearby" is measured twice, for a short drive and a longer one, and the two count equally.
+"Nearby" is not a fixed distance, which would favor dense cities. Each area grows until it holds 300,000 residents, so it
+is a few neighborhoods in Brooklyn and most of the metro area in Kansas City. Whole metro areas get a score of their own.
 A grouped category (Southeast Asian) pools everyone in it and all of its restaurants into one score.
 Its parts are then counted in each area, so the map can say which cuisine is behind it.
 Internet reputation is NOT in the score. It is used to test the score, and shown beside it.
@@ -28,15 +29,15 @@ from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parent.parent
 EARTH = 6371.0
-SIGMA = 5.0        # km: how fast "nearby" fades. About a 10-15 minute drive in a city
-REACH = 15.0       # km: ignore anything further than this
-HUB_GAP = 25.0     # km: usual distance between two named hubs
+CROWD = 300000     # every area reaches out until it holds this many residents, so spread-out places aren't at a disadvantage
+CLOSE, FAR = 1.6, 19.0  # km: but its size stays between these (the spread of a bell curve, so about 1.4 to 17 miles across)
+HUB_GAP = 25.0     # km: usual distance between two named hubs, and never less than two areas' spread
 CENTER_GAP = 11.0  # km: but two separate centers can sit this close, like Seattle and Bellevue
 MENTION_KM = 30.0  # km: how close a hub must be to count as the place a writer meant
-WIDE = 2           # the longer drive: twice as far, so spread-out cities like Atlanta are seen whole
 FULL_PLACES, FULL_PEOPLE = 150, 30000  # restaurants and residents around one area that earn a full mark
 FULL_ALONE = 300   # restaurants for a full mark when there is no community count to back them up
-FULL_HOME = 100    # American styles are on home ground, and only the places that name them get counted
+HOME = .9          # nowhere in the world does American food better, so its best areas start here, on 90
+METRO_W = .6       # for a whole metro area, size counts a little less than it does nearby
 ACROSS = .25       # how much someone living just across the border counts
 GUESS = .85        # estimates can't score as high as cuisines we can count
 SIZE_W = 0.7       # weight of size versus local share
@@ -52,17 +53,30 @@ def xyz(lat, lon):
     return EARTH * np.c_[np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)]
 
 
-def nearby_sum(points, weights, targets, chunk=4000, wide=1):
-    """Distance-weighted sums of each weight column around every target."""
+def nearby_sum(points, weights, targets, spread, chunk=3000):
+    """Distance-weighted sums of each weight column around every target. "spread" is how far each target reaches, in km."""
     from scipy.sparse import csr_matrix
     tree, weights = cKDTree(points), np.asarray(weights, float)
-    out = np.empty((len(targets), weights.shape[1]))
+    out, order = np.empty((len(targets), weights.shape[1])), np.argsort(spread, kind="stable")
     for i in range(0, len(targets), chunk):
-        part = targets[i:i + chunk]
-        m = cKDTree(part).sparse_distance_matrix(tree, REACH * wide, output_type="coo_matrix")
-        k = csr_matrix((np.exp(-0.5 * (m.data / (SIGMA * wide)) ** 2), (m.row, m.col)), shape=m.shape)
-        out[i:i + chunk] = k @ weights
+        now = order[i:i + chunk]
+        m = cKDTree(targets[now]).sparse_distance_matrix(tree, 2.6 * spread[now].max(), output_type="coo_matrix")
+        k = csr_matrix((np.exp(-0.5 * (m.data / spread[now][m.row]) ** 2), (m.row, m.col)), shape=m.shape)
+        out[now] = k @ weights
     return out
+
+
+def reach_of(tracts, rest):
+    """How far each part of the US has to reach to take in CROWD residents, for every hexagon near people or food."""
+    seeds = {h3.latlng_to_cell(a, b, RES - 1) for a, b in zip(np.r_[tracts.lat, rest.lat], np.r_[tracts.lon, rest.lon])}
+    cells = sorted({n for x in seeds for n in h3.grid_disk(x, 2)})
+    at = xyz(*np.array([h3.cell_to_latlng(x) for x in cells]).T)
+    steps = np.geomspace(CLOSE, FAR, 10)
+    held = np.array([nearby_sum(xyz(tracts.lat, tracts.lon), tracts[["B01003_001E"]], at, np.full(len(at), x))[:, 0] for x in steps]).T
+    size = np.array([np.interp(CROWD, np.maximum.accumulate(v) + np.arange(10) * 1e-6, np.log(steps)) for v in held])
+    size = dict(zip(cells, size))
+    # Average with the neighbors, so the size changes smoothly from one hexagon to the next
+    return {x: float(np.exp(np.mean([size[n] for n in h3.grid_disk(x, 1) if n in size]))) for x in cells}
 
 
 def signal(size, share, floor, size_w=SIZE_W):
@@ -163,8 +177,10 @@ def main():
     rest = load_restaurants(sys.argv[1])
     print(len(tracts), "tracts;", len(rest), "restaurants after cleaning")
     tracts = add_people(tracts, cfg)
-    global TRACTS, REST
-    TRACTS, REST = tracts, rest  # shared with the worker processes
+    near = cKDTree(xyz(tracts.lat, tracts.lon)).query(xyz(rest.lat, rest.lon))[1]
+    rest["metro"] = tracts.geoid.str[:5].map(CBSA).to_numpy()[near]
+    global TRACTS, REST, REACHES
+    TRACTS, REST, REACHES = tracts, rest, reach_of(tracts, rest)  # shared with the worker processes
     jobs = []
     for c in cfg:
         parts = c.get("parts", [])
@@ -215,19 +231,22 @@ def one_scale(cfg, index):
                 lean = 2 / 3 if d["estimate"] and not x.get("wider") else 1 / 2
                 depth = mark(places, 1, FULL_PLACES) ** (1 - lean) * mark(h["residents"], 100, FULL_PEOPLE) ** lean
             else:
-                depth = mark(places, 1, FULL_HOME if part_of.get(x["id"]) == "american" else FULL_ALONE)
+                depth = mark(places, 1, FULL_ALONE)
             best = max(best, depth * h["score"] / d["hubs"][0]["score"])
-        top[x["id"]] = best * (GUESS if d["estimate"] else 1)
+        top[x["id"]] = HOME + (1 - HOME) * best if part_of.get(x["id"]) == "american" else best * (GUESS if d["estimate"] else 1)
     for c in cfg:
         if c.get("group"):
             top[c["id"]] = max(top[p["id"]] for p in c["parts"])
     for x in index:
         d, k = maps[x["id"]], top[x["id"]]
-        for h in d["hubs"]:
+        for h in d["hubs"] + d["metros"]:
             h["score"] = round(h["score"] * k, 1)
         d["cells"] = {a: max(1, round(v * k)) for a, v in d["cells"].items()}
         d["peak"] = x["score"] = round(100 * k)
+        x["metro"] = next((f"{m['name']}, {m['state']}" for m in d["metros"]), None)
         d.pop("borrowed", None)
+        if part_of.get(x["id"]) == "american" or x["id"] == "american":
+            d["home"] = True
         (folder / f"{x['id']}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
 
 
@@ -286,24 +305,14 @@ def build(c, tracts, rest, hit, parts=()):
     if any(g["column"].startswith("B03001_004") for g in c.get("community", [])):
         over = np.array(json.loads((ROOT / "data/across-the-border.json").read_text())["mexico"], float)
         tx, folk = np.r_[tx, xyz(over[:, 0], over[:, 1])], np.r_[folk, np.c_[2 * over[:, 2], over[:, 2]] * ACROSS]
-    T = nearby_sum(tx, folk, at)
-    S = nearby_sum(xyz(mine.lat, mine.lon), mine[["w"]], at)[:, 0]
+    spread = np.array([REACHES.get(h3.cell_to_parent(x, RES - 1), FAR) for x in cells])
+    T = nearby_sum(tx, folk, at, spread)
+    S = nearby_sum(xyz(mine.lat, mine.lon), mine[["w"]], at, spread)[:, 0]
     grouped = rest.groupby("block").agg(lat=("lat", "mean"), lon=("lon", "mean"), n=("lat", "size"))
-    A = nearby_sum(xyz(grouped.lat, grouped.lon), grouped[["n"]], at)[:, 0]
-    comm = signal(T[:, 0], T[:, 0] / np.maximum(T[:, 1], 5000), 100) if people.any() else np.zeros(len(at))
+    A = nearby_sum(xyz(grouped.lat, grouped.lon), grouped[["n"]], at, spread)[:, 0]
+    comm = signal(T[:, 0], T[:, 0] / np.maximum(T[:, 1], 20000), 100) if people.any() else np.zeros(len(at))
     supp = signal(S, S / np.maximum(A, 40), .3 if "estimate" in c else 1, c.get("size_weight", SIZE_W))
     raw = supp if c.get("supply_only") else np.sqrt(comm * supp)
-    # The same again for a longer drive. It changes slowly from place to place, so bigger cells are enough
-    big = [h3.cell_to_parent(x, RES - 1) for x in cells]
-    keys = sorted(set(big))
-    bat = xyz(*np.array([h3.cell_to_latlng(x) for x in keys]).T)
-    bT, bA = nearby_sum(tx, folk, bat, wide=WIDE), nearby_sum(xyz(grouped.lat, grouped.lon), grouped[["n"]], bat, wide=WIDE)[:, 0]
-    bS = nearby_sum(xyz(mine.lat, mine.lon), mine[["w"]], bat, wide=WIDE)[:, 0]
-    k = WIDE ** 2
-    bcomm = signal(bT[:, 0], bT[:, 0] / np.maximum(bT[:, 1], 5000 * k), 100 * k) if people.any() else np.zeros(len(bat))
-    bsupp = signal(bS, bS / np.maximum(bA, 40 * k), .6 if "estimate" in c else 2, c.get("size_weight", SIZE_W))
-    far = dict(zip(keys, bsupp if c.get("supply_only") else np.sqrt(bcomm * bsupp)))
-    raw = raw / raw.max() + np.array([far[x] for x in big]) / max(far.values())
     score = 100 * raw / raw.max()
     if (score >= 30).sum() > EVERYWHERE:
         # Italian or Mexican food is all over the country. Stretch the scale so the best areas still stand out
@@ -312,11 +321,11 @@ def build(c, tracts, rest, hit, parts=()):
 
     df = pd.DataFrame({"cell": cells, "lat": ll[:, 0], "lon": ll[:, 1], "score": score,
                        "community": 100 * comm / max(comm.max(), 1e-9), "supply": 100 * supp / supp.max(),
-                       "allrest": A, "pop": T[:, 1]})
+                       "allrest": A, "pop": T[:, 1], "spread": spread})
     hubs = find_hubs(df, c, mine, tracts, rest, parts)
     (ROOT / "work").mkdir(exist_ok=True)
     df.to_parquet(ROOT / f"work/{c['id']}_cells.parquet")
-    out = export(c, df, hubs, parts)
+    out = export(c, df, hubs, whole_metros(c, people, mine, rest, tracts, hubs, parts), parts)
     return entry(c, out, parts)
 
 
@@ -406,6 +415,47 @@ def greater(name, county):
     return OWN_NAME.get(metro) or f"Greater {CALLED.get(metro, metro)}"
 
 
+METROS = pd.read_csv(ROOT / "data/census/metros.csv", dtype=str)
+CBSA, METRO_INFO = dict(zip(METROS.county, METROS.cbsa)), METROS.drop_duplicates("cbsa").set_index("cbsa")
+
+
+def whole_metros(c, people, mine, rest, tracts, hubs, parts):
+    """Every metro area, scored as one place.
+
+    Half the score is the whole area: everyone from the culture and every restaurant in it, and their shares. The other
+    half is its strongest cluster, because a scene packed into one part of town beats the same number spread thin."""
+    area = tracts.geoid.str[:5].map(CBSA)
+    names = area.dropna().unique()
+    total = lambda values, by: pd.Series(np.asarray(values, float)).groupby(np.asarray(by)).sum().reindex(names).fillna(0).to_numpy()
+    folk, pop = total(people[area.notna()], area[area.notna()]), total(tracts.B01003_001E[area.notna()], area[area.notna()])
+    places, every = total(mine.w[mine.metro.notna()], mine.metro[mine.metro.notna()]), total(np.ones(rest.metro.notna().sum()), rest.metro[rest.metro.notna()])
+    supp = signal(places, places / np.maximum(every, 300), 1.5 if "estimate" in c else 5, METRO_W)
+    comm = signal(folk, folk / np.maximum(pop, 50000), 1000, METRO_W) if people.any() and not c.get("supply_only") else supp
+    wide = np.sqrt(np.maximum(comm, 0) * np.maximum(supp, 0))
+    best = hubs.groupby("metro").score.max().reindex(names).fillna(0).to_numpy()
+    score = 50 * wide / wide.max() + 50 * best / max(best.max(), 1e-9)
+    group, born = columns(c, "group"), columns(c, "born")
+    margins = [x[:-1] + "M" for x in group if x[:2] != "L_"]
+    usual = {**{p["id"]: mine[p["id"]].mean() for p in parts}, **group_shares(parts, mine, tracts)}
+    out = []
+    for i in np.argsort(-score, kind="stable"):
+        m, near = names[i], hubs[hubs.metro == names[i]]
+        q, r = tracts[area == m], mine[mine.metro == m]
+        # At least a few restaurants, or for a rare cuisine one that names it
+        if len(near) == 0 or r.w.sum() < (3 if len(mine) > 100 else 1) and not ("estimate" in c and (r.named.any() or folk[i] > 1000)):
+            continue
+        x = METRO_INFO.loc[m]
+        out.append({"id": "metro-" + re.sub(r"[^a-z0-9]+", "-", plain(f"{x['name']}-{x.state}")).strip("-"), "name": x["name"], "state": x.state, "metro": True,
+                    "lat": near.lat.iloc[0], "lon": near.lon.iloc[0], "score": score[i], "streets": [], "spots": near.index[:12].tolist(),
+                    "community": 100 * comm[i] / max(comm.max(), 1e-9), "supply": 100 * supp[i] / supp.max(),
+                    "residents": int(q[group].to_numpy().sum()), "born": int(q[born].to_numpy().sum()) if born else None,
+                    "moe": int(np.sqrt((q[margins].clip(lower=0).to_numpy() ** 2).sum())), "one_signal": bool(c.get("supply_only")),
+                    "named": int(r.named.sum()) if "estimate" in c else None,
+                    **({"parts": makeup(parts, r, q, usual)} if parts else {}),
+                    "population": int(pop[i]), "restaurants": len(r), "all_restaurants": int(every[i])})
+    return out
+
+
 def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
     """Top areas, best first. Each is pinned on its densest food corridor.
 
@@ -414,8 +464,11 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
     order = df[df.score >= 25].sort_values(["score", "cell"], ascending=[False, True]).reset_index(drop=True)
     pts = xyz(order.lat, order.lon)
     tree, taken = cKDTree(pts), np.zeros(len(order), bool)
-    short = (order.supply if c.get("supply_only") else np.sqrt(order.community * order.supply)).to_numpy()
-    center = np.array([short[i] >= short[q].max() for i, q in enumerate(tree.query_ball_point(pts, CENTER_GAP / 2 + 2))]) if len(order) else np.zeros(0, bool)
+    # Wide areas need more room between them, or a city's whole countryside would be listed
+    wide = order.spread.to_numpy()
+    room = np.maximum(CENTER_GAP, 1.7 * wide)
+    top = order.score.to_numpy()
+    center = np.array([top[i] >= top[q].max() for i, q in enumerate(tree.query_ball_point(pts, room * .6))]) if len(order) else np.zeros(0, bool)
     mine = mine.reset_index(drop=True)
     mx = xyz(mine.lat, mine.lon)
     mtree, free = cKDTree(mx), np.ones(len(mine), bool)
@@ -429,13 +482,13 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
     hubs, pins = [], []
     spots = []
     for i in [*np.flatnonzero(center), *np.flatnonzero(~center)]:
-        gap = CENTER_GAP if center[i] else HUB_GAP
+        gap = room[i] if center[i] else max(HUB_GAP, 2.2 * wide[i])
         if taken[i] or (spots and np.linalg.norm(np.array(spots) - pts[i], axis=1).min() < gap):
             continue
         few = 3 if len(mine) > 100 else 1
-        near = [j for j in mtree.query_ball_point(pts[i], CENTER_GAP / 2 + 2 if center[i] else REACH) if free[j]]
+        near = [j for j in mtree.query_ball_point(pts[i], room[i] * .65) if free[j]]
         if len(near) < few:
-            near = [j for j in mtree.query_ball_point(pts[i], REACH) if free[j]]
+            near = [j for j in mtree.query_ball_point(pts[i], room[i] * 1.2) if free[j]]
         if len(near) < few:
             continue
         near = np.array(near)
@@ -445,7 +498,7 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
         # Favour streets where this cuisine stands out, not just busy dining districts
         around = np.array([bn[q].sum() for q in btree.query_ball_point(mx[near], 1.5)])
         peak = near[(dense / np.sqrt(np.maximum(around, 80))).argmax()]
-        if pins and np.linalg.norm(np.array(pins) - mx[peak], axis=1).min() < CENTER_GAP - 2:
+        if pins and np.linalg.norm(np.array(pins) - mx[peak], axis=1).min() < room[i] * .8:
             continue
         spots.append(pts[i])
         free[near] = False
@@ -457,7 +510,8 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
         towns = towns[[all(x < "\u0250" for x in v) for v in towns]]  # Latin letters only
         towns = (towns if len(towns) else core.locality.dropna().str.strip().str.title()).value_counts()
         streets = core.street.map(street_name).dropna().value_counts()
-        q, r = ttree.query_ball_point(mx[peak], 10), mtree.query_ball_point(mx[peak], 10)
+        within = max(3.0, 1.5 * wide[i])  # km: about where the 300,000 residents are
+        q, r = ttree.query_ball_point(mx[peak], within), mtree.query_ball_point(mx[peak], within)
         # An estimate needs something real nearby: its own people, or a restaurant that names it
         if "estimate" in c and not mine.named.iloc[r].any() and (c.get("wider") or not group or t[group].iloc[q].to_numpy().sum() < 100):
             continue
@@ -466,15 +520,15 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
         name = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m[1].upper(), towns.index[0])
         county = t.geoid[ttree.query(mx[peak])[1]][:5]
         hubs.append({
-            "name": name, "state": state, "in": greater(name, county), "lat": mine.lat[peak], "lon": mine.lon[peak],
-            "score": order.score[tree.query_ball_point(pts[i], CENTER_GAP / 2)].max(), "community": order.community[i], "supply": order.supply[i],
+            "name": name, "state": state, "in": greater(name, county), "metro": CBSA.get(county), "lat": mine.lat[peak], "lon": mine.lon[peak],
+            "score": top[i], "community": order.community[i], "supply": order.supply[i],
             "streets": [x for x, n in streets.items() if n >= 3][:2], "named": int(mine.named.iloc[r].sum()) if "estimate" in c else None,
             "residents": int(t[group].iloc[q].to_numpy().sum()),
             "born": int(t[born].iloc[q].to_numpy().sum()) if born else None, "one_signal": bool(c.get("supply_only")),
             "moe": int(np.sqrt((t[margins].iloc[q].clip(lower=0).to_numpy() ** 2).sum())),
             **({"parts": makeup(parts, mine.iloc[r], t.iloc[q], usual)} if parts else {}),
             "population": int(t.B01003_001E.iloc[q].sum()), "restaurants": len(r),
-            "all_restaurants": int(bn[btree.query_ball_point(mx[peak], 10)].sum())})
+            "all_restaurants": int(bn[btree.query_ball_point(mx[peak], within)].sum()), "miles": max(2, round(within / 1.609))})
     return pd.DataFrame(hubs).sort_values("score", ascending=False, kind="stable").head(limit).reset_index(drop=True)
 
 
@@ -494,7 +548,7 @@ def confidence(h):
     return "medium"
 
 
-def export(c, df, hubs, parts=()):
+def export(c, df, hubs, metros, parts=()):
     rep_file = ROOT / f"data/reputation/{c['id']}.json"
     rep = json.loads(rep_file.read_text()) if rep_file.exists() else \
         {"sources": [], "mentions": [], "collected": None}
@@ -519,7 +573,15 @@ def export(c, df, hubs, parts=()):
             h.pop("named")
         if not isinstance(h["in"], str):
             h.pop("in")
+        h.pop("metro")
         out.append(h)
+    for i, m in enumerate(metros):
+        m.update(rank=i + 1, confidence=confidence(m), praise=[], near_praise=False, lat=round(m["lat"], 4), lon=round(m["lon"], 4),
+                 spots=[out[k]["id"] for k in m["spots"]], **{k: round(m[k], 1) for k in ("score", "community", "supply")})
+        if "estimate" not in c:
+            m.pop("named")
+        for s in m["spots"]:  # each area points back to its metro
+            next(h for h in out if h["id"] == s)["of"] = m["id"]
     shown = df[df.score >= 30]
     cells = {x[:-6]: round(s) for x, s in zip(shown.cell, shown.score)}  # trailing f's are padding
     src = json.loads((ROOT / "data/census/source.json").read_text())
@@ -527,7 +589,7 @@ def export(c, df, hubs, parts=()):
     data = {"id": c["id"], "name": c["name"], "born_in": c.get("born_in"), "note": c.get("note"),
             "supply_only": c.get("supply_only"), "counted": bool(columns(c)), "who": c.get("who"), "estimate": c.get("estimate"), **({"borrowed": c["borrowed"]} if "borrowed" in c else {}),
             "census": src["dataset"], "restaurants": rel,
-            "sources": rep["sources"], "collected": rep["collected"], "hubs": out, "cells": cells}
+            "sources": rep["sources"], "collected": rep["collected"], "hubs": out, "metros": metros, "cells": cells}
     folder = ROOT / "data/map"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{c['id']}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
