@@ -46,3 +46,4 @@ meta={}
 body=open("cand/fetch.py").read(); a=body.index("meta={}\nfor i in range(0,len(files),40)"); b=body.index('json.dump({"pages":out')
 exec(body[a:b].replace("meta={}\n","",1).replace("cand/img","cand/city").replace("iiurlwidth=960","iiurlwidth=1280").replace("(960,960)","(1280,1280)"))
 json.dump({"cities":C,"files":meta},open("cand/cities.json","w"),ensure_ascii=False,indent=0); print(len(meta))
+# log errors
