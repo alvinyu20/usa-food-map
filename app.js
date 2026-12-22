@@ -25,6 +25,27 @@ let index = [], data = null, map = null, mapReady = false;
 let view = "best", min = 30, query = "", me = null, open = null, hot = null;
 const cache = new Map();
 const title = (h) => `${h.name}, ${h.state}`;
+const and = (list) => (list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0] || "");
+
+/* ---------- what is behind an area: groups are communities, styles are kinds of restaurant ---------- */
+const family = () => { const e = index.find((c) => c.id === data.id); return index.find((c) => c.id === (e?.parent || e?.id)); };
+function behind(h) {
+  const names = Object.fromEntries((family()?.parts || []).map((p) => [p.id, p]));
+  const all = (h.parts || []).map((p) => ({ ...p, ...names[p.id] }));
+  const groups = all.filter((p) => p.share !== undefined).sort((a, b) => b.share - a.share);
+  const styles = all.filter((p) => p.share === undefined && p.restaurants >= 4 && p.times >= 1.5)
+    .sort((a, b) => b.restaurants * Math.log(b.times) - a.restaurants * Math.log(a.times)).slice(0, 4);
+  return { groups, styles };
+}
+function headline(h) {
+  const { groups, styles } = behind(h), [a, b] = groups;
+  if (a?.share >= 0.5) {
+    const extra = groups.slice(1).find((p) => p.share >= 0.12 && p.times >= 1.5);
+    return `Mostly ${a.name}${extra ? `, with a strong ${extra.name} side` : ""}`;
+  }
+  if (a) return `${a.name} and ${b.name} lead`;
+  return styles.length ? `Stands out for ${and(styles.slice(0, 2).map((p) => p.name))}` : "";
+}
 const link = (h) => `#${data.id}${h ? `/${h.id}` : ""}`;
 
 const VIEWS = {
@@ -49,7 +70,8 @@ function drawList() {
   $("#note").textContent = note;
   $("#note").hidden = !note;
   $("#list").innerHTML = list.map((h) => {
-    const street = h.streets.length ? h.streets.join(" and ") : `${num(h.restaurants)} restaurants nearby`;
+    const lead = headline(h);
+    const street = lead || (h.streets.length ? h.streets.join(" and ") : `${num(h.restaurants)} restaurants nearby`);
     const sub = me ? `${num(Math.round(h.away))} miles away` : view === "talked" ? `Named by ${h.praise.length} of ${data.sources.length}, ranked ${h.rank} here` : street;
     return `<li><button data-id="${h.id}"><span class="n">${h.rank}</span><span><b>${esc(title(h))}</b><small>${esc(sub)}</small></span>${chip(h.score)}</button></li>`;
   }).join("") || `<li class="none">No areas match. Try a lower score or a different search.</li>`;
@@ -65,6 +87,12 @@ function detail(h) {
     low: "Low. There are few people or restaurants to go on, or the two signals disagree.",
   }[h.confidence];
   const praise = data.sources.filter((s) => h.praise.includes(s.id)), n = data.sources.length;
+  const { groups, styles } = behind(h), shown = groups.filter((p) => p.share >= 0.03).slice(0, 6);
+  const mix = `${shown.length ? `<h3>Who is behind it</h3>${shown.map((p) => `
+      <div class="part"><b>${p.map ? `<a href="#${p.id}">${esc(p.name)}</a>` : esc(p.name)}</b><em>${Math.round(p.share * 100)}%</em><i><span style="--w:${p.share * 100}%"></span></i>
+      <small>About ${about10(p.residents)} residents, ${num(p.restaurants)} restaurant${p.restaurants === 1 ? "" : "s"}</small></div>`).join("")}` : ""}
+    ${styles.length ? `<h3>Stands out for</h3><ul>${styles.map((p) => `<li>${esc(p.name)}: ${num(p.restaurants)} restaurants, ${p.times} times the usual share</li>`).join("")}</ul>
+      <p class="soft">Counted from restaurant names and tags, so it misses places that don't say what they cook.</p>` : ""}`;
   const bar = (label, v) => `<div class="bar"><span>${label}</span><i><span style="--w:${v}%"></span></i><b>${Math.round(v)}</b></div>`;
   $("#detail").innerHTML = `
     <div class="steps"><button id="back">All areas</button>
@@ -72,12 +100,13 @@ function detail(h) {
     <h2 tabindex="-1">${esc(title(h))}</h2>
     ${h.streets.length ? `<p class="start">Start around ${esc(h.streets.join(" and "))}</p>` : ""}
     <div class="total">${chip(h.score)}<span>Ranked ${h.rank} in the US for ${esc(data.name)} food</span></div>
+    ${mix}
     <h3>Why it scores this way</h3>
     ${bar("Community", h.community)}${bar("Restaurants", h.supply)}
     <p>Within about 6 miles:</p>
     <ul>
       <li>About ${about10(h.residents)} ${esc(data.name)} residents (give or take ${about10(h.moe)}), or 1 in ${num(Math.max(1, Math.round(h.population / Math.max(h.residents, 1))))} people</li>
-      <li>About ${about10(h.born)} people born in ${esc(data.born_in)}</li>
+      ${h.born == null ? "" : `<li>About ${about10(h.born)} people born in ${esc(data.born_in)}</li>`}
       <li>${num(h.restaurants)} ${esc(data.name)} restaurants, ${pct < 1 ? pct.toFixed(1) : Math.round(pct)}% of all places to eat</li>
     </ul>
     <h3>How sure we are</h3><p>${trust}</p>
@@ -124,8 +153,18 @@ async function load(entry) {
   $("#lead").textContent = `Where ${data.name} food is likely at its best`;
   document.title = `${data.name} food in the US`;
   document.querySelectorAll("[data-view]").forEach((b) => { b.hidden = b.dataset.view !== "best" && !data.sources.length; });
+  drawParts();
   if (!data.sources.length) setView("best"); else drawList();
   if (mapReady) await paintHexes();
+}
+
+function drawParts() {
+  const f = family(), maps = (f?.parts || []).filter((p) => p.map), box = $("#parts");
+  box.hidden = !maps.length;
+  box.innerHTML = maps.length ? [{ id: f.id, name: "All" }, ...maps].map((p) =>
+    `<a href="#${p.id}" ${p.id === data.id ? 'aria-current="page"' : ""}>${esc(p.name)}</a>`).join("") : "";
+  const on = box.querySelector("[aria-current]");
+  if (on) box.scrollLeft = on.offsetLeft - box.offsetLeft - 40;
 }
 
 function setView(v) {
@@ -140,15 +179,27 @@ const picker = {
   show() { $("#pick-search").value = ""; this.draw(); $("#picker").showModal(); $("#pick-search").focus(); this.mark(true); },
   draw() {
     const q = plain($("#pick-search").value.trim());
-    const score = (c) => {
-      if (!q) return 1;
-      const n = plain(c.name);
-      if (n.startsWith(q)) return 4;
-      if (n.includes(q)) return 3;
-      if (c.dishes.some((d) => plain(d).includes(q))) return 2;
-      return plain(c.region).includes(q) ? 1 : 0;
+    // Every category, its parts with their own map, and the rest of its parts as a way in
+    const rate = (name, dishes = []) => {
+      const n = plain(name);
+      if (n.startsWith(q)) return [6];
+      if (n.split(/[^a-z']+/).some((w) => w.startsWith(q))) return [5];
+      if (n.includes(q)) return [4];
+      const dish = dishes.find((d) => plain(d).includes(q));
+      return dish ? [3, `Known for <mark>${esc(dish)}</mark>`] : [0];
     };
-    const found = index.map((c) => ({ c, s: score(c) })).filter((x) => x.s);
+    const best = (c) => {
+      if (!q) return [1];
+      const own = rate(c.name, c.dishes);
+      if (own[0]) return own;
+      for (const p of (c.parts || []).filter((x) => !x.map)) {
+        const [s, why] = rate(p.name, p.dishes);
+        if (s) return [s - 0.5, why ? `${why}, a ${esc(p.name)} dish` : `Includes <mark>${esc(p.name)}</mark>`];
+      }
+      return [plain(c.region).includes(q) ? 1 : 0];
+    };
+    const why = new Map();
+    const found = index.filter((c) => q || !c.parent).map((c) => { const [s, w] = best(c); if (w) why.set(c.id, w); return { c, s }; }).filter((x) => x.s);
     const groups = new Map();
     if (q) groups.set("", found.sort((a, b) => b.s - a.s || a.c.name.localeCompare(b.c.name)).map((x) => x.c));
     else for (const { c } of found.sort((a, b) => a.c.region.localeCompare(b.c.region) || a.c.name.localeCompare(b.c.name))) {
@@ -159,8 +210,8 @@ const picker = {
     let i = 0;
     $("#pick-list").innerHTML = this.hits.length ? [...groups].map(([region, list]) =>
       `<div role="group" ${region ? `aria-label="${esc(region)}"` : ""}>${region ? `<h3>${esc(region)}</h3>` : ""}<div class="grid">${list.map((c) => {
-        const dish = q && score(c) === 2 && c.dishes.find((d) => plain(d).includes(q));
-        return `<div class="opt ${c.id === data?.id ? "now" : ""}" role="option" id="opt-${i}" data-i="${i++}"><b>${esc(c.name)}</b><small>${dish ? `Known for <mark>${esc(dish)}</mark>` : `Best bet: ${esc(c.top[0] || "none yet")}`}</small></div>`;
+        const inside = c.parts?.length && !q ? `Includes ${esc(c.parts.slice(0, 3).map((p) => p.name).join(", "))}${c.parts.length > 3 ? ` and ${c.parts.length - 3} more` : ""}` : "";
+        return `<div class="opt ${c.id === data?.id ? "now" : ""}" role="option" id="opt-${i}" data-i="${i++}"><b>${esc(c.name)}</b><small>${why.get(c.id) || inside || `Best bet: ${esc(c.top[0] || "none yet")}`}</small></div>`;
       }).join("")}</div></div>`).join("") : `<p class="none">Nothing for “${esc($("#pick-search").value)}” yet.</p>`;
     this.mark();
   },
@@ -372,10 +423,12 @@ function about() {
   $("#about-body").innerHTML = `
     <h2>How this works</h2>
     <p>The map predicts where a cuisine is likely to be at its best. It scores areas, not restaurants.</p>
+    ${data.note ? `<p>${esc(data.note)}</p>` : ""}
+    ${data.hubs.some((h) => h.parts) ? `<p>This map puts several cuisines or styles together, then shows which ones stand behind each area. The percentages under Who is behind it average each group's share of people and of restaurants.</p>` : ""}
     <h3>The score</h3>
     <p>Every spot gets two marks, then the two are combined so it needs both.</p>
     <ul>
-      <li><b>Community:</b> how many ${esc(data.name)} residents live nearby, and what share of people they are. People born in ${esc(data.born_in)} count double.</li>
+      <li><b>Community:</b> how many ${esc(data.name)} residents live nearby, and what share of people they are.${data.born_in ? ` People born in ${esc(data.born_in)} count double.` : ""}</li>
       <li><b>Restaurants:</b> how many ${esc(data.name)} restaurants are nearby, and what share of all places to eat they are.</li>
     </ul>
     <p>The top area in the country is set to 100. A 50 is not half as tasty. Scores for different cuisines are not comparable.</p>

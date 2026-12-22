@@ -20,6 +20,11 @@ h1{margin:0;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.02em}
 #cuisine svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--glow);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease);margin-top:-6px}
 #cuisine:hover svg{transform:translateY(3px)}
 #lead{margin:8px 0 0;color:var(--soft)}
+#parts{display:flex;gap:7px;overflow-x:auto;margin:14px -22px 0;padding:2px 22px 4px;scrollbar-width:none}
+#parts::-webkit-scrollbar{display:none}
+#parts a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line);border-radius:9px;padding:7px 12px 4px;transition:background .15s}
+#parts a:hover{background:var(--hover)}
+#parts a[aria-current]{background:var(--glow);border-color:var(--glow);color:var(--night)}
 #scroll{overflow-y:auto;flex:1;padding:0 22px 18px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
 
 .views{display:flex;gap:18px;border-bottom:1px solid var(--line)}
@@ -60,6 +65,12 @@ h1{margin:0;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.02em}
 .bar i{display:block;height:8px;background:var(--night);border-radius:4px;overflow:hidden}
 .bar i span{display:block;height:100%;width:var(--w);background:#f0785a;border-radius:4px;animation:grow .7s var(--ease)}
 @keyframes grow{from{width:0}}
+.part{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:11px 0}
+.part em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.part i{grid-column:1/-1;height:8px;background:var(--night);border-radius:4px;overflow:hidden}
+.part i span{display:block;height:100%;width:var(--w);background:var(--glow);border-radius:4px;animation:grow .7s var(--ease)}
+.part small{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.soft{color:var(--soft);font-size:15px}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
 #detail ul,#about ul{padding-left:19px;margin:6px 0}
 #detail li,#about li{margin:3px 0}
@@ -122,6 +133,7 @@ mark{background:none;color:var(--glow)}
   #head{padding:6px 18px 8px;touch-action:none}
   h1{font-size:32px}
   #lead{margin-top:3px;font-size:15px}
+  #parts{margin:9px -18px 0;padding:2px 18px 4px;touch-action:pan-x}
   #scroll{padding:0 18px calc(18px + var(--y,44dvh))}
   #legend{top:12px;left:12px;bottom:auto;right:64px;width:auto;max-width:260px;padding:9px 13px 5px;font-size:14px}
   .ticks{display:none}

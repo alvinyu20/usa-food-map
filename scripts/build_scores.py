@@ -160,31 +160,34 @@ def build(c, tracts, rest, hit, parts=()):
             "top": [f"{h['name']}, {h['state']}" for h in out[:3]], "areas": len(out)}
 
 
+def group_shares(parts, core, local):
+    """Average of each group's share of people and its share of the restaurants tied to one group."""
+    groups = [p for p in parts if columns(p, "group")]
+    people = np.array([local[columns(p, "group")].to_numpy().sum() +
+                       local[columns(p, "born") or columns(p, "group")].to_numpy().sum() for p in groups], float)
+    places = np.array([core[p["id"]].sum() for p in groups], float)
+    halves = [x / x.sum() for x in (people, places) if x.sum()]
+    return dict(zip([p["id"] for p in groups], np.mean(halves, axis=0))) if halves else {}
+
+
 def makeup(parts, core, local, usual):
     """What each part of a category adds up to near one pin.
 
-    Groups come with a share: the average of their share of people and of identified restaurants.
-    Styles have no population count, so they only get restaurants and how that compares with the US.
+    Groups with a Census count get a share (see group_shares). Styles only get restaurants.
+    "times" compares with the whole US: 2 means twice the usual share.
     """
-    rows, n = [], len(core)
+    shares, rows = group_shares(parts, core, local), []
     for p in parts:
-        r = int(core[p["id"]].sum())
-        g = columns(p, "group")
-        row = {"id": p["id"], "restaurants": r}
+        n, g = int(core[p["id"]].sum()), columns(p, "group")
+        row = {"id": p["id"], "restaurants": n}
         if g:
             row["residents"] = int(local[g].to_numpy().sum())
-            row["people"] = row["residents"] + int(local[columns(p, "born") or g].to_numpy().sum())
-        elif r and usual[p["id"]]:
-            row["times"] = round(r / n / usual[p["id"]], 1)
-        rows.append(row)
-    groups = [x for x in rows if "people" in x]
-    people, places = sum(x["people"] for x in groups), sum(x["restaurants"] for x in groups)
-    for x in groups:
-        halves = [x["people"] / people] if people else []
-        halves += [x["restaurants"] / places] if places else []
-        x["share"] = round(float(np.mean(halves)), 2) if halves else 0
-        del x["people"]
-    return [x for x in rows if x["restaurants"] or x.get("residents")]
+            row["share"] = round(float(shares.get(p["id"], 0)), 2)
+        now = row["share"] if g else n / max(len(core), 1)
+        row["times"] = round(float(now / usual[p["id"]]), 1) if usual[p["id"]] else 0
+        if n or row.get("residents"):
+            rows.append(row)
+    return rows
 
 
 STREET = re.compile(r"^\s*\d+[\w-]*\s+(?:[NSEW]\.?\s+|North |South |East |West )?(.+?)"
@@ -219,7 +222,7 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
     btree, bn = cKDTree(xyz(blocks.lat, blocks.lon)), blocks.n.to_numpy()
     group, born = columns(c, "group"), columns(c, "born")
     margins = [x[:-1] + "M" for x in group]
-    usual = {p["id"]: mine[p["id"]].mean() for p in parts}
+    usual = {**{p["id"]: mine[p["id"]].mean() for p in parts}, **group_shares(parts, mine, t)}
     hubs, pins = [], []
     for i in range(len(order)):
         if taken[i] or len(hubs) >= limit:
