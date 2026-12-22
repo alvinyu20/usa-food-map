@@ -216,41 +216,49 @@
 * Pho|Fawm|The Hmong name for pho. A weekend favorite.|111213
 ~ Boiled pork with greens 000110|Grilled pork belly 000220|Egg rolls 010121|Pepper sauce 320201|Chicken herb soup 000103|Sticky rice 000000
 
-@indian-and-south-asian||Indian and South Asian||Toasted spices, slow gravies, fresh breads and rice. It changes completely every few hundred miles.
-+ Butter chicken|Butter chicken|Tandoori chicken in creamy tomato sauce.|122033
+@indian||Indian|भारतीय खाना|Toasted spices, slow gravies, fresh breads and rice. It changes completely every few hundred miles.
++ Butter chicken|Butter chicken|Tandoori chicken in creamy tomato sauce. A Delhi invention.|122033
 + Biryani|Biryani|Layered rice and meat, perfumed with spices.|211023
 + Samosa|Samosa|Crisp pastry around spiced potatoes.|211012
 + Naan|Naan|Puffy bread from a clay oven.|000010
-+ Chana masala|Chana masala|Tangy chickpeas in thick, spiced gravy.|220013
++ Tandoori chicken|Tandoori chicken|Yogurt and spice, charred in a clay oven.|220013
 * Dosa (food)|Dosa|A crisp, sour crepe of fermented rice and lentils.|120112
-* Dal|Dal|Lentils with sizzled spices. Eaten daily across the region.|110013
+* Dal|Dal|Lentils with sizzled spices. Eaten daily across the country.|110013
 * Chaat|Chaat|Crunchy, sweet, sour and spicy street snacks.|232012
 * Thali|Thali|A little of everything on one platter.|221023
-* Momo (food)|Momo|Himalayan dumplings with fiery tomato chutney.|210112
+* Chana masala|Chana masala|Tangy chickpeas in thick, spiced gravy.|220013
+* Palak paneer|Palak paneer|Fresh cheese in smooth spinach.|110023
+* Rogan josh|Rogan josh|Kashmir's deep red lamb curry.|211023
+* Masala chai|Masala chai|Milky tea boiled with ginger and cardamom.|002023
 = Aromatic: cumin, coriander, cardamom, turmeric, garam masala, curry leaves
 = Spicy: green chilies, red chili powder, black pepper
 = Sour: yogurt, tamarind, lemon, dried mango powder
 = Rich: ghee, cream, coconut, cashews
 = Sweet: jaggery, onions cooked down
 > Share a few curries, with both bread and rice.
-> In the south, eat with your right hand off a banana leaf.
+> Most US menus lean north. For dosas and rice plates, look for a southern place.
 > Many restaurants have a regional dish or two hiding on a generic menu. Ask.
-~ Korma 111033|Lamb curry 210023|Sambar 230013|Aloo gobi 200013|Seekh kebab 200023|Fish curry 220123
+~ Korma 111033|Dal tadka 110023|Aloo gobi 200013|Sambar 230013|Goan fish curry 220023|Lamb curry 210023|Vegetable biryani 211023
 
-@indian|indian-and-south-asian|Indian|भारतीय खाना|Creamy and bread-loving in the north. Rice, lentils and coconut in the south. Most US menus lean north.
-! North and south|Look for tandoor breads, or for dosas.
-! Vegetarian heaven|Few cuisines do vegetables better.
-! Curry isn't one thing|Each sauce has a name and its own spices.
-+ Butter chicken|Butter chicken|A Delhi invention.|122033
-+ Tandoori chicken|Tandoori chicken|Yogurt and spice, charred in a clay oven.|220013
-+ Palak paneer|Palak paneer|Fresh cheese in smooth spinach.|110023
-* Dosa (food)|Dosa|With coconut chutney and sambar.|120112
-* Rogan josh|Rogan josh|Kashmir's deep red lamb curry.|211023
-* Panipuri|Pani puri|Crisp shells filled with spicy, minty water. One bite.|332003
-* Masala chai|Masala chai|Milky tea boiled with ginger and cardamom.|002023
-~ Korma 111033|Dal tadka 110023|Aloo gobi 200013|Sambar 230013|Goan fish curry 220023|Chana masala 220013|Vegetable biryani 211023
+@other-south-asian||Other South Asian||India's neighbors, from the Himalayas to the Indian Ocean: Pakistani grills, Nepali dumplings, Sri Lankan coconut curries.
++ Momo (food)|Momo|Himalayan dumplings with fiery tomato chutney.|210112
++ Nihari|Nihari|Beef shank stewed overnight. Pakistani.|210133
++ Seekh kebab|Seekh kebab|Spiced ground meat on a skewer.|200023
++ Kacchi biryani|Kacchi biryani|Bangladesh's wedding rice, with mutton cooked in the pot.|211033
+* Kottu roti|Kottu|Sri Lankan flatbread chopped with egg and curry on a hot griddle.|301122
+* Ema datshi|Ema datshi|Bhutan's chilies in cheese sauce.|300130
+* Haleem|Haleem|Wheat, lentils and meat pounded into a thick stew.|210033
+* Thukpa|Thukpa|Tibetan noodle soup.|100201
+= Aromatic: cumin, coriander, cardamom, roasted curry powder, curry leaves
+= Spicy: green and dried chilies, black pepper, Sichuan pepper in the mountains
+= Rich: coconut milk, bone marrow, cheese
+= Umami: slow-cooked beef, dried fish
+> Don't expect an Indian menu. Look for the dishes named here.
+> Pakistani and Bangladeshi places are usually halal and often busiest late.
+> At a Himalayan restaurant, start with the momos.
+~ Chicken karahi 320013|Dal bhat 110113|Hoppers 000011|Mustard fish 220112|Chapli kebab 210023|Lamprais 210123
 
-@pakistani|indian-and-south-asian|Pakistani|پاکستانی کھانا|Meat, charcoal and slow heat. Bolder and beefier than most Indian food, and halal.
+@pakistani|other-south-asian|Pakistani|پاکستانی کھانا|Meat, charcoal and slow heat. Bolder and beefier than most Indian food, and halal.
 ! Beef and lamb|Kebabs, shanks and trotters.
 ! Named for the pan|Karahi is both the wok and the dish.
 ! All-day breakfast|Nihari and halwa poori draw weekend crowds.
@@ -263,7 +271,7 @@
 * Sajji|Sajji|Whole lamb or chicken roasted by the fire. From Balochistan.|000021
 ~ Beef korma 210033|Daal chawal 110013|Aloo gosht 200023|Halwa poori 212022
 
-@bangladeshi|indian-and-south-asian|Bangladeshi|বাংলাদেশী খাবার|River fish, mustard and rice, with rich biryanis for weddings. Many US Indian restaurants are run by Bangladeshis.
+@bangladeshi|other-south-asian|Bangladeshi|বাংলাদেশী খাবার|River fish, mustard and rice, with rich biryanis for weddings. Many US Indian restaurants are run by Bangladeshis.
 ! Fish and rice|A proverb says that's what makes a Bengali.
 ! Mustard oil|Sharp, and everywhere.
 ! Mashes|Bhorta turns almost anything into a side dish.
@@ -274,7 +282,7 @@
 * Pitha|Pitha|Rice cakes for winter, sweet or savory.|002010
 ~ Beef bhuna 200023|Dried fish mash 300301|Morog polao 101023|Fuchka 232002|Fish curry 210113|Dal 110013
 
-@nepali|indian-and-south-asian|Nepali|नेपाली खाना|Rice, lentils and greens, dumplings and smoky meats, between India and Tibet.
+@nepali|other-south-asian|Nepali|नेपाली खाना|Rice, lentils and greens, dumplings and smoky meats, between India and Tibet.
 ! Dal bhat|Eaten twice a day by many, with free refills.
 ! Fermented greens|Gundruk gives soups a sour kick.
 ! Newari food|The Kathmandu Valley's own cuisine, great with a drink.
@@ -286,7 +294,7 @@
 * Sel roti|Sel roti|A sweet, crisp rice ring for festivals.|002010
 ~ Gundruk soup 130200|Aloo tama 230002|Tomato achar 330002|Choila 310012|Goat curry 200023|Lentil soup 010013
 
-@sri-lankan|indian-and-south-asian|Sri Lankan|ශ්‍රී ලාංකික ආහාර|Darker roasted spices, more coconut and more chili than most Indian food.
+@sri-lankan|other-south-asian|Sri Lankan|ශ්‍රී ලාංකික ආහාර|Darker roasted spices, more coconut and more chili than most Indian food.
 ! Rice and curry|Always several curries, never one.
 ! Coconut everywhere|Milk, oil and freshly grated.
 ! Goraka|A sour dried fruit that seasons fish.
@@ -297,7 +305,7 @@
 * Kiribath|Kiribath|Coconut milk rice for new beginnings.|000020
 ~ Devilled chicken 322212|Sour fish curry 230203|Dal curry 100023|Black pork curry 310023|Jackfruit curry 200023|Eggplant moju 222112
 
-@bhutanese|indian-and-south-asian|Bhutanese|འབྲུག་གི་བཟའ་འཐུང|Chilies as a vegetable, not a seasoning. Plus cheese, on nearly everything.
+@bhutanese|other-south-asian|Bhutanese|འབྲུག་གི་བཟའ་འཐུང|Chilies as a vegetable, not a seasoning. Plus cheese, on nearly everything.
 ! Very hot|It may be the spiciest food in the region.
 ! Red rice|Nutty, soft and pink.
 ! In the US|Often on Nepali menus, since many families are Nepali-speaking.
@@ -306,7 +314,7 @@
 * Butter tea|Suja|Salty butter tea.|000030
 ~ Pork with chilies 300220|Chicken with chilies 300102|Potatoes and cheese 200130|Dried beef and cheese 300230|Chili salsa 320101|Buckwheat noodles 200021
 
-@tibetan|indian-and-south-asian|Tibetan|བོད་ཟས|High-altitude comfort food: noodles, dumplings, barley and beef, gently seasoned.
+@tibetan|other-south-asian|Tibetan|བོད་ཟས|High-altitude comfort food: noodles, dumplings, barley and beef, gently seasoned.
 ! Mild|The heat is in the sauce on the side.
 ! Barley|Roasted into tsampa, the staple.
 ! Queens and Minneapolis|Two good places to look.
@@ -317,7 +325,7 @@
 * Tsampa|Tsampa|Roasted barley flour, kneaded with tea.|000010
 ~ Beef and radish stew 000112|Spicy fried beef 300202|Steamed bread 000000|Thenthuk 100201|Butter tea 000030
 
-@punjabi-and-north-indian|indian-and-south-asian|Punjabi|ਪੰਜਾਬੀ ਖਾਣਾ|The food most Americans picture as Indian: tandoors, cream, butter and big breads.
+@punjabi-and-north-indian|indian|Punjabi|ਪੰਜਾਬੀ ਖਾਣਾ|The food most Americans picture as Indian: tandoors, cream, butter and big breads.
 ! Tandoor|Clay ovens for bread and meat.
 ! Dairy|Butter, yogurt, paneer and lassi.
 ! Dhabas|Roadside truck stops set the style.
@@ -328,7 +336,7 @@
 * Kulcha|Amritsari kulcha|Stuffed, blistered bread with chickpeas.|110022
 ~ Tandoori chicken 220013|Rajma 210013|Palak paneer 110023|Amritsari fish 220013|Kadhi 130013
 
-@mughlai-and-awadhi|indian-and-south-asian|Mughlai and Awadhi|मुग़लई|Court cooking from Delhi and Lucknow. Slow, perfumed and rich, more fragrant than hot.
+@mughlai-and-awadhi|indian|Mughlai and Awadhi|मुग़लई|Court cooking from Delhi and Lucknow. Slow, perfumed and rich, more fragrant than hot.
 ! Dum|Pots sealed with dough and cooked in their own steam.
 ! Nuts and cream|They thicken the sauces.
 ! Perfume|Saffron, cardamom, rose water.
@@ -338,7 +346,7 @@
 * Nihari|Nihari|Slow-stewed shanks for breakfast.|210133
 ~ Seekh kebab 200023|Paneer in nut gravy 102033|Rogan josh 210023|Pasanda 111033
 
-@gujarati|indian-and-south-asian|Gujarati|ગુજરાતી ખાણું|Mostly vegetarian, and famous for putting a little sweetness in savory food.
+@gujarati|indian|Gujarati|ગુજરાતી ખાણું|Mostly vegetarian, and famous for putting a little sweetness in savory food.
 ! Sweet, sour, salty|Jaggery goes in the dal.
 ! Snacks|Farsan are steamed or fried bites of chickpea flour.
 ! The thali|It keeps coming until you say stop.
@@ -348,7 +356,7 @@
 * Thepla|Thepla|Spiced fenugreek flatbread. Every traveler packs it.|110012
 ~ Gujarati dal 122013|Gujarati kadhi 122012|Khichdi 000011|Handvo 111012|Bateta nu shaak 212012
 
-@mumbai-and-maharashtrian|indian-and-south-asian|Mumbai and Maharashtrian|मराठी जेवण|India's best-known street snacks, and home cooking with peanuts, coconut and goda masala.
+@mumbai-and-maharashtrian|indian|Mumbai and Maharashtrian|मराठी जेवण|India's best-known street snacks, and home cooking with peanuts, coconut and goda masala.
 ! Pav|Soft bread rolls, a Portuguese leftover.
 ! Chaat by the beach|Crunchy, tangy, eaten standing up.
 ! Inland is hotter|Kolhapur's curries are fierce.
@@ -359,7 +367,7 @@
 * Puran poli|Puran poli|Flatbread filled with sweet lentils.|003022
 ~ Kolhapuri chicken 300023|Sabudana khichri 110010|Amti 122013|Thalipeeth 100012|Fish thali 220023
 
-@tamil-and-chettinad|indian-and-south-asian|Tamil and Chettinad|தமிழ் உணவு|Rice, lentils and tamarind, with the peppery meat curries of the Chettiar merchants.
+@tamil-and-chettinad|indian|Tamil and Chettinad|தமிழ் உணவு|Rice, lentils and tamarind, with the peppery meat curries of the Chettiar merchants.
 ! Fermented batter|It makes dosas and idlis light and tangy.
 ! Chettinad|Fresh-ground spices and lots of black pepper.
 ! Filter coffee|Strong, milky, poured from a height.
@@ -370,7 +378,7 @@
 * Pongal (dish)|Pongal|Soft rice and lentils with ghee and pepper.|100022
 ~ Rasam 230003|Curd rice 020011|Medu vada 100011|Fish curry 330013|Lemon rice 130012|Mutton chukka 300013
 
-@telugu-andhra-and-hyderabadi|indian-and-south-asian|Andhra and Hyderabadi|తెలుగు వంటకాలు|Some of the hottest food in India, next to a grand city of biryani.
+@telugu-andhra-and-hyderabadi|indian|Andhra and Hyderabadi|తెలుగు వంటకాలు|Some of the hottest food in India, next to a grand city of biryani.
 ! Chili country|Andhra grows them, and uses them.
 ! Sour leaves|Gongura brings the tang.
 ! Hyderabad|Mughal technique, southern heat.
@@ -380,7 +388,7 @@
 * Pulihora|Pulihora|Tamarind rice with peanuts.|230012
 ~ Gongura mutton 330013|Chili fritters 310011|Gutti vankaya 221022|Andhra chicken curry 300023|Tomato pappu 220012
 
-@kerala|indian-and-south-asian|Kerala|കേരള ഭക്ഷണം|Coconut, curry leaves, black pepper and seafood, from India's green southwest coast.
+@kerala|indian|Kerala|കേരള ഭക്ഷണം|Coconut, curry leaves, black pepper and seafood, from India's green southwest coast.
 ! Coconut in everything|Milk, oil and grated flesh.
 ! Beef and seafood|Both far more common here than in most of India.
 ! Lacy breads|Soft appams soak up stew.
@@ -392,7 +400,7 @@
 * Avial|Avial|Mixed vegetables in coconut and yogurt.|120022
 ~ Red fish curry 330023|Coconut fish stew 110122|Black chickpea curry 200023|Cabbage thoran 100012|Chicken roast 300023|Prawn curry 220023
 
-@karnataka-and-udupi|indian-and-south-asian|Karnataka and Udupi|ಕರ್ನಾಟಕ ಅಡುಗೆ|Temple-town vegetarian cooking. Udupi restaurants spread the masala dosa around the world.
+@karnataka-and-udupi|indian|Karnataka and Udupi|ಕರ್ನಾಟಕ ಅಡುಗೆ|Temple-town vegetarian cooking. Udupi restaurants spread the masala dosa around the world.
 ! Udupi|Named for a temple town, with no onion or garlic in its strict form.
 ! A hint of jaggery|Sambar here is sweeter.
 ! Coast and inland|Seafood by the sea, millet on the plateau.
@@ -404,7 +412,7 @@
 * Mysore pak|Mysore pak|Ghee, sugar and chickpea flour.|003030
 ~ Udupi sambar 122013|Idli 110001|Kosambari 110011|Ghee roast chicken 321033|Rasam 230003
 
-@bengali|indian-and-south-asian|Bengali|বাঙালি খাবার|Fish, mustard and the best-loved sweets in India, from Kolkata.
+@bengali|indian|Bengali|বাঙালি খাবার|Fish, mustard and the best-loved sweets in India, from Kolkata.
 ! Courses|Bengalis eat in order, bitter first and sweet last.
 ! Mustard|Oil, seeds and paste.
 ! Sweets|Mostly made from fresh cheese.
@@ -416,7 +424,7 @@
 * Mishti doi|Mishti doi|Caramel-sweet baked yogurt.|013020
 ~ Prawns in coconut 101033|Bitter vegetable stew 001012|Chana dal with coconut 101022|Mustard fish 210122|Aloo dum 201013|Fried eggplant 100011
 
-@goan-and-konkani|indian-and-south-asian|Goan|गोंयचें जेवण|Portuguese vinegar meets Indian chilies and coconut, by the sea.
+@goan-and-konkani|indian|Goan|गोंयचें जेवण|Portuguese vinegar meets Indian chilies and coconut, by the sea.
 ! Vinegar|Rare in Indian cooking, basic here.
 ! Pork|From the region's Catholic kitchens.
 ! Fish curry rice|What most people actually eat.
@@ -426,7 +434,7 @@
 * Bebinca|Bebinca|A layered coconut milk cake.|003031
 ~ Fish curry 220023|Chicken cafreal 220013|Prawn balchao 321213|Chorizo 220022|Sol kadhi 120021
 
-@indo-chinese|indian-and-south-asian|Indo-Chinese|Desi Chinese|Kolkata's Chinese community started it, and India fell in love: soy sauce, green chili and garlic.
+@indo-chinese|indian|Indo-Chinese|Desi Chinese|Kolkata's Chinese community started it, and India fell in love: soy sauce, green chili and garlic.
 ! Dry or gravy|Most dishes come both ways.
 ! Manchurian|It has nothing to do with Manchuria.
 ! Hakka noodles|Named for the cooks, not for a dish in China.

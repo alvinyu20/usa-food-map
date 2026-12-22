@@ -31,7 +31,7 @@ export const atlas = {
   load() {
     this.wait ||= Promise.all([get("data/cities.json"), get("data/city-names.json"), get("data/regions.json")]).then(([list, names, regions]) => {
       this.regions = regions;
-      this.list = list.map((c) => ({ ...c, top: c.top.map(row), punch: c.punch.map(row), title: `${c.name}, ${c.state}` }));
+      this.list = list.map((c) => ({ ...c, top: c.top.map(row), punch: c.punch.map(row), all: (c.all || []).map(([id, score, rank, hub]) => ({ id, score, rank, hub })), title: `${c.name}, ${c.state}` }));
       this.names = Object.entries(names);
       this.byId = new Map(this.list.map((c) => [c.id, c]));
       return this.list;

@@ -237,7 +237,7 @@ a{color:#ffd08a}
 .go-for em,.heavy em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums}
 .go-for b{display:block}.go-for b::first-letter{text-transform:uppercase}
 .go-for em{position:absolute;top:-3px;left:-3px;font-size:14px;background:var(--glow);color:var(--night);border-radius:10px;padding:5px 8px 1px}
-#more{margin:16px 0 0;color:var(--glow);font-weight:600}
+#more,#rest{display:block;margin:16px 0 0;color:var(--glow);font-weight:600}
 .heavy{margin:10px -10px 0}
 .heavy a{display:grid;grid-template-columns:50px 1fr auto;gap:14px;align-items:center;color:var(--ink);text-decoration:none;border-radius:12px;padding:7px 10px;line-height:1.2;transition:background .12s}
 .heavy a:hover{background:var(--hover)}
@@ -373,3 +373,15 @@ dialog[open]{animation:rise .22s var(--ease)}
   #about{padding:22px 20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sizes{display:flex;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:3px}
+.sizes button{flex:1;text-align:center;padding:9px 6px 6px;border-radius:9px;font-weight:650;color:var(--soft);white-space:nowrap}
+.sizes button:hover{color:var(--ink)}
+.sizes button[aria-pressed=true]{background:var(--hover);color:var(--ink)}
+.within{list-style:none;margin:8px 0 18px;padding:0}
+.within a,.every a{display:flex;align-items:center;gap:12px;padding:8px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.within a>span:first-child,.every a>span:first-of-type{flex:1;min-width:0}
+.within small{display:block;font-size:14px;color:var(--soft)}
+.within a:hover b,.every a:hover b{text-decoration:underline}
+.every{margin:8px 0 6px}.every a[hidden]{display:none}
+.every img{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover}
+.every b{font-weight:650}.every small{margin-left:8px;font-size:14px;color:var(--soft)}

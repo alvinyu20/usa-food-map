@@ -24,18 +24,18 @@ SHOWN = [("spicy", "Spicy"), ("sour", "Sour"), ("sweet", "Sweet"), ("savory", "U
 # The photo that stands for a cuisine, where the first dish is not the best picture
 HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm", "taiwanese": "Beef noodle soup",
         "malaysian-singaporean-and-indonesian": "Nasi lemak", "burmese-cambodian-and-lao": "Lahpet",
-        "indian-and-south-asian": "Thali", "pakistani": "Nihari", "nepali": "Nepalese cuisine", "sri-lankan": "Lamprais",
+        "indian": "Thali", "other-south-asian": "Momo (food)", "pakistani": "Nihari", "nepali": "Nepalese cuisine", "sri-lankan": "Lamprais",
         "bangladeshi": "Kala bhuna", "filipino": "Philippine adobo", "beijing-and-shandong": "Zhajiangmian",
         "cantonese-and-hong-kong": "Har gow",
         "viet-cajun": "Crayfish as food", "northeastern": "Di san xian", "hmong": "Larb", "kerala": "Sadhya",
         "hakka": "Abacus seeds", "teochew": "Kway chap", "isan": "Green papaya salad", "lao": "Khao poon",
-        "central-asian": "Kabuli palaw", "afghan": "Kabuli palaw", "uzbek": "Samsa (food)", "indian": "Tandoori chicken", "middle-eastern": "Hummus",
+        "central-asian": "Kabuli palaw", "afghan": "Kabuli palaw", "uzbek": "Samsa (food)", "middle-eastern": "Hummus",
         "lebanese": "Tabbouleh", "syrian": "Muhammara", "palestinian": "Maqluba", "yemeni": "Saltah",
         "persian": "Ghormeh sabzi", "turkish": "Lahmacun", "israeli": "Shakshouka", "egyptian": "Koshary",
         "moroccan": "Tajine", "armenian": "Khorovats", "ethiopian-and-eritrean": "Injera", "ethiopian": "Doro wat",
         "other-african": "Jollof rice", "nigerian": "Jollof rice", "senegalese-and-gambian": "Yassa (food)", "ghanaian": "Waakye",
         "italian": "Lasagna", "neapolitan": "Neapolitan pizza", "greek": "Greek salad",
-        "french": "Steak frites", "spanish-and-portuguese": "Paella", "spanish": "Paella", "portuguese": "Pastel de nata",
+        "french": "Steak frites", "spanish": "Paella", "portuguese": "Pastel de nata",
         "british-german-and-nordic": "Fish and chips", "german": "Bratwurst", "british": "Fish and chips", "irish": "Irish stew",
         "scandinavian-and-finnish": "Gravlax", "austrian-and-swiss": "Wiener schnitzel", "eastern-european": "Borscht", "polish": "Pierogi",
         "ukrainian": "Borscht", "russian": "Pelmeni", "hungarian": "Goulash", "czech-and-slovak": "Svíčková",
@@ -73,7 +73,7 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
 LANG = {"chinese": "zh", "taiwanese": "zh", "japanese": "ja", "korean": "ko", "thai": "th", "burmese": "my", "cambodian": "km",
         "lao": "lo", "pakistani": "ur", "bangladeshi": "bn", "bengali": "bn", "gujarati": "gu", "tamil-and-chettinad": "ta",
         "telugu-andhra-and-hyderabadi": "te", "kerala": "ml", "karnataka-and-udupi": "kn", "sri-lankan": "si", "tibetan": "bo",
-        "nepali": "hi", "indian": "hi", "indian-and-south-asian": "hi"}
+        "nepali": "hi", "indian": "hi"}
 CRAVINGS = {
     "Noodles": "Lo mein|Dandan noodles|Lanzhou beef noodle soup|Wonton noodles|Zhajiangmian|Biangbiang noodles|Liangpi|Hokkien mee|Misua|Kway chap|Crossing-the-bridge noodles|Mixian (noodle)|Luosifen|Guangxi cuisine|Beef noodle soup|Oyster vermicelli|Danzai noodles|Ramen|Tonkotsu ramen|Tsukemen|Udon|Soba|Sanuki udon|Japchae|Naengmyeon|Jajangmyeon|Jjamppong|Pho|Bún thịt nướng|Bún bò Huế|Mì Quảng|Cao lầu|Bún chả|Pad thai|Khao soi|Boat noodles|Nam ngiao|Pancit|La Paz Batchoy|Laksa|Char kway teow|Mie goreng|Mohinga|Kuyteav|Ohn no khao swè|Nan gyi thoke|Khao piak sen|Khao poon|Thukpa|Lasagna|Carbonara|Spaghetti alla puttanesca|Erkuai|Laghman (food)|Tsuivan|Beshbarmak|Ash reshteh|Tallarín saltado|Sapasui|Saimin|Cacio e pepe|Amatriciana sauce|Pasta alla Norma|Pasta con le sarde|Tortellini|Tagliatelle|Bolognese sauce|Spaghetti and meatballs|Baked ziti|Pastitsio|Spätzle|Miso ramen|Kitakata ramen|Wanko soba|Kishimen|Miso-nikomi udon|Kitsune udon|Champon|Okinawa soba|Milmyeon|Makguksu|Gogi-guksu|Hủ tiếu|Bún mắm|Pad see ew|Spaghetti alle vongole",
     "Soup and stew": "Hot pot|Lanzhou beef noodle soup|Wonton noodles|Instant-boiled mutton|Paomo|Buddha Jumps Over the Wall|Suan cai|Miso soup|Kimchi-jjigae|Doenjang-jjigae|Samgyetang|Sundubu-jjigae|Seolleongtang|Gamjatang|Haejang-guk|Pho|Bún bò Huế|Canh chua|Tom yum|Sinigang|Bulalo|Dinengdeng|Papaitan|Bak kut teh|Soto ayam|Rawon|Samlar machu|Samlar kako|Or lam|Nihari|Haleem|Hyderabadi haleem|Manchow soup|Thukpa|Sambar (dish)|Saltah|Doro wat|Mafé|Ghormeh sabzi|Coq au vin|Caldo verde|Irish stew|Borscht|Goulash|Matzah ball soup|Pozole|Pepián|Feijoada|Moqueca|Encebollado|Sancocho|Gumbo|Tajine|Étouffée|Ramen|Mansaf|Chuchvara|Fahsa|Harira|Chorba|Mulukhiyah|Piti (food)|Zigni|Shiro (food)|Egusi|Groundnut stew|Peppersoup|Palm butter|Ndolé|Cachupa|Kedjenou|Saka-saka|Osso buco|Avgolemono|French onion soup|Beef bourguignon|Bouillabaisse|Cassoulet|Gazpacho|Marmitako|Carbonade flamande|Żurek|Shchi|Halászlé|Chicken paprikash|Šaltibarščiai|Kharcho|Tafelspitz|Birria|Carne en su jugo|Sopa de lima|Caldo de queso|Chilpachole|Chili con carne|Posole|Kak'ik|Sopa de caracol|Hudut|Ajiaco|Sopa de maní|Cazuela|Pepperpot|Oxtail|Soup joumou|Callaloo|Oil down|Cioppino|Tashrib|Begova čorba|Ciorbă de burtă|Tarator|Soup curry|Ishikari nabe|Imoni|Kiritanpo|Chankonabe|Motsunabe|Budae-jjigae|Sinseollo|Dwaeji-gukbap|Mandu-guk|Chupe de camarones|Inchicapi|Tacacá|Bobó de camarão",
@@ -86,6 +86,7 @@ CRAVINGS = {
     "Fried and crispy": "General Tso's chicken|Orange chicken|Egg roll|Crab rangoon|Cashew chicken|Laziji|Shengjian mantou|Stinky tofu|Chai tow kway|Ngo hiang|Taiwanese fried chicken|Tempura|Tonkatsu|Karaage|Kushikatsu|Agedashi dofu|Korean fried chicken|Yangnyeom chicken|Padak|Pajeon|Kkanpunggi|Tangsuyuk|Chả giò|Bánh xèo|Lumpiang Shanghai|Sisig|Bagnet|Samosa|Panipuri|Sel roti|Sha phaley|Kerala beef fry|Gobi manchurian|Chilli chicken|Kibbeh|Schnitzel|Wiener schnitzel|Patatas bravas|Fish and chips|Milanesa|Empanada|Griot (food)|Fried chicken|Vigorón|Falafel|Samsa (food)|Khuushuur|Brik|Sambusa|Akara|Kelewele|Alloco|Arancini|Pizza fritta|Carciofi alla giudia|Chicken parmesan|Spanakopita|Croquette|Smažený sýr|Lángos|Chicken Kiev|Pirozhki|Potato pancake|Carnitas|Nachos|Pollo con tajadas|Fry jack|Coxinha|Acarajé|Tequeño|Tostones|Alcapurria|Vaca frita|Chicharrón|Pholourie|Conch fritter|French fries|Rösti|Fish taco|Silpancho|Tahdig|Banitsa|Tebasaki|Misokatsu|Takoyaki|Chicken nanban|Gamja-jeon|Bindae-tteok",
     "Sweet": "Fortune cookie|Tanghulu|Bubble tea|Red tortoise cake|Vietnamese iced coffee|Egg coffee|Mango sticky rice|Halo-halo|Cendol|Kaya toast|Masala chai|Pitha|Puran poli|Mysore pak|Rasgulla|Mishti doi|Bebinca|Knafeh|Pastel de nata|Kolach (cake)|Croissant|Baklava|Baursak|Loukoumades|Tiramisu|Cannoli|Crêpe|Churro|Basque cheesecake|Sticky toffee pudding|Cinnamon roll|Apple strudel|Belgian waffle|Pannenkoek|Stroopwafel|Pączki|Kürtőskalács|Papanași|Tufahija|Churchkhela|Mandazi|Melktert|Uchepo|Sopaipilla|Biscochito|Picarones|Brigadeiro|Alfajor|Torta frita|Flan|Tembleque|Habichuelas con dulce|Guava duff|Shave ice|Malasada|Haupia|Pavlova (dessert)|Lamington|Beignet|Sweet potato pie|Candied sweet potatoes|Yatsuhashi|Momiji manjū|Sata andagi|Ssiat hotteok|Omegi-tteok|Suspiro de limeña|Romeu e Julieta|Açaí na tigela|Sfogliatella|Banana pudding",
 }
+MOVED = {"indian-and-south-asian": "indian", "spanish-and-portuguese": "spanish"}
 INDEX = {c["id"]: c for c in read("data/map/index.json")}
 PHOTOS = read("data/pages/photos.json")
 PAGES = guides.load()
@@ -185,7 +186,7 @@ def page(i):
 {f'<section><h2>{"Then try" if cards else "What to try"}</h2><div class="rows">{rows}</div></section>' if rows else ""}
 {plates}
 {f'<section class="eat"><h2>How to eat it</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in p["eat"])}</ul></section>' if p["eat"] else ""}
-{f'<section class="where"><h2>{"Where it's most likely" if INDEX[i].get("est") else "Where to find it"}</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">Open the map</a>'}</section>' if where else ""}
+{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">Open the map</a>'}</section>' if where else ""}
 {f'<section><h2>More {e(up["name"])}</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
 </main>
 <footer>
@@ -389,6 +390,9 @@ def main():
     for i in PAGES:
         (food / i).mkdir()
         (food / i / "index.html").write_text(page(i))
+    for old, new in MOVED.items():  # keep old links working
+        (food / old).mkdir()
+        (food / old / "index.html").write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0;url=../{new}/"><a href="../{new}/">This guide moved</a>')
     dump = lambda p, d: (ROOT / p).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     (ROOT / "credits.html").write_text(credits())
     outline()

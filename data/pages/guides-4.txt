@@ -94,37 +94,29 @@
 > Go to a bakery early. Croissants are at their best in the morning.
 ~ Mussels in white wine 010212|Duck confit 000231|Roast chicken 000222|Salade nicoise 020211|Pâté 000231|Sole in butter 010120|Leek and potato soup 000121
 
-@spanish-and-portuguese||Spanish and Portuguese||Seafood, ham, garlic and olive oil. Similar pantries, different rhythms: Spain snacks, Portugal simmers.
-+ Paella|Paella|Saffron rice, cooked wide and thin.|000222
-+ Tapas|Tapas|Small plates to share, one round at a time.|010221
-+ Pastel de nata|Pastel de nata|Blistered custard tart.|002021
-+ Churro|Churros|Fried dough for dipping in chocolate.|002020
-* Jamón ibérico|Jamon iberico|Cured ham from black pigs, sliced thin.|000330
-* Bacalhau|Bacalhau|Salt cod, cooked hundreds of ways.|010221
-* Pulpo a la gallega|Galician octopus|Tender octopus with paprika and oil.|100121
-* Gazpacho|Gazpacho|Cold tomato soup.|020112
-= Spicy: piri-piri, hot paprika
-= Umami: cured ham, salt cod, sausage
-= Rich: olive oil, egg yolk
-= Fragrant: smoked paprika, saffron, garlic, bay
-> In a tapas bar, order two or three plates, then order again.
-> Portuguese portions are big. One plate often feeds two.
-> Dinner runs late, and lunch is the main event.
-~ Garlic shrimp 100122|Piri-piri chicken 310112|Grilled sardines 010201|Kale soup 000211|Potato omelette 000120|Clams with garlic 010202
-
-@spanish|spanish-and-portuguese|Spanish|Cocina española|Great ingredients, little fuss. Ham, seafood, eggs, potatoes and very good olive oil.
+@spanish||Spanish|Cocina española|Great ingredients, little fuss. Ham, seafood, eggs, potatoes and very good olive oil.
 ! Many Spains|Rice in Valencia, octopus in Galicia, cold soups in Andalusia.
 ! Smoked paprika|Pimenton gives chorizo its color and smoke.
 ! Mild|Hardly anything is hot, though people often expect it.
++ Tapas|Tapas|Small plates to share, one round at a time.|010221
 + Paella|Paella|From Valencia, where the classic has chicken and rabbit.|000222
 + Jamón ibérico|Jamon iberico|Nutty, silky cured ham.|000330
 + Patatas bravas|Patatas bravas|Fried potatoes with a lightly spicy sauce.|110021
 * Spanish omelette|Tortilla|Thick potato and egg omelette.|000120
 * Gambas al ajillo|Garlic shrimp|Sizzling in oil with garlic and chili.|100122
 * Croquette|Croquetas|Crisp outside, creamy ham filling.|000230
+* Churro|Churros|Fried dough for dipping in chocolate.|002020
+* Pulpo a la gallega|Galician octopus|Tender octopus with paprika and oil.|100121
+* Gazpacho|Gazpacho|Cold tomato soup.|020112
+= Umami: cured ham, sausage, anchovies
+= Rich: olive oil, egg yolk
+= Fragrant: smoked paprika, saffron, garlic
+= Sour: sherry vinegar, tomato
+> Order two or three small plates, then order again.
+> Dinner runs late, and lunch is the main event.
 ~ Gazpacho 020112|Grilled squid 010111|Bean and sausage stew 000331|Octopus with paprika 100121|Tomato bread 010111
 
-@basque|spanish-and-portuguese|Basque|Euskal sukaldaritza|Pintxos on toothpicks in Spain. Boardinghouse feasts in Nevada, Idaho and California.
+@basque|spanish|Basque|Euskal sukaldaritza|Pintxos on toothpicks in Spain. Boardinghouse feasts in Nevada, Idaho and California.
 ! Pintxos|One perfect bite on bread, eaten standing up.
 ! Sheepherders|Basque immigrants opened boardinghouses across the American West.
 ! Family style|Soup, salad, beans, stew and then the steak.
@@ -135,7 +127,7 @@
 * Picon punch|Picon punch|The bittersweet cocktail of Basque American bars.|012001
 ~ Lamb stew 010222|Grilled steak 000221|Cod in green sauce 010212|Garlic soup 100211|Chorizo sandwich 100231|Squid in ink 010310
 
-@portuguese|spanish-and-portuguese|Portuguese|Cozinha portuguesa|Salt cod, grilled fish, garlic and wine. Home cooking in generous portions.
+@portuguese||Portuguese|Cozinha portuguesa|Salt cod, grilled fish, garlic and wine. Home cooking in generous portions.
 ! Bacalhau|People say there's a recipe for every day of the year.
 ! Empire of spice|Piri-piri came back from Africa, with chilies from the Americas.
 ! Where to look|Newark, Fall River, New Bedford and San Jose.
@@ -145,6 +137,12 @@
 * Caldo verde|Caldo verde|Potato and kale soup with sausage.|000211
 * Carne de porco à alentejana|Pork and clams|Pork marinated in wine and pepper, with clams.|110212
 * Francesinha|Francesinha|Porto's meat sandwich under cheese and beer sauce.|110331
+= Spicy: piri-piri
+= Umami: salt cod, sausage, shellfish
+= Rich: olive oil, egg yolk
+= Fragrant: garlic, bay, cilantro
+> Portions are big. One plate often feeds two.
+> Finish with a warm custard tart and an espresso.
 ~ Grilled sardines 010201|Octopus rice 010211|Clams with garlic and cilantro 010203|Seafood stew 110212|Steak with egg 010221
 
 @british-german-and-nordic||British, German and Nordic||Northern comfort: roasts, sausages, potatoes, pies and good bread. Mustard and pickles do the seasoning.

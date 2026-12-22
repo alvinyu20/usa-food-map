@@ -10,18 +10,20 @@ The map scores areas, not restaurants. A high score means a large community and 
 
 - **Community:** how many people of that ethnic group live nearby, and their share of the population. People born in the home country count double.
 - **Supply:** how many restaurants of that cuisine are nearby, and their share of all places to eat.
-- **Grouped categories:** everyone in the group and all of its restaurants are pooled into one score. Each area then shows each cuisine's part in it: the average of its share of people and of restaurants. Regional styles (Sichuan, Oaxacan) are compared by restaurants only.
-- **Chains:** national chains and supermarket counters (`chains.txt`) are left out of every cuisine's count.
+- **Nearby is not a fixed distance.** A fixed circle favors dense cities, so each area grows until it holds 300,000 residents (`CROWD`). That is a couple of miles in Brooklyn and up to about 18 in the country.
+- **Two rankings.** `hubs` are these smaller areas. `metros` score each metro area as one place: half on everyone and every restaurant in it, half on its strongest cluster. City pages use the metro ranking.
+- **One scale for the whole site** (`one_scale`). The best area for a cuisine gets the mark its scene has earned, and the rest of that map shrinks in step. A full 100 takes about 100 restaurants and 20,000 people from that culture in one area, or about 200 restaurants for maps scored on restaurants alone. The best area for an American style gets at least 90, because nowhere does American food better. The score says how deep the scene is, not how the food tastes.
+- **What a restaurant cooks** comes from its name, the data's own tags, cuisine labels (`scripts/fetch_labels.py`), and signature dishes on its own website (`data/dishes.json`, `scripts/read_menus.py`). Ratings and reviews are not used.
+- **Loosely labeled places:** many are only filed as, say, Eastern European. For cuisines with under 400 known restaurants, each of those counts for up to 0.6 of a restaurant, times the share of the local community that comes from that country. That is how St. Louis gets its Bosnian places.
+- **Estimates:** when fewer than 60 US restaurants are known for a cuisine, its map says it is an estimate and loses 10%.
 - **Regional cuisines** use the closest count of people available: languages spoken at home, ancestry, or speakers born in one place (`speaks`, `ancestry` and `mix` in `cuisines.json`, from `scripts/fetch_languages.py`). Those are for areas of about 100,000 people, shared out by where the wider community lives. With none of these, a map uses the wider community and says so.
-- **Estimates:** when fewer than 60 US restaurants name a cuisine, its map also leans on the wider cuisine's restaurants and is marked as an estimate.
-- **Restaurants only:** Thai, French, Jewish deli, barbecue, Tex-Mex, New Mexican, Chinese American, Japanese American, and German, British and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
-- **Barbecue** counts restaurant names only (the data's barbecue tag includes Korean and Chinese grills), leaves out chains with about 35 or more locations, and gives share more weight (`size_weight`) so small barbecue towns can rank.
-- **Scale:** Italian, Mexican and soul food are nearly everywhere, so their scale is stretched to keep the best areas visible.
-- **Two distances:** everything is measured once for a short drive (about 3 to 9 miles) and once for a longer one (twice that), and the two count equally. That way spread-out cities such as Atlanta are seen whole.
+- **Restaurants only:** Thai, French, most American styles, and German, British and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
+- **Birthplaces:** American styles have no immigrant community to count, so where a style comes from adds up to 20% (`birthplace`), such as Kansas City, Memphis, Central Texas and the Carolinas for barbecue.
 - **The border:** the Census stops there, so people in Mexican border cities (`data/across-the-border.json`) count at a quarter for Mexican food.
-- **Centers:** two food centers can sit 11 km apart, so Bellevue and Seattle each get a place. Anything else keeps 25 km from its neighbors. Each area says which bigger metro it is part of (`in`).
-- **Score:** the geometric mean of the two, then put on one scale for the whole site (`one_scale`). The best area for a cuisine gets the mark its scene has earned, and the rest of that map shrinks in step. A full 100 takes about 150 restaurants and 30,000 people from that culture around one area. Maps scored on restaurants alone need about 300, or 100 for American styles, which are counted by name only. Estimates lose 15%. The score says how deep the scene is, not how the food tastes.
+- **Grouped categories** pool everyone in the group and all of its restaurants. Each area then shows each cuisine's part in it.
 - **Kept apart:** Chinese American and Japanese American have their own maps but aren't added to the American one (`apart`), because their takeout shops are everywhere.
+- **Chains:** national chains and supermarket counters (`chains.txt`) are left out of every cuisine's count.
+- **Scale:** Italian and Mexican food are nearly everywhere, so their scale is stretched to keep the best areas visible.
 
 Food writing is not part of the score. It is shown beside it and used to test it.
 
@@ -36,6 +38,7 @@ pip install -r requirements.txt
 python scripts/fetch_census.py
 python scripts/fetch_languages.py               # a 2 GB download, not kept
 python scripts/fetch_restaurants.py work        # about 8 minutes
+# optional, both already in data/labels: fetch_labels.py, and read_menus.py through the "Read menus" action
 python scripts/build_scores.py work/us_food.parquet
 python scripts/test_scores.py                         # adds its results to the pages it can test
 python scripts/build_cities.py work/us_food.parquet   # what each city is best at
@@ -56,6 +59,7 @@ No API keys needed. The site is `index.html`, `style.css`, `app.js`, `explore.js
 
 - [American Community Survey](https://www.census.gov/programs-surveys/acs), US Census Bureau
 - [Overture Maps Foundation](https://overturemaps.org) places. Mostly CDLA-Permissive-2.0, with Foursquare data under Apache-2.0
+- Cuisine labels: [Foursquare OS Places](https://opensource.foursquare.com/os-places/), November 2024 release, Apache-2.0
 - Streets: [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - Bundled: MapLibre GL JS, h3-js, topojson-client, us-atlas, Overpass font
 

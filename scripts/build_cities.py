@@ -44,7 +44,7 @@ def main():
     tracts["metro"] = tracts.geoid.str[:5].map(county)
     tx = B.xyz(tracts.lat, tracts.lon)
     ttree = cKDTree(tx)
-    rest = B.load_restaurants(sys.argv[1]).reset_index(drop=True)
+    rest = B.add_labels(B.load_restaurants(sys.argv[1]).reset_index(drop=True), config)
     rx = B.xyz(rest.lat, rest.lon)
     near = ttree.query(rx)[1]
     rest["metro"], rest["st"] = tracts.metro.to_numpy()[near], tracts.geoid.str[:2].map(B.STATES).to_numpy()[near]
@@ -70,12 +70,21 @@ def main():
             root[c["id"]], one[c["id"]] = top["id"], bool(c.get("supply_only"))
             ids.append(c["id"])
     broad = [c["id"] for c in config if c["id"] != "american"] + [p["id"] for c in config if c["id"] == "american" for p in c["parts"] if p["id"] != "chinese-american"]
-    guess = {i for i, x in index.items() if x.get("est")}  # too few restaurants to rank a city by
+    lean = lambda h: {p["id"]: p["restaurants"] * np.log2(1 + p["times"]) for p in h.get("parts", []) if p["restaurants"] >= 3 and p["times"] >= 1.1}
+    maps = {i: json.loads((ROOT / f"data/map/{i}.json").read_text()) for i in index}
+    grouped = {i for i, x in index.items() if x.get("group")}
+    # A city page uses the ranking of whole metro areas, and names the strongest part of the metro
+    whole = []
+    for i, d in maps.items():
+        spot = {h["id"]: h for h in d["hubs"]}
+        for m in d["metros"]:
+            s = spot[m["spots"][0]]
+            whole.append({"c": i, "rank": m["rank"], "score": round(m["score"]), "name": s["name"], "state": s["state"], "lat": s["lat"], "lon": s["lon"],
+                          "n": m["restaurants"], "hub": m["id"], "city": m["id"][6:], "lean": lean(m)})
+    whole = pd.DataFrame(whole)
     hubs = pd.DataFrame([{"c": i, "rank": h["rank"], "score": round(h["score"]), "in": h.get("in"), "name": h["name"], "state": h["state"], "lat": h["lat"], "lon": h["lon"],
                           "n": h["restaurants"], "hub": h["id"],
-                          "lean": {p["id"]: p["restaurants"] * np.log2(1 + p["times"]) for p in h.get("parts", []) if p["restaurants"] >= 3 and p["times"] >= 1.1}}
-                         for i, x in index.items() if i not in guess
-                         for h in json.loads((ROOT / f"data/map/{i}.json").read_text())["hubs"]])
+                          "lean": lean(h)} for i, d in maps.items() for h in d["hubs"]])
     hx = B.xyz(hubs.lat, hubs.lon)
     hubs["metro"] = tracts.metro.to_numpy()[ttree.query(hx)[1]]
     spots = {i: np.flatnonzero(h) for i, h in hits.items()}
@@ -119,6 +128,11 @@ def main():
         for k, i in enumerate(top):
             only = [j for j in ids if root[j] == i and j != i and j in first.index and n[j] >= .85 * n[i]]
             top[k] = min(only, key=lambda j: first["rank"][j]) if only else i
+        # Name the specialty when it does better nationally than its category: Bosnian, not Eastern European, in St. Louis
+        for k, i in enumerate(top):
+            star = [j for j in ids if root[j] == i and j != i and j in first.index and n[j] >= 2 and first["rank"][j] <= 3 and first["rank"][j] < first["rank"].get(i, 999)
+                    and i in grouped and first.score[j] >= .8 * first.score[i]]
+            top[k] = min(star, key=lambda j: (first["rank"][j], -times[j])) if star else i
         top.sort(key=lambda i: -first.score[i])
         if len(top) < 6:  # a small place with few entries on the national maps
             top += sorted([i for i in broad if i not in top and not any(root[j] == i for j in top) and n[i] >= 4], key=lambda i: -times[i])[:6 - len(top)]
@@ -126,7 +140,7 @@ def main():
         found, used = [], {}
         for i in sorted([i for i in ids if n[i] >= (4 if people[i] is None and i not in SMALL else 3) and times[i] >= 1.7 and i not in NOISY and i not in top[:6]], key=lambda i: -pull(i)):
             kin = used.setdefault(root[i], [])
-            if root[i] in top[:6] and n[i] >= .85 * n[root[i]] or any(root[j] == i and j != i for j in top[:6]):  # nothing new
+            if root[i] in top[:6] and n[i] >= .85 * n[root[i]] or any(root[j] == i and j != i for j in top):  # nothing new
                 continue
             if len(kin) >= 2 or i == root[i] and kin or root[i] in kin:
                 continue
@@ -135,14 +149,16 @@ def main():
             if len(found) == 6:
                 break
         strong = {i: float(pull(i)) for i in ids if n[i] >= (4 if people[i] is None and i not in SMALL else 3) and times[i] >= 1.7}
-        return [row(i) for i in top], [row(i) for i in found], strong
+        every = sorted([i for i in first.index if i not in grouped and first.score[i] >= 10], key=lambda i: (-first.score[i], first["rank"][i]))
+        return [row(i) for i in top], [row(i) for i in found], strong, [[i, int(first.score[i]), int(first["rank"][i]), first.hub[i]] for i in every]
 
     photos = json.loads((ROOT / "data/pages/city-photos.json").read_text()) if (ROOT / "data/pages/city-photos.json").exists() else {}
     cities, names, known = [], {}, {i: [] for i in ids}
     order = tracts.groupby("metro").B01003_001E.sum().sort_values(ascending=False)
     for rank, (m, heads) in enumerate(order.items(), 1):
         x, inside = info.loc[m], np.flatnonzero(rest.metro == m)
-        best, punch, strong = view(inside, np.flatnonzero(tracts.metro == m), hubs[hubs.metro == m])
+        i = slug(f"{x['name']}-{x.state}")
+        best, punch, strong, every = view(inside, np.flatnonzero(tracts.metro == m), whole[whole.city == i])
         if len(best) < 3:
             continue
         core = rest.iloc[inside]
@@ -152,7 +168,7 @@ def main():
             known[c].append((p, i, x['name'], x.state))
         others = [t for t in re.split(r"--?", x.title.rsplit(",", 1)[0])[1:3] if t not in ("Salem", "Davidson", "")]
         cities.append({"id": i, "name": x["name"], "state": x.state, "kind": "metro", "region": REGION[x.state], "people": int(round(heads, -4)), "size": rank,
-                       "lat": round(core.lat.median(), 4), "lon": round(core.lon.median(), 4), "with": others, "photo": photos.get(m, {}).get("img"), "top": best, "punch": punch})
+                       "lat": round(core.lat.median(), 4), "lon": round(core.lon.median(), 4), "with": others, "photo": photos.get(m, {}).get("img"), "top": best, "punch": punch, "all": every})
         count = rest.iloc[inside].groupby(["town", "st"]).size()
         for (t, s), k in count.items():
             if k >= 30 and t:
@@ -169,7 +185,7 @@ def main():
         at = B.xyz([h.lat], [h.lon])[0]
         close = np.linalg.norm(hx - at, axis=1) <= TOWN_KM
         inside, folk = np.flatnonzero(np.linalg.norm(rx - at, axis=1) <= TOWN_KM), np.flatnonzero(np.linalg.norm(tx - at, axis=1) <= TOWN_KM)
-        best, punch, _ = view(inside, folk, hubs[close])
+        best, punch, _, every = view(inside, folk, hubs[close])
         # A town is on the list for its own specialty, so that comes first, however narrow it is
         star = hubs[close & (hubs.name == h.name)]
         star = star.assign(k=star["rank"] + [.6 * (i in broad and any(root[j] == i for j in star.c if j != i)) for i in star.c]).sort_values(["k", "n"], ascending=[True, False])
@@ -179,15 +195,15 @@ def main():
         taken.add(i)
         cities.append({"id": i, "name": h.name, "state": h.state, "kind": "town", "region": REGION[h.state], "people": int(round(pop[folk].sum(), -3)),
                        "lat": h.lat, "lon": h.lon, "near": slug(f"{info.name[h.metro]}-{info.state[h.metro]}") if pd.notna(h.metro) else None, "part": part(h),
-                       "photo": photos.get(i, {}).get("img"), "top": best[:9], "punch": punch})
+                       "photo": photos.get(i, {}).get("img"), "top": best[:9], "punch": punch, "all": every})
         names.pop(f"{h.name}, {h.state}", None)
     # What each part of the country stands out for, for the headings on the Cities page
     regions = {}
     code, where = tracts.geoid.str[:2].map(B.STATES).map(REGION).to_numpy(), rest.st.map(REGION).to_numpy()
     for s in dict.fromkeys(REGION.values()):
-        _, _, strong = view(np.flatnonzero(where == s), np.flatnonzero(code == s), hubs[hubs.state.map(REGION) == s])
+        _, _, strong, _ = view(np.flatnonzero(where == s), np.flatnonzero(code == s), hubs[hubs.state.map(REGION) == s])
         picked = []
-        for i in sorted((i for i in strong if i not in NOISY and (not index[i].get("wider") or i == "sonoran") and (people[i] is not None or i not in guess)), key=lambda i: -strong[i]):
+        for i in sorted((i for i in strong if i not in NOISY and (not index[i].get("wider") or i == "sonoran")), key=lambda i: -strong[i]):
             if not any(root[i] == root[j] for j in picked):
                 picked.append(i)
         regions[s] = picked[:4]
