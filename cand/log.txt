@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/runner/work/usa-food-map/usa-food-map/cand/cities.py", line 6, in <module>
+    r=S.get("https://www2.census.gov/programs-surveys/metro-micro/geographic-delineation-files/list1_2023.xlsx",timeout=90); r.raise_for_status(); Path("cand/list1.xlsx").write_bytes(r.content)
+                                                                                                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://www2.census.gov/programs-surveys/metro-micro/geographic-delineation-files/list1_2023.xlsx
