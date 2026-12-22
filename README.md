@@ -54,12 +54,13 @@ No API keys needed. The site is `index.html`, `style.css`, `app.js`, `explore.js
 
 ## Home page, cities and food guides
 
-- `explore.js` is the home page. It lists every cuisine by category and every city by state, and searches both. `cities.js` loads what each city is best at.
+- `explore.js` is the home page. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
 - `scripts/build_site.py` makes the guides, `data/explore.json`, the credits and the small US map. It needs only numpy.
 - Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, and `#cuisines/uyghur` jumps to one cuisine on the home page.
 - Subcuisines are places (Sichuan, Jeolla), and dishes such as sushi or Korean barbecue go in their own row, marked `"by": "dish"` in `cuisines.json`. American food is the exception and is split by style. Add a guide in `data/pages/` and it appears on the home page.
-- The Cities side draws each state from `data/states.json`. What a state stands out for comes from `data/state-food.json`.
+- The Cities side goes by region, then metro areas of 500,000 people or more, then everywhere else. Towns inside a big metro area are listed under it. The region maps are in `data/regions.json`.
+- On a phone each tab is a short overview. `#cuisines/chinese` and `#cities/west` open one part of it.
 
 ### Cities
 

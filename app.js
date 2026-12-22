@@ -196,12 +196,12 @@ async function showCity(id) {
   $("#panel").classList.remove("deep");
   $("#browse").hidden = $("#detail").hidden = true;
   $("#city").hidden = false;
-  $("#all").href = "#cities";
-  $("#all span").textContent = "All cities";
+  $("#all").href = phone() ? `#cities/${c.region.toLowerCase()}` : "#cities";
+  $("#all span").textContent = phone() ? `Cities in the ${c.region}` : "All cities";
   const kind = (r) => explorer.byId.get(r.id), to = (r) => cityLink(r);
   const spot = (r) => (r.place && r.place !== c.name ? `<small>${esc(r.place)}</small>` : "");
   const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
-  const near = c.near ? [atlas.byId.get(c.near)].filter(Boolean) : atlas.list.filter((t) => t.near === c.id).sort((a, b) => a.top[0].rank - b.top[0].rank).slice(0, 6);
+  const near = c.near ? [atlas.byId.get(c.near)].filter(Boolean) : atlas.list.filter((t) => t.near === c.id).sort((a, b) => a.top[0].rank - b.top[0].rank);
   const plates = c.top.map((r, i) => `<a href="${to(r)}" data-pin="${r.id}" ${i > 5 ? "hidden" : ""}><span class="dish"><img src="img/plates/${kind(r).img}.webp" alt=""></span>${r.rank && r.rank <= 60 ? `<em>#${r.rank}</em>` : ""}<b>${esc(kind(r).name)}</b>${spot(r)}</a>`);
   $("#city").innerHTML = `
     ${c.photo ? `<div class="shot"><img src="img/cities/${c.photo}.webp" alt=""></div>` : ""}

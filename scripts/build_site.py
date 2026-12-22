@@ -1,6 +1,6 @@
 """Build the parts of the site that are made from the maps and the guides:
   food/<id>/index.html   one guide page per cuisine
-  data/states.json       a small map of each state for the Cities page
+  data/regions.json      a small map of each part of the country for the Cities page
   data/explore.json      what the home page shows and searches: cuisines, dishes, and the trips on its map
   img/usa.svg            the outline map behind those trips
   credits.html           every photo and its license
@@ -340,20 +340,19 @@ def outline():
     (ROOT / "img/usa.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610"><path d="{d}" fill="#26314f" stroke="#141b2e" stroke-width="1.4" stroke-linejoin="round"/></svg>')
 
 
-def states():
-    """One small map per state for the Cities page: its outline in a 100 by 100 box, its cities as dots, and what it stands out for."""
-    food, out = read("data/state-food.json"), {}
-    cities = {}
-    for c in read("data/cities.json"):
-        cities.setdefault(c["state"], []).append(c)
+def regions():
+    """A small map per part of the country for the Cities page: its outline, its cities as dots, and what it stands out for."""
+    food, cities, land = read("data/region-food.json"), read("data/cities.json"), {}
     for fips, rings in shapes():
-        code = FIPS[fips]
-        lons, lats = [p[0] for r in rings for p in r], [p[1] for r in rings for p in r]
-        lon, lat, squeeze = (min(lons) + max(lons)) / 2, (min(lats) + max(lats)) / 2, math.cos(math.radians((min(lats) + max(lats)) / 2))
-        k = 92 / max((max(lons) - min(lons)) * squeeze, max(lats) - min(lats))
-        at = lambda x, y: (50 + (x - lon) * squeeze * k, 50 - (y - lat) * k)
-        out[code] = {"d": draw(rings, at, 1, 1), "food": food.get(code, []),
-                     "dots": {c["id"]: [round(v, 1) for v in at(c["lon"], c["lat"])] for c in cities.get(code, [])}}
+        land.setdefault(REGION[FIPS[fips]], []).extend(rings)
+    out = {}
+    for name in ("West", "Midwest", "South", "Northeast"):
+        pts = [spot(*p) for r in land[name] for p in r]
+        x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
+        k = 100 / max(max(p[0] for p in pts) - x0, max(p[1] for p in pts) - y0)
+        at = lambda lon, lat: tuple((v - o) * k for v, o in zip(spot(lon, lat), (x0, y0)))
+        out[name] = {"d": draw(land[name], at, .5, 1), "box": [round(max((p[i] - o) * k for p in pts), 1) for i, o in ((0, x0), (1, y0))], "food": food[name],
+                     "dots": {c["id"]: [round(v, 1) for v in at(c["lon"], c["lat"])] for c in cities if c["region"] == name}}
     return out
 
 
@@ -361,6 +360,9 @@ FIPS = dict(zip("01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 
                 "36 37 38 39 40 41 42 44 45 46 47 48 49 50 51 53 54 55 56".split(),
                 "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM "
                 "NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()))
+REGION = {s: r for r, l in {
+    "Northeast": "CT ME MA NH RI VT NJ NY PA", "Midwest": "IL IN MI OH WI IA KS MN MO NE ND SD",
+    "South": "DE FL GA MD NC SC VA DC WV AL KY MS TN AR LA OK TX", "West": "AZ CO ID MT NV NM UT WY AK CA HI OR WA"}.items() for s in l.split()}
 LOCAL = {"basque", "sonoran", "hmong", "samoan-and-tongan", "somali"}  # no map of their own, but clearly tied to a place
 SKIP = {"Flushing", "Astoria", "Elmhurst", "Bronx", "Saint Albans", "Jacksonville"}  # parts of a bigger city
 
@@ -403,7 +405,7 @@ def main():
     outline()
     x = explore()
     dump("data/explore.json", x)
-    dump("data/states.json", states())
+    dump("data/regions.json", regions())
     print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes,", len(x["trips"]), "trips")
     print("cuisines without a photo:", [c["id"] for c in x["cuisines"] if not c["img"]])
 
