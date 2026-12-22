@@ -34,6 +34,7 @@ MENTION_KM = 30.0  # km: how close a hub must be to count as the place a writer 
 SIZE_W = 0.7       # weight of size versus local share
 MIN_CONF = 0.6     # Overture's "does this place exist" confidence
 RES = 7
+EVERYWHERE, SPREAD = 50000, 25000  # cells scoring 30+ before the scale is stretched, and after
 
 
 def xyz(lat, lon):
@@ -94,6 +95,10 @@ def load_restaurants(path):
     r = r[r.hierarchy.str.contains("/restaurant") | r.hierarchy.str.contains("cafe|coffee|bakery|sandwich|deli")]
     r = r[(r.confidence >= MIN_CONF) & (r.status != "permanently_closed") & r.name.notna()]
     r["key"] = r.name.str.lower().str.replace(r"[^\w]", "", regex=True).str[:12]
+    # A big city's name with the wrong state (San Francisco, VA) is an address mistake, not a town
+    here = r.groupby(["region", "locality"]).locality.transform("size")
+    most = here.groupby(r.locality).transform("max")
+    r["locality"] = r.locality.where(~((here < 15) & (most > 1000)))
     r["cell"] = [h3.latlng_to_cell(a, b, 9) for a, b in zip(r.lat, r.lon)]
     r = r.sort_values(["confidence", "lat", "lon", "name"], ascending=[False, True, True, True],
                       kind="stable").drop_duplicates(["key", "cell"])
@@ -170,6 +175,10 @@ def build(c, tracts, rest, hit, parts=()):
     supp = signal(S, S / np.maximum(A, 40), 1)
     raw = supp if c.get("supply_only") else np.sqrt(comm * supp)
     score = 100 * raw / raw.max()
+    if (score >= 30).sum() > EVERYWHERE:
+        # Italian or Mexican food is all over the country. Stretch the scale so the best areas still stand out
+        floor = np.sort(score)[-SPREAD]
+        score = np.where(score >= floor, 30 + 70 * (score - floor) / (100 - floor), 30 * score / floor)
 
     df = pd.DataFrame({"cell": cells, "lat": ll[:, 0], "lon": ll[:, 1], "score": score,
                        "community": 100 * comm / max(comm.max(), 1e-9), "supply": 100 * supp / supp.max(),
@@ -228,6 +237,12 @@ SHORT = {"street": "St", "avenue": "Ave", "boulevard": "Blvd", "road": "Rd", "dr
          "parkway": "Pkwy", "highway": "Hwy", "lane": "Ln", "expressway": "Expy"}
 
 
+STATES = dict(zip("01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 "
+                  "36 37 38 39 40 41 42 44 45 46 47 48 49 50 51 53 54 55 56".split(),
+                  "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM "
+                  "NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()))
+
+
 def street_name(text):
     m = STREET.match(text) if isinstance(text, str) else None
     if not m:
@@ -276,12 +291,15 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
         free[near] = False
         pins.append(mx[peak])
         core = mine.iloc[mtree.query_ball_point(mx[peak], 2.5)]
-        places = (core.locality.fillna("").str.strip().str.title() + "|" +
-                  core.region.fillna("").str[-2:]).value_counts()
-        places = places[~places.index.str.startswith("|")]
+        # The state comes from the Census tract, because a few addresses carry the wrong one
+        state = STATES[t.geoid[ttree.query(mx[peak])[1]][:2]]
+        towns = core.locality[core.region.fillna("").str[-2:] == state].dropna().str.strip().str.title()
+        towns = (towns if len(towns) else core.locality.dropna().str.strip().str.title()).value_counts()
         streets = core.street.map(street_name).dropna().value_counts()
         q, r = ttree.query_ball_point(mx[peak], 10), mtree.query_ball_point(mx[peak], 10)
-        name, state = (places.index[0] if len(places) else "|").split("|")
+        if not len(towns):
+            continue
+        name = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m[1].upper(), towns.index[0])
         hubs.append({
             "name": name, "state": state, "lat": mine.lat[peak], "lon": mine.lon[peak],
             "score": order.score[i], "community": order.community[i], "supply": order.supply[i],

@@ -1272,7 +1272,7 @@
   "top": [
    "Tarzana, CA",
    "Glendale, CA",
-   "Mclean, VA"
+   "McLean, VA"
   ],
   "areas": 56
  },
@@ -1681,7 +1681,7 @@
   "top": [
    "New York, NY",
    "San Francisco, CA",
-   "West Hollywood, CA"
+   "Washington, DC"
   ],
   "areas": 160
  },
@@ -1833,7 +1833,7 @@
      "raclette",
      "rosti"
     ],
-    "map": true
+    "map": false
    },
    {
     "id": "dutch-and-belgian",
@@ -1844,7 +1844,7 @@
      "moules frites",
      "waffles"
     ],
-    "map": true
+    "map": false
    }
   ],
   "top": [
@@ -1900,10 +1900,10 @@
   "parent": "british-german-and-nordic",
   "top": [
    "New York, NY",
-   "Boston, MA",
-   "South Yarmouth, MA"
+   "South Yarmouth, MA",
+   "Dedham, MA"
   ],
-  "areas": 17
+  "areas": 16
  },
  {
   "id": "scandinavian-and-finnish",
@@ -1921,40 +1921,6 @@
    "Racine, WI"
   ],
   "areas": 13
- },
- {
-  "id": "austrian-and-swiss",
-  "name": "Austrian and Swiss",
-  "region": "Europe",
-  "dishes": [
-   "tafelspitz",
-   "raclette",
-   "rosti"
-  ],
-  "parent": "british-german-and-nordic",
-  "top": [
-   "New York, NY",
-   "Reno, NV",
-   "Portland, OR"
-  ],
-  "areas": 6
- },
- {
-  "id": "dutch-and-belgian",
-  "name": "Dutch and Belgian",
-  "region": "Europe",
-  "dishes": [
-   "pannenkoeken",
-   "moules frites",
-   "waffles"
-  ],
-  "parent": "british-german-and-nordic",
-  "top": [
-   "Jersey City, NJ",
-   "Cincinnati, OH",
-   "Chicago, IL"
-  ],
-  "areas": 9
  },
  {
   "id": "eastern-european",
@@ -2099,7 +2065,7 @@
    "Chicago, IL",
    "Brooklyn, NY"
   ],
-  "areas": 144
+  "areas": 142
  },
  {
   "id": "polish",
@@ -2146,10 +2112,10 @@
   "parent": "eastern-european",
   "top": [
    "Brooklyn, NY",
-   "West Hollywood, CA",
+   "Los Angeles, CA",
    "Sunny Isles Beach, FL"
   ],
-  "areas": 17
+  "areas": 16
  },
  {
   "id": "czech-and-slovak",
@@ -2194,10 +2160,10 @@
   ],
   "top": [
    "Brooklyn, NY",
-   "Hewlett, NY",
-   "Virginia Beach, VA"
+   "Miami, FL",
+   "Lakewood, NJ"
   ],
-  "areas": 15
+  "areas": 39
  },
  {
   "id": "mexican",
@@ -2710,7 +2676,7 @@
    "Orlando, FL",
    "Weston, FL"
   ],
-  "areas": 90
+  "areas": 89
  },
  {
   "id": "ecuadorian",
@@ -3138,38 +3104,6 @@
      "etouffee"
     ],
     "map": true
-   },
-   {
-    "id": "native-american",
-    "name": "Native American",
-    "short": "Native American",
-    "dishes": [
-     "fry bread",
-     "bison",
-     "wild rice"
-    ],
-    "map": true
-   },
-   {
-    "id": "pennsylvania-dutch",
-    "name": "Pennsylvania Dutch",
-    "short": "Pennsylvania Dutch",
-    "dishes": [
-     "chicken pot pie",
-     "scrapple",
-     "shoofly pie"
-    ],
-    "map": true
-   },
-   {
-    "id": "quebecois-and-french-canadian",
-    "name": "Quebecois and French Canadian",
-    "short": "Quebecois and French Canadian",
-    "dishes": [
-     "poutine",
-     "tourtiere"
-    ],
-    "map": true
    }
   ],
   "top": [],
@@ -3209,53 +3143,5 @@
    "Lake Charles, LA"
   ],
   "areas": 120
- },
- {
-  "id": "native-american",
-  "name": "Native American",
-  "region": "United States and Pacific",
-  "dishes": [
-   "fry bread",
-   "bison",
-   "wild rice"
-  ],
-  "parent": "american-regional",
-  "top": [
-   "Phoenix, AZ",
-   "Mesa, AZ"
-  ],
-  "areas": 2
- },
- {
-  "id": "pennsylvania-dutch",
-  "name": "Pennsylvania Dutch",
-  "region": "United States and Pacific",
-  "dishes": [
-   "chicken pot pie",
-   "scrapple",
-   "shoofly pie"
-  ],
-  "parent": "american-regional",
-  "top": [
-   "Bensalem, PA",
-   "Bowling Green, OH",
-   "Tulsa, OK"
-  ],
-  "areas": 3
- },
- {
-  "id": "quebecois-and-french-canadian",
-  "name": "Quebecois and French Canadian",
-  "region": "United States and Pacific",
-  "dishes": [
-   "poutine",
-   "tourtiere"
-  ],
-  "parent": "american-regional",
-  "top": [
-   "Stoneham, MA",
-   "Berkeley, CA"
-  ],
-  "areas": 2
  }
 ]

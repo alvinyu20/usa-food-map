@@ -142,6 +142,7 @@ async function route() {
     if (phone() && sheet.at !== 1) sheet.to(1);
     fly(h);
   } else if (had || changed) {
+    if (changed) $("#scroll").scrollTop = 0;
     if (had) document.querySelector(`#list [data-id="${had.id}"]`)?.focus();
     if (had) home();
   }
@@ -217,7 +218,7 @@ const picker = {
     let i = 0;
     $("#pick-list").innerHTML = this.hits.length ? [...groups].map(([region, list]) =>
       `<div role="group" ${region ? `aria-label="${esc(region)}"` : ""}>${region ? `<h3>${esc(region)}</h3>` : ""}<div class="grid">${list.map((c) => {
-        const inside = c.parts?.length && !q ? `Includes ${esc(c.parts.slice(0, 3).map((p) => p.short).join(", "))}${c.parts.length > 3 ? ` and ${c.parts.length - 3} more` : ""}` : "";
+        const inside = c.parts?.length && (!q || c.pool === false) ? `Includes ${esc(c.parts.slice(0, 3).map((p) => p.short).join(", "))}${c.parts.length > 3 ? ` and ${c.parts.length - 3} more` : ""}` : "";
         return `<div class="opt ${c.id === data?.id ? "now" : ""}" role="option" id="opt-${i}" data-i="${i++}"><b>${esc(c.name)}</b><small>${why.get(c.id) || inside || `Best bet: ${esc(c.top[0] || "none yet")}`}</small></div>`;
       }).join("")}</div></div>`).join("") : `<p class="none">Nothing for “${esc($("#pick-search").value)}” yet.</p>`;
     this.mark();

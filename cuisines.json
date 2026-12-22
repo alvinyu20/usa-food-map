@@ -2120,7 +2120,7 @@
    "restaurant_tags": [
     "french_restaurant"
    ],
-   "name_pattern": "french (?:bistro|bakery|cafe)|\\bparis\\b|brasserie|creperie|\\bprovence|lyon",
+   "name_pattern": "french (?:bistro|bakery|cafe)|brasserie|creperie|\\bprovence|cafe de paris|bistro paris",
    "supply_only": "French food in the US is more about chefs than communities, so this map is scored on restaurants alone."
   },
   {
@@ -2304,7 +2304,7 @@
      "restaurant_tags": [
       "irish_restaurant"
      ],
-     "name_pattern": "\\birish|galway",
+     "name_pattern": "\\birish",
      "map": true
     },
     {
@@ -2367,8 +2367,7 @@
       "austrian_restaurant",
       "swiss_restaurant"
      ],
-     "name_pattern": "austria|vienna (?:cafe|coffee|bakery|restaurant)|swiss (?:house|chalet|restaurant)",
-     "map": true
+     "name_pattern": "austria|vienna (?:cafe|coffee|bakery|restaurant)|swiss (?:house|chalet|restaurant)"
     },
     {
      "id": "dutch-and-belgian",
@@ -2394,8 +2393,7 @@
       "dutch_restaurant",
       "belgian_restaurant"
      ],
-     "name_pattern": "belgi(?:um|an)\\b|dutch pancake|pannenkoek|holland house",
-     "map": true
+     "name_pattern": "belgi(?:um|an)\\b|dutch pancake|pannenkoek|holland house"
     }
    ]
   },
@@ -2492,7 +2490,7 @@
      "restaurant_tags": [
       "russian_restaurant"
      ],
-     "name_pattern": "\\brussian|moscow\\b(?!.*(?:pa|id)\\b)|pelmeni|\\bblini|st\\.? petersburg.*russ",
+     "name_pattern": "\\brussian|(?:cafe|restaurant) moscow|pelmeni|\\bblini|st\\.? petersburg.*russ",
      "map": true
     },
     {
@@ -2743,8 +2741,9 @@
    "restaurant_tags": [
     "jewish_restaurant"
    ],
-   "name_pattern": "jewish|kosher deli|\\blox\\b|knish|appetizing",
-   "supply_only": "The Census does not ask about religion, so this map is scored on restaurants alone."
+   "name_pattern": "jewish|kosher|\\blox\\b.*(?:bagel|deli)|bagels?.*\\blox\\b|knish|matzo|pastrami",
+   "supply_only": "The Census does not ask about religion, so this map is scored on restaurants alone.",
+   "note": "Kosher restaurants of every kind are counted too, because few places are tagged as Jewish delis."
   },
   {
    "id": "mexican",
@@ -3889,65 +3888,6 @@
       "cajun_and_creole_restaurant"
      ],
      "name_pattern": "cajun|creole|gumbo|crawfish|etouffee",
-     "map": true
-    },
-    {
-     "id": "native-american",
-     "name": "Native American",
-     "dishes": [
-      "fry bread",
-      "bison",
-      "wild rice"
-     ],
-     "community": [
-      {
-       "column": "B02021_002E",
-       "label_ends_with": "!!American Indian tribes, specified:",
-       "kind": "group"
-      }
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "native american|frybread|fry bread|indigenous|\\bnavajo|\\bpueblo\\b.*(?:kitchen|cafe)",
-     "map": true
-    },
-    {
-     "id": "pennsylvania-dutch",
-     "name": "Pennsylvania Dutch",
-     "dishes": [
-      "chicken pot pie",
-      "scrapple",
-      "shoofly pie"
-     ],
-     "community": [
-      {
-       "column": "B02024_055E",
-       "label_ends_with": "!!Pennsylvania German",
-       "kind": "group"
-      }
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "amish|pennsylvania dutch|\\bpa dutch|mennonite",
-     "map": true
-    },
-    {
-     "id": "quebecois-and-french-canadian",
-     "name": "Quebecois and French Canadian",
-     "dishes": [
-      "poutine",
-      "tourtiere"
-     ],
-     "community": [
-      {
-       "column": "B02024_054E",
-       "label_ends_with": "!!French Canadian",
-       "kind": "group"
-      }
-     ],
-     "restaurant_tags": [
-      "poutinerie_restaurant",
-      "canadian_restaurant"
-     ],
-     "name_pattern": "poutine|quebec|montreal",
      "map": true
     }
    ]

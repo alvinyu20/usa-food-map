@@ -1,6 +1,6 @@
 # USA food map
 
-Predicting where in the US has the best food per cuisine type. Live so far: nine Asian categories, plus separate maps for nine of the cuisines inside them.
+Predicting where in the US has the best food per cuisine type. 30 categories cover the world, and 52 of the cuisines inside them have a map of their own.
 
 A category is food people already recognize (Chinese, Southeast Asian). The specifics (Fuzhou, Burmese) sit inside it, and each area shows which ones stand behind it.
 
@@ -11,6 +11,9 @@ The map scores areas, not restaurants. A high score means a large community and 
 - **Community:** how many people of that ethnic group live nearby, and their share of the population. People born in the home country count double.
 - **Supply:** how many restaurants of that cuisine are nearby, and their share of all places to eat.
 - **Grouped categories:** everyone in the group and all of its restaurants are pooled into one score. Each area then shows each cuisine's part in it: the average of its share of people and of restaurants. Styles with no Census count (Sichuan, ramen) are compared by restaurants only.
+- **Chains:** national chains and supermarket counters (`chains.txt`) are left out of every cuisine's count.
+- **Restaurants only:** Thai, French and Jewish deli are scored on restaurants alone, because their restaurants don't follow a community the Census can count. Set `supply_only` to a reason to do this.
+- **Scale:** Italian, Mexican and soul food are nearly everywhere, so their scale is stretched to keep the best areas visible.
 - **Score:** the geometric mean of the two, with the top US area set to 100.
 
 Food writing is not part of the score. It is shown beside it and used to test it.
