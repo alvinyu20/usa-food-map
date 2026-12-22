@@ -111,13 +111,17 @@ def main():
             return [i, None, round(times[i], 1), n[i], *heart(i, inside), f"{root[i]}:{i}/{hub}" if hub else None]
 
         top = sorted([i for i in broad if i in first.index and n[i] >= 4], key=lambda i: (first["rank"][i], -times[i]))[:9]
+        # Say Ethiopian, not Ethiopian and Eritrean, when nearly all of it is Ethiopian
+        for k, i in enumerate(top):
+            only = [j for j in ids if root[j] == i and j != i and j in first.index and n[j] >= .85 * n[i]]
+            top[k] = min(only, key=lambda j: first["rank"][j]) if only else i
         if len(top) < 6:  # a small place with few entries on the national maps
-            top += sorted([i for i in broad if i not in top and n[i] >= 4], key=lambda i: -times[i])[:6 - len(top)]
+            top += sorted([i for i in broad if i not in top and not any(root[j] == i for j in top) and n[i] >= 4], key=lambda i: -times[i])[:6 - len(top)]
         pull = lambda i: np.log(times[i]) * min(1, np.log1p(n[i]) / np.log(25))
         found, used = [], {}
         for i in sorted([i for i in ids if n[i] >= (4 if people[i] is None and i not in SMALL else 3) and times[i] >= 1.7 and i not in NOISY and i not in top[:6]], key=lambda i: -pull(i)):
             kin = used.setdefault(root[i], [])
-            if root[i] in top[:6] and n[i] >= .85 * n[root[i]]:  # Ethiopian adds nothing next to Ethiopian and Eritrean
+            if root[i] in top[:6] and n[i] >= .85 * n[root[i]] or any(root[j] == i and j != i for j in top[:6]):  # nothing new
                 continue
             if len(kin) >= 2 or i == root[i] and kin or root[i] in kin:
                 continue

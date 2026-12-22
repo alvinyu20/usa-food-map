@@ -327,8 +327,10 @@ def trips(limit=18):
     """Places worth going to for one thing: near the top of the US for it, far above the usual share, spread out."""
     options = []
     for c in read("data/cities.json"):
-        for r in c["top"][:3] + c["punch"][:4]:
+        for r in c["top"][:1] if c["kind"] == "town" else c["top"][:3] + c["punch"][:4]:
             cuisine, rank, times, n = r[:4]
+            if any(p.get("map") for p in INDEX.get(cuisine, {}).get("parts", [])):
+                continue  # a group, so there is a more exact name
             if times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and (rank or cuisine in LOCAL) and (rank or 99) <= (6 if times < 12 else 99) and hero(cuisine) and c["name"] not in SKIP:
                 sure = min(1, math.log1p(n) / math.log(13)) * (1 if rank == 1 else .9 if (rank or 99) <= 3 else .78)
                 options.append((math.log(min(times, 30)) * sure * (1.2 if c["kind"] == "town" else 1), c, r))
