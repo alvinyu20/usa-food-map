@@ -1,0 +1,581 @@
+kind,name,people
+ANC1P,Not reported,326122647
+LANP,Spanish,42754498
+ANC1P,German,41755756
+ANC1P,Irish,32477101
+ANC1P,English,31642744
+POBP,California/CA,30619891
+ANC1P,African American,22820702
+ANC1P,Mexican,21583052
+POBP,Texas/TX,21465717
+POBP,New York/NY,20800031
+ANC1P,American,16994856
+ANC1P,Italian,16028314
+POBP,Illinois/IL,13530863
+POBP,Pennsylvania/PA,13448161
+POBP,Ohio/OH,12592529
+POBP,Mexico,11293625
+POBP,Florida/FL,10945963
+ANC1P,White,10758559
+POBP,Michigan/MI,10709970
+ANC1P,Uncodable entries,8585427
+ANC1P,Polish,8334436
+POBP,New Jersey/NJ,7984993
+POBP,Georgia/GA,7892277
+POBP,North Carolina/NC,7660314
+POBP,Indiana/IN,6671202
+POBP,Massachusetts/MA,6614026
+POBP,Virginia/VA,6482264
+ANC1P,French,6422297
+ANC1P,Scottish,6345251
+POBP,Missouri/MO,5979272
+POBP,Wisconsin/WI,5736626
+POBP,Tennessee/TN,5687572
+POBP,Minnesota/MN,5396174
+POBP,Washington/WA,5224394
+POBP,Louisiana/LA,5163692
+ANC1P,European,4870161
+POBP,Alabama/AL,4784280
+POBP,Maryland/MD,4640428
+POBP,Kentucky/KY,4378794
+ANC1P,Chinese,4093233
+POBP,Arizona/AZ,4068398
+ANC1P,Puerto Rican,3926546
+ANC1P,Norwegian,3922245
+POBP,South Carolina/SC,3863075
+ANC1P,Black,3861004
+POBP,Colorado/CO,3853274
+ANC1P,Hispanic,3749794
+ANC1P,Mexican American,3645972
+ANC1P,Asian Indian,3641309
+POBP,Iowa/IA,3621918
+POBP,Oklahoma/OK,3513079
+ANC1P,Swedish,3320685
+ANC1P,Filipino,3298122
+POBP,Connecticut/CT,3293764
+POBP,Mississippi/MS,3249733
+ANC1P,Dutch,3102059
+POBP,Kansas/KS,3015574
+POBP,Oregon/OR,2962297
+POBP,India,2935090
+POBP,Utah/UT,2833715
+POBP,Arkansas/AR,2786515
+ANC1P,Scotch Irish,2526062
+ANC1P,Spanish,2444148
+POBP,China,2312840
+ANC1P,Russian,2226953
+POBP,Philippines,2205922
+POBP,West Virginia/WV,2155886
+LANP,Chinese,2124821
+POBP,Nebraska/NE,2078242
+ANC1P,American Indian,1989367
+ANC1P,Salvadoran,1980720
+ANC1P,Cuban,1901434
+ANC1P,Dominican,1895234
+ANC1P,Mixture,1880079
+POBP,Puerto Rico,1855702
+POBP,New Mexico/NM,1832143
+ANC1P,Native American,1793073
+ANC1P,African,1719768
+ANC1P,Vietnamese,1714818
+ANC1P,Korean,1626319
+ANC1P,French Canadian,1612883
+ANC1P,Welsh,1593938
+LANP,Vietnamese,1567405
+ANC1P,Guatemalan,1529996
+ANC1P,Other responses,1525487
+POBP,El Salvador,1517646
+POBP,Cuba,1457080
+LANP,Arabic,1428901
+POBP,Vietnam,1411773
+POBP,Idaho/ID,1403293
+POBP,District of Columbia/DC,1388665
+POBP,Nevada/NV,1359446
+LANP,Tagalog,1357899
+ANC1P,Portuguese,1350666
+POBP,Dominican Republic,1344079
+POBP,Hawaii/HI,1334091
+POBP,Maine/ME,1295665
+ANC1P,Jamaican,1277995
+ANC1P,Hungarian,1256700
+POBP,Guatemala,1239633
+ANC1P,Japanese,1226946
+LANP,French,1211908
+ANC1P,Greek,1208402
+ANC1P,Colombian,1178905
+ANC1P,British,1157094
+POBP,Germany,1150915
+ANC1P,Ukrainian,1149704
+ANC1P,Haitian,1135872
+ANC1P,Danish,1121780
+POBP,Korea,1107459
+LANP,Korean,1099014
+POBP,Rhode Island/RI,1077206
+ANC1P,Spaniard,1050495
+POBP,Colombia,1034345
+ANC1P,Honduran,1030695
+ANC1P,Czech,1020416
+LANP,Russian,1017325
+POBP,South Dakota/SD,1015716
+POBP,New Hampshire/NH,995004
+POBP,Montana/MT,989073
+LANP,Portuguese,987531
+POBP,Canada,984860
+POBP,North Dakota/ND,982085
+ANC1P,Asian,962713
+ANC1P,Eastern European,946149
+LANP,Haitian,945499
+LANP,Hindi,939024
+ANC1P,Scandinavian,931168
+POBP,Honduras,895280
+POBP,Jamaica,873228
+LANP,German,847982
+ANC1P,Swiss,847499
+ANC1P,Mexicano,840632
+LANP,Mandarin,803050
+POBP,Haiti,791783
+ANC1P,Mexican State,787566
+POBP,Delaware/DE,770826
+ANC1P,United States,763765
+ANC1P,Nigerian,745054
+POBP,Venezuela,730261
+ANC1P,Ecuadorian,693126
+POBP,Brazil,686443
+ANC1P,Latino,659763
+POBP,Alaska/AK,654541
+ANC1P,Indian,649666
+ANC1P,Finnish,614893
+ANC1P,Slovak,599849
+ANC1P,Peruvian,598243
+ANC1P,Lithuanian,597870
+ANC1P,Cherokee,596976
+ANC1P,Lebanese,593449
+ANC1P,Austrian,588128
+ANC1P,Venezuelan,566422
+ANC1P,Brazilian,563095
+ANC1P,Canadian,557681
+LANP,Cantonese,555570
+POBP,Japan,555145
+POBP,Vermont/VT,553765
+POBP,Ecuador,551583
+LANP,Urdu,541879
+POBP,Wyoming/WY,539884
+ANC1P,Iranian,520499
+LANP,Italian,520344
+POBP,Peru,515101
+ANC1P,Pakistani,511063
+POBP,Nigeria,508136
+LANP,Polish,505834
+LANP,Telugu,502959
+ANC1P,Western European,470488
+LANP,Gujarati,465686
+POBP,Ukraine,464573
+ANC1P,Armenian,461767
+LANP,Japanese,460662
+LANP,Farsi,453663
+POBP,Russia,450827
+POBP,England,442580
+ANC1P,Northern European,438941
+LANP,Filipino,437312
+LANP,Bengali,435791
+ANC1P,Taiwanese,434836
+POBP,Pakistan,433820
+POBP,Iran,428666
+ANC1P,Romanian,415955
+POBP,Poland,410596
+ANC1P,Hawaiian,409317
+POBP,Taiwan,405330
+ANC1P,Croatian,403641
+ANC1P,Nicaraguan,397747
+POBP,Italy,376938
+POBP,"United Kingdom, Not Specified",376566
+LANP,Punjabi,343057
+LANP,Tamil,338883
+ANC1P,Ethiopian,334026
+ANC1P,Egyptian,331169
+POBP,Nicaragua,324462
+POBP,Bangladesh,321279
+ANC1P,Belgian,319454
+POBP,Ethiopia,315744
+ANC1P,Mexican American Indian,304925
+POBP,Guyana,298736
+ANC1P,Cambodian,291469
+POBP,Thailand,287522
+LANP,Ukrainian,272052
+ANC1P,Hmong,271406
+ANC1P,Guyanese,265901
+ANC1P,Thai,260048
+POBP,Hong Kong,259750
+ANC1P,Turkish,258019
+ANC1P,West Indian,257783
+LANP,Greek,257325
+LANP,Armenian,253912
+ANC1P,Trinidadian Tobagonian,247882
+POBP,Egypt,247780
+POBP,Iraq,245008
+POBP,Trinidad and Tobago,243001
+LANP,Amharic,242697
+POBP,France,242457
+ANC1P,Bangladeshi,237337
+ANC1P,Albanian,235388
+LANP,Hmong,233603
+LANP,Hebrew,229991
+LANP,Nepali,229713
+ANC1P,Pennsylvania German,229364
+POBP,Ghana,228878
+ANC1P,Czechoslovakian,225890
+ANC1P,Anglo,222847
+ANC1P,Afro American,217333
+LANP,Yiddish,215376
+POBP,Argentina,213157
+ANC1P,Ghanaian,212821
+ANC1P,Laotian,210896
+LANP,Pennsylvania German,210532
+LANP,Yoruba,206219
+ANC1P,Bohemian,206195
+LANP,Malayalam,204631
+ANC1P,Syrian,201716
+ANC1P,Afghan,201051
+LANP,Khmer,200666
+POBP,Afghanistan,194527
+ANC1P,Nepali,190025
+ANC1P,Sicilian,188745
+ANC1P,Serbian,187457
+POBP,Nepal,185554
+LANP,Swahili,185264
+LANP,Turkish,184441
+POBP,Kenya,184284
+LANP,Albanian,183589
+LANP,Romanian,179541
+POBP,Turkey,179082
+ANC1P,Burmese,175512
+POBP,Israel,174881
+ANC1P,Argentinean,173563
+POBP,Laos,172638
+ANC1P,Iraqi,172638
+ANC1P,Panamanian,170501
+POBP,Spain,170489
+POBP,Romania,169868
+ANC1P,Palestinian,169449
+ANC1P,Slovene,168883
+ANC1P,Other Subsaharan African,168412
+LANP,Thai,168103
+ANC1P,Somali,167897
+ANC1P,Mideast,163642
+POBP,Myanmar,163085
+POBP,Cambodia,162608
+LANP,Somali,160721
+LANP,Akan (including Twi),158917
+POBP,Panama,153790
+POBP,Lebanon,153379
+ANC1P,Moroccan,150010
+POBP,Portugal,147547
+POBP,South Africa,147150
+ANC1P,Israeli,146308
+LANP,Navajo,145399
+LANP,Dutch,142775
+ANC1P,Samoan,141127
+ANC1P,Chilean,141091
+ANC1P,Slavic,136556
+ANC1P,Costa Rican,132883
+POBP,Ireland,132555
+POBP,Greece,131636
+LANP,Marathi,131027
+LANP,Lao,130272
+POBP,Chile,129095
+POBP,Australia,128540
+ANC1P,Kenyan,124914
+POBP,Syria,122150
+LANP,Igbo,121835
+ANC1P,Indonesian,120772
+ANC1P,Bosnian and Herzegovinian,119851
+POBP,Albania,117950
+ANC1P,Arabic,114971
+POBP,Africa,113701
+POBP,Costa Rica,112959
+POBP,Guam,112239
+POBP,Morocco,110859
+LANP,Bosnian,110746
+ANC1P,Bulgarian,110387
+POBP,Bosnia and Herzegovina,110162
+POBP,Armenia,110010
+ANC1P,Chicano,109027
+ANC1P,Cape Verdean,107668
+ANC1P,Latin,105727
+POBP,Indonesia,105394
+POBP,Liberia,101656
+ANC1P,Central American Indian,101586
+ANC1P,Jordanian,100881
+ANC1P,Germanic,100785
+LANP,Burmese,100667
+POBP,Jordan,100267
+ANC1P,Bolivian,99939
+ANC1P,Congolese,99882
+POBP,Somalia,99640
+ANC1P,Australian,97253
+ANC1P,Arab,96487
+POBP,Netherlands,95979
+ANC1P,Liberian,94621
+POBP,Cameroon,93953
+ANC1P,Other groups,93718
+ANC1P,South African,93002
+ANC1P,Yugoslavian,92822
+ANC1P,Cajun,91909
+LANP,Other Bantu languages,90359
+POBP,Bolivia,89285
+LANP,Kannada,89245
+ANC1P,Cameroonian,89089
+LANP,Ilocano,88639
+POBP,Yemen,88385
+ANC1P,Yemeni,87955
+POBP,Malaysia,87351
+ANC1P,British Isles,85876
+LANP,Jamaican Creole English,84330
+ANC1P,Latvian,84310
+ANC1P,Sudanese,82420
+LANP,Serbian,80189
+LANP,Other Native North American languages,79275
+POBP,Bulgaria,78742
+ANC1P,Pacific Islander,78221
+POBP,Belarus,77265
+LANP,Min Nan Chinese,77214
+POBP,Uzbekistan,77181
+LANP,Indonesian,77105
+LANP,Pashto,76380
+ANC1P,Belorussian,74767
+LANP,Hungarian,74237
+LANP,Bulgarian,74046
+POBP,Saudi Arabia,73926
+ANC1P,Barbadian,73682
+POBP,U.S. Virgin Islands,72944
+POBP,USSR,72057
+ANC1P,Creole,69851
+ANC1P,Sri Lankan,69505
+POBP,Scotland,67706
+POBP,Democratic Republic of the Congo,67388
+ANC1P,Mexican Indian,67186
+POBP,Asia,66970
+ANC1P,East Indian,65596
+POBP,Sudan,65520
+LANP,Other languages of Asia,65276
+ANC1P,Punjabi,65109
+POBP,Hungary,64927
+ANC1P,Chamorro,64445
+LANP,Tigrinya,63948
+ANC1P,Texas,63163
+LANP,Dari,62790
+ANC1P,Bengali,62600
+ANC1P,Eritrean,62420
+ANC1P,Basque,62194
+ANC1P,Latin American,61809
+LANP,Karen languages,60533
+POBP,Sri Lanka,60347
+LANP,Cebuano,59947
+POBP,Moldova,59710
+ANC1P,Belizean,59704
+LANP,Other English-based Creole languages,57759
+LANP,Samoan,57685
+ANC1P,Bahamian,57625
+ANC1P,Western African,56745
+POBP,Uruguay,56174
+ANC1P,Spanish American,55912
+LANP,Other and unspecified languages,55532
+ANC1P,Central American,55066
+ANC1P,Eskimo,54845
+ANC1P,Macedonian,54503
+ANC1P,Icelander,54060
+LANP,Swedish,53597
+POBP,Barbados,53545
+ANC1P,Prussian,53425
+POBP,Sweden,53111
+POBP,Eritrea,52574
+POBP,Belize,51468
+LANP,Other Indo-Iranian languages,50756
+POBP,Switzerland,50491
+POBP,Sierra Leone,49699
+ANC1P,Chaldean,49342
+POBP,Cabo Verde,48945
+POBP,"Western Africa, Not Specified",48933
+POBP,Kazakhstan,48606
+ANC1P,Tongan,48515
+LANP,Croatian,48290
+POBP,Belgium,48060
+POBP,Austria,46971
+LANP,Other Afro-Asiatic languages,46792
+ANC1P,Assyrian,45805
+POBP,Singapore,45761
+ANC1P,Uzbeg,45707
+ANC1P,Afro,45577
+ANC1P,Moldavian,45543
+POBP,Congo,45012
+POBP,Bhutan,44943
+ANC1P,Luxembourger,44167
+POBP,Serbia,44144
+LANP,Afrikaans,43870
+POBP,Uganda,43870
+ANC1P,Malaysian,43760
+LANP,Other Middle and South American languages,43641
+POBP,Fiji,43506
+ANC1P,South American,43262
+ANC1P,Uruguayan,42850
+POBP,Bahamas,41672
+ANC1P,Maltese,41348
+POBP,Croatia,41295
+POBP,New Zealand,41063
+LANP,Other Niger-Congo languages,40702
+ANC1P,South American Indian,40626
+POBP,Kuwait,40546
+LANP,Czech,40317
+POBP,Algeria,40284
+ANC1P,Celtic,40143
+ANC1P,Sierra Leonean,39906
+POBP,"Eastern Africa, Not Specified",39596
+ANC1P,Micronesian,39551
+POBP,Tanzania,39449
+POBP,Senegal,39157
+POBP,Micronesia,39145
+ANC1P,Algerian,38710
+ANC1P,Hong Kong,38417
+POBP,Togo,38200
+LANP,Other languages of Africa,37226
+LANP,Sinhala,37052
+POBP,Lithuania,36818
+ANC1P,Turkestani,36771
+ANC1P,Other West Indian,36769
+LANP,Assyrian Neo-Aramaic,36696
+ANC1P,Grenadian,35884
+LANP,Lithuanian,35603
+POBP,United Arab Emirates,35531
+LANP,Other Eastern Malayo-Polynesian languages,34713
+ANC1P,Senegalese,34475
+LANP,Kabuverdianu,34421
+POBP,Georgia,34314
+POBP,Ivory Coast,33808
+POBP,Grenada,33660
+LANP,Chin languages,33620
+POBP,American Samoa,33570
+ANC1P,Mongolian,33268
+ANC1P,Southern European,32968
+LANP,Chaldean Neo-Aramaic,32922
+ANC1P,Marshallese,32836
+ANC1P,Fijian,32355
+LANP,Hawaiian,32327
+ANC1P,Other Arab,32295
+POBP,Dominica,32115
+POBP,Yugoslavia,31680
+POBP,"Other Africa, Not Specified",31668
+POBP,Zimbabwe,31555
+LANP,India N.E.C.,31530
+ANC1P,North American,31347
+LANP,Oromo,31028
+ANC1P,Ugandan,30978
+POBP,"Caribbean, Not Specified",30524
+POBP,Czech Republic,30241
+POBP,St. Lucia,29790
+ANC1P,Other Pacific,29573
+POBP,"Other Asia, Not Specified",29410
+ANC1P,Guamanian,29309
+POBP,Azerbaijan,29286
+ANC1P,North African,29115
+POBP,Macedonia,28903
+ANC1P,British West Indian,28558
+LANP,Norwegian,28278
+POBP,Denmark,28203
+POBP,Azores Islands,28043
+ANC1P,Kurdish,27866
+ANC1P,Other Asian,27706
+LANP,Macedonian,27596
+ANC1P,Togo,27374
+POBP,Marshall Islands,27319
+ANC1P,Estonian,27137
+LANP,Marshallese,26984
+LANP,Wolof,26899
+LANP,Other Indo-European languages,26776
+LANP,Tongan,26524
+POBP,"Other Europe, Not Specified",26441
+ANC1P,Georgia CIS,26301
+LANP,Manding languages,26098
+POBP,Norway,25889
+POBP,"Tunisia, Western Sahara, South Sudan",25782
+POBP,Guinea,25484
+ANC1P,St Lucia Islander,25395
+LANP,Fulah,24967
+ANC1P,Okinawan,24729
+LANP,Danish,24507
+ANC1P,Negro,24022
+LANP,Slovak,23966
+POBP,Paraguay,23926
+POBP,St. Vincent and the Grenadines,23904
+LANP,Kurdish,23841
+POBP,Gambia,23733
+LANP,Tibetan,23660
+ANC1P,Dutch West Indian,23650
+POBP,Rwanda,23290
+ANC1P,Antigua and Barbuda,23012
+POBP,West Indies,22853
+POBP,Mongolia,22748
+LANP,Aleut languages,22422
+ANC1P,Appalachian,22341
+POBP,Latvia,22292
+ANC1P,Bhutanese,22085
+LANP,Mongolian,21807
+ANC1P,New Zealander,21527
+POBP,Antigua and Barbuda,21458
+LANP,Chamorro,21292
+ANC1P,Cantonese,20961
+POBP,Kosovo,20834
+POBP,"Americas, Not Specified",20827
+LANP,Finnish,20760
+ANC1P,Rom,20743
+ANC1P,Central European,20691
+ANC1P,Gambian,20505
+ANC1P,Paraguayan,20388
+ANC1P,German Russian,20225
+POBP,Finland,20214
+POBP,Slovakia,20105
+LANP,Nilo-Saharan languages,20017
+POBP,Libya,19782
+ANC1P,Tibetan,19741
+LANP,Irish,19322
+POBP,Zambia,19108
+ANC1P,Saudi Arabian,18989
+LANP,Other Philippine languages,18987
+ANC1P,Vincent-Grenadine Islander,18918
+LANP,Ganda,18477
+LANP,Chuukese,18385
+ANC1P,Zimbabwean,18376
+POBP,Czechoslovakia,18322
+LANP,Gbe languages,18245
+LANP,Other Mande languages,18056
+LANP,Ojibwa,18030
+LANP,Edoid languages,17890
+POBP,Europe,17886
+LANP,Swiss German,17694
+LANP,Uto-Aztecan languages,17084
+ANC1P,Guinean,16965
+POBP,Tonga,16754
+ANC1P,Polynesian,16620
+POBP,Commonwealth of the Northern Mariana Islands,16514
+POBP,"South Central Asia, Not Specified",16268
+LANP,Malay,16153
+POBP,St. Kitts-Nevis,16117
+POBP,Bermuda,15789
+POBP,Kyrgyzstan,15711
+LANP,Ga,15693
+POBP,Montenegro,15504
+LANP,Iu Mien,15435
+LANP,Serbo-Croatian,15097
+LANP,Apache languages,14902
+POBP,Samoa,14687
+ANC1P,Libyan,14554
+POBP,"Other U.S. Island Areas, Oceania, Not Specified, or at Sea",14033
+LANP,Shona,13788
+LANP,Latvian,13675
+LANP,Dakota languages,13658
+LANP,Cajun French,13522
+LANP,Konkani,13158
+ANC1P,Montenegrin,12463
+POBP,Northern Ireland,11978
+POBP,Iceland,11294
+POBP,South America,11082
+ANC1P,Alsatian,9906
