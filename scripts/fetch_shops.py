@@ -22,7 +22,7 @@ from fetch_restaurants import BASE, latest_release, listing, overlaps
 
 WANT = (r"grocer|supermarket|market|butcher|bakery|bakeries|patisserie|panader|dessert|candy|sweet|confection|chocolat|cheese_shop|deli|"
                   r"seafood_store|fish|spice|tortill|tea_|food_store|specialty_food|convenience|liquor|importer|ice_cream|pastry|cake|donut")
-COLUMNS = ["bbox", "names.primary", "taxonomy", "confidence", "operating_status"]
+COLUMNS = ["bbox", "names.primary", "taxonomy", "confidence", "operating_status", "addresses"]
 web = lambda: fsspec.filesystem("http", client_kwargs={"trust_env": True})
 
 
@@ -53,7 +53,12 @@ def one(job):
     name = t["names"].combine_chunks().field("primary")
     out = pa.table({"name": name, "lon": pc.divide(pc.add(box.field("xmin"), box.field("xmax")), 2.0), "lat": pc.divide(pc.add(box.field("ymin"), box.field("ymax")), 2.0),
                     "path": paths, "alternates": alts, "confidence": t["confidence"].combine_chunks(), "status": t["operating_status"].combine_chunks()})
-    pq.write_table(out.filter(pc.fill_null(keep, False)), path)
+    keep = pc.fill_null(keep, False)
+    first = [(a or [{}])[0] or {} for a in t["addresses"].combine_chunks().filter(keep).to_pylist()]
+    out = out.filter(keep)
+    for c in ("country", "region", "locality"):
+        out = out.append_column(c, pa.array([a.get(c) for a in first], pa.string()))
+    pq.write_table(out, path)
 
 
 if __name__ == "__main__":
@@ -72,10 +77,11 @@ if __name__ == "__main__":
             if i % 50 == 0:
                 print(i, flush=True)
     table = pa.concat_tables([pq.read_table(j[3]) for j in jobs], promote_options="permissive")
-    # The boxes reach into Canada and Mexico, so keep places within 25 km of a US census tract
+    # The boxes reach into Canada and Mexico
     import build_scores as B
     t = pd.read_parquet(B.ROOT / "data/census/tracts.parquet", columns=["lat", "lon"]).dropna()
     d = table.to_pandas()
+    d = d[d.country == "US"].reset_index(drop=True)
     d = d[cKDTree(B.xyz(t.lat, t.lon)).query(B.xyz(d.lat, d.lon))[0] < 25].reset_index(drop=True)
     d.to_parquet(out_dir / "us_shops.parquet", compression="zstd")
     print("total", len(d))

@@ -35,6 +35,19 @@ def once(names, mask, most=3):
     return out
 
 
+def without_towns(shop, rest, patterns):
+    """Lebanon Market near Lebanon, OR isn't Lebanese, so the name of a town within 40 km doesn't count."""
+    t = rest.dropna(subset=["locality"]).assign(town=lambda d: words(d.locality)).groupby(["region", "town"]).agg(lat=("lat", "median"), lon=("lon", "median"), n=("lat", "size")).reset_index()
+    t = t[(t.n >= 4) & hit(t.town, patterns) & (t.town != "jamaica")]  # Jamaica, Queens really is Jamaican
+    tree, out = cKDTree(B.xyz(shop.lat, shop.lon)), shop.words.to_numpy(object).copy()
+    for town, close in zip(t.town, tree.query_ball_point(B.xyz(t.lat, t.lon), 40)):
+        for i in close:
+            if town in out[i]:
+                out[i] = re.sub(rf"\b{re.escape(town)}\b", " ", out[i])
+    print(len(t), "towns share a name with a cuisine, such as", ", ".join(sorted(set(t.town))[:40]))
+    return pd.Series(out, index=shop.index).str.split().str.join(" ")
+
+
 class Areas:
     """Looks up what is inside a metro area or within some miles of a point."""
 
@@ -115,6 +128,7 @@ def main():
     shop["words"] = words(shop.name)
     shop["cell"] = (shop.lat * 300).round().astype(int).astype(str) + "," + (shop.lon * 240).round().astype(int).astype(str)
     shop = shop.drop_duplicates(["words", "cell"]).reset_index(drop=True)
+    shop["words"] = without_towns(shop, rest, "|".join([*cfg["named"].values(), *(g["words"] for g in cfg["shared"])]))
     at = near(shop)
     buy_metro, bx = tracts.metro.to_numpy()[at], B.xyz(shop.lat, shop.lon)
     buy = Areas(shop.lat, shop.lon, buy_metro)
@@ -139,6 +153,8 @@ def main():
         kids = [weight[p["id"]] for p in c.get("parts", []) if p["id"] in weight and not p.get("apart")]
         if kids:
             weight[c["id"]] = np.minimum(1, weight.get(c["id"], 0) + sum(kids))
+    print("too few shops to compare:", {k: round(float(v.sum())) for k, v in weight.items() if v.sum() < 40})
+    weight = {k: v for k, v in weight.items() if v.sum() >= 40}
     share = {k: v.mean() for k, v in weight.items()}
 
     def shop_row(k, mine, total):

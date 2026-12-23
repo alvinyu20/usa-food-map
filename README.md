@@ -34,7 +34,7 @@ Food writing is not part of the score. It is shown beside it and used to test it
 
 - **Dishes to look for:** dishes that turn up in restaurant names more often here than in the rest of the US. The words are in `data/known-for.json`. These are names, not menus.
 - **City specialties:** a hand-picked list for 63 cities, from Wikipedia's articles on regional dishes, also in `data/known-for.json`.
-- **Groceries and bakeries:** food shops found by name and type for each community (`data/shops.json`), compared with the usual number for that many people. Many are missed.
+- **Groceries and bakeries:** food shops found by name and type for each community (`data/shops.json`), compared with the usual number for that many people. Many are missed. The name of a nearby town doesn't count (Lebanon Market in Lebanon, OR isn't Lebanese), shops across the border are left out, and a community needs at least 40 shops found nationwide.
 - **Growing and shrinking communities:** people born in each country, 2020-2024 against 2010-2014 (`scripts/fetch_change.py`). Areas use the same circle both times, with a soft edge because tracts were redrawn. A change has to pass a 99% test and be at least 8%. Metro totals match the Census Bureau's own. Countries that weren't listed separately back then, such as Somalia and Senegal, are left out, and children born in the US aren't counted.
 - **Too close to call:** a map says so when its top places are within the noise of each other.
 
