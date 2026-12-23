@@ -3,6 +3,14 @@ import { atlas, ink } from "./cities.js";
 import { foodIn, lib, locate, look, lost, tidy, wipe } from "./search.js";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+/* Where you are, from the top down: [name, address], and the page itself without an address */
+export const trail = (steps, base = "") => steps.map(([name, to], i) => (to === undefined ? `<b>${esc(name)}</b>` : `<a href="${base}${to}"${i === steps.findLastIndex((s) => s[1] !== undefined) ? ' class="up-one"' : ""}>${esc(name)}</a>`)).join("");
+/* Every cuisine is one place with up to three sides */
+export const sides = (c, on) => {
+  const styles = c.parent || lib.all.cuisines.some((k) => k.parent === c.id);
+  return [["Map", `#${c.id}`], ...(c.guide ? [["Guide", `food/${c.id}/`]] : []), ...(styles ? [["Styles", `#cuisines/${c.id}`]] : [])].map(([n, to]) => `<a href="${to}"${n === on ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+};
+
 export function quick(root, { base = "", here = () => null } = {}) {
   root.classList.add("quick");
   root.innerHTML = `<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
@@ -66,5 +74,8 @@ export function quick(root, { base = "", here = () => null } = {}) {
   };
   document.addEventListener("pointerdown", (e) => { if (!root.contains(e.target)) close(); });
   root.addEventListener("focusout", (e) => { if (e.relatedTarget && !root.contains(e.relatedTarget)) close(); });
+  // On a guide the menu's Search button leads here. The main page decides for itself
+  const ask = document.querySelector('#menu [data-menu="search"]');
+  if (base && ask) ask.onclick = () => { scrollTo(0, 0); input.focus(); };
   return { focus: () => input.focus(), close };
 }

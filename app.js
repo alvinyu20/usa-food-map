@@ -2,7 +2,7 @@ import * as maplibregl from "./vendor/maplibre-gl.mjs";
 import { explorer } from "./explore.js";
 import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, color, ink } from "./cities.js";
 import { how } from "./about.js";
-import { quick } from "./quick.js";
+import { quick, sides, trail } from "./quick.js";
 import { lib } from "./search.js";
 import { cellToParent, cellToBoundary } from "./vendor/h3-js.mjs";
 
@@ -77,22 +77,27 @@ const area = (id) => data.hubs.find((x) => x.id === id);
 const parts = (m, n = 2) => [...new Set(m.spots.map((s) => area(s).name))].slice(0, n);
 
 /* ---------- list ---------- */
-function drawList() {
+const STEP = 10;
+let shown = STEP;  // how many rows are open
+function drawList(keep) {
+  if (!keep) shown = STEP;
   const small = data.peak < 60 && !data.estimate ? `There isn't much of this in the US yet, so even the best area only scores ${data.peak}.` : "";
   const list = picked(), race = (size === "metro" ? data.close : data.close_small) || 0;
   const tie = race > 1 && view === "best" && !me ? `${and([...new Set(places().slice(0, race).map((h) => h.name))])} are too close to call.` : "";
   const note = [VIEWS[view].note() || data.estimate || small, tie].filter(Boolean).join(" ");
   $("#note").textContent = note;
   $("#note").hidden = !note;
-  const banded = !me && view === "best";
-  $("#list").innerHTML = list.map((h, i) => {
+  const banded = !me && view === "best", left = list.length - shown;
+  $("#longer").hidden = left <= 0;
+  $("#longer").textContent = left > 20 ? `Show 20 more of ${left}` : `Show ${left} more`;
+  $("#list").innerHTML = list.slice(0, shown).map((h, i) => {
     const lead = h.metro ? (m => (m.length > 1 || plain(m[0]).replace(".", "") !== plain(h.name).replace(".", "") ? `Strongest in ${and(m)}` : headline(h)))(parts(h)) : headline(h);
     const street = lead || (h.streets.length ? h.streets.join(" and ") : `${num(h.restaurants)} restaurant${h.restaurants === 1 ? "" : "s"} nearby`);
     const sub = me ? `${num(Math.round(h.away))} miles away` : view === "talked" ? `Named by ${h.praise.length} of ${data.sources.length}, ranked ${h.rank} here` : street;
     const band = banded && (!i || word(list[i - 1].score) !== word(h.score)) ? `<li class="band" style="--c:${color(h.score)}">${word(h.score)}</li>` : "";
     return `${band}<li><button data-id="${h.id}"><span class="n">${h.rank}</span><span><b>${esc(title(h))}</b><small>${h.in ? `<i>${esc(h.in)}</i>${sub ? ": " : ""}` : ""}${esc(sub)}</small></span>${chip(h.score)}</button></li>`;
   }).join("") || `<li class="none">No areas to show here yet.</li>`;
-  if (mapReady) { map.getSource("hubs").setData(hubPoints(list)); crown(list); }
+  if (mapReady && !keep) { map.getSource("hubs").setData(hubPoints(list)); crown(list); }
 }
 
 /* The best area gets its own marker, a plate with a bright label, so even a faint map has one place to look */
@@ -141,11 +146,13 @@ function detail(h) {
   $("#detail").innerHTML = `
     <div class="place"><h2 tabindex="-1">${esc(title(h))}</h2><p>${esc([`${about(data.id)?.name || data.name} food`, h.metro ? "whole metro area" : part].filter(Boolean).join(", "))}</p></div>
     <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro" : "area in the US"}</span></div>
+    ${sumUp(h)}
     ${h.streets.length ? `<p class="pin">${icon("pin")}${esc(h.streets.join(" and "))}</p>` : ""}
     ${shot ? `<div class="shot"><img src="img/dishes/${shot.i}.webp" alt=""><small>${esc(shot.n)}</small></div>` : ""}
+    ${also(h)}
     ${why(h)}
     ${go.length ? `<h3>${known.length >= 2 ? "Stands out for" : "Order this"}</h3><div class="go-for">${go.map((g) => `<${g.to ? `a href="${g.to}"` : "div"}><span class="dish">${g.img ? `<img src="img/plates/${g.img}.webp" alt="">` : ""}</span><b>${esc(g.name)}</b>${g.sub ? `<small>${g.sub}</small>` : ""}</${g.to ? "a" : "div"}>`).join("")}</div>` : ""}
-    ${h.dishes ? `<h3>Dishes to look for</h3><p class="soft">In more restaurant names here than elsewhere</p><div class="chips">${h.dishes.map(([n, t]) => `<span>${esc(n)} <b>${times(t)}</b></span>`).join("")}</div>` : ""}
+    ${h.dishes ? `<h3 id="dishes">Dishes to look for</h3><p class="soft">In more restaurant names here than elsewhere</p><div class="chips">${h.dishes.map(([n, t]) => `<span>${esc(n)} <b>${times(t)}</b></span>`).join("")}</div>` : ""}
     <div class="facts"><div><b>${h.likely !== undefined ? `~${Math.max(1, Math.round(h.likely), h.named)}` : short(h.restaurants)}</b>${h.likely !== undefined ? `likely restaurant${Math.max(h.likely, h.named) < 1.5 ? "" : "s"}${h.named ? `, ${num(h.named)} for sure` : ""}` : `restaurant${h.restaurants === 1 ? "" : "s"}`}</div>${people && !data.supply_only ? `<div><b>${short(Math.round(h.residents / 10) * 10)}</b>${esc(who())}</div>` : ""}
       <div class="sure" title="${sure[1]}"><b aria-hidden="true">${[1, 2, 3].map((k) => `<i${k <= sure[0] ? ' class="on"' : ""}></i>`).join("")}</b>${sure[1]}</div></div>
     ${h.shops ? shops(h.shops) : ""}
@@ -190,6 +197,9 @@ function numbers(h, groups, styles) {
 
 /* ---------- moving around: #vietnamese or #vietnamese/westminster-ca ---------- */
 let came = null;  // the metro area whose page led to this smaller area, so Back returns there
+/* Which part of the site you are in */
+const menu = (on) => document.querySelectorAll("#menu [data-menu]").forEach((a) => (a.dataset.menu === on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+
 async function route() {
   const asked = location.hash;
   const [first, hid, sub] = decodeURIComponent(location.hash.slice(1)).split("/"), [cid, sid] = first.split(":");
@@ -201,7 +211,9 @@ async function route() {
   if (city) leaveCity();
   let entry = index.find((c) => c.id === cid);
   document.body.classList.toggle("exploring", !entry);
-  if (!entry) { document.title = "USA World Food Map"; explorer.show(cid === "cities" ? "cities" : "cuisines", hid, sub); return; }
+  const page = ["cities", "stories"].includes(cid) ? cid : "cuisines";
+  menu(page);
+  if (!entry) { document.title = "USA World Food Map"; explorer.show(page, hid, sub); return; }
   const changed = data?.id !== entry.id;
   if (changed) { await load(entry); if (asked !== location.hash) return; }
   const h = data.hubs.find((x) => x.id === hid) || data.metros.find((x) => x.id === hid) || null, had = open;
@@ -213,8 +225,9 @@ async function route() {
   if (left && !changed && mapReady) paintHexes();
   $("#panel").classList.toggle("deep", !!h);
   // Inside an area, the way back is the page that led here
-  $("#all").href = h ? link(came) : "#";
-  $("#all span").textContent = h ? (came ? came.name : about(data.id)?.short || data.name) : "All cuisines";
+  const up = about(about(data.id)?.parent), name = about(data.id)?.short || data.name;
+  $("#trail").innerHTML = trail([...(h || up ? [] : [["Cuisines", "#"]]), ...(up ? [[up.short, `#${up.id}`]] : []), ...(h ? [[name, link()], ...(came ? [[came.name, link(came)]] : []), [h.name]] : [[name]])]);
+  $("#ctabs").innerHTML = sides(about(data.id), "Map");
   startMap();
   if (h) {
     detail(h);
@@ -224,6 +237,8 @@ async function route() {
     fly(h);
   } else if (had || changed || left) {
     if (changed) $("#scroll").scrollTop = 0;
+    const at = had ? picked().findIndex((x) => x.id === had.id) : -1;
+    if (at >= shown) { shown = Math.ceil((at + 1) / STEP) * STEP; drawList(true); }
     if (had) document.querySelector(`#list [data-id="${had.id}"]`)?.focus();
     if (had || left || changed) home();
   }
@@ -234,7 +249,7 @@ async function route() {
 function moves(list) {
   const row = (on) => `<div class="chips">${list.filter(on).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, n]) => `<a href="#${k}">${esc(explorer.byId.get(k).short)} <b>${n > 0 ? "+" : "−"}${short(Math.abs(n))}</b></a>`).join("")}</div>`;
   const up = list.some((x) => x[1] > 0), down = list.some((x) => x[1] < 0), what = "Change in residents born there, over ten years";
-  return (up ? `<h3>Growing communities</h3><p class="soft">${what}</p>${row((x) => x[1] > 0)}` : "") + (down ? `<h3>Shrinking communities</h3>${up ? "" : `<p class="soft">${what}</p>`}${row((x) => x[1] < 0)}` : "");
+  return (up ? `<h3 data-jump="Growing">Growing communities</h3><p class="soft">${what}</p>${row((x) => x[1] > 0)}` : "") + (down ? `<h3${up ? "" : ' data-jump="Shrinking"'}>Shrinking communities</h3>${up ? "" : `<p class="soft">${what}</p>`}${row((x) => x[1] < 0)}` : "");
 }
 
 /* ---------- one city: what it is best at, on a map of its own ---------- */
@@ -244,19 +259,42 @@ const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.t
 
 /* How the scene got started: this place's own story where the reason is known, otherwise how the food came to the US */
 const told = ([text, source]) => `${esc(text)}${source ? ` <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(source.replace(/ /g, "_"))}" target="_blank" rel="noopener">Source</a>` : ""}`;
-const why = (h) => (h.story || data.story ? `<div class="why"><h3>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h3><p>${told(h.story || data.story)}</p></div>` : "");
+const why = (h) => (h.story || data.story ? `<div class="why" id="why"><h3>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h3><p>${told(h.story || data.story)}</p>${onTrail(h.story)}</div>` : "");
+
+/* From a place's story to others like it */
+const onTrail = (s) => (s || []).slice(2).map((id) => lib.all.trails.find((t) => t[0] === id)).filter(Boolean).map(([id, name]) => `<a class="on-trail" href="#stories/${id}">More: ${esc(name)}</a>`).join("");
+
+/* What the rest of the page holds, in one line. Each part jumps to its place */
+function sumUp(h) {
+  const bits = [], go = (id, words) => `<button data-go="${id}">${words}</button>`;
+  if (h.change) {
+    const [then, now, way] = h.change, fast = now / Math.max(then, 1);
+    bits.push(!way ? go("growth", "holding steady") : way < 0 ? go("growth", "a shrinking community") : go("growth", fast >= 1.5 ? "a fast-growing community" : "a growing community"));
+  }
+  if (h.dishes) bits.push(`known for ${go("dishes", esc(and(h.dishes.slice(0, 2).map(([n]) => (/^(Coney|Italian|Korean|Vietnamese|Sonoran|Cuban|Neapolitan)/.test(n) ? n : n[0].toLowerCase() + n.slice(1))))))}`);
+  if (h.shops?.[2] >= 2) bits.push(`with ${go("groceries", "lots of groceries and bakeries")}`);
+  if (!bits.length) return "";
+  const line = bits.join(", ");
+  return `<p class="sum-up">${line.replace(/^(<button[^>]*>)?([a-z])/, (_, b, c) => (b || "") + c.toUpperCase())}.</p>`;
+}
+
+/* Other foods that are strong in the same place */
+const also = (h) => {
+  const list = (h.also || []).filter(([k]) => about(k));
+  return list.length ? `<nav class="also" aria-label="Other food here"><h3>Also good around ${esc(h.name)}</h3><div>${list.map(([k, at, v]) => `<a href="#${k}/${at}">${plate(k) ? `<img src="img/plates/${plate(k)}.webp" alt="">` : ""}${esc(about(k).short)}<em style="${ink(v)}">${v}</em></a>`).join("")}</div></nav>` : "";
+};
 
 /* Is this community growing here? [people ten years ago, people now, 1 more, -1 fewer or 0 about the same] */
 function moved([then, now, way]) {
   const grew = now / Math.max(then, 1), who = esc(data.change_of), was = `<small>About ${about10(now)} now, ${then < 100 ? "hardly any" : about10(then)} then</small>`;
-  if (!way) return `<div class="shops"><span>About as many ${who} as ten years ago${was}</span></div>`;
-  return `<div class="shops"><b>${grew >= 2 ? times(grew) : `${Math.round(Math.abs(grew - 1) * 100)}%`}</b><span>${grew >= 2 ? "as many" : way > 0 ? "more" : "fewer"} ${who} ${grew >= 2 ? "as" : "than"} ten years ago${was}</span></div>`;
+  if (!way) return `<div class="shops" id="growth"><span>About as many ${who} as ten years ago${was}</span></div>`;
+  return `<div class="shops" id="growth"><b>${grew >= 2 ? times(grew) : `${Math.round(Math.abs(grew - 1) * 100)}%`}</b><span>${grew >= 2 ? "as many" : way > 0 ? "more" : "fewer"} ${who} ${grew >= 2 ? "as" : "than"} ten years ago${was}</span></div>`;
 }
 
 /* Groceries, markets, bakeries and sweet shops run for this community. [how many, how many sell baked goods or sweets, times the usual] */
 function shops([n, sweet, usual]) {
   const of = `${data.id === "jewish-deli" ? "kosher" : about(data.id)?.short || data.name} groceries and bakeries`;
-  return `<div class="shops">${usual >= 1.3 ? `<b>${times(usual)}</b>` : ""}<span>${usual >= 1.3 ? `the usual number of ${esc(of)}` : `About the usual number of ${esc(of)}`}<small>About ${num(n)}${sweet ? `, ${num(sweet)} with baked goods or sweets` : ""}</small></span></div>`;
+  return `<div class="shops" id="groceries">${usual >= 1.3 ? `<b>${times(usual)}</b>` : ""}<span>${usual >= 1.3 ? `the usual number of ${esc(of)}` : `About the usual number of ${esc(of)}`}<small>About ${num(n)}${sweet ? `, ${num(sweet)} with baked goods or sweets` : ""}</small></span></div>`;
 }
 
 async function showCity(id) {
@@ -272,8 +310,9 @@ async function showCity(id) {
   $("#panel").classList.remove("deep");
   $("#browse").hidden = $("#detail").hidden = true;
   $("#city").hidden = false;
-  $("#all").href = `#cities/${c.region.toLowerCase()}`;
-  $("#all span").textContent = `Cities in the ${c.region}`;
+  menu("cities");
+  const big = c.near && atlas.byId.get(c.near);
+  $("#trail").innerHTML = trail([["Cities", "#cities"], [c.region, `#cities/${c.region.toLowerCase()}`], ...(big ? [[big.name, `#city/${big.id}`]] : []), [c.name]]);
   top?.remove(); top = null;
   const kind = (r) => explorer.byId.get(r.id), to = (r) => cityLink(r);
   const spot = (r) => (r.place && r.place !== c.name ? `<small>${esc(r.place)}</small>` : "");
@@ -284,19 +323,21 @@ async function showCity(id) {
     ${c.photo ? `<div class="shot"><img src="img/cities/${c.photo}.webp" alt=""></div>` : ""}
     <h2 tabindex="-1">${esc(c.title)}</h2>
     ${c.near ? `<p class="soft">${esc(atlas.where(c))}</p>` : ""}${c.with?.length ? `<p class="soft">With ${and(c.with.map(esc))}</p>` : ""}
-    <h3>Best cuisines</h3><p class="soft">Out of 100. 80 and up is worth the trip</p>
+    <nav class="jump" aria-label="On this page"></nav>
+    <h3 data-jump="Best">Best cuisines</h3><p class="soft">Out of 100. 80 and up is worth the trip</p>
     <div class="go-for">${plates.join("")}</div>${plates.length > 6 ? `<button id="more">Show ${plates.length - 6} more</button>` : ""}
-    ${c.local || c.known ? `<h3>Known for</h3>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><div class="chips">${c.known.map(([n, t, k]) => (k === "american" ? `<span>${esc(n)} <b>${times(t)}</b></span>` : `<a href="#${k}">${esc(n)} <b>${times(t)}</b></a>`)).join("")}</div>` : ""}` : ""}
-    ${c.shops ? `<h3>Groceries and bakeries</h3><p class="soft">Communities with far more of their own shops than usual</p><div class="chips">${c.shops.map(([k, , , t]) => `<a href="#${k}">${k === "jewish-deli" ? "Kosher" : esc(explorer.byId.get(k).short)} <b>${times(t)}</b></a>`).join("")}</div>` : ""}
-    ${c.stories ? `<h3>Why they're here</h3><div class="stories">${c.stories.map(([k, ...s]) => `<div><a class="dish" href="#${k}" tabindex="-1" aria-hidden="true">${plate(k) ? `<img src="img/plates/${plate(k)}.webp" alt="" loading="lazy">` : ""}</a><p><a href="#${k}">${esc(about(k).short)}</a>${told(s)}</p></div>`).join("")}</div>` : ""}
+    ${c.local || c.known ? `<h3 data-jump="Known for">Known for</h3>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><div class="chips">${c.known.map(([n, t, k]) => (k === "american" ? `<span>${esc(n)} <b>${times(t)}</b></span>` : `<a href="#${k}">${esc(n)} <b>${times(t)}</b></a>`)).join("")}</div>` : ""}` : ""}
+    ${c.shops ? `<h3 data-jump="Groceries">Groceries and bakeries</h3><p class="soft">Communities with far more of their own shops than usual</p><div class="chips">${c.shops.map(([k, , , t]) => `<a href="#${k}">${k === "jewish-deli" ? "Kosher" : esc(explorer.byId.get(k).short)} <b>${times(t)}</b></a>`).join("")}</div>` : ""}
+    ${c.stories ? `<h3 data-jump="Stories">Why they're here</h3><div class="stories">${c.stories.map(([k, ...s]) => `<div><a class="dish" href="#${k}" tabindex="-1" aria-hidden="true">${plate(k) ? `<img src="img/plates/${plate(k)}.webp" alt="" loading="lazy">` : ""}</a><p><a href="#${k}">${esc(about(k).short)}</a>${told(s)}</p></div>`).join("")}</div>` : ""}
     ${c.change ? moves(c.change) : ""}
-    ${c.punch.length ? `<h3>Punches above its weight</h3><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
-    ${c.all.length ? `<h3>Every cuisine here</h3><p class="soft">${c.all.length} have a score. The rest have too little to go on.</p><div class="every">${c.all.map((r, i) => `<a href="${to(r)}"${i > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${c.all.length > 8 ? `<button id="rest">Show all ${c.all.length}</button>` : ""}` : ""}
-    ${near.length ? `<h3>${c.near ? "Part of a bigger food city" : "Known for one thing"}</h3><div class="near">${near.map((t) => `<a href="#city/${t.id}">${esc(t.name)}${c.near ? "" : `<small>${esc(explorer.byId.get(t.top[0].id).short)}</small>`}</a>`).join("")}</div>` : ""}
+    ${c.punch.length ? `<h3 data-jump="Stands out">Punches above its weight</h3><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
+    ${c.all.length ? `<h3 data-jump="All">Every cuisine here</h3><p class="soft">${c.all.length} have a score. The rest have too little to go on.</p><div class="every">${c.all.map((r, i) => `<a href="${to(r)}"${i > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${c.all.length > 8 ? `<button id="rest">Show all ${c.all.length}</button>` : ""}` : ""}
+    ${near.length ? `<h3 data-jump="Nearby">${c.near ? "Part of a bigger food city" : "Known for one thing"}</h3><div class="near">${near.map((t) => `<a href="#city/${t.id}">${esc(t.name)}${c.near ? "" : `<small>${esc(explorer.byId.get(t.top[0].id).short)}</small>`}</a>`).join("")}</div>` : ""}
     <button class="how">How it works</button>`;
   if ($("#more")) $("#more").onclick = () => { $("#city").querySelectorAll(".go-for [hidden]").forEach((x) => { x.hidden = false; }); $("#more").remove(); };
   if ($("#rest")) $("#rest").onclick = () => { $("#city").querySelectorAll(".every [hidden]").forEach((x) => { x.hidden = false; }); $("#rest").remove(); };
   $("#city .how").onclick = explainCity;
+  jumps();
   const glow = (e) => { const p = e.type === "pointerover" && e.target.closest("[data-pin]"); document.querySelectorAll(".plates a").forEach((x) => x.classList.toggle("lit", !!p && x.dataset.pin === p.dataset.pin)); };
   $("#city").onpointerover = glow; $("#city").onpointerleave = glow;
   $("#scroll").scrollTop = 0;
@@ -304,6 +345,26 @@ async function showCity(id) {
   if (phone() && sheet.at !== 1) sheet.to(1);
   startMap();
   if (mapReady) mapCity(c);
+}
+
+/* The row of links at the top of a city page, with the part you are reading marked */
+function jumps() {
+  const row = $("#city .jump"), box = $("#scroll"), heads = [...$("#city").querySelectorAll("[data-jump]")];
+  row.innerHTML = heads.map((h, i) => `<button data-to="${i}">${h.dataset.jump}</button>`).join("");
+  const top = (h) => h.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - row.offsetHeight - 14;
+  row.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (phone() && sheet.at === 1) sheet.to(0); box.scrollTo({ top: top(heads[b.dataset.to]), behavior: calm ? "auto" : "smooth" }); };
+  let on = -1;
+  const mark = () => {
+    if (!row.isConnected) { box.removeEventListener("scroll", mark); return; }
+    const end = box.scrollTop + box.clientHeight >= box.scrollHeight - 4 && box.scrollTop > 0, now = end ? heads.length - 1 : Math.max(0, heads.findLastIndex((h) => top(h) <= box.scrollTop + 24));
+    if (now === on) return;
+    on = now;
+    [...row.children].forEach((b, i) => (i === on ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+    const b = row.children[on];
+    if (b) row.scrollTo({ left: b.offsetLeft - row.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? "auto" : "smooth" });
+  };
+  box.addEventListener("scroll", mark, { passive: true });
+  mark();
 }
 
 function leaveCity() {
@@ -344,8 +405,8 @@ function mapCity(c) {
   const mid = cam ? spot(cam.center.lat, cam.center.lng) : [0, 0], W = innerWidth, H = innerHeight;
   const boxes = groups.map((g, k) => { const [x, y] = spot(g[0].lat, g[0].lon), a = [x - mid[0] + W / 2, y - mid[1] + H / 2]; return { x: a[0], y: a[1], from: a, w: els[k].offsetWidth + 6, h: els[k].offsetHeight + 6 }; });
   tray.remove();
-  const edge = phone() ? { l: 4, r: W - 4, t: 66, b: H * 0.54 } : { l: 404, r: W - 8, t: 8, b: H - 30 };
-  const zoom = phone() ? { x: W - 66, y: 204 } : { x: W - 68, y: 112 };
+  const edge = phone() ? { l: 4, r: W - 4, t: 66, b: H * 0.5 } : { l: 404, r: W - 8, t: 68, b: H - 30 };
+  const zoom = phone() ? { x: W - 66, y: 204 } : { x: W - 68, y: 172 };
   const keep = (b) => { b.x = Math.min(edge.r - b.w / 2, Math.max(edge.l + b.w / 2, b.x)); b.y = Math.min(edge.b - b.h / 2, Math.max(edge.t + b.h / 2, b.y)); };
   for (let turn = 0, moved = true; moved && turn < 400; turn++) {
     moved = false;
@@ -392,8 +453,6 @@ function drawParts() {
   $("#cuisine-name").classList.toggle("long", name.length > 14);
   $("#face").hidden = !face;
   if (face) $("#face").src = `img/plates/${face}.webp`;
-  $("#guide").hidden = !me?.guide;
-  if (me?.guide) $("#guide").href = `food/${me.id}/`;
   const all = (f?.parts || []).map((p) => ({ ...p, to: `#${p.id}`, on: p.id === data.id }));
   box.hidden = !all.length;
   box.innerHTML = all.length ? [{ id: f.id, short: "All", to: `#${f.id}`, on: f.id === data.id, bare: true }, ...all].map((p) =>
@@ -418,7 +477,7 @@ function setView(v) {
 
 /* ---------- phone: a sheet you can drag to three heights ---------- */
 const sheet = {
-  at: 1, spots: () => [0, innerHeight * 0.42, innerHeight * 0.88 - 118],
+  at: 1, spots: () => [0, innerHeight * 0.38, innerHeight * 0.88 - 176],
   to(i) { this.at = i; $("#panel").style.setProperty("--y", `${this.spots()[i]}px`); },
   init() {
     let from = null, start = 0, moved = false;
@@ -453,12 +512,12 @@ const sheet = {
 
 /* ---------- map ---------- */
 const USA = [[-124.8, 24.4], [-66.8, 49.4]];
-const room = () => (phone() ? { top: 128, left: 16, right: 16, bottom: innerHeight * 0.46 } : { top: 30, left: 436, right: 64, bottom: 40 });
+const room = () => (phone() ? { top: 128, left: 16, right: 16, bottom: innerHeight * 0.5 } : { top: 90, left: 436, right: 64, bottom: 40 });
 /* The lower 48, stretched when the best area is in Hawaii or Alaska */
 const frame = () => { const h = data && !city && winner(places()); return h && h.lon < -125 ? [[h.lon - (phone() ? 14 : 6), Math.min(h.lat - 1, USA[0][1])], [USA[1][0], Math.max(h.lat + 1, USA[1][1])]] : USA; };
 const home = (now) => map?.fitBounds(frame(), { padding: room(), animate: !now && !calm, duration: 1100 });
 const fly = (h) => map?.[calm ? "jumpTo" : "flyTo"]({ center: [h.lon, h.lat], zoom: h.metro ? 9 : 10.6, duration: 1700,
-  offset: phone() ? [0, -innerHeight * 0.2] : [198, 0] });
+  offset: phone() ? [0, -innerHeight * 0.22] : [198, 0] });
 
 const hubPoints = (list, seen = new Set()) => ({ type: "FeatureCollection", features: list.map((h) => ({
   type: "Feature", geometry: { type: "Point", coordinates: [h.lon, h.lat] },
@@ -652,6 +711,9 @@ async function start() {
   const box = quick($("#quick"), { here: () => (document.body.classList.contains("exploring") || city || !data ? null : { id: data.id, name: about(data.id)?.short || data.name, find: findSpots }) });
   document.querySelectorAll("[data-size]").forEach((b) => { b.onclick = () => { picked_size = b.dataset.size; setSize(picked_size); }; });
   document.querySelectorAll("[data-view]").forEach((b) => { b.onclick = () => setView(b.dataset.view); });
+  $("#longer").onclick = () => { const at = shown; shown += 20; drawList(true); $(`#list li:not(.band) button[data-id="${picked()[at].id}"]`)?.focus({ preventScroll: true }); };
+  $("#detail").onclick = (e) => { const b = e.target.closest("[data-go]"); if (!b) return; if (phone() && sheet.at === 1) sheet.to(0); document.getElementById(b.dataset.go)?.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); };
+  $('#menu [data-menu="search"]').onclick = () => { if (document.body.classList.contains("exploring") && !document.body.classList.contains("flat")) explorer.find(); else box.focus(); };
   $("#list").onclick = (e) => { const b = e.target.closest("button"); if (b) location.hash = link({ id: b.dataset.id }); };
   $("#list").onpointerover = (e) => { const b = e.target.closest("button"); if (e.pointerType === "mouse") setHot(b?.dataset.id || null); };
   $("#list").onpointerleave = () => setHot(null);
@@ -665,12 +727,12 @@ async function start() {
     navigator.geolocation.getCurrentPosition((p) => { me = [p.coords.longitude, p.coords.latitude]; done(true); }, fail, { timeout: 10000 });
   };
   $("#about").addEventListener("click", (e) => { if (e.target === $("#about")) $("#about").close(); });
-  document.querySelectorAll(".how").forEach((b) => { b.onclick = () => (b.closest("#home") ? explainAll() : explain()); });
+  document.querySelectorAll(".how").forEach((b) => { b.onclick = () => (document.body.classList.contains("exploring") ? explainAll() : city ? explainCity() : explain()); });
   $("#about-close").onclick = () => $("#about").close();
   addEventListener("keydown", (e) => {
-    if (e.target.matches("input") || $("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "/") { e.preventDefault(); if (document.body.classList.contains("exploring")) $("#search").focus(); else box.focus(); }
-    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = $("#all").getAttribute("href");
+    if (e.target.matches("input") || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "/") { e.preventDefault(); if (document.body.classList.contains("exploring") && !document.body.classList.contains("flat")) $("#search").focus(); else box.focus(); }
+    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = $("#trail .up-one")?.getAttribute("href") || "#";
   });
   sheet.init();
   [index] = await Promise.all([fetchJSON("data/map/index.json"), explorer.init()]);

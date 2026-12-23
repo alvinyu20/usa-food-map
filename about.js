@@ -34,7 +34,7 @@ export function how({ data, name, best, items, city, test = "" }) {
   const fine = [...own,
     city && "City pages score the whole metro area, so Bellevue counts toward Seattle.",
     city && "Punches above its weight means more common here than nationwide. 5× is five times as common.",
-    "Every local area holds about 300,000 people, so big and small places compete evenly. Whole metros favor the biggest cities.",
+    "Neighborhoods are areas of about 300,000 people, small towns included, so big and small places compete evenly. Metro areas favor the biggest cities.",
     "100 takes about 100 restaurants and 20,000 people from that culture in one area. Few cuisines get there.",
     !data && "Thai, French, American, German, British and Nordic food go by restaurants alone.",
     !data && "Where the Census has no count, such as for Oaxacan food, the wider community stands in.",

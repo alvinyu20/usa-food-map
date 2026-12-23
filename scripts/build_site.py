@@ -158,13 +158,20 @@ def story(i):
     if not path.exists():
         return ""
     d = json.loads(path.read_text())
-    link = lambda s: f' <a href="https://en.wikipedia.org/wiki/{quote(s[1].replace(" ", "_"))}">Source</a>' if len(s) > 1 else ""
+    link = lambda s: f' <a href="https://en.wikipedia.org/wiki/{quote(s[1].replace(" ", "_"))}">Source</a>' if len(s) > 1 and s[1] else ""
     places, seen = "", set()
     for h in d["hubs"]:
         if h.get("story") and h["story"][0] not in seen and len(seen) < 3 and h["score"] >= 30:
             seen.add(h["story"][0])
             places += f'<li><a href="../../#{i}/{h["id"]}">{e(h["name"])}, {h["state"]}</a>{e(h["story"][0])}{link(h["story"])}</li>'
     return f'<section class="came"><h2>{"Where it comes from" if d.get("home") else "How it came to the US"}</h2><p>{e(d["story"][0])}{link(d["story"])}</p>{f"<ul>{places}</ul>" if places else ""}</section>'
+
+
+MENU = """<nav id="menu" aria-label="Main"><a class="brand" href="../../#">USA World Food Map</a>
+  <a href="../../#" data-menu="cuisines" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 7.5c-1.200-1.200 1.200-2 0-3.5M14 7.5c-1.200-1.200 1.200-2 0-3.5"/></svg>Cuisines</a>
+  <a href="../../#cities" data-menu="cities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4h6v16M15 20v-9h5v9M2.5 20h19"/></svg>Cities</a>
+  <a href="../../#stories" data-menu="stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>Stories</a>
+  <button data-menu="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg>Search</button></nav>"""
 
 
 def page(i):
@@ -200,12 +207,13 @@ def page(i):
 <link rel="stylesheet" href="../guide.css?v={version("food/guide.css")}">
 {import_map("../../")}
 </head>
-<body>
-<header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/{i}">Cuisines</a><a class="go" href="../../#{i}"><span>{e(p["name"])} </span>map</a></header>
+<body class="flat">
+{MENU}
+<div id="quick" role="search"></div>
 <main>
+<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Map</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
 <section class="hero">
-<div>{f'<a class="up" href="../{up["id"]}/">{e(up["name"])}</a>' if up else ""}
-{f'<p class="local">{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""}>{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
+<div>{f'<p class="local">{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""}>{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
 {photo(h, p["name"] + " food", "plate", "dishes", True) if h else ""}
 </section>
 {f'<section class="points">{points}</section>' if points else ""}
@@ -277,7 +285,7 @@ def explore():
     lost = set(tags) - set(by_dish)
     if lost:
         print("cravings without a dish:", sorted(lost))
-    return {"cravings": list(CRAVINGS), "cuisines": cuisines, "dishes": list(by_dish.values()), "trips": trips()}
+    return {"cravings": list(CRAVINGS), "cuisines": cuisines, "dishes": list(by_dish.values()), "trips": trips(), "trails": [[i, name] for i, name, _ in TRAILS]}
 
 
 def credits():
@@ -395,6 +403,37 @@ LOCAL = {"basque", "sonoran", "hmong", "samoan-and-tongan", "somali"}  # few res
 SKIP = {"Flushing", "Astoria", "Elmhurst", "Bronx", "Saint Albans", "Jacksonville"}  # parts of a bigger city
 
 
+TRAILS = [  # how people came, in the order the Stories page shows them. Places are matched up in data/stories.txt
+    ("mills", "Mill and factory towns", "Factories hired, and whole families followed."),
+    ("refuge", "Refugee cities", "Places where people fleeing war and persecution started over."),
+    ("fields", "Fields and plantations", "Sugar, tobacco, orchards and sheep. The work was hard, and many stayed."),
+    ("sea", "Ships, docks and nets", "Whalers, sponge divers, sailors, shrimpers and banana boats."),
+    ("mines", "Gold, silver and coal", "Miners came for what was in the ground and brought lunch with them."),
+    ("revolution", "After the revolution", "When a government fell, a whole community landed in one city."),
+    ("little", "Little somewheres", "Neighborhoods that newcomers made their own."),
+    ("school", "Jobs and classrooms", "It started with a degree, an exchange program or a job offer."),
+    ("border", "Here before the border", "The land changed countries. The cooks stayed put."),
+    ("towns", "Old World towns", "Some were founded by settlers. Others were remade for visitors."),
+    ("home", "Made in America", "New food from people who moved, met and cooked with what they had."),
+]
+
+
+def trails():
+    """Every place with a story of its own, sorted by how people came there."""
+    found = {}
+    for k in INDEX:
+        d = read(f"data/map/{k}.json")
+        for h in d["hubs"]:
+            for t in h.get("story", [])[2:]:
+                key = (t, h["story"][0])
+                # One stop per story, where that food is strongest. The country or style comes before a mixed group
+                rank = (bool(INDEX[k].get("group")), -h["score"])
+                if key not in found or rank < found[key][0]:
+                    x, y = spot(h["lon"], h["lat"])
+                    found[key] = (rank, {"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "text": h["story"][0], "source": h["story"][1], "x": round(x, 1), "y": round(y, 1)})
+    return [{"id": i, "name": name, "say": say, "stops": sorted((v[1] for (t, _), v in found.items() if t == i), key=lambda s: -s["score"])} for i, name, say in TRAILS]
+
+
 def trips(limit=18):
     """Places worth going to for one thing: near the top of the US for it, far above the usual share, spread out."""
     options = []
@@ -458,6 +497,7 @@ def main():
     x = explore()
     dump("data/explore.json", x)
     dump("data/regions.json", regions())
+    dump("data/trails.json", trails())
     print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes,", len(x["trips"]), "trips")
     print("cuisines without a photo:", [c["id"] for c in x["cuisines"] if not c["img"]])
     stamp_index()

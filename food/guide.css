@@ -4,6 +4,7 @@
 :root{color-scheme:dark;--night:#141b2e;--panel:#1b2440;--hover:#273253;--line:#33405f;--ink:#f1f3f9;--soft:#adb7ce;--glow:#ffc66b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif}
+body:has(#menu){padding-top:60px}
 a{color:#b9c8f5}
 img{display:block}
 [hidden]{display:none!important}
@@ -14,9 +15,6 @@ h3{font-size:22px;line-height:1.2}
 .top,main>section,.band>div,footer{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
 .top a:first-child{color:var(--ink);font-weight:700;text-decoration:none;padding:10px 0}
-.top .quick{flex:1;max-width:440px;margin:0 auto}
-.top .lib{font-weight:650;color:var(--ink);text-decoration:none;padding:12px 6px}
-.top .lib:hover{text-decoration:underline}
 .go{display:inline-block;background:var(--glow);color:var(--night);font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px 9px}
 .go:hover{background:#ffd792}
 main>section{padding-top:72px}
@@ -24,7 +22,6 @@ main>.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:cen
 h1{font-size:clamp(56px,9.5vw,120px);line-height:.95;font-weight:800;letter-spacing:-.035em}
 h1.long{font-size:clamp(40px,6vw,68px);line-height:1}
 .local{font-size:30px;line-height:1.3;color:var(--soft);margin-bottom:6px}
-.up{display:inline-block;margin-bottom:14px;font-weight:600}
 .intro{font-size:22px;line-height:1.45;margin-top:22px;max-width:30em}
 .plate{aspect-ratio:1;object-fit:cover;border-radius:50%}
 .hero .plate{width:100%;max-width:460px;justify-self:end;box-shadow:0 0 0 10px var(--panel),0 0 0 11px var(--line)}
@@ -76,9 +73,11 @@ footer details{border-top:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:600;padding:10px 0}
 footer p{max-width:46em;margin-top:10px}
 footer ul{padding-left:18px;overflow-wrap:anywhere}
+.crumb{max-width:1120px;margin:0 auto;padding:12px 24px 0}
+main>.hero{padding-top:30px}
 @media (max-width:760px){
-  .top{flex-wrap:wrap;gap:4px 12px;padding-top:10px}.top .lib{margin-left:auto}.top .quick{order:9;flex:0 0 100%;max-width:none}
-  .top a{white-space:nowrap}.top .go span{display:none}.top .go{text-transform:capitalize}
+  body:has(#menu){padding:72px 0 58px}
+  main>.crumb{padding:4px 18px 0}
   main>section{padding-top:56px}
   main>.hero{display:flex;flex-direction:column-reverse;gap:28px;align-items:stretch}
   .hero .plate{max-width:290px;align-self:center;margin-top:12px}

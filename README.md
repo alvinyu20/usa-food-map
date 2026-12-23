@@ -32,7 +32,7 @@ Food writing is not part of the score. It is shown beside it and used to test it
 
 `scripts/build_extras.py` adds these. None of them is part of a score.
 
-- **Why it's here:** how each scene got started, written by hand in `data/stories.txt` and added by `scripts/build_stories.py`. A place has its own story only where the reason is known. Elsewhere it shows how the food came to the US. Lines with a source were checked against that Wikipedia article. The rest are general history.
+- **Why it's here:** how each scene got started, written by hand in `data/stories.txt` and added by `scripts/build_stories.py`. A place has its own story only where the reason is known. Elsewhere it shows how the food came to the US. Lines with a source were checked against that Wikipedia article. The rest are general history. The fifth column puts a story on one of the trails on the Stories page, which are listed as `TRAILS` in `scripts/build_site.py` and written to `data/trails.json`.
 - **Dishes to look for:** dishes that turn up in restaurant names more often here than in the rest of the US. The words are in `data/known-for.json`. These are names, not menus.
 - **City specialties:** a hand-picked list for 63 cities, from Wikipedia's articles on regional dishes, also in `data/known-for.json`.
 - **Groceries and bakeries:** food shops found by name and type for each community (`data/shops.json`), compared with the usual number for that many people. Many are missed. The name of a nearby town doesn't count (Lebanon Market in Lebanon, OR isn't Lebanese), shops across the border are left out, and a community needs at least 40 shops found nationwide.
@@ -81,8 +81,8 @@ No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`
 
 ## Home page, cities and food guides
 
-- `explore.js` is the home page. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
-- `search.js` finds cuisines, dishes and cities, a food plus a place ("dim sum seattle"), and near misses in spelling. The home page and `quick.js`, the search box on every map, city page and guide, both use it.
+- `explore.js` is the home page and the Cities, Stories (`#stories`) and Styles (`#cuisines/<id>`) pages. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
+- `search.js` finds cuisines, dishes and cities, a food plus a place ("dim sum seattle"), and near misses in spelling. The home page and `quick.js`, the search box on every map, city page and guide, both use it. `quick.js` also makes the trail at the top and the Map, Guide and Styles tabs. The menu is written twice: in `index.html`, and as `MENU` in `scripts/build_site.py` for the guides.
 - The whole site names the top local area as a cuisine's best place. Score colors and the words for them (`STOPS`, `BANDS`) are in `cities.js`.
 - `.nojekyll` (empty, at the root) tells GitHub Pages to publish these files as they are. Without it Pages runs a Jekyll build, which needs GitHub Actions, and Actions is blocked for this account. Don't delete it.
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.

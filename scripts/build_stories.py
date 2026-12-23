@@ -1,7 +1,8 @@
 """Put how each food scene got started onto the maps and city pages, from data/stories.txt.
 
 Usage: python scripts/build_stories.py   (after build_extras.py, before build_site.py)
-Every map gets one story for the whole US ("story"). Areas get their own only where the reason is known. Text is [story, source].
+Every map gets one story for the whole US ("story"). Areas get their own only where the reason is known. Text is [story, source, trail].
+It also lists the other foods that are strong in each area, so people can switch food without leaving a place.
 """
 import json
 import re
@@ -21,8 +22,8 @@ def read():
     for line in (ROOT / "data/stories.txt").read_text().splitlines():
         if not line.strip() or line.startswith("#"):
             continue
-        who, places, text, source = [x.strip() for x in line.split(" | ")]
-        entry = [text] if source == "-" else [text, source]
+        who, places, text, source, *trail = [x.strip() for x in line.split(" | ")]
+        entry = [text, None if source == "-" else source, *(trail[0].split(",") if trail else [])]
         for k in who.split(", "):
             for p in places.split(", "):
                 if p == "*":
@@ -30,6 +31,31 @@ def read():
                 else:
                     local[k, p[6:] if p.startswith("metro:") else slug(p), p.startswith("metro:")] = entry
     return us, local
+
+
+def neighbors(maps, config, cities):
+    """Other foods that are strong in the same place: [cuisine, area, score], best first."""
+    parent = {p["id"]: c["id"] for c in config for p in c.get("parts", [])}
+    grouped = {c["id"] for c in config if c.get("group")} | {"american"}
+    plain_ones = [k for k in maps if k not in grouped and parent.get(k) not in REGIONAL]
+    trees = {k: (cKDTree(B.xyz([h["lat"] for h in maps[k]["hubs"]], [h["lon"] for h in maps[k]["hubs"]])), maps[k]["hubs"]) for k in plain_ones if maps[k]["hubs"]}
+    whole = {c["id"]: c.get("all", []) for c in cities if c["kind"] == "metro"}
+    for k, d in maps.items():
+        up = parent.get(k)
+        kin = {k, up} | {p for p, c in parent.items() if c == k} | ({p for p, c in parent.items() if c == up} if up in REGIONAL else set())
+        for h in d["hubs"]:
+            found, p = [], B.xyz([h["lat"]], [h["lon"]])[0]
+            for other, (tree, hubs) in trees.items():
+                if other in kin:
+                    continue
+                here = tree.query_ball_point(p, 1.609 * max(3, min(h.get("miles", 3) * .6, 12)))
+                if here:
+                    x = next((hubs[i] for i in sorted(here) if hubs[i]["id"] == h["id"] and hubs[i]["score"] >= 40), hubs[min(here)])  # the same place if it is ranked, else the best one close by
+                    if x["score"] >= 40:
+                        found.append([other, x["id"], round(x["score"])])
+            h["also"] = sorted(found, key=lambda r: -r[2])[:8]
+        for h in d["metros"]:
+            h["also"] = [[r[0], r[3], r[1]] for r in whole.get(h["id"][6:], []) if r[0] not in kin and r[0] in trees and r[1] >= 40][:8]
 
 
 def main():
@@ -61,9 +87,11 @@ def main():
                     return local[key]
         return None
 
+    maps = {k: json.loads((ROOT / f"data/map/{k}.json").read_text()) for k in index}
+    neighbors(maps, config, cities)
     for k in index:
         path = ROOT / f"data/map/{k}.json"
-        d = json.loads(path.read_text())
+        d = maps[k]
         d["story"] = us.get(k) or us.get(parent.get(k)) or None
         assert d["story"], f"{k} has no story"
         for h in d["hubs"]:

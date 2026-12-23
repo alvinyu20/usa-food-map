@@ -22,6 +22,10 @@ export const lib = {
       .then((d) => { this.all = d; this.byId = new Map(d.cuisines.map((c) => [c.id, c])); return d; }).catch((e) => { this.wait = null; throw e; });
     return this.wait;
   },
+  trails: null,
+  loadTrails() {
+    return fetch(new URL("data/trails.json", import.meta.url)).then((r) => { if (!r.ok) throw Error(`trails: ${r.status}`); return r.json(); }).then((d) => { this.trails = d; });
+  },
 };
 export const tidy = (typed) => { const q = plain(typed).replace(/\s+/g, " ").trim(); return SAME[q] || q; };
 
