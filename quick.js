@@ -14,14 +14,20 @@ export const sides = (c, on) => {
 export function quick(root, { base = "", here = () => null } = {}) {
   root.classList.add("quick");
   root.innerHTML = `<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><div class="drop" hidden></div>`;
-  const input = root.querySelector("input"), drop = root.querySelector(".drop");
+    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><div class="drop" hidden></div><p class="sr" role="status"></p>`;
+  const input = root.querySelector("input"), drop = root.querySelector(".drop"), said = root.querySelector(".sr");
+  // Tell a screen reader what turned up, once the typing stops
+  let wait;
+  const tell = () => { clearTimeout(wait); wait = setTimeout(() => {
+    const l = drop.querySelectorAll("a"), none = drop.querySelector(":scope>p");
+    said.textContent = drop.hidden || !input.value.trim() ? "" : l.length ? `${l.length} result${l.length === 1 ? "" : "s"}. First: ${l[0].querySelector("b").textContent}` : none?.textContent || "";
+  }, 700); };
   wipe(input);
   const img = (n, dir = "plates") => (n ? `<img src="${base}img/${dir}/${n}.webp" alt="" loading="lazy">` : "<i></i>");
   const row = ({ to, pic, name, sub, score }) => `<a href="${base}${to}">${pic}<span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${score ? `<em style="${ink(score)}">${Math.round(score)}</em>` : ""}</a>`;
   const map = (c) => (c.top ? `#${c.id}` : `food/${c.id}/`);
   const cuisine = (c) => row({ to: map(c), pic: img(c.img), name: c.short, sub: c.top ? `Best in ${c.top}` : "", score: c.score });
-  const group = (head, rows) => (rows.length ? `<h3>${esc(head)}</h3>${rows.join("")}` : "");
+  const group = (head, rows) => (rows.length ? `<div class="group">${esc(head)}</div>${rows.join("")}` : "");
   const answered = ({ food, place, rows }) => group(`${food.label} in ${place.name}`, rows.map((r) => row({ to: r.to, pic: img(r.c.img), name: `${r.c.short} in ${r.city.name}`, sub: `#${r.rank} ${r.city.kind === "metro" ? "US metro" : "in the US"}`, score: r.score })))
     + (rows.length ? "" : `<p>Too little ${esc(food.c.short)} food in ${esc(place.name)} to score.</p>`) + group("Best in the US", [cuisine(food.c)]);
 
@@ -30,12 +36,12 @@ export function quick(root, { base = "", here = () => null } = {}) {
     const typed = input.value.trim(), q = tidy(typed), at = here();
     if (!q) {
       const on = at && (lib.byId.get(at.id)?.parent || at.id);
-      drop.innerHTML = `<h3>Switch cuisine</h3><div class="wall">${lib.all.cuisines.filter((c) => !c.parent).map((c) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
+      drop.innerHTML = `<div class="group">Switch cuisine</div><div class="wall">${lib.all.cuisines.filter((c) => !c.parent).map((c) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
       return;
     }
     const spots = at?.find(q) || [], hit = look(typed);
     let html = group(`On the ${at?.name} map`, spots.map((s) => row({ ...s, pic: img(lib.byId.get(at.id)?.img) })));
-    if (hit?.near) html += `<h3>Near you</h3><button data-locate="${esc(hit.food)}">Use my location</button>`;
+    if (hit?.near) html += `<div class="group">Near you</div><button data-locate="${esc(hit.food)}">Use my location</button>`;
     else if (hit?.pair) html += answered(hit.pair);
     else if (hit) {
       const cities = hit.cities.slice(0, 5).map(({ c, via }) => row({ to: `#city/${c.id}`, pic: c.photo ? img(c.photo, "cities") : img(lib.byId.get(c.top[0].id).img), name: c.title, sub: via ? `Includes ${via.split(",")[0]}` : "What it does best" }));
@@ -46,13 +52,14 @@ export function quick(root, { base = "", here = () => null } = {}) {
     }
     if (hit?.read) html = `<p>Showing results for <b>${esc(hit.read)}</b></p>${html}`;
     drop.innerHTML = html || `<p>Nothing for “${esc(typed)}”. Try pho, Houston, or Thai in Portland.</p>`;
+    tell();
   }
   const open = () => {
     drop.hidden = false; draw();
     lib.load().then(draw, () => { drop.innerHTML = "<p>Search couldn't load. Refresh the page to try again.</p>"; });
     atlas.load().then(() => { if (!drop.hidden && input.value) draw(); }, () => {});
   };
-  const close = () => { drop.hidden = true; };
+  const close = () => { drop.hidden = true; said.textContent = ""; };
   input.onfocus = open;
   input.oninput = () => { drop.hidden = false; draw(); drop.scrollTop = 0; };
   root.addEventListener("keydown", (e) => {
@@ -64,12 +71,12 @@ export function quick(root, { base = "", here = () => null } = {}) {
   drop.onclick = (e) => {
     const b = e.target.closest("[data-locate]");
     if (b) {
-      b.textContent = "Finding you"; b.disabled = true;
+      b.textContent = said.textContent = "Finding you"; b.disabled = true;
       locate().then((c) => {
         const a = b.dataset.locate && foodIn(b.dataset.locate, c);
-        if (a) drop.innerHTML = answered(a);
+        if (a) { drop.innerHTML = answered(a); tell(); }
         else { location.href = `${base}#city/${c.id}`; input.value = ""; close(); }
-      }).catch((x) => { drop.innerHTML = `<p>${lost(x)}</p>`; });
+      }).catch((x) => { drop.innerHTML = `<p>${lost(x)}</p>`; said.textContent = drop.textContent; });
     } else if (e.target.closest("a")) { input.value = ""; input.blur(); setTimeout(close, 0); }
   };
   document.addEventListener("pointerdown", (e) => { if (!root.contains(e.target)) close(); });

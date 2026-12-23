@@ -26,8 +26,8 @@ function scale(items) {
 
 export function how({ data, name, best, items, city, test = "" }) {
   const alone = data?.supply_only;
-  const sum = `<div class="sum">${alone ? "" : `<div>${PEOPLE}<b>People</b><small>from that culture nearby</small></div><span aria-label="and">+</span>`}
-    <div>${BOWL}<b>Restaurants</b><small>cooking the food nearby</small></div><span aria-label="make">=</span><div><strong style="${ink(best || 100)}">${best || 100}</strong><b>Score</b><small>${data ? `for the best ${esc(name)} area` : "out of 100"}</small></div></div>`;
+  const sum = `<div class="sum">${alone ? "" : `<div>${PEOPLE}<b>People</b><small>from that culture nearby</small></div><span role="img" aria-label="and">+</span>`}
+    <div>${BOWL}<b>Restaurants</b><small>cooking the food nearby</small></div><span role="img" aria-label="make">=</span><div><strong style="${ink(best || 100)}">${best || 100}</strong><b>Score</b><small>${data ? `for the best ${esc(name)} area` : "out of 100"}</small></div></div>`;
   const own = data ? [alone, data.birthplace && `Being where the style comes from adds up to a fifth: ${esc(data.birthplace.join(", "))}.`, data.estimate, data.note,
     data.home && "This food was made in America, so its best area gets at least 90.", data.born_in && !alone && `People born in ${esc(data.born_in)} count double.`,
     data.hubs.some((h) => h.parts) && "This map adds several cuisines together."].filter(Boolean) : [];

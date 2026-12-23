@@ -76,6 +76,21 @@ LANG = {"chinese": "zh", "taiwanese": "zh", "japanese": "ja", "korean": "ko", "t
         "lao": "lo", "pakistani": "ur", "bangladeshi": "bn", "bengali": "bn", "gujarati": "gu", "tamil-and-chettinad": "ta",
         "telugu-andhra-and-hyderabadi": "te", "kerala": "ml", "karnataka-and-udupi": "kn", "sri-lankan": "si", "tibetan": "bo",
         "nepali": "hi", "indian": "hi"}
+# The language of each cuisine's name for itself, so a screen reader says it right. English names have none
+NAMED = {k: v for v, ks in {
+    "zh": "chinese taiwanese beijing-and-shandong cantonese-and-hong-kong fuzhou guizhou-and-guangxi hakka hokkien hunan northeastern shanghainese-and-jiangnan sichuan teochew xian-and-northwestern yunnan",
+    "ja": "japanese okinawan", "ko": "korean", "th": "thai isan northern-thai southern-thai", "lo": "lao", "km": "cambodian", "my": "burmese",
+    "vi": "vietnamese hue-and-central-vietnamese northern-vietnamese southern-vietnamese", "tl": "filipino", "ilo": "ilocano", "ceb": "visayan", "hmn": "hmong",
+    "id": "indonesian", "ms": "malaysian", "hi": "indian mughlai-and-awadhi", "ne": "nepali", "mr": "mumbai-and-maharashtrian", "kok": "goan-and-konkani", "pa": "punjabi-and-north-indian",
+    "bn": "bangladeshi bengali", "gu": "gujarati", "ta": "tamil-and-chettinad", "te": "telugu-andhra-and-hyderabadi", "ml": "kerala", "kn": "karnataka-and-udupi", "si": "sri-lankan",
+    "ur": "pakistani", "bo": "tibetan", "dz": "bhutanese", "fa": "persian afghan", "ckb": "kurdish", "ug": "uyghur", "uz": "uzbek", "kk": "kazakh-and-kyrgyz", "mn": "mongolian",
+    "ar": "algerian-and-tunisian egyptian gulf-and-saudi iraqi jordanian lebanese moroccan palestinian sudanese syrian yemeni", "he": "israeli", "tr": "turkish", "az": "azerbaijani", "hy": "armenian", "ka": "georgian",
+    "am": "ethiopian", "ti": "eritrean", "so": "somali", "sw": "kenyan-and-east-african", "af": "south-african", "fr": "french cajun-and-creole cameroonian congolese ivorian-guinean-and-malian senegalese-and-gambian", "ht": "haitian",
+    "es": "argentine bolivian chifa-and-nikkei chilean colombian cuban dominican ecuadorian guatemalan guerrero honduran jaliscan mexican mexico-city michoacan nicaraguan northern-and-norteno oaxacan peruvian pueblan puerto-rican salvadoran sinaloan-and-mariscos sonoran spanish venezuelan veracruz yucatecan",
+    "pt": "brazilian cape-verdean mineiro portuguese southern-brazilian", "eu": "basque", "it": "italian neapolitan northern-italian sicilian", "de": "german austrian-and-swiss", "ga": "irish", "el": "greek",
+    "pl": "polish", "cs": "czech-and-slovak", "hu": "hungarian", "ro": "romanian-and-moldovan", "bg": "bulgarian-and-macedonian", "sr-Latn": "serbian-and-croatian", "bs": "bosnian", "sq": "albanian-and-kosovar", "ru": "russian", "uk": "ukrainian",
+    "ch": "chamorro", "sm": "samoan-and-tongan", "fj": "fijian",
+}.items() for k in ks.split()}
 CRAVINGS = {
     "Noodles": "Lo mein|Dandan noodles|Lanzhou beef noodle soup|Wonton noodles|Zhajiangmian|Biangbiang noodles|Liangpi|Hokkien mee|Misua|Kway chap|Crossing-the-bridge noodles|Mixian (noodle)|Luosifen|Guangxi cuisine|Beef noodle soup|Oyster vermicelli|Danzai noodles|Ramen|Tonkotsu ramen|Tsukemen|Udon|Soba|Sanuki udon|Japchae|Naengmyeon|Jajangmyeon|Jjamppong|Pho|Bún thịt nướng|Bún bò Huế|Mì Quảng|Cao lầu|Bún chả|Pad thai|Khao soi|Boat noodles|Nam ngiao|Pancit|La Paz Batchoy|Laksa|Char kway teow|Mie goreng|Mohinga|Kuyteav|Ohn no khao swè|Nan gyi thoke|Khao piak sen|Khao poon|Thukpa|Lasagna|Carbonara|Spaghetti alla puttanesca|Erkuai|Laghman (food)|Tsuivan|Beshbarmak|Ash reshteh|Tallarín saltado|Sapasui|Saimin|Cacio e pepe|Amatriciana sauce|Pasta alla Norma|Pasta con le sarde|Tortellini|Tagliatelle|Bolognese sauce|Spaghetti and meatballs|Baked ziti|Pastitsio|Spätzle|Miso ramen|Kitakata ramen|Wanko soba|Kishimen|Miso-nikomi udon|Kitsune udon|Champon|Okinawa soba|Milmyeon|Makguksu|Gogi-guksu|Hủ tiếu|Bún mắm|Pad see ew|Spaghetti alle vongole",
     "Soup and stew": "Hot pot|Lanzhou beef noodle soup|Wonton noodles|Instant-boiled mutton|Paomo|Buddha Jumps Over the Wall|Suan cai|Miso soup|Kimchi-jjigae|Doenjang-jjigae|Samgyetang|Sundubu-jjigae|Seolleongtang|Gamjatang|Haejang-guk|Pho|Bún bò Huế|Canh chua|Tom yum|Sinigang|Bulalo|Dinengdeng|Papaitan|Bak kut teh|Soto ayam|Rawon|Samlar machu|Samlar kako|Or lam|Nihari|Haleem|Hyderabadi haleem|Manchow soup|Thukpa|Sambar (dish)|Saltah|Doro wat|Mafé|Ghormeh sabzi|Coq au vin|Caldo verde|Irish stew|Borscht|Goulash|Matzah ball soup|Pozole|Pepián|Feijoada|Moqueca|Encebollado|Sancocho|Gumbo|Tajine|Étouffée|Ramen|Mansaf|Chuchvara|Fahsa|Harira|Chorba|Mulukhiyah|Piti (food)|Zigni|Shiro (food)|Egusi|Groundnut stew|Peppersoup|Palm butter|Ndolé|Cachupa|Kedjenou|Saka-saka|Osso buco|Avgolemono|French onion soup|Beef bourguignon|Bouillabaisse|Cassoulet|Gazpacho|Marmitako|Carbonade flamande|Żurek|Shchi|Halászlé|Chicken paprikash|Šaltibarščiai|Kharcho|Tafelspitz|Birria|Carne en su jugo|Sopa de lima|Caldo de queso|Chilpachole|Chili con carne|Posole|Kak'ik|Sopa de caracol|Hudut|Ajiaco|Sopa de maní|Cazuela|Pepperpot|Oxtail|Soup joumou|Callaloo|Oil down|Cioppino|Tashrib|Begova čorba|Ciorbă de burtă|Tarator|Soup curry|Ishikari nabe|Imoni|Kiritanpo|Chankonabe|Motsunabe|Budae-jjigae|Sinseollo|Dwaeji-gukbap|Mandu-guk|Chupe de camarones|Inchicapi|Tacacá|Bobó de camarão",
@@ -209,15 +224,16 @@ def page(i):
 {import_map("../../")}
 </head>
 <body class="flat">
+<a class="skip" href="#content">Skip to content</a>
 {MENU}
 <div id="quick" role="search"></div>
-<main>
+<main id="content" tabindex="-1">
 <div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#cuisines">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Map</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
 <section class="hero">
-<div>{f'<p class="local">{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""}>{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
+<div>{f'<p class="local"{f' lang="{NAMED[i]}"' if i in NAMED else ""}>{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""}>{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
 {photo(h, p["name"] + " food", "plate", "dishes", True) if h else ""}
 </section>
-{f'<section class="points">{points}</section>' if points else ""}
+{f'<section class="points"><h2 class="sr">What sets it apart</h2>{points}</section>' if points else ""}
 <section class="band"><div><h2>What it tastes like</h2>{pick}{taste}</div></section>
 {f'<section><h2>{"Start with these" if up else "The ones everybody orders"}</h2><div class="cards n{len(p["popular"])}">{cards}</div></section>' if cards else ""}
 {f'<section><h2>{"Then try" if cards else "What to try"}</h2><div class="rows">{rows}</div></section>' if rows else ""}
@@ -294,7 +310,7 @@ def credits():
                    for w, c in [*sorted(PHOTOS.items()), *((v["img"].replace("-", " ").title(), v) for v in read("data/pages/city-photos.json").values())] if c.get("img"))
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Photo credits</title><link rel="stylesheet" href="food/guide.css"></head>
-<body><header class="top"><a href="./">USA World Food Map</a></header><main><section><h2>Photo credits</h2><p>All photos come from Wikimedia Commons. They are resized, and round ones are cropped.</p><ul>{rows}</ul></section></main><footer></footer></body></html>
+<body><header class="top"><a href="./">USA World Food Map</a></header><main><section><h1 class="plain">Photo credits</h1><p>All photos come from Wikimedia Commons. They are resized, and round ones are cropped.</p><ul>{rows}</ul></section></main><footer></footer></body></html>
 """
 
 

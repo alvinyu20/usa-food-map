@@ -25,7 +25,7 @@ const dishTile = (d) => { const c = explorer.byId.get(d.c); return tile({ to: ex
 const plate = (img) => `<span class="dish"><img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280"></span>`;
 function book(c, lead) {
   const name = `<a class="cover" href="${explorer.link(c)}">${esc(lead ? c.name : c.short)}</a>`, map = c.top ? `#${c.id}/${c.spot}` : "";
-  return `<article class="${lead ? "lead" : "book"}" id="at-${c.id}">${plate(c.img)}<div>${lead ? `<h2>${name}</h2>` : `<b>${name}</b>`}<small>${esc(c.say)}</small>${map ? `<a class="to-map" href="${map}">${PIN}<span>Best in ${esc(c.top)}${c.in ? `<i>${esc(c.in)}</i>` : ""}</span><em style="${ink(c.score)}">${c.score}</em></a>` : ""}</div></article>`;
+  return `<article class="${lead ? "lead" : "book"}" id="at-${c.id}">${plate(c.img)}<div>${lead ? `<h1>${name}</h1>` : `<b>${name}</b>`}<small>${esc(c.say)}</small>${map ? `<a class="to-map" href="${map}">${PIN}<span>Best in ${esc(c.top)}${c.in ? `<i>${esc(c.in)}</i>` : ""}</span><em style="${ink(c.score)}">${c.score}</em></a>` : ""}</div></article>`;
 }
 function shelf(top) {
   const kids = all.cuisines.filter((c) => c.parent === top.id && c.guide);
@@ -75,17 +75,17 @@ function regionShelf(name) {
   const states = Object.keys(r.states).sort((a, b) => (STATES[a] < STATES[b] ? -1 : 1)), go = (s) => (s === on ? base : `${base}/${s.toLowerCase()}`);
   return `<section class="shelf"><div class="region-head"><svg viewBox="-1 -1 ${w + 2} ${h + 2}">${states.map((s) => `<a href="${go(s)}" aria-label="${STATES[s]}"${s === on ? ' class="on"' : ""}><path d="${r.states[s].d}"><title>${STATES[s]}</title></path></a>`).join("")}
     <g aria-hidden="true">${Object.entries(r.dots).filter(([id]) => shown.has(id)).map(([id, [x, y]]) => `<circle cx="${x}" cy="${y}" r="${on ? 1.3 : 0.9}" data-dot="${id}"/>`).join("")}${on ? "" : states.filter((s) => r.states[s].at).map((s) => `<text x="${r.states[s].at[0]}" y="${r.states[s].at[1] + 1.6}">${s}</text>`).join("")}</g></svg>
-    <div><h2>${name}</h2><p>${standsOut(name)}</p><nav class="states" aria-label="States in the ${name}"><a href="${base}"${on ? "" : ' aria-current="page"'}>All</a>${states.map((s) => `<a href="${base}/${s.toLowerCase()}"${s === on ? ' aria-current="page"' : ""}>${STATES[s]}</a>`).join("")}</nav></div></div>
+    <div><h1>${name}</h1><p>${standsOut(name)}</p><nav class="states" aria-label="States in the ${name}"><a href="${base}"${on ? "" : ' aria-current="page"'}>All</a>${states.map((s) => `<a href="${base}/${s.toLowerCase()}"${s === on ? ' aria-current="page"' : ""}>${STATES[s]}</a>`).join("")}</nav></div></div>
     ${groups.map(([head, l], i) => {
       if (!l.length) return "";
       const key = `${on || name} ${head}`, all = more.has(key), open = l.length <= some + 2 || (all && on);
-      return `<h3>${head}</h3>${!open && all ? byState(l) : `<div class="books">${(open ? l : l.slice(0, some)).map((c) => place(c)).join("")}</div>`}${open || all ? "" : `<button class="more" data-more="${key}">Show all ${l.length}</button>`}`;
+      return `<h2>${head}</h2>${!open && all ? byState(l) : `<div class="books">${(open ? l : l.slice(0, some)).map((c) => place(c)).join("")}</div>`}${open || all ? "" : `<button class="more" data-more="${key}">Show all ${l.length}</button>`}`;
     }).join("")}</section>`;
 }
-const byState = (l) => [...new Set(l.map((c) => c.state))].sort((a, b) => (STATES[a] < STATES[b] ? -1 : 1)).map((s) => `<h4>${STATES[s]}</h4><div class="books">${l.filter((c) => c.state === s).map((c) => place(c)).join("")}</div>`).join("");
+const byState = (l) => [...new Set(l.map((c) => c.state))].sort((a, b) => (STATES[a] < STATES[b] ? -1 : 1)).map((s) => `<h3>${STATES[s]}</h3><div class="books">${l.filter((c) => c.state === s).map((c) => place(c)).join("")}</div>`).join("");
 function cityPage() {
   if (!atlas.list) return `<p class="none">Loading cities</p>`;
-  return focus ? regionShelf(focus) : `<div class="page-head"><h2>Cities</h2><p>Pick a part of the country to see what each city does best.</p></div><div class="regions">${REGIONS.map(regionCard).join("")}</div>`;
+  return focus ? regionShelf(focus) : `<div class="page-head"><h1>Cities</h1><p>Pick a part of the country to see what each city does best.</p></div><div class="regions">${REGIONS.map(regionCard).join("")}</div>`;
 }
 
 /* The cuisines tab: a wall of plates to tap into, each with the place it is best */
@@ -101,15 +101,33 @@ function cuisinePage() {
 /* The stories tab: food scenes sorted by how people came */
 const dish = (id) => explorer.byId.get(id)?.img;
 const pinned = (s, lead) => { const at = `left:${(s.x / 9.6).toFixed(2)}%;top:${(s.y / 6.1).toFixed(2)}%`, pic = `<img src="img/plates/${dish(s.c)}.webp" alt="" loading="lazy">`; return lead ? `<a href="#${s.c}/${s.at}" style="${at}" data-stop="${s.c}/${s.at}" aria-label="${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}">${pic}</a>` : `<i style="${at}">${pic}</i>`; };
-const usMap = (t, lead) => `<span class="dots"${lead ? "" : ' aria-hidden="true"'}><img src="img/usa.svg" alt="">${t.stops.map((s) => pinned(s, lead)).join("")}</span>`;
+/* Nudge plates apart until each can be tapped, with a line back to the real spot */
+function apart(stops) {
+  const w = phone.matches ? Math.min(innerWidth - 36, 724) : 460, k = w / 960, gap = (phone.matches ? 34 : 44) / k, edge = gap / 2, l = stops.map((s) => ({ ...s, x0: s.x, y0: s.y }));
+  for (let n = 0; n < 300; n++) {
+    let off = 0;
+    l.forEach((a, i) => l.slice(i + 1).forEach((b) => {
+      const dx = b.x - a.x || 0.1, dy = b.y - a.y || 0.1, d = Math.hypot(dx, dy);
+      if (d < gap) { const m = (gap - d) / d / 2 + 0.002; off++; a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m; }
+    }));
+    l.forEach((a) => { a.x = Math.min(960 - edge, Math.max(edge, a.x)); a.y = Math.min(610 - edge, Math.max(edge, a.y)); });
+    if (!off) break;
+  }
+  return l;
+}
+function usMap(t, lead) {
+  const l = lead ? apart(t.stops) : t.stops;
+  const lines = lead ? `<svg viewBox="0 0 960 610" aria-hidden="true">${l.filter((s) => Math.hypot(s.x - s.x0, s.y - s.y0) > 14).map((s) => `<path d="M${s.x0} ${s.y0}L${s.x.toFixed(0)} ${s.y.toFixed(0)}"/><circle cx="${s.x0}" cy="${s.y0}" r="6"/>`).join("")}</svg>` : "";
+  return `<span class="dots"${lead ? "" : ' aria-hidden="true"'}><img src="img/usa.svg" alt="">${lines}${l.map((s) => pinned(s, lead)).join("")}</span>`;
+}
 function storyPage() {
   if (!lib.trails) return `<p class="none">Loading stories</p>`;
   const t = focus && lib.trails.find((x) => x.id === focus);
-  if (!t) return `<div class="page-head"><h2>How the food got here</h2><p>Behind every great food scene, people had a reason to move there. Pick one and follow it across the country.</p></div>
+  if (!t) return `<div class="page-head"><h1>How the food got here</h1><p>Behind every great food scene, people had a reason to move there. Pick one and follow it across the country.</p></div>
     <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}">${usMap(x)}<b>${esc(x.name)}</b><small>${esc(x.say)}</small></a>`).join("")}</div>`;
   const source = (s) => (s.source ? ` <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(s.source.replace(/ /g, "_"))}" target="_blank" rel="noopener">Source</a>` : "");
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
-  return `<div class="trail-head"><div><h2>${esc(t.name)}</h2><p>${esc(t.say)}</p></div>${usMap(t, true)}</div>
+  return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t, true)}</div>
     <div class="stops">${t.stops.map((s) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(dish(s.c))}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>, ${s.state}</i></b><p>${esc(s.text)}${source(s)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`).join("")}</div>
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }

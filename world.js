@@ -210,7 +210,7 @@ function change(next) {
   toUSA(); again();
   send(list, mode.food ? 60 : 80);
 }
-const pickFood = (food) => change({ food });
+const pickFood = (food) => { change({ food }); const h = $("#intro h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
 
 const from = (s) => { const h = foods[s.food]; return h?.lon == null ? 0 : Math.round(miles(h.lat, h.lon, s.lat, s.lon) / 100) * 100; };
 const order = () => { const used = new Set(), l = [...wanted()].sort((a, b) => rate(b) - rate(a)); return mode.food ? l : l.filter((s) => s.alone && !used.has(s.food) && used.add(s.food)); };
