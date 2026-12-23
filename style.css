@@ -155,7 +155,7 @@ a{color:#b9c8f5}
 .search:focus-within{border-color:var(--ink)}
 .search svg{flex:none;width:26px;height:26px;margin-left:20px;fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round}
 #search{flex:1;min-width:0;background:none;border:0;outline:none;font-size:21px;font-weight:600;padding:18px 18px 13px 14px;-webkit-appearance:none;appearance:none}
-#search::-webkit-search-cancel-button{cursor:pointer;-webkit-appearance:none;width:22px;height:22px;background:var(--soft);clip-path:polygon(16% 7%,50% 41%,84% 7%,93% 16%,59% 50%,93% 84%,84% 93%,50% 59%,16% 93%,7% 84%,41% 50%,7% 16%)}
+#search::-webkit-search-cancel-button{display:none}
 #chips{display:flex;gap:8px;overflow-x:auto;margin:12px -32px 0;padding:2px 32px 4px;scrollbar-width:none}
 #chips::-webkit-scrollbar{display:none}
 #chips button{flex:none;font-weight:600;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:4px 16px 0;transition:background .15s}

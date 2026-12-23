@@ -1,5 +1,15 @@
 /* Finds what someone typed: names first, then a food plus a place ("dim sum seattle"), then likely typos */
 import { atlas, fit, plain, STATES } from "./cities.js";
+/* A real button to empty a search box, because the browser's own X is too small for a thumb */
+export function wipe(input) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "wipe"; b.setAttribute("aria-label", "Clear search");
+  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+  b.onpointerdown = (e) => e.preventDefault(); // keeps the keyboard up
+  b.onclick = () => { input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); input.focus(); };
+  input.after(b);
+}
+
 const SAME = { bbq: "barbecue", "k bbq": "korean barbecue", kbbq: "korean barbecue", dimsum: "dim sum", boba: "bubble tea" };
 const AROUND = /\b(near me|near by|nearby|around me|close to me|near here|around here)\b/;
 const EDGE = /^(?:(?:the|best|good|great|find|get|eat|where|to|for|is|a|some)\s+)+|(?:\s+(?:food|cuisine|restaurants?|places?|spots?|in|near|around|at|the|for))+$/g;

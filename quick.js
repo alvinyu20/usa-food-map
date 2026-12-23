@@ -1,6 +1,6 @@
 /* The search box on every map, city and guide. Empty, it's a way to switch cuisine */
 import { atlas, ink } from "./cities.js";
-import { foodIn, lib, locate, look, lost, tidy } from "./search.js";
+import { foodIn, lib, locate, look, lost, tidy, wipe } from "./search.js";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 export function quick(root, { base = "", here = () => null } = {}) {
@@ -8,6 +8,7 @@ export function quick(root, { base = "", here = () => null } = {}) {
   root.innerHTML = `<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><div class="drop" hidden></div>`;
   const input = root.querySelector("input"), drop = root.querySelector(".drop");
+  wipe(input);
   const img = (n, dir = "plates") => (n ? `<img src="${base}img/${dir}/${n}.webp" alt="" loading="lazy">` : "<i></i>");
   const row = ({ to, pic, name, sub, score }) => `<a href="${base}${to}">${pic}<span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${score ? `<em style="${ink(score)}">${Math.round(score)}</em>` : ""}</a>`;
   const map = (c) => (c.top ? `#${c.id}` : `food/${c.id}/`);

@@ -1,6 +1,6 @@
 /* The home page: every cuisine and every city, each with a line on what it is, and one search for both */
 import { atlas, fit, ink, plain, STATES } from "./cities.js";
-import { foodIn, lib, locate, look, lost, tidy } from "./search.js";
+import { foodIn, lib, locate, look, lost, tidy, wipe } from "./search.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const PARTS_OF_WORLD = { "Latin America and the Caribbean": "Latin America and Caribbean", "United States and Pacific": "US and Pacific" };
@@ -189,6 +189,7 @@ export const explorer = {
     all = await lib.load();
     this.byId = lib.byId;
     $("#tour").insertAdjacentHTML("beforeend", all.trips.map((t) => `<a class="stop" href="#city/${t.city}" style="left:${(t.x / 9.6).toFixed(2)}%;top:${(t.y / 6.1).toFixed(2)}%"><img src="img/plates/${t.img}.webp" alt=""><b>${esc(t.name)}</b><small>${esc(t.place)}</small></a>`).join(""));
+    wipe($("#search"));
     $("#search").oninput = () => { chip = null; if (!atlas.list) wantCities(); draw(); if ($("#search").value) toBar(); };
     $("#search").onfocus = () => { if (!atlas.list) atlas.load().catch(() => {}); };
     $("#search").onkeydown = (e) => {
