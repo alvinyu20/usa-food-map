@@ -3,7 +3,9 @@ import { atlas, fit, ink, plain, STATES } from "./cities.js";
 import { foodIn, lib, locate, look, lost, tidy, wipe } from "./search.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const PARTS_OF_WORLD = { "Latin America and the Caribbean": "Latin America and Caribbean", "United States and Pacific": "US and Pacific" };
+/* Neighbors on the home page. In this order they fill rows of seven */
+const WORLD = [["East Asia", "East Asia"], ["South and Central Asia", "South Asia", "Central Asia"], ["Southeast Asia", "Southeast Asia"], ["Africa", "Africa"], ["Europe", "Europe"],
+  ["Latin America and the Caribbean", "Latin America and the Caribbean"], ["US and Pacific", "United States and Pacific"], ["Middle East", "Middle East"]];
 const REGIONS = ["West", "Midwest", "South", "Northeast"];
 const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-12.5A7 7 0 0 0 5 9.5C5 14.9 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 const list = (names) => (names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
@@ -11,7 +13,7 @@ const list = (names) => (names.length < 3 ? names.join(" and ") : `${names.slice
 const phone = matchMedia("(max-width:760px)");
 
 /* Each tab is a short overview, and "focus" is the category or region that was tapped */
-let all = null, tab = "cuisines", chip = null, focus = null, state = null, was = 0;
+let all = null, tab = "cuisines", focus = null, state = null, was = 0;
 const more = new Set();  // lists that were opened with Show all
 
 const tile = ({ to, img, name, sub, near, badge }) => `<a class="tile" href="${to}"><span class="dish">${img ? `<img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280">` : ""}</span>${badge ? `<em style="${ink(badge)}">${badge}</em>` : ""}<b>${esc(name)}</b>${sub ? `<small>${esc(sub)}${near ? `<i>${esc(near)}</i>` : ""}</small>` : ""}</a>`;
@@ -88,8 +90,11 @@ function cityPage() {
 const nested = (c) => all.cuisines.some((k) => k.parent === c.id);
 function cuisinePage() {
   if (focus) return shelf(explorer.byId.get(focus));
-  const tops = all.cuisines.filter((c) => !c.parent && (!chip || world(c) === chip));
-  return `<div class="tiles">${tops.map((c) => tile({ to: nested(c) ? `#cuisines/${c.id}` : `food/${c.id}/`, img: c.img, name: c.name, sub: c.top ? `Best in ${c.top.split(",")[0]}` : "", near: c.in })).join("")}</div>`;
+  const plates = (l) => l.map((c) => tile({ to: nested(c) ? `#cuisines/${c.id}` : `food/${c.id}/`, img: c.img, name: c.name, sub: c.top ? `Best in ${c.top.split(",")[0]}` : "", near: c.in })).join("");
+  return `<div class="world">${WORLD.map(([name, ...from]) => {
+    const here = all.cuisines.filter((c) => !c.parent && from.includes(c.region)).sort((a, b) => (b.id === "american") - (a.id === "american"));
+    return `<section style="--n:${here.length}"><h2>${name}</h2><div class="tiles">${plates(here)}</div></section>`;
+  }).join("")}</div>`;
 }
 const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `<h2>${esc(head)}</h2>` : ""}${more}<div class="${kind}">${tiles.join("")}</div></section>`;
 
@@ -103,17 +108,10 @@ function mix(dishes) {
   return out;
 }
 
-const world = (c) => PARTS_OF_WORLD[c.region] || c.region;
-function chips() {
-  const names = tab === "cuisines" ? [...new Set(all.cuisines.map(world))] : [];
-  $("#chips").innerHTML = names.map((c) => `<button aria-pressed="${c === chip}">${c}</button>`).join("");
-}
-
 function draw() {
   const box = $("#results"), typed = $("#search").value.trim(), q = plain(typed);
   document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
   $("#home").classList.toggle("focused", !!focus);
-  chips();
   box.innerHTML = q ? found(typed) || `<p class="none">Nothing for “${esc(typed)}” yet. Try pho, Houston, or Thai in Portland.</p>`
     : (focus ? `<a class="back" href="${tab === "cities" ? "#cities" : "#"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>All ${tab === "cities" ? "regions" : "cuisines"}</a>` : "") + (tab === "cities" ? cityPage() : cuisinePage());
 }
@@ -169,7 +167,7 @@ export const explorer = {
     const c = next === "cuisines" && this.byId.get(id), top = c && (c.parent || c.id), part = next === "cities" && REGIONS.find((r) => r.toLowerCase() === id);
     if (!before && !turned) was = home.scrollTop;
     focus = part || (top && nested(this.byId.get(top)) ? top : null) || null;
-    if (turned) { tab = next; chip = null; }
+    if (turned) tab = next;
     const wanted = part ? sub?.toUpperCase() || null : null, moved = wanted !== state;
     state = wanted;
     if (turned || focus !== before || part || moved) {
@@ -190,21 +188,11 @@ export const explorer = {
     this.byId = lib.byId;
     $("#tour").insertAdjacentHTML("beforeend", all.trips.map((t) => `<a class="stop" href="#city/${t.city}" style="left:${(t.x / 9.6).toFixed(2)}%;top:${(t.y / 6.1).toFixed(2)}%"><img src="img/plates/${t.img}.webp" alt=""><b>${esc(t.name)}</b><small>${esc(t.place)}</small></a>`).join(""));
     wipe($("#search"));
-    $("#search").oninput = () => { chip = null; if (!atlas.list) wantCities(); draw(); if ($("#search").value) toBar(); };
+    $("#search").oninput = () => { if (!atlas.list) wantCities(); draw(); if ($("#search").value) toBar(); };
     $("#search").onfocus = () => { if (!atlas.list) atlas.load().catch(() => {}); };
     $("#search").onkeydown = (e) => {
-      if (e.key === "Enter") { const a = $("#results [data-locate], #results .cover, #results .tile"); if (a && ($("#search").value || chip)) a.click(); }
-      if (e.key === "Escape") { e.target.value = ""; chip = null; draw(); }
-    };
-    $("#chips").onclick = (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      const at = $("#chips").scrollLeft;
-      chip = chip === b.textContent ? null : b.textContent;
-      state = null;
-      $("#search").value = "";
-      draw();
-      $("#chips").scrollLeft = at;
-      toBar();
+      if (e.key === "Enter") { const a = $("#results [data-locate], #results .cover, #results .tile"); if (a && $("#search").value) a.click(); }
+      if (e.key === "Escape") { e.target.value = ""; draw(); }
     };
     // A cuisine you may never have tried, in the place that looks best for it
     $("#luck").onclick = () => { const l = all.cuisines.filter((c) => c.parent && c.spot && !c.est), c = l[Math.floor(Math.random() * l.length)]; location.hash = `#${c.id}/${c.spot}`; };

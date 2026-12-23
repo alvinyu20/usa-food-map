@@ -156,17 +156,18 @@ a{color:#b9c8f5}
 .search svg{flex:none;width:26px;height:26px;margin-left:20px;fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round}
 #search{flex:1;min-width:0;background:none;border:0;outline:none;font-size:21px;font-weight:600;padding:18px 18px 13px 14px;-webkit-appearance:none;appearance:none}
 #search::-webkit-search-cancel-button{display:none}
-#chips{display:flex;gap:8px;overflow-x:auto;margin:12px -32px 0;padding:2px 32px 4px;scrollbar-width:none}
-#chips::-webkit-scrollbar{display:none}
-#chips button{flex:none;font-weight:600;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:4px 16px 0;transition:background .15s}
-#chips button:hover{background:var(--hover)}
-#chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night)}
 #results{padding-top:14px}
 #results section+section{margin-top:52px}
 #results h2{margin:0;font-size:28px;line-height:1.1;font-weight:750;letter-spacing:-.015em}
 #results section>p{margin:4px 0 0;color:var(--soft)}
 #results h2~div{margin-top:22px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:26px 22px}
+.world{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:40px 22px}
+#results .world section{grid-column:span var(--n);margin:0;min-width:0}
+#results .world h2{font-size:21px;letter-spacing:-.01em;padding-bottom:9px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+#results .world .tiles{margin-top:0}
+.world .tiles{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.world .tile .dish{max-width:132px;margin-left:auto;margin-right:auto}
 .tile{position:relative;color:var(--ink);text-decoration:none;text-align:center;line-height:1.25;border-radius:12px}
 .tile .dish{margin-bottom:14px;box-shadow:0 0 0 5px var(--night),0 0 0 6px var(--line)}
 .tile:hover .dish{box-shadow:0 0 0 5px var(--night),0 0 0 7px var(--ink)}
@@ -239,8 +240,7 @@ a{color:#b9c8f5}
 .back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:0 0 14px -6px;padding:4px 10px 0 0;color:var(--ink);font-weight:650;text-decoration:none}
 .back:hover{text-decoration:underline}
 .back svg{width:22px;height:22px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.focused .hero,.focused .tabs,.focused #chips{display:none}
-.read{margin:0 0 26px;font-size:18px;color:var(--soft)}.read b{color:var(--ink)}
+.focused .hero,.focused .tabs,.focused .read{margin:0 0 26px;font-size:18px;color:var(--soft)}.read b{color:var(--ink)}
 .book .score{position:absolute;top:0;right:0;font-style:normal;font-weight:750;font-size:18px;border-radius:9px;padding:7px 10px 3px}
 .book:has(.score)>div{padding-right:62px}
 #results .more:disabled{opacity:.7}
@@ -412,10 +412,23 @@ dialog[open]{animation:rise .22s var(--ease)}
   .tabs a{flex:1;justify-content:center;font-size:18px;padding:9px 0 5px;border-radius:10px}
   #search{font-size:18px;padding:13px 12px 9px}
   .search{border-radius:15px}.search svg{margin-left:15px;width:22px;height:22px}
-  #chips{margin:10px -18px 0;padding:2px 18px 4px}
-  .pic{border-radius:12px}
+    .pic{border-radius:12px}
   .plates a,.plates i{width:42px;height:42px}.plates>div{max-width:112px}.plates span{max-width:122px}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
+  .world{display:flex;flex-wrap:wrap;gap:22px 0}
+  #results .world section{flex:0 0 100%}
+  /* Africa has two plates and the Middle East one, so they share a row */
+  #results .world section[style$=":2"]{flex-basis:66%;order:0}#results .world section[style$=":1"]{flex-basis:34%}
+  .world section:nth-child(n+5){order:1}#results .world section[style$=":1"]{order:0}
+  .world section[style$=":2"] .tile{flex-basis:44%}.world section[style$=":1"] .tile{flex-basis:88%}
+  .world .tile small i{display:none}
+  #results .world h2{font-size:19px;border:0;padding:0;margin-bottom:12px}
+  #results .world .tiles{margin:0 -18px}
+  #results .world section[style$=":2"] .tiles{margin-right:0}#results .world section[style$=":1"] .tiles{margin-left:-6px}
+  .world section[style$=":1"] .tiles{padding-left:0!important}
+  .world .tiles{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:18px;padding:4px 12px;scrollbar-width:none}
+  .world .tiles::-webkit-scrollbar{display:none}
+  .world .tile{flex:0 0 29%;padding:0 6px;box-sizing:border-box;scroll-snap-align:start}
   .tiles .dish{width:88px;margin-left:auto;margin-right:auto}
   .focused .bar-search{top:0}
   .regions{grid-template-columns:minmax(0,1fr);gap:4px}
