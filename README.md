@@ -35,6 +35,7 @@ Food writing is not part of the score. It is shown beside it and used to test it
 - **Dishes to look for:** dishes that turn up in restaurant names more often here than in the rest of the US. The words are in `data/known-for.json`. These are names, not menus.
 - **City specialties:** a hand-picked list for 63 cities, from Wikipedia's articles on regional dishes, also in `data/known-for.json`.
 - **Groceries and bakeries:** food shops found by name and type for each community (`data/shops.json`), compared with the usual number for that many people. Many are missed.
+- **Growing and shrinking communities:** people born in each country, 2020-2024 against 2010-2014 (`scripts/fetch_change.py`). Areas use the same circle both times, with a soft edge because tracts were redrawn. A change has to pass a 99% test and be at least 8%. Metro totals match the Census Bureau's own. Countries that weren't listed separately back then, such as Somalia and Senegal, are left out, and children born in the US aren't counted.
 - **Too close to call:** a map says so when its top places are within the noise of each other.
 
 ## Does it work?
@@ -53,7 +54,8 @@ python scripts/build_scores.py work/us_food.parquet
 python scripts/test_scores.py                         # adds its results to the pages it can test
 python scripts/build_cities.py work/us_food.parquet   # what each city is best at
 python scripts/fetch_shops.py work                    # groceries, markets, bakeries and sweet shops
-python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet
+python scripts/fetch_change.py work                   # communities now and ten years ago
+python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet work/born.parquet
 python scripts/build_site.py                          # guides, search data, credits
 python -m http.server
 ```

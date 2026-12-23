@@ -1,9 +1,9 @@
 """Add what a place is known for to the finished maps and city pages. Run after build_scores.py and build_cities.py.
 
-Usage: python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet
+Usage: python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet work/born.parquet
 Dishes   dishes that turn up in more restaurant names here than elsewhere (words and local specialties in data/known-for.json)
 Shops    groceries, markets, butchers, bakeries and sweet shops run for a community (words in data/shops.json)
-Change   how many people born in a country live here now and ten years ago (data/census/change.parquet, if there is one)
+Change   how many people born in a country live here now and ten years ago (from fetch_change.py)
 Close    how many places could really be first, given the uncertainty in the counts
 Only counts and "times the usual" are kept, never a restaurant or a shop.
 """
@@ -20,6 +20,9 @@ import build_scores as B
 
 ROOT = B.ROOT
 TOWN_KM = 9
+WHO = {"puerto-rican": "Puerto Ricans", "cuban-puerto-rican-and-dominican": "Cubans, Puerto Ricans and Dominicans", "thai": "people born in Thailand",
+       "costa-rican-and-panamanian": "people born in Costa Rica or Panama", "gulf-and-saudi": "people born in Saudi Arabia or Kuwait",
+       "bulgarian-and-macedonian": "people born in Bulgaria or North Macedonia"}
 dump = lambda path, x: path.write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
 words = lambda s: s.map(B.plain).str.replace(r"[^a-z0-9 ]", " ", regex=True).str.split().str.join(" ")
 hit = lambda names, p: names.str.contains(rf"\b(?:{p})\b", regex=True).to_numpy()
@@ -147,19 +150,40 @@ def main():
     per_metro = {"eat": {m: has[x].sum(0) for m, x in eat.metro.items()}, "buy": {m: len(x) for m, x in buy.metro.items()}}
 
     # ---- people, now and ten years ago
-    change = pd.read_parquet(ROOT / "data/census/change.parquet") if (ROOT / "data/census/change.parquet").exists() else None
-    if change is not None:
-        change = {(a, b): r for a, b, r in zip(change.cuisine, change.place, change[["then", "now", "sure", "country"]].to_dict("records"))}
+    born = pd.read_parquet(sys.argv[3]) if len(sys.argv) > 3 else None
+    folk = {}  # cuisine: [(tree, people, margins, metros) ten years ago, the same today]
+    if born is not None:
+        years = sorted(born.year.unique())
+        for (k, y), g in born.groupby(["cuisine", "year"], observed=True):
+            folk.setdefault(k, {})[y] = (cKDTree(B.xyz(g.lat, g.lon)), g.people.to_numpy(float), g.moe.to_numpy(float), pd.Series(np.arange(len(g))).groupby(g.metro.astype(object).to_numpy()).apply(np.array).to_dict(), B.xyz(g.lat, g.lon))
 
-    def moved(k, *places):
-        for p in places:
-            r = change and change.get((k, p))
-            if r:
-                return [int(r["then"]), int(r["now"]), bool(r["sure"]), r["country"]]
+    def moved(k, metro=None, at=None, km=0):
+        """[then, now, 1 grew, -1 shrank, 0 about the same] for a metro area or a circle, or None when the surveys can't tell."""
+        if k not in folk or len(folk[k]) < 2:
+            return None
+        got = []
+        for y in years:
+            tree, people, moe, inside, xyz = folk[k][y]
+            if metro:
+                i = inside.get(metro, np.array([], int))
+                w = np.ones(len(i))
+            else:  # tracts were redrawn in 2020, so the edge of the circle is soft
+                p = B.xyz([at[0]], [at[1]])[0]
+                i = np.array(tree.query_ball_point(p, km * 1.2), int)
+                w = np.clip((1.2 - np.linalg.norm(xyz[i] - p, axis=1) / km) / .4, 0, 1) if len(i) else np.zeros(0)
+            got.append(((people[i] * w).sum(), ((moe[i] * w) ** 2).sum() + 15 ** 2))
+        (then, a), (now, b) = got
+        if max(then, now) < 300:
+            return None
+        gap, margin = now - then, (a + b) ** .5 * 2.576 / 1.645  # the Census gives 90% margins, this asks for 99%
+        small = max(then, 100) * .08
+        way = int(np.sign(gap)) if abs(gap) > margin and abs(gap) >= small else 0 if abs(gap) + margin * .5 < max(then, 1) * .2 else None
+        return None if way is None else [int(round(then)), int(round(now)), way]
 
     # ---- write it onto the maps
     rng = np.random.default_rng(1)
     family = {c["id"]: {c["id"], *(p["id"] for p in c.get("parts", []))} for c in config} | {k: {k} for k in parent}
+    named = {p["id"]: p.get("born_in") for c in config for p in [c, *c.get("parts", [])]}
     count = {}
     for k in [x["id"] for x in json.loads((ROOT / "data/map/index.json").read_text())]:
         path = ROOT / f"data/map/{k}.json"
@@ -194,10 +218,12 @@ def main():
                 row = shop_row(k, at_, size)
                 if row[0] >= 3:
                     h["shops"] = row
-        if change is not None:
-            for h in areas:
-                if m := moved(k, h["id"] if h.get("metro") else f"{h['name']}, {h['state']}"):
-                    h["change"] = m
+        d.pop("change_of", None)
+        if k in folk:
+            d["change_of"] = WHO.get(k) or f"people born in {d.get('born_in') or named[k]}".replace("one of these countries", "these countries")
+        for h in areas:
+            if m := moved(k, metro=code.get(h["id"][6:])) if h.get("metro") else moved(k, at=(h["lat"], h["lon"]), km=h.get("miles", 6) * 1.609):
+                h["change"] = m
         for x in ("dishes", "shops", "change"):
             count[x] = count.get(x, 0) + sum(x in h for h in d["metros"] + d["hubs"])
         dump(path, d)
@@ -205,6 +231,7 @@ def main():
     # ---- and onto the city pages
     cities = json.loads((ROOT / "data/cities.json").read_text())
     tops = [k for k in weight if k not in cfg["quiet"]]
+    grouped = {c["id"] for c in config if c.get("group")}
     for c in cities:
         metro = code.get(c["id"]) if c["kind"] == "metro" else None
         a = eat.metro_of(metro) if metro else eat.around(c["lat"], c["lon"], TOWN_KM)
@@ -223,9 +250,11 @@ def main():
                 keep.append(r)
         if keep:
             c["shops"] = keep[:5]
-        if change is not None:
-            m = [[k, *x] for k in weight | dict.fromkeys(parent) if k in parent or k in family if (x := moved(k, f"metro-{c['id']}" if metro else f"{c['name']}, {c['state']}")) and x[2]]
-            c["change"] = m
+        m = [[k, *x] for k in folk if k not in grouped and (x := moved(k, metro=metro) if metro else moved(k, at=(c["lat"], c["lon"]), km=TOWN_KM)) and x[2] and max(x[:2]) >= 1000]
+        pull = lambda r: abs(np.log((r[2] + 100) / (r[1] + 100))) * abs(r[2] - r[1]) ** .5  # big for its size, and big
+        up, down = (sorted([r for r in m if r[3] == s], key=pull, reverse=True)[:n] for s, n in ((1, 5), (-1, 3)))
+        if up or down:
+            c["change"] = [[r[0], r[2] - r[1]] for r in up + down]
         for x in ("known", "local", "shops", "change"):
             count["city " + x] = count.get("city " + x, 0) + (x in c)
     dump(ROOT / "data/cities.json", cities)

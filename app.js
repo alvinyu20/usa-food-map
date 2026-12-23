@@ -146,6 +146,7 @@ function detail(h) {
     <div class="facts"><div><b>${h.likely !== undefined ? `~${Math.max(1, Math.round(h.likely), h.named)}` : short(h.restaurants)}</b>${h.likely !== undefined ? `likely restaurant${Math.max(h.likely, h.named) < 1.5 ? "" : "s"}${h.named ? `, ${num(h.named)} for sure` : ""}` : `restaurant${h.restaurants === 1 ? "" : "s"}`}</div>${people && !data.supply_only ? `<div><b>${short(Math.round(h.residents / 10) * 10)}</b>${esc(who())}</div>` : ""}
       <div class="sure" title="${sure[1]}"><b aria-hidden="true">${[1, 2, 3].map((k) => `<i${k <= sure[0] ? ' class="on"' : ""}></i>`).join("")}</b>${sure[1]}</div></div>
     ${h.shops ? shops(h.shops) : ""}
+    ${h.change ? moved(h.change) : ""}
     ${h.metro ? `<h3>Best parts of it</h3><ol class="within">${h.spots.slice(0, 5).map(area).map((x) => `<li><a href="${link(x)}"><span><b>${esc(x.name)}</b>${x.streets.length ? `<small>${esc(x.streets.join(" and "))}</small>` : ""}</span>${chip(x.score)}</a></li>`).join("")}</ol>` : ""}
     <a id="whole" hidden></a>
     <details><summary>See the numbers</summary>${numbers(h, groups, styles)}</details>
@@ -226,10 +227,24 @@ async function route() {
   if (mapReady) map.setFilter("hub-on", ["==", ["get", "id"], h ? h.id : ""]);
 }
 
+/* Communities that grew or shrank in a city: [cuisine, people gained or lost] */
+function moves(list) {
+  const row = (on) => `<div class="chips">${list.filter(on).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, n]) => `<a href="#${k}">${esc(explorer.byId.get(k).short)} <b>${n > 0 ? "+" : "−"}${short(Math.abs(n))}</b></a>`).join("")}</div>`;
+  const up = list.some((x) => x[1] > 0), down = list.some((x) => x[1] < 0), what = "Change in residents born there, over ten years";
+  return (up ? `<h3>Growing communities</h3><p class="soft">${what}</p>${row((x) => x[1] > 0)}` : "") + (down ? `<h3>Shrinking communities</h3>${up ? "" : `<p class="soft">${what}</p>`}${row((x) => x[1] < 0)}` : "");
+}
+
 /* ---------- one city: what it is best at, on a map of its own ---------- */
 let pins = [];
 const cityLink = (r) => (!r.hub ? explorer.link(explorer.byId.get(r.id)) : r.hub.includes("/") ? `#${r.hub}` : `#${r.id}/${r.hub}`);
 const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
+
+/* Is this community growing here? [people ten years ago, people now, 1 more, -1 fewer or 0 about the same] */
+function moved([then, now, way]) {
+  const grew = now / Math.max(then, 1), who = esc(data.change_of), was = `<small>About ${about10(now)} now, ${then < 100 ? "hardly any" : about10(then)} then</small>`;
+  if (!way) return `<div class="shops"><span>About as many ${who} as ten years ago${was}</span></div>`;
+  return `<div class="shops"><b>${grew >= 2 ? times(grew) : `${Math.round(Math.abs(grew - 1) * 100)}%`}</b><span>${grew >= 2 ? "as many" : way > 0 ? "more" : "fewer"} ${who} ${grew >= 2 ? "as" : "than"} ten years ago${was}</span></div>`;
+}
 
 /* Groceries, markets, bakeries and sweet shops run for this community. [how many, how many sell baked goods or sweets, times the usual] */
 function shops([n, sweet, usual]) {
@@ -266,6 +281,7 @@ async function showCity(id) {
     <div class="go-for">${plates.join("")}</div>${plates.length > 6 ? `<button id="more">Show ${plates.length - 6} more</button>` : ""}
     ${c.local || c.known ? `<h3>Known for</h3>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><div class="chips">${c.known.map(([n, t, k]) => (k === "american" ? `<span>${esc(n)} <b>${times(t)}</b></span>` : `<a href="#${k}">${esc(n)} <b>${times(t)}</b></a>`)).join("")}</div>` : ""}` : ""}
     ${c.shops ? `<h3>Groceries and bakeries</h3><p class="soft">Communities with far more of their own shops than usual</p><div class="chips">${c.shops.map(([k, , , t]) => `<a href="#${k}">${k === "jewish-deli" ? "Kosher" : esc(explorer.byId.get(k).short)} <b>${times(t)}</b></a>`).join("")}</div>` : ""}
+    ${c.change ? moves(c.change) : ""}
     ${c.punch.length ? `<h3>Punches above its weight</h3><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
     ${c.all.length ? `<h3>Every cuisine here</h3><p class="soft">${c.all.length} have a score. The rest have too little to go on.</p><div class="every">${c.all.map((r, i) => `<a href="${to(r)}"${i > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${c.all.length > 8 ? `<button id="rest">Show all ${c.all.length}</button>` : ""}` : ""}
     ${near.length ? `<h3>${c.near ? "Part of a bigger food city" : "Known for one thing"}</h3><div class="near">${near.map((t) => `<a href="#city/${t.id}">${esc(t.name)}${c.near ? "" : `<small>${esc(explorer.byId.get(t.top[0].id).short)}</small>`}</a>`).join("")}</div>` : ""}
@@ -650,6 +666,7 @@ function explainAll() {
     <p>A place scores high when many people from that culture live nearby and many restaurants there cook the food. National chains are left out.</p>
     <p><b>Two rankings.</b> Local areas are towns and neighborhoods. Each grows until it holds about 300,000 people, so every place is judged at the same size. That is what the home page means by best. Whole metros are scored in one piece, which favors the biggest ones, but their order is steadier. When the top places are too close to call, the map says so.</p>
     <p><b>Dishes and shops.</b> Dishes to look for turn up in more restaurant names here than elsewhere. Groceries and bakeries are found by name and type, so many are missed. Both are clues about a place and aren't part of its score. City specialties come from Wikipedia's list of regional dishes.</p>
+    <p><b>Growing and shrinking.</b> We compare how many people born in each country lived here in 2020 to 2024 and in 2010 to 2014, from Census surveys. It only shows when the surveys are clear about it. Children born here aren't counted, so a long-settled community can shrink here and still be thriving. It isn't part of the score either.</p>
     <p><b>What a score means.</b> 80 and up is worth the trip. 60 and up is worth a detour. 40 and up is good if you're close. These cutoffs are our own call.</p>
     <p><b>One scale for everything.</b> 100 means a deep scene, with about 100 restaurants and 20,000 people from that culture in one area. Most cuisines never get there. American styles all start their best area at 90 or more, because nowhere does them better. Singaporean food is rare in the US, so its best area scores about 30. Scores say how deep a scene is. They can't taste the food.</p>
     <p>Regional cuisines often follow a language, so Hokkien uses where people speak it at home. Where the Census has no count, a map uses the wider community, such as everyone Mexican for Oaxacan food. When almost no restaurant names a cuisine, its map says it is an estimate.</p>
