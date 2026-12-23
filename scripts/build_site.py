@@ -434,6 +434,9 @@ def trails():
     return [{"id": i, "name": name, "say": say, "stops": sorted((v[1] for (t, _), v in found.items() if t == i), key=lambda s: -s["score"])} for i, name, say in TRAILS]
 
 
+PICKS = {("portland-or", "thai")}  # always on the home map (Alvin asked for something other than Leavenworth in the Northwest)
+
+
 def trips(limit=18):
     """Places worth going to for one thing: near the top of the US for it, far above the usual share, spread out."""
     options = []
@@ -443,7 +446,9 @@ def trips(limit=18):
             if INDEX[cuisine].get("group") or INDEX[cuisine].get("wider") and cuisine not in LOCAL or INDEX[cuisine].get("est") and cuisine not in LOCAL:
                 continue  # a group, so there is a more exact name
             # Only the best place in the US for it
-            if times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and hero(cuisine) and c["name"] not in SKIP and best(cuisine)[0]["id"] == c["id"]:
+            if (c["id"], cuisine) in PICKS:
+                options.append((99, c, r))
+            elif times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and hero(cuisine) and c["name"] not in SKIP and best(cuisine)[0]["id"] == c["id"]:
                 sure = min(1, math.log1p(n) / math.log(13))
                 options.append((math.log(min(times, 30)) * sure * (1.2 if c["kind"] == "town" else 1), c, r))
     top = lambda i: next((x["id"] for x in INDEX.values() if any(p["id"] == i for p in x.get("parts", []))), i)

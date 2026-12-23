@@ -215,7 +215,7 @@ export const explorer = {
   async init() {
     all = await lib.load();
     this.byId = lib.byId;
-    $("#tour").insertAdjacentHTML("beforeend", all.trips.map((t) => `<a class="stop" href="#city/${t.city}" style="left:${(t.x / 9.6).toFixed(2)}%;top:${(t.y / 6.1).toFixed(2)}%"><img src="img/plates/${t.img}.webp" alt=""><b>${esc(t.name)}</b><small>${esc(t.place)}</small></a>`).join(""));
+    $("#tour .land").insertAdjacentHTML("beforeend", all.trips.map((t) => `<a class="stop" href="#city/${t.city}" style="left:${(t.x / 9.6).toFixed(2)}%;top:${(t.y / 6.1).toFixed(2)}%"><img src="img/plates/${t.img}.webp" alt=""><b>${esc(t.name)}</b><small>${esc(t.place).replace(/(, [A-Z]{2})$/, "<i>$1</i>")}</small></a>`).join(""));
     wipe($("#search"));
     // People who have been here before get a shorter top on a phone
     try { if (localStorage.getItem("seen")) $("#home").classList.add("again"); localStorage.setItem("seen", "1"); } catch { /* private window */ }
@@ -226,6 +226,7 @@ export const explorer = {
       if (e.key === "Escape") { e.target.value = ""; draw(); }
     };
     // A cuisine you may never have tried, in the place that looks best for it
+    $("#go").onclick = (e) => { e.preventDefault(); const s = $("#search"); s.focus(); s.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" })); };
     $("#luck").onclick = () => { const l = all.cuisines.filter((c) => c.parent && c.spot && !c.est), c = l[Math.floor(Math.random() * l.length)]; location.hash = `#${c.id}/${c.spot}`; };
     $("#results").onclick = (e) => {
       const l = e.target.closest("[data-locate]");
