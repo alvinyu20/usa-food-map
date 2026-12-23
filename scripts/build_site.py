@@ -199,7 +199,7 @@ def page(i):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141b2e">
 <title>{e(p["name"])} food guide</title>
 <meta name="description" content="{e(p["intro"])}">
@@ -292,7 +292,7 @@ def credits():
     rows = "".join(f'<li><a href="{e(c["source"])}">{e(w)}</a> by {e(c["author"])}, ' + (f'<a href="{e(c["licence_url"])}">{e(c["licence"])}</a>' if c.get("licence_url") else e(c["licence"])) + "</li>"
                    for w, c in [*sorted(PHOTOS.items()), *((v["img"].replace("-", " ").title(), v) for v in read("data/pages/city-photos.json").values())] if c.get("img"))
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Photo credits</title><link rel="stylesheet" href="food/guide.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Photo credits</title><link rel="stylesheet" href="food/guide.css"></head>
 <body><header class="top"><a href="./">USA World Food Map</a></header><main><section><h2>Photo credits</h2><p>All photos come from Wikimedia Commons. They are resized, and round ones are cropped.</p><ul>{rows}</ul></section></main><footer></footer></body></html>
 """
 

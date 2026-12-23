@@ -3008,11 +3008,11 @@
    }
   ],
   "top": [
-   "Scranton, PA",
-   "Sewell, NJ",
-   "Staten Island, NY"
+   "New York, NY",
+   "White Plains, NY",
+   "Miami Beach, FL"
   ],
-  "spot": "scranton-pa",
+  "spot": "new-york-ny",
   "in": null,
   "areas": 160,
   "score": 100,
@@ -3030,14 +3030,14 @@
   "parent": "italian",
   "top": [
    "Union City, NJ",
-   "Waterbury, CT",
-   "Naples, FL"
+   "Naples, FL",
+   "Miami Beach, FL"
   ],
   "spot": "union-city-nj",
   "in": "Greater New York",
   "areas": 160,
   "wider": "Italian",
-  "score": 65,
+  "score": 69,
   "metro": "New York, NY"
  },
  {
@@ -3073,8 +3073,8 @@
   "parent": "italian",
   "top": [
    "New York, NY",
-   "Danbury, CT",
-   "Boston, MA"
+   "Boston, MA",
+   "Danbury, CT"
   ],
   "spot": "new-york-ny",
   "in": null,

@@ -328,6 +328,7 @@ def alone(p, c, own):
         p["community"], p["born_in"] = (near["community"], near.get("born_in")) if near else (own, c.get("born_in"))
         p["who"] = f"{(near or c)['name']} residents"
         p["wider"] = (near or c)["name"]
+        p["balance"] = (near or c).get("balance")
     if p["hit"].sum() < FEW:
         n = int(p["hit"].sum())
         some = f"Only {n} US restaurant{'' if n == 1 else 's'} say{'s' if n == 1 else ''}" if n else "No US restaurant we found says"
@@ -366,7 +367,9 @@ def build(c, tracts, rest, hit, parts=()):
     group, born = columns(c, "group"), columns(c, "born")
     # A cuisine with no birthplace count uses its group twice, so the scale stays the same
     weights = tracts[group].sum(axis=1), tracts[born or group].sum(axis=1)
-    people = (weights[0] + weights[1]).to_numpy(float)
+    # Most Italian families came over a century ago, so ancestry alone would drown out today's immigrants. "balance" gives each half the say
+    even = weights[0].sum() / max(weights[1].sum(), 1) if c.get("balance") else 1
+    people = (weights[0] + even * weights[1]).to_numpy(float)
     print(c["name"], "restaurants:", len(mine), "| people:", int(weights[0].sum()), flush=True)
 
     # Candidate cells: anywhere within reach of a tract with some community, or a restaurant

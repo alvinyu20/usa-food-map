@@ -2011,11 +2011,16 @@
      "kind": "born"
     }
    ],
+   "balance": true,
    "restaurant_tags": [
     "italian_restaurant"
    ],
    "name_pattern": "",
-   "note": "Italian restaurants include pizzerias.",
+   "not": "pizz",
+   "not_tags": [
+    "/pizza_restaurant/"
+   ],
+   "note": "Ordinary pizzerias don't count here. They are on the Italian American map.",
    "parts": [
     {
      "id": "neapolitan",

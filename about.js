@@ -40,7 +40,7 @@ export function how({ data, name, best, items, city, test = "" }) {
     !data && "Where the Census has no count, such as for Oaxacan food, the wider community stands in.",
     "The cutoffs are our own call. Scores can't taste the food, and small places are shaky.",
     "Restaurant data misses some places and keeps a few that have closed. National chains are left out.",
-    "Stories with a source link were checked against Wikipedia. The rest are general history.",
+    "The stories were checked against Wikipedia. Each one links to its source.",
     "Growing and shrinking compares people born abroad in 2020 to 2024 with 2010 to 2014. Children born here aren't counted."].filter(Boolean);
   return `<h2>How it works</h2>
     <p class="gist">We predict where a food is at its best. No star ratings and no restaurant lists.</p>${sum}

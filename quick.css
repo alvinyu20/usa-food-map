@@ -46,13 +46,13 @@ input:placeholder-shown+.wipe{display:none}
 .trail b{color:var(--ink);font-weight:650;padding-top:4px;flex-shrink:.4}
 .trail>*+*{padding-left:20px;position:relative}
 .trail>*+*::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-2px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
-.ctabs{flex:none;display:flex;gap:2px;border:1px solid var(--line);border-radius:12px;padding:3px}
+.ctabs{flex:none;display:flex;gap:2px;border:1px solid var(--line);border-radius:12px;padding:2px}
 .ctabs:empty{display:none}
-.ctabs a{display:flex;align-items:center;min-height:38px;padding:3px 12px 0;border-radius:9px;color:var(--soft);font-weight:650;font-size:15px;line-height:1;text-decoration:none}
+.ctabs a{display:flex;align-items:center;min-height:44px;padding:3px 12px 0;border-radius:9px;color:var(--soft);font-weight:650;font-size:15px;line-height:1;text-decoration:none}
 .ctabs a:hover{color:var(--ink)}
 .ctabs [aria-current]{background:var(--ink);color:var(--night)!important}
 @media (max-width:760px){
-  #menu{top:auto;bottom:0;height:calc(58px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);justify-content:space-around;gap:0;font-size:12.5px}
+  #menu{background:var(--night);top:auto;bottom:0;height:calc(58px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);justify-content:space-around;gap:0;font-size:12.5px}
   #menu a,#menu button{flex:1;flex-direction:column;justify-content:center;gap:5px;min-height:50px;padding:5px 0 0}
   #menu [aria-current]{background:none}
   #menu svg{width:24px;height:24px}
@@ -60,5 +60,9 @@ input:placeholder-shown+.wipe{display:none}
   #menu [data-menu=search]{display:flex}
   #quick{top:12px;left:12px;right:12px;width:auto}
   .flat #quick::before{content:"";position:fixed;z-index:-1;top:0;left:0;right:0;height:70px;background:var(--night)}
-  .ctabs a{padding:3px 10px 0;min-height:38px}
+  .ctabs a{padding:3px 10px 0}
+  /* One step back is enough on a phone: the page's own name is right below, and the whole trail doesn't fit */
+  .trail b,.trail a:not(:last-of-type){display:none}
+  .trail>a:last-of-type{position:relative;min-width:44px;padding:13px 6px 9px 17px}
+  .trail>a:last-of-type::before{content:"";position:absolute;left:3px;top:50%;width:8px;height:8px;margin-top:-3px;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(-45deg);opacity:1}
 }
