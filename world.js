@@ -1,7 +1,7 @@
 /* The Map tab: a globe where foods fly in from the places they come from and land where they're best in the US.
    MapLibre draws the globe and handles the gestures. Flights are drawn on a canvas laid over it. */
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
-import { color, ink, miles, word } from "./cities.js";
+import { checked, color, ink, miles, word } from "./cities.js";
 import { WORLD, esc } from "./explore.js";
 
 const $ = (s) => document.querySelector(s);
@@ -220,7 +220,7 @@ function card(s) {
   el.hidden = true; void el.offsetWidth;  // so it slides in again
   el.innerHTML = `<button class="shut" aria-label="Close">${X}</button>
     <div class="row"><img src="img/plates/${a.img}.webp" alt=""><div><h2 tabindex="-1">${esc(a.short)}</h2><p>${esc(s.name)}, ${s.state}<br>${word(s.score)}</p></div><em style="${ink(s.score)}">${s.score}</em></div>
-    <p class="told">${esc(text)}${source ? ` <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(source.replace(/ /g, "_"))}" target="_blank" rel="noopener">Source</a>` : ""}</p>
+    <p class="told">${esc(text)}${checked(source)}</p>
     ${far && !calm ? `<button class="trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>${far.toLocaleString("en-US")} miles from ${esc(h.name.split(",")[0])}</button>` : ""}
     <div class="acts"><button class="step" data-by="-1" aria-label="Previous">${LEFT}</button><a class="main" href="#${s.food}/${s.id}">See the details</a>${mode.food ? "" : `<button class="more-of">All spots</button>`}<button class="step" data-by="1" aria-label="Next">${RIGHT}</button></div>`;
   el.hidden = false;

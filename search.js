@@ -24,7 +24,8 @@ export const lib = {
   },
   trails: null,
   loadTrails() {
-    return fetch(new URL("data/trails.json", import.meta.url)).then((r) => { if (!r.ok) throw Error(`trails: ${r.status}`); return r.json(); }).then((d) => { this.trails = d; });
+    const get = (f) => fetch(new URL(f, import.meta.url)).then((r) => { if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json(); });
+    return Promise.all([get("data/trails.json"), get("data/timeline.json")]).then(([t, l]) => { this.timeline = l; this.trails = t; });
   },
 };
 export const tidy = (typed) => { const q = plain(typed).replace(/\s+/g, " ").trim(); return SAME[q] || q; };

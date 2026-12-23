@@ -7,6 +7,8 @@ const NICK = { nyc: "new york, ny", "new york city": "new york, ny", manhattan: 
 /* One color scale for every score on the site, and what each part of it means */
 export const STOPS = [10, 20, 30, 40, 50, 60, 80];
 export const BANDS = [[80, "Worth the trip"], [60, "Worth a detour"], [40, "Good if you're close"], [0, "Slim pickings"]];
+/* Where a story was checked: a Wikipedia article by name, or another page by its address */
+export const checked = (s) => (s ? ` <a href="${s.startsWith("http") ? s : `https://en.wikipedia.org/wiki/${encodeURIComponent(s.replace(/ /g, "_"))}`}" target="_blank" rel="noopener">Source</a>` : "");
 export const word = (v) => BANDS.find(([s]) => Math.round(v) >= s)[1];
 export const RAMP = ["#3b2e5c", "#53306a", "#743570", "#a13a70", "#c9486c", "#f0785a", "#ffc66b"];
 export const color = (v) => RAMP[Math.max(0, STOPS.findLastIndex((s) => Math.round(v) >= s))];

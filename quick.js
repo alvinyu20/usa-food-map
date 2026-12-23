@@ -14,7 +14,7 @@ export const sides = (c, on) => {
 export function quick(root, { base = "", here = () => null } = {}) {
   root.classList.add("quick");
   root.innerHTML = `<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><div class="drop" hidden></div><p class="sr" role="status"></p>`;
+    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="drop" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><div class="drop" id="drop" role="dialog" aria-label="Search results" hidden></div><p class="sr" role="status"></p>`;
   const input = root.querySelector("input"), drop = root.querySelector(".drop"), said = root.querySelector(".sr");
   // Tell a screen reader what turned up, once the typing stops
   let wait;
@@ -36,7 +36,7 @@ export function quick(root, { base = "", here = () => null } = {}) {
     const typed = input.value.trim(), q = tidy(typed), at = here();
     if (!q) {
       const on = at && (lib.byId.get(at.id)?.parent || at.id);
-      drop.innerHTML = `<div class="group">Switch cuisine</div><div class="wall">${lib.all.cuisines.filter((c) => !c.parent).map((c) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
+      drop.innerHTML = `<div class="group">Switch cuisine</div><div class="wall">${lib.all.cuisines.filter((c) => !c.parent).map((c, i) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}${(on ? c.id === on : !i) ? "" : ' tabindex="-1"'}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
       return;
     }
     const spots = at?.find(q) || [], hit = look(typed);
@@ -55,17 +55,21 @@ export function quick(root, { base = "", here = () => null } = {}) {
     tell();
   }
   const open = () => {
-    drop.hidden = false; draw();
+    drop.hidden = false; input.setAttribute("aria-expanded", true); draw();
     lib.load().then(draw, () => { drop.innerHTML = "<p>Search couldn't load. Refresh the page to try again.</p>"; });
     atlas.load().then(() => { if (!drop.hidden && input.value) draw(); }, () => {});
   };
-  const close = () => { drop.hidden = true; said.textContent = ""; };
+  const close = () => { drop.hidden = true; input.setAttribute("aria-expanded", false); said.textContent = ""; };
   input.onfocus = open;
-  input.oninput = () => { drop.hidden = false; draw(); drop.scrollTop = 0; };
+  input.onclick = () => { if (drop.hidden) open(); };
+  input.oninput = () => { drop.hidden = false; input.setAttribute("aria-expanded", true); draw(); drop.scrollTop = 0; };
   root.addEventListener("keydown", (e) => {
     const links = [...drop.querySelectorAll("a,button")], at = links.indexOf(document.activeElement);
-    if (e.key === "Escape") { e.stopPropagation(); input.value = ""; input.blur(); document.activeElement?.blur?.(); close(); }
+    if (e.key === "Escape") { e.stopPropagation(); input.value = ""; input.focus(); close(); }
     if (e.key === "Enter" && e.target === input && input.value.trim()) { e.preventDefault(); links[0]?.click(); }
+    // The cuisines count as one stop for Tab. The arrow keys move between them
+    if (at >= 0 && links[at].closest(".wall") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); (links[at + (e.key === "ArrowRight" ? 1 : -1)] || input).focus(); return; }
+    if (e.key === "ArrowDown" && drop.hidden) { e.preventDefault(); open(); return; }
     if (e.key === "ArrowDown" || (e.key === "ArrowUp" && at >= 0)) { e.preventDefault(); (links[at + (e.key === "ArrowDown" ? 1 : -1)] || input).focus(); }
   });
   drop.onclick = (e) => {

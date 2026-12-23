@@ -1,7 +1,8 @@
 /* The home page: every cuisine and every city, each with a line on what it is, and one search for both */
-import { atlas, fit, ink, plain, STATES } from "./cities.js";
+import { atlas, checked, fit, ink, plain, STATES } from "./cities.js";
 import { sides, trail } from "./quick.js";
 import { foodIn, lib, locate, look, lost, tidy, wipe } from "./search.js";
+import { timeline } from "./timeline.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 /* Neighbors on the home page. In this order they fill rows of seven */
@@ -102,8 +103,8 @@ function cuisinePage() {
 const dish = (id) => explorer.byId.get(id)?.img;
 const pinned = (s, lead) => { const at = `left:${(s.x / 9.6).toFixed(2)}%;top:${(s.y / 6.1).toFixed(2)}%`, pic = `<img src="img/plates/${dish(s.c)}.webp" alt="" loading="lazy">`; return lead ? `<a href="#${s.c}/${s.at}" style="${at}" data-stop="${s.c}/${s.at}" aria-label="${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}">${pic}</a>` : `<i style="${at}">${pic}</i>`; };
 /* Nudge plates apart until each can be tapped, with a line back to the real spot */
-function apart(stops) {
-  const w = phone.matches ? Math.min(innerWidth - 36, 724) : 460, k = w / 960, gap = (phone.matches ? 34 : 44) / k, edge = gap / 2, l = stops.map((s) => ({ ...s, x0: s.x, y0: s.y }));
+export function apart(stops, wide) {
+  const w = wide || (phone.matches ? Math.min(innerWidth - 36, 724) : 460), k = w / 960, gap = (phone.matches ? 34 : 44) / k, edge = gap / 2, l = stops.map((s) => ({ ...s, x0: s.x, y0: s.y }));
   for (let n = 0; n < 300; n++) {
     let off = 0;
     l.forEach((a, i) => l.slice(i + 1).forEach((b) => {
@@ -122,13 +123,14 @@ function usMap(t, lead) {
 }
 function storyPage() {
   if (!lib.trails) return `<p class="none">Loading stories</p>`;
+  timeline.use(lib.timeline, explorer.byId, apart);
   const t = focus && lib.trails.find((x) => x.id === focus);
-  if (!t) return `<div class="page-head"><h1>How the food got here</h1><p>Behind every great food scene, people had a reason to move there. Pick one and follow it across the country.</p></div>
+  if (!t) return `<div class="page-head"><h1>How the food got here</h1><p>Drag through the years, or press play.</p></div>${timeline.html()}
+    <h2 class="why-came">Why people came</h2><p class="why-say">Pick a reason and follow it across the country.</p>
     <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}">${usMap(x)}<b>${esc(x.name)}</b><small>${esc(x.say)}</small></a>`).join("")}</div>`;
-  const source = (s) => (s.source ? ` <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(s.source.replace(/ /g, "_"))}" target="_blank" rel="noopener">Source</a>` : "");
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
   return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t, true)}</div>
-    <div class="stops">${t.stops.map((s) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(dish(s.c))}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>, ${s.state}</i></b><p>${esc(s.text)}${source(s)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`).join("")}</div>
+    <div class="stops">${t.stops.map((s) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(dish(s.c))}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>, ${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`).join("")}</div>
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }
 const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `<h2>${esc(head)}</h2>` : ""}${more}<div class="${kind}">${tiles.join("")}</div></section>`;
@@ -157,6 +159,7 @@ function draw() {
   document.body.classList.toggle("flat", !!focus || tab !== "cuisines");  // these pages use the same search box as the maps
   box.innerHTML = q ? found(typed) || `<p class="none">Nothing for “${esc(typed)}” yet. Try pho, Houston, or Thai in Portland.</p>`
     : (focus ? where() : "") + (tab === "cities" ? cityPage() : tab === "stories" ? storyPage() : cuisinePage());
+  timeline.start();
 }
 
 /* A food in a place: how it does there, then where it is strongest */

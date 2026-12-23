@@ -1,6 +1,6 @@
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
 import { explorer } from "./explore.js";
-import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, color, ink } from "./cities.js";
+import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, checked, color, ink } from "./cities.js";
 import { how } from "./about.js";
 import { quick, sides, trail } from "./quick.js";
 import { lib } from "./search.js";
@@ -268,7 +268,7 @@ const cityLink = (r) => (!r.hub ? explorer.link(explorer.byId.get(r.id)) : r.hub
 const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
 
 /* How the scene got started: this place's own story where the reason is known, otherwise how the food came to the US */
-const told = ([text, source]) => `${esc(text)}${source ? ` <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(source.replace(/ /g, "_"))}" target="_blank" rel="noopener">Source</a>` : ""}`;
+const told = ([text, source]) => `${esc(text)}${checked(source)}`;
 const why = (h) => (h.story || data.story ? `<div class="why" id="why"><h2>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h2><p>${told(h.story || data.story)}</p>${onTrail(h.story)}</div>` : "");
 
 /* From a place's story to others like it */
@@ -744,6 +744,13 @@ async function start() {
     if (e.key === "/") { e.preventDefault(); if (document.body.classList.contains("exploring") && !document.body.classList.contains("flat")) $("#search").focus(); else box.focus(); }
     if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = $("#trail .up-one")?.getAttribute("href") || "#";
   });
+  // From a keyboard on a small screen: open the panel all the way, so nothing you land on is hidden under it
+  $("#panel").addEventListener("focusin", (e) => {
+    if (!phone() || !e.target.matches("a:focus-visible,button:focus-visible,summary:focus-visible") || e.target.id === "handle") return;
+    if (sheet.at !== 0) sheet.to(0);
+    e.target.scrollIntoView({ block: "center", inline: "nearest" });
+  });
+  $("#map").addEventListener("focusin", (e) => { if (phone() && sheet.at === 0 && e.target.matches(":focus-visible")) sheet.to(1); });
   $(".skip").onclick = (e) => { e.preventDefault(); toHeading(); };
   sheet.init();
   [index] = await Promise.all([fetchJSON("data/map/index.json"), explorer.init()]);

@@ -107,4 +107,4 @@ main>.hero{padding-top:30px}
 .came li>a:first-child{display:flex;align-items:center;min-height:44px;margin-bottom:-6px;font-weight:700;color:var(--ink)}
 .came p a,.came li a:last-child:not(:first-child){font-size:15px;color:var(--soft);padding:13px 7px;margin:0 -7px}
 
-h1.plain{font-size:38px;line-height:1.1;margin-bottom:28px}main:focus{outline:none}
+h1.plain{font-size:38px;line-height:1.1;margin-bottom:28px}main:focus{outline:none}html{scroll-padding:80px 0 90px}

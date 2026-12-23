@@ -173,7 +173,7 @@ def story(i):
     if not path.exists():
         return ""
     d = json.loads(path.read_text())
-    link = lambda s: f' <a href="https://en.wikipedia.org/wiki/{quote(s[1].replace(" ", "_"))}">Source</a>' if len(s) > 1 and s[1] else ""
+    link = lambda s: f' <a href="{s[1] if s[1].startswith("http") else "https://en.wikipedia.org/wiki/" + quote(s[1].replace(" ", "_"))}">Source</a>' if len(s) > 1 and s[1] else ""
     places, seen = "", set()
     for h in d["hubs"]:
         if h.get("story") and h["story"][0] not in seen and len(seen) < 3 and h["score"] >= 30:
@@ -451,6 +451,66 @@ def trails():
     return [{"id": i, "name": name, "say": say, "stops": sorted((v[1] for (t, _), v in found.items() if t == i), key=lambda s: -s["score"])} for i, name, say in TRAILS]
 
 
+DECADES = [  # what was happening, for the timeline on the Stories page. The first one holds everything before the 1840s
+    (0, "Before 1840", "Native, Spanish, African and French cooking was already here."),
+    (1840, "1840s", "Famine empties Ireland. The border moves south, and gold turns up in California."),
+    (1850, "1850s", "Ships bring workers to Hawaii's sugar fields and crews to New England."),
+    (1860, "1860s", "Railroads and mines need hands."),
+    (1870, "1870s", "Farmers from Central Europe settle the Midwest and Texas."),
+    (1880, "1880s", "Steamships bring southern and eastern Europe. In 1882 the US shuts out Chinese workers."),
+    (1890, "1890s", "Ellis Island opens in 1892."),
+    (1900, "1900s", "The busiest decade yet. More than 8 million people arrive."),
+    (1910, "1910s", "War slows the ships. Black families start moving north."),
+    (1920, "1920s", "A 1924 law nearly closes the door."),
+    (1930, "1930s", "The Depression. Few people come."),
+    (1940, "1940s", "World War II needs workers. Mexico sends many of them."),
+    (1950, "1950s", "The Cold War begins to send refugees."),
+    (1960, "1960s", "In 1965 a new law ends the old quotas. The world starts to arrive."),
+    (1970, "1970s", "Saigon falls in 1975. Refugees come from Vietnam, Cambodia and Laos."),
+    (1980, "1980s", "Wars in Central America and hard times in South America push people north."),
+    (1990, "1990s", "The Soviet Union falls in 1991. Bosnia and Somalia go to war."),
+    (2000, "2000s", "Some come for tech jobs, others for safety."),
+    (2010, "2010s", "Bhutan, Syria and Venezuela send families abroad."),
+    (2020, "2020s", "Kabul falls in 2021. Russia invades Ukraine in 2022."),
+]
+
+
+def timeline():
+    """Every story by the decades it belongs to. A story about the whole US sits at the best place for that food."""
+    homes = {}
+    for line in (ROOT / "data/homes.txt").read_text().splitlines():
+        if line.strip() and line[0] != "#":
+            who, _, at = [x.strip() for x in line.split(" | ")]
+            homes[who] = [float(v) for v in at.split(",")]
+    maps, stops = {}, []
+    for line in (ROOT / "data/stories.txt").read_text().splitlines():
+        if not line.strip() or line[0] == "#":
+            continue
+        who, places, text, source, *more = [x.strip() for x in line.split(" | ")]
+        when = next((x[1:] for x in more if x[0] == "@"), None) or (re.findall(r"\b(?:1[5-9]|20)\d\d", text) or ["-"])[0]
+        when, _, where = when.partition("~")
+        if when == "-":
+            continue
+        foods = [k for k in who.split(", ") if not INDEX[k].get("group")] or [k for k in who.split(", ") if k == "american"]
+        found = []
+        for k in foods:
+            maps[k] = maps.get(k) or read(f"data/map/{k}.json")
+            hubs = maps[k]["hubs"]
+            found += [(-h["score"], k, h) for h in (hubs[:1] if places == "*" else hubs) if places == "*" or h.get("story", [None])[0] == text]
+            if places == "*" and found:
+                break  # the first food named is the one the story is about
+        if not found:
+            continue
+        _, k, h = min(found, key=lambda f: f[0])
+        x, y = spot(*[float(v) for v in where.split(",")][::-1]) if where else spot(h["lon"], h["lat"])
+        lat, lon = homes.get(k, (None, None))
+        # which side of the map the dish comes in from
+        side = [0, 0] if lat is None else [-1, .1] if lon > 60 or lon < -140 else [1, -.5 if lat > 35 else .35] if lon > -30 else [.25 if lon > -85 else -.2, 1]
+        decades = sorted({max((d[0] for d in DECADES if d[0] <= int(y)), default=0) for y in when.split(",")})
+        stops.append({"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "text": text, "source": source, "x": round(x, 1), "y": round(y, 1), "from": side, "when": decades, "us": places == "*"})
+    return {"decades": DECADES, "stops": stops}
+
+
 def world(most=14):
     """The globe on the Map tab: where each food comes from, how it got here, and the best places in the US for it.
     foods: {cuisine: [name after "from", lon, lat, story, source]}, spots: [cuisine, id, place, state, lon, lat, score, rank, own story, its source]"""
@@ -474,7 +534,7 @@ def world(most=14):
     return {"foods": foods, "spots": spots}
 
 
-MODULES = ["about.js", "cities.js", "explore.js", "quick.js", "search.js", "world.js"]
+MODULES = ["about.js", "cities.js", "explore.js", "quick.js", "search.js", "timeline.js", "world.js"]
 
 
 def version(path):
@@ -513,6 +573,7 @@ def main():
     dump("data/explore.json", x)
     dump("data/regions.json", regions())
     dump("data/trails.json", trails())
+    dump("data/timeline.json", timeline())
     dump("data/world.json", world())
     print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes")
     print("cuisines without a photo:", [c["id"] for c in x["cuisines"] if not c["img"]])

@@ -63,7 +63,7 @@ python scripts/build_site.py                          # guides, search data, cre
 python -m http.server
 ```
 
-No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`, `world.js`, `explore.js`, `cities.js`, `search.js`, `quick.js` and `about.js` (the How it works panel) at the root, reading from `data/map/`.
+No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`, `world.js`, `timeline.js`, `explore.js`, `cities.js`, `search.js`, `quick.js` and `about.js` (the How it works panel) at the root, reading from `data/map/`.
 
 ## Add a cuisine
 
@@ -85,6 +85,8 @@ No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`
 - `world.js` is the Map tab, which is the front page: a globe where dishes fly in from the places they come from. It reads `data/world.json`, which `scripts/build_site.py` makes from the scores, the stories and `data/homes.txt` (where each cuisine flies in from). The world outline is `data/map/world-110m.json`.
 
 - `explore.js` is the Cuisines (`#cuisines`), Cities, Stories (`#stories`) and Styles (`#cuisines/<id>`) pages. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
+- `timeline.js` is the timeline on the Stories page. It reads `data/timeline.json`, which `scripts/build_site.py` makes from the years in `data/stories.txt` and `DECADES`. How to name years and places is at the top of `data/stories.txt`.
+- Every cuisine needs a US story of its own in `data/stories.txt`. Regional styles don't borrow their country's story.
 - `search.js` finds cuisines, dishes and cities, a food plus a place ("dim sum seattle"), and near misses in spelling. The home page and `quick.js`, the search box on every map, city page and guide, both use it. `quick.js` also makes the trail at the top and the Map, Guide and Styles tabs. The menu is written twice: in `index.html`, and as `MENU` in `scripts/build_site.py` for the guides.
 - The whole site names the top local area as a cuisine's best place. Score colors and the words for them (`STOPS`, `BANDS`) are in `cities.js`.
 - `.nojekyll` (empty, at the root) tells GitHub Pages to publish these files as they are. Without it Pages runs a Jekyll build, which needs GitHub Actions, and Actions is blocked for this account. Don't delete it.

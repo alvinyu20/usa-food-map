@@ -13,7 +13,7 @@ from scipy.spatial import cKDTree
 import build_scores as B
 
 ROOT = B.ROOT
-REGIONAL = {"chinese", "japanese", "vietnamese", "thai", "filipino", "indian", "italian", "mexican", "brazilian"}  # regions of one country share its story
+REGIONAL = {"chinese", "japanese", "vietnamese", "thai", "filipino", "indian", "italian", "mexican", "brazilian"}  # regions of one country are kin
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", B.plain(s)).strip("-")
 
 
@@ -23,6 +23,7 @@ def read():
         if not line.strip() or line.startswith("#"):
             continue
         who, places, text, source, *trail = [x.strip() for x in line.split(" | ")]
+        trail = [x for x in trail if x[0] != "@"]  # the year is for the timeline, see build_site.py
         entry = [text, None if source == "-" else source, *(trail[0].split(",") if trail else [])]
         for k in who.split(", "):
             for p in places.split(", "):
@@ -80,11 +81,10 @@ def main():
     used, by_city = set(), {}
 
     def story(k, place, metro):
-        for who in (k, parent.get(k) if parent.get(k) in REGIONAL else None):
-            for key in ((who, place, False), (who, metro, True)):
-                if key in local:
-                    used.add(key)
-                    return local[key]
+        for key in ((k, place, False), (k, metro, True)):
+            if key in local:
+                used.add(key)
+                return local[key]
         return None
 
     maps = {k: json.loads((ROOT / f"data/map/{k}.json").read_text()) for k in index}
@@ -92,8 +92,8 @@ def main():
     for k in index:
         path = ROOT / f"data/map/{k}.json"
         d = maps[k]
-        d["story"] = us.get(k) or us.get(parent.get(k)) or None
-        assert d["story"], f"{k} has no story"
+        d["story"] = us.get(k)  # never borrowed: Guangdong's story says nothing about Beijing
+        assert d["story"], f"{k} has no story of its own in data/stories.txt"
         for h in d["hubs"]:
             h.pop("story", None)
             h["_"] = at(h)

@@ -538,7 +538,7 @@ dialog[open]{animation:rise .22s var(--ease)}
 #parts-of-world::-webkit-scrollbar{display:none}
 #parts-of-world button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:3px 16px 0;border:1px solid var(--edge);border-radius:22px;background:rgba(27,36,64,.94);font-weight:600;white-space:nowrap;transition:background .15s}
 @media (min-width:761px){#parts-of-world{gap:6px}#parts-of-world button{font-size:15px;padding:3px 13px 0}}
-#parts-of-world button:hover{background:var(--hover)}
+#parts-of-world button:not([aria-pressed=true]):hover{background:var(--hover)}
 #parts-of-world [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night)}
 #parts-of-world svg{width:16px;height:16px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 #tools{align-items:center;position:absolute;z-index:3;right:24px;bottom:82px;display:flex;gap:10px}
@@ -602,3 +602,47 @@ dialog[open]{animation:rise .22s var(--ease)}
 h1[tabindex="-1"]:focus{outline:none}
 .trail-head .dots>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .trail-head .dots path{stroke:var(--soft);stroke-width:3}.trail-head .dots circle{fill:var(--soft)}
+.region-head a:focus-visible path{stroke:var(--ink);stroke-width:1.3}
+#scroll,#home{scroll-padding:70px 0 80px}
+/* The timeline: a map you drag through the decades */
+#time{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:6px 44px;margin:12px 0 12px;align-items:end}
+#era-map{position:relative;grid-row:1/3;overflow:clip;overflow-clip-margin:18px}
+#era-map>img,#era-map>svg{display:block;width:100%}
+#era-map>svg{position:absolute;inset:0;height:100%}
+#era-map button{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;box-shadow:0 0 0 2.5px var(--night),0 0 0 4px var(--glow);will-change:transform}
+#era-map button img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+#era-map button:hover,#era-map .lit{z-index:3;box-shadow:0 0 0 2.5px var(--night),0 0 0 5px var(--ink)}
+#era-map button:focus-visible{outline-offset:6px;z-index:3}
+#era-lights circle{fill:#f0785a}#era-lights .halo{opacity:.16}
+#era-lines path{stroke:var(--soft);stroke-width:2.5}#era-lines circle{fill:var(--soft)}
+#era-top{align-self:end}
+#era{display:block;font-size:clamp(52px,7.2vw,104px);line-height:.95;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#era-say{margin:10px 0 14px;font-size:19px;line-height:1.4;color:var(--ink);min-height:2.8em;max-width:26em}
+#era-bar{display:flex;gap:16px;align-items:start}
+#era-play{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--glow);color:var(--night)}
+#era-play:hover{background:#ffd792}#era-play svg{width:28px;height:28px;fill:currentColor}
+#era-scrub{position:relative;flex:1;min-width:0}
+#era-bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;height:54px;align-items:end}
+#era-bars i{height:max(4px,var(--h));border-radius:3px;background:var(--edge);transition:background .2s}
+#era-bars .past{background:#f0785a}#era-bars .now{background:var(--ink)}
+#era-range{position:absolute;inset:0 0 auto;width:100%;height:54px;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#era-scrub:has(:focus-visible) #era-bars{outline:2px solid var(--ink);outline-offset:5px;border-radius:4px}
+#era-ticks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-top:5px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+#era-ticks span{white-space:nowrap;width:0}
+#era-cards{grid-column:1/3;margin-top:26px}
+#era-cards .lit .dish{box-shadow:0 0 0 3px var(--ink)}
+#era-cards small{display:block;margin-top:5px;color:var(--soft);font-size:14px}
+#results .why-came{margin-top:64px}.why-say{margin:8px 0 0;font-size:19px;color:var(--soft)}
+@media (max-width:760px){
+  #time{display:block;margin:8px 0 0}
+  #era-map button{width:32px;height:32px;margin:-16px 0 0 -16px;box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--glow)}
+  #era-map button::after{content:"";position:absolute;inset:-4px}
+  #era-top{display:flex;gap:14px;align-items:center;margin-top:8px}
+  #era{flex:none;font-size:42px;min-width:118px}#era.long{font-size:26px}
+  #era-say{margin:0;font-size:15.5px;line-height:1.35;min-height:4.05em;display:flex;align-items:center}
+  #era-bar{margin-top:6px;gap:13px}#era-play{width:50px;height:50px}#era-bars,#era-range{height:46px}
+  #era-cards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:18px;margin:16px -18px 0;padding:6px 18px 10px;scrollbar-width:none}
+  #era-cards::-webkit-scrollbar{display:none}
+  #era-cards .book{flex:0 0 84%;scroll-snap-align:start}
+  #results .why-came{margin-top:38px}.why-say{font-size:16.5px;margin-top:4px}
+}
