@@ -1,0 +1,99 @@
+"""Put how each food scene got started onto the maps and city pages, from data/stories.txt.
+
+Usage: python scripts/build_stories.py   (after build_extras.py, before build_site.py)
+Every map gets one story for the whole US ("story"). Areas get their own only where the reason is known. Text is [story, source].
+"""
+import json
+import re
+
+import pandas as pd
+from scipy.spatial import cKDTree
+
+import build_scores as B
+
+ROOT = B.ROOT
+REGIONAL = {"chinese", "japanese", "vietnamese", "thai", "filipino", "indian", "italian", "mexican", "brazilian"}  # regions of one country share its story
+slug = lambda s: re.sub(r"[^a-z0-9]+", "-", B.plain(s)).strip("-")
+
+
+def read():
+    us, local = {}, {}
+    for line in (ROOT / "data/stories.txt").read_text().splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        who, places, text, source = [x.strip() for x in line.split(" | ")]
+        entry = [text] if source == "-" else [text, source]
+        for k in who.split(", "):
+            for p in places.split(", "):
+                if p == "*":
+                    us[k] = entry
+                else:
+                    local[k, p[6:] if p.startswith("metro:") else slug(p), p.startswith("metro:")] = entry
+    return us, local
+
+
+def main():
+    us, local = read()
+    config = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
+    parent = {p["id"]: c["id"] for c in config for p in c.get("parts", [])}
+    index = [m["id"] for m in json.loads((ROOT / "data/map/index.json").read_text())]
+    cities = json.loads((ROOT / "data/cities.json").read_text())
+    metros = [c for c in cities if c["kind"] == "metro"]
+    known = {c["id"] for c in cities}
+    bad = {k[0] for k in local} | set(us)
+    assert not (bad - set(index)), f"no such map: {bad - set(index)}"
+    assert not (gone := {k[1] for k in local if k[2]} - known), f"no such metro: {gone}"
+    # A town belongs to the metro area its closest census tract is in
+    t = pd.read_parquet(ROOT / "data/census/tracts.parquet", columns=["geoid", "lat", "lon"]).dropna(subset=["lat"])
+    m = pd.read_csv(ROOT / "data/census/metros.csv", dtype=str)
+    t["metro"] = t.geoid.astype(str).str[-11:-6].map(dict(zip(m.county, m.cbsa)))
+    tree, seat = cKDTree(B.xyz(t.lat, t.lon)), {}
+    for c in metros:  # the census code of each metro is the one around its middle
+        seat[t.metro.iloc[tree.query(B.xyz([c["lat"]], [c["lon"]]))[1][0]]] = c["id"]
+    at = lambda h: seat.get(t.metro.iloc[tree.query(B.xyz([h["lat"]], [h["lon"]]))[1][0]])
+    used, by_city = set(), {}
+
+    def story(k, place, metro):
+        for who in (k, parent.get(k) if parent.get(k) in REGIONAL else None):
+            for key in ((who, place, False), (who, metro, True)):
+                if key in local:
+                    used.add(key)
+                    return local[key]
+        return None
+
+    for k in index:
+        path = ROOT / f"data/map/{k}.json"
+        d = json.loads(path.read_text())
+        d["story"] = us.get(k) or us.get(parent.get(k)) or None
+        assert d["story"], f"{k} has no story"
+        for h in d["hubs"]:
+            h.pop("story", None)
+            h["_"] = at(h)
+            if s := story(k, slug(f"{h['name']} {h['state']}"), h["_"]):
+                h["story"] = s
+        for h in d["metros"]:
+            h.pop("story", None)
+            here = h["id"][6:]
+            best = next((x for x in d["hubs"] if x["_"] == here and x.get("story")), None)
+            if s := (local.get((k, here, True)) or (best and best["story"])):
+                h["story"] = s
+        for h in d["hubs"]:
+            if h.get("story"):
+                by_city.setdefault(h["_"], {}).setdefault(h["story"][0], []).append((-h["score"], k, h["story"]))
+                by_city.setdefault(slug(f"{h['name']} {h['state']}"), {}).setdefault(h["story"][0], []).append((-h["score"], k, h["story"]))
+            del h["_"]
+        path.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
+    for c in cities:
+        c.pop("stories", None)
+        # Tell each story once: under the country (Chinese, not Sichuan), but not under a mixed group (Yemeni, not Middle Eastern)
+        rank = lambda k: 0 if k in REGIONAL else 2 if parent.get(k) in REGIONAL or k in parent.values() else 1
+        own = [min(v, key=lambda r: (rank(r[1]), r[0])) for v in by_city.get(c["id"], {}).values()]
+        own = sorted(r for r in own if -r[0] >= 40)[:6]
+        if own:
+            c["stories"] = [[k, *s] for _, k, s in own]
+    (ROOT / "data/cities.json").write_text(json.dumps(cities, ensure_ascii=False, separators=(",", ":")))
+    print(len(us), "US stories,", len(local), "local;", sum("stories" in c for c in cities), "cities; never matched:", sorted(set(local) - used))
+
+
+if __name__ == "__main__":
+    main()

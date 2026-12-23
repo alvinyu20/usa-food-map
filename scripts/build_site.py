@@ -6,6 +6,7 @@
   credits.html           every photo and its license
 Run after build_scores.py and build_cities.py. Needs only numpy.
 """
+from urllib.parse import quote
 import html
 import json
 import math
@@ -150,6 +151,21 @@ def photo(wiki, name, cls="", size="dishes", eager=False):
     return f'<img class="{cls}" src="../../img/{size}/{n}.webp" alt="{e(name)}"{"" if eager else " loading=lazy"}>' if n else ""
 
 
+def story(i):
+    """How this food got to the US, then the places where it took root for a reason of their own."""
+    path = ROOT / f"data/map/{i}.json"
+    if not path.exists():
+        return ""
+    d = json.loads(path.read_text())
+    link = lambda s: f' <a href="https://en.wikipedia.org/wiki/{quote(s[1].replace(" ", "_"))}">Source</a>' if len(s) > 1 else ""
+    places, seen = "", set()
+    for h in d["hubs"]:
+        if h.get("story") and h["story"][0] not in seen and len(seen) < 3 and h["score"] >= 30:
+            seen.add(h["story"][0])
+            places += f'<li><a href="../../#{i}/{h["id"]}">{e(h["name"])}, {h["state"]}</a>{e(h["story"][0])}{link(h["story"])}</li>'
+    return f'<section class="came"><h2>{"Where it comes from" if d.get("home") else "How it came to the US"}</h2><p>{e(d["story"][0])}{link(d["story"])}</p>{f"<ul>{places}</ul>" if places else ""}</section>'
+
+
 def page(i):
     p, sub = PAGES[i], kids(i)
     up = PAGES.get(p["parent"])
@@ -196,6 +212,7 @@ def page(i):
 {f'<section><h2>{"Then try" if cards else "What to try"}</h2><div class="rows">{rows}</div></section>' if rows else ""}
 {plates}
 {f'<section class="eat"><h2>How to eat it</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in p["eat"])}</ul></section>' if p["eat"] else ""}
+{story(i)}
 {f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">Open the map</a>'}</section>' if where else ""}
 {f'<section><h2>More {e(up["name"])}</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
 </main>

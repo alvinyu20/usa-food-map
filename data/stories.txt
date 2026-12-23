@@ -1,0 +1,204 @@
+# How each food scene got started, in one or two lines.
+# cuisine[, cuisine] | place, place (a town "Name ST", a whole metro "metro:slug", or * for the US) | story | Wikipedia article it was checked against, or - for general history that wasn't looked up
+chinese, cantonese-and-hong-kong, chinese-american | * | The first big wave came from Guangdong for the Gold Rush and the railroads. Exclusion laws nearly stopped it in 1882, and it opened up again after 1965. | Chinatowns in the United States
+chinese, cantonese-and-hong-kong | San Francisco CA | Many Chinese immigrants came here for the Gold Rush, and this became the first Chinatown in the US. | Chinatowns in the United States
+chinese, cantonese-and-hong-kong, taiwanese | Monterey Park CA, San Gabriel CA, Alhambra CA, Rosemead CA, Rowland Heights CA | In the 1970s a realtor named Frederic Hsieh sold Monterey Park to buyers in Taiwan as the Chinese Beverly Hills. The rest of the San Gabriel Valley followed. | Monterey Park, California
+chinese, taiwanese | Flushing NY | Manhattan's Chinatown spoke mostly Cantonese, so Mandarin-speaking newcomers from Taiwan started their own in Queens in the 1970s. | Chinatowns in Queens
+fuzhou | * | People from Fuzhou came in large numbers from the 1980s, first to New York. Their restaurant workers then spread takeout spots across the country. | -
+taiwanese | * | Families and students came after 1965, when the US opened up to skilled workers. Today they are among the most educated groups in the country. | Taiwanese Americans
+japanese | * | Workers came to Hawaii's sugar plantations from 1885, then to farms on the West Coast. | Japanese in Hawaii
+japanese, okinawan, japanese-american | metro:honolulu-hi, Kahului HI, Lihue HI, Hilo HI | Japanese workers first came in 1885 on contracts to cut sugarcane. Many stayed after their contracts ended. | Japanese in Hawaii
+korean | * | Most families came after US immigration opened up in 1965. Many put their savings into small businesses, restaurants included. | -
+korean | Los Angeles CA | Koreans moved into Mid-Wilshire from the 1960s, where rents were fair, and opened shops in its old Art Deco buildings. | Koreatown, Los Angeles
+vietnamese | * | About 125,000 refugees came when Saigon fell in 1975. The boat people followed, from 1978 into the 1980s. | Vietnamese Americans
+vietnamese, viet-cajun | Westminster CA, Garden Grove CA | Refugees were first housed at nearby Camp Pendleton in 1975. Many settled in Orange County and built Little Saigon. | Vietnamese Americans
+vietnamese, viet-cajun | metro:houston-tx | Refugees picked Houston in the late 1970s for its warm weather, growing economy and closeness to the sea. | History of Vietnamese Americans in Houston
+vietnamese | metro:new-orleans-la | Refugees settled near the Gulf from the 1970s, and many worked in shrimping. | Vietnamese Americans
+thai | * | Thai food outran Thai immigration. Few Thais live in most of the cities with great Thai food, and since the early 2000s Thailand's government has promoted restaurants abroad. | -
+filipino, ilocano | * | Hawaii's sugar plantations and the US Navy recruited Filipinos early on. Nurses and other professionals followed after 1965. | Demographics of Filipino Americans
+filipino, ilocano | metro:honolulu-hi, Kapaa HI, Kahului HI, Lihue HI, Hilo HI | Sugar plantations recruited workers known as sakadas. By 1932 most plantation workers in Hawaii were Filipino. | Demographics of Filipino Americans
+filipino | metro:san-diego-ca, metro:vallejo-ca, metro:virginia-beach-va | The Navy recruited in the Philippines for decades, and sailors' families settled around its bases. | -
+malaysian-singaporean-and-indonesian, malaysian, singaporean | * | There was never one big wave. Small groups of students, workers and Chinese-speaking families came to the biggest cities. | -
+indonesian | * | It's a small community. Many Chinese Indonesians and Christians left after the riots of 1998. | -
+burmese-cambodian-and-lao | * | Nearly everyone came as a refugee: from Laos and Cambodia after 1975, and from Burma since the late 1980s. | Cambodian Americans
+burmese | * | People fled military rule in Burma. Since 2006 most arrivals have been Karen and Chin refugees. | Burmese Americans
+burmese, burmese-cambodian-and-lao | metro:indianapolis-in | Thousands of Chin refugees from Burma have settled on the south side since the late 1990s. | Indianapolis
+burmese | metro:fort-wayne-in | Political refugees came here after Burma's failed uprising of 1988, and relatives followed. | Burmese Americans
+cambodian | * | People fled after the Khmer Rouge fell in 1979. The US took in nearly 158,000 Cambodians by 1994. | Cambodian Americans
+cambodian, burmese-cambodian-and-lao | Lowell MA | This old mill town took in many refugees from Cambodia. By the mid-1980s they were opening dozens of small businesses. | Cambodian Americans
+cambodian, burmese-cambodian-and-lao | Long Beach CA | Cambodian exchange students at the local university came first. Refugees joined them in the years after 1975. | Cambodia Town, Long Beach, California
+lao | * | Families escaped the war in Laos by crossing the Mekong into Thailand, then came here in the late 1970s and 1980s. | Laotian Americans
+hmong | * | Hmong soldiers fought beside the US in Laos and had to flee in 1975. More families came after 1980, and a last group in 2004. | Hmong Americans
+hmong | Wausau WI, La Crosse WI, metro:madison-wi, metro:green-bay-wi, metro:milwaukee-wi | Many Hmong refugees came to Wisconsin because church groups here sponsored them. | Hmong Americans
+indian | * | The 1965 immigration law opened the door to doctors and engineers. Tech jobs have brought many more since the 1990s. | -
+indian | metro:san-jose-ca, Fremont CA, Pleasanton CA, Dublin CA, Union City CA | Silicon Valley drew engineers from India, and their families and restaurants followed. | -
+punjabi-and-north-indian, indian | Yuba City CA, metro:fresno-ca, metro:bakersfield-ca, metro:stockton-ca, metro:modesto-ca | Sikh farmers from Punjab came to work the land here in the early 1900s. The first reached Yuba City in 1906. | Punjabi Americans
+gujarati | * | Many Gujarati families bought motels, starting in the 1940s. Others came later as shopkeepers and professionals. | -
+kerala | * | American hospitals recruited nurses from Kerala from the 1970s, and their families joined them. | -
+telugu-andhra-and-hyderabadi, tamil-and-chettinad, karnataka-and-udupi, mumbai-and-maharashtrian | * | Tech brought many families from southern and western India from the 1990s on, so the food follows the office parks. | -
+other-south-asian, pakistani | * | Professionals came after the 1965 immigration law. Relatives and small business owners followed. | -
+bangladeshi | * | People have come in numbers since the early 1970s, when Bangladesh became independent. Most chose New York. | Bangladeshi Americans
+bangladeshi, other-south-asian | Hamtramck MI, Detroit MI | By 2001 many Bangladeshi families had moved here from New York, especially Queens. | Ethnic groups in Metro Detroit
+nepali | * | This community is mostly new. It grew by 269% from 2010 to 2020. | Nepalese Americans
+nepali, bhutanese, other-south-asian | metro:columbus-oh, metro:akron-oh, metro:harrisburg-pa, metro:pittsburgh-pa, metro:cincinnati-oh, metro:louisville-ky, metro:burlington-vt | Bhutan forced out its Nepali speakers around 1990. After years in camps in Nepal, more than 90,000 were resettled in the US. | Bhutanese Americans
+bhutanese | * | Most are Nepali speakers forced out of Bhutan around 1990. More than 90,000 were resettled here after years in refugee camps. | Bhutanese Americans
+sri-lankan | * | Many left during the civil war of 1983 to 2009. The largest group settled on Staten Island. | -
+tibetan | * | A 1990 law gave visas to 1,000 Tibetans living in exile in India and Nepal. Their families followed, mostly to Queens. | -
+central-asian | * | Afghans came after the Soviet invasion of 1979. Uzbeks and others followed when the Soviet Union fell in 1991. | Afghan Americans
+afghan | * | Families fled the Soviet invasion of 1979. Many more came after Kabul fell to the Taliban in 2021. | Afghan Americans
+afghan, central-asian | metro:san-francisco-ca | Afghan families began settling in the Bay Area in 1980, a year after the Soviet invasion. Fremont became their center. | Afghan Americans
+uzbek | * | Bukharan Jews left as the Soviet Union fell apart, mostly for Queens. Other Uzbeks have come since. | Central Asian Americans
+uzbek, central-asian | Rego Park NY | Bukharan Jews from Uzbekistan settled in Rego Park and Forest Hills. | Central Asian Americans
+uyghur | * | It's a very small community of people who left China's far northwest, many of them for safety. | -
+mongolian | * | Most people came after Mongolia's 1990 revolution, when its people were free to leave. | Mongolian Americans
+middle-eastern | * | Christians from Syria and Lebanon came first, from the 1880s. Later waves fled war and revolution. | Syrian Americans
+lebanese | * | The first families came from the 1880s, when Lebanon was part of Ottoman Syria. The civil war of 1975 to 1990 brought many more. | Syrian Americans
+lebanese, middle-eastern | metro:detroit-mi | Many Lebanese came in the 1920s for jobs in the auto plants. The civil war from 1975 brought another wave. | History of Middle Eastern people in Metro Detroit
+iraqi | Sterling Heights MI, Southfield MI, Shelby Township MI | Chaldeans, Christians from Iraq, came for auto jobs from the early 1900s. Two wars, in 1991 and 2003, brought many more. | History of Middle Eastern people in Metro Detroit
+iraqi | Dearborn MI | Many Iraqis settled here after the 1991 Gulf War and the 2003 invasion. | History of Middle Eastern people in Metro Detroit
+iraqi | El Cajon CA | Chaldeans, Christians from Iraq, built a community here from the middle of the 1900s. | History of San Diego
+iraqi | * | Chaldean Christians came for work in the early 1900s. Most others fled after the wars of 1991 and 2003. | History of Middle Eastern people in Metro Detroit
+yemeni | * | Yemenis came for factory and farm work, and many opened corner stores. The war that began in 2014 brought more. | -
+yemeni | metro:detroit-mi | Yemenis settled around Detroit from the 1960s and 1970s, in Hamtramck and Dearborn. | History of Middle Eastern people in Metro Detroit
+syrian | * | The first big wave came in the 1880s. About 50,000 refugees followed during the civil war that began in 2011. | Syrian Americans
+syrian, palestinian, jordanian, turkish | Paterson NJ, Clifton NJ | Paterson was the Silk City, and its mills drew workers from everywhere. South Paterson is now called Little Istanbul or Little Palestine. | South Paterson
+palestinian | * | Many left after the wars of 1948 and 1967. Chicago has one of the largest communities. | -
+jordanian | * | Many Jordanians here have Palestinian roots, and they often settled beside Palestinian neighbors. | -
+gulf-and-saudi | * | There was no big wave. Many people from the Gulf come as students and go home afterward. | -
+persian | * | Hundreds of thousands left after the revolution of 1979, most of them for Los Angeles. | Tehrangeles
+persian, middle-eastern | metro:los-angeles-ca | So many Iranians came here after the 1979 revolution that the city got a nickname, Tehrangeles. | Tehrangeles
+turkish | * | Early arrivals came for factory work. Professionals and shop owners have followed since the 1970s. | -
+kurdish | * | Refugees came in the 1970s and again in the 1990s, when they fled Saddam Hussein's attacks in Iraq. | Kurdish Americans
+kurdish | metro:nashville-tn | Refugees from Iraq started here in the 1970s. Little Kurdistan is now the largest Kurdish community in the US. | Kurdish population of Nashville
+israeli | * | People came for school and work, and many settled in established Jewish neighborhoods. | -
+egyptian | * | Many are Coptic Christians, who began to leave Egypt in the 1960s. | -
+egyptian | Astoria NY | Egyptian cafes and shops line Steinway Street, which people call Little Egypt. | New York City ethnic enclaves
+moroccan, algerian-and-tunisian | * | It's a small, recent community. Many people came through the visa lottery, which began in the 1990s. | -
+armenian | * | The first waves fled massacres and genocide in the Ottoman Empire. Later ones left Lebanon, Iran and the Soviet Union. | Armenian Americans
+armenian, middle-eastern | Glendale CA | Armenians came from Lebanon after war began there in 1975, and from Iran after its 1979 revolution. | Armenian Americans
+armenian | metro:fresno-ca | The first Armenian came in 1874. Farm work made Fresno the first big Armenian community in the West. | Armenian Americans
+armenian | Watertown MA | The Hood Rubber factory opened here in 1896 and hired Armenian workers. | Armenian Americans
+azerbaijani, georgian | * | Few people could leave before the Soviet Union fell in 1991. Most came after that. | -
+ethiopian-and-eritrean, ethiopian | * | Students and diplomats came first. After the emperor fell in 1974, war and military rule sent refugees, and family followed. | Ethiopian Americans
+ethiopian-and-eritrean, ethiopian | metro:washington-dc | Washington has the most Ethiopians in the US. Their businesses helped bring Shaw and U Street back to life. | Ethiopian Americans
+ethiopian-and-eritrean, ethiopian, eritrean | metro:seattle-wa | Refugees built a community early enough to start their own association here in 1983. | Ethiopian Americans
+eritrean | * | People fled the long war for independence from Ethiopia, which ended in 1991, and harsh rule since. | -
+other-african | * | Most African communities are recent. People came after 1980 for school, work or safety. | -
+somali | * | Civil war broke out in 1991 and sent families abroad. | History of Somalis in Minneapolis–Saint Paul
+somali, other-african | metro:minneapolis-mn, metro:st-cloud-mn | Families fleeing the civil war came from the early 1990s. Charities helped them settle, and meatpacking plants were hiring. | History of Somalis in Minneapolis–Saint Paul
+sudanese | * | Many came in the 1990s as refugees from Sudan's second civil war. | Sudanese Americans
+kenyan-and-east-african | * | Many Kenyans came to study and stayed to work, often in health care. | -
+nigerian | * | Many came to study and stayed. The community has grown from about 25,000 in 1980 to more than 850,000. | Nigerian Americans
+nigerian, other-african | metro:houston-tx | Houston has the largest Nigerian community in the US. Many came to study and stayed. | Demographics of Houston
+ghanaian | * | People came for school and work from the 1980s, as Ghana's economy struggled. | -
+senegalese-and-gambian, ivorian-guinean-and-malian | * | Street traders came to New York in the 1980s, and families followed. | -
+senegalese-and-gambian, ivorian-guinean-and-malian | New York NY | West African immigrants made 116th Street in Harlem their main street. It's known as Le Petit Sénégal. | Le Petit Sénégal
+liberian-and-sierra-leonean | * | Most Liberians came during the civil wars of the 1990s and early 2000s. | Liberian Americans
+cameroonian | * | Many came to study. Others have fled political trouble, especially since 2016. | -
+congolese | * | Most came as refugees from the wars in Congo. | Congolese Americans
+cape-verdean | * | New England whaling ships signed on crews in Cape Verde, and many of the men stayed. | -
+south-african | * | Many left in the last years of apartheid and the 1990s, mostly for professional jobs. | -
+italian, italian-american, sicilian, neapolitan | * | Most came from southern Italy between 1880 and 1920, for work in factories, mines and construction. | Italian Americans
+northern-italian | * | Most immigrants were from the south, so northern food came later, mostly through restaurants. | -
+italian, italian-american | metro:scranton-pa | Scranton was the largest of the hard coal towns, and the mines drew workers from all over Europe, Italy included. | Scranton, Pennsylvania
+greek | * | About 450,000 Greeks came between 1890 and 1917. More followed after World War II and the Greek Civil War. | Greek Americans
+greek | Astoria NY | Greeks settled in Astoria in the decades after World War II. Newcomers came again after Greece's debt crisis in 2010. | Greek Americans
+greek | Tarpon Springs FL | Greek divers were recruited in 1905 to harvest sponges here. | Tarpon Springs, Florida
+french | * | French food came with chefs and fine restaurants, not with a big wave of immigrants. | -
+spanish | * | Spain sent few immigrants, so most Spanish food came through restaurants. | -
+spanish, cuban, cuban-puerto-rican-and-dominican | Tampa FL | Vicente Martinez Ybor moved his cigar factory here in the 1880s. Workers from Cuba and Spain built Ybor City around it. | Ybor City
+basque | * | Basques came to the West to herd sheep. | Basque Americans
+basque | metro:boise-id | Silver drew the first Basques, and many turned to herding sheep. They stayed in Basque boarding houses in town. | Basque Americans
+portuguese | * | Whaling ships picked up crews in the Azores. Later families came to work in New England's textile mills. | Portuguese Americans
+portuguese | metro:providence-ri | New Bedford's whaling ships hired crews in the Azores. Textile mills in Fall River and nearby towns then hired their families. | Portuguese Americans
+portuguese, brazilian, spanish | Newark NJ | The Ironbound, a neighborhood closed in by railroad tracks, became home to Portuguese and then Brazilian families. | Brazilian Americans
+british-german-and-nordic, german | * | Millions of Germans came in the 1800s, but their food blended into everyday American cooking. | -
+german, british-german-and-nordic | Leavenworth WA | It isn't an old German town. Leavenworth remade itself as a Bavarian village in the 1960s to bring in visitors. | Leavenworth, Washington
+german, british-german-and-nordic, irish | Helen GA | Helen was a fading logging town that rebuilt itself to look like a village in the Bavarian Alps. | Helen, Georgia
+german, british-german-and-nordic | Fredericksburg TX, New Braunfels TX | German settlers founded towns here in the 1840s, brought over by a society of noblemen. | History of Fredericksburg, Texas
+british | * | British food never had its own neighborhoods here. Miners from Cornwall left the pasty behind in Michigan and Montana. | -
+british | Saint Ignace MI, Calumet MI, metro:butte-mt | Miners from Cornwall brought the pasty, a meal to carry down the mine. | -
+irish | * | The potato famine of the 1840s drove more than a million people to America, mostly to cities in the Northeast. | -
+scandinavian-and-finnish | * | Swedes, Norwegians, Danes and Finns came in the 1800s for farmland, much of it in the Upper Midwest. | -
+scandinavian-and-finnish, british-german-and-nordic | Solvang CA | Danes bought almost 9,000 acres here in 1911 to start a colony of their own. | Benedict Nordentoft
+austrian-and-swiss | * | Small groups came in the 1800s to farm, mostly in the Midwest. | -
+austrian-and-swiss | New Glarus WI, metro:madison-wi | Swiss settlers from Glarus founded the town in 1845. | New Glarus, Wisconsin
+dutch-and-belgian | * | Dutch farmers and dissenters came in the 1840s, many of them to Michigan and Iowa. | -
+dutch-and-belgian | Holland MI | Dutch Calvinists who had broken with the state church settled here in 1847, led by Albertus van Raalte. | Holland, Michigan
+eastern-european, polish | * | Poles came from the mid-1800s, mostly to factory cities around the Great Lakes and in the Northeast. | Polish Americans
+polish, eastern-european | metro:chicago-il | Poles came for work in the stockyards, steel mills and factories, and later waves kept joining them. | -
+polish | Hamtramck MI | Poles moved in when the Dodge brothers opened their auto plant. | Hamtramck, Michigan
+ukrainian | * | Mining and factory jobs brought the first wave. Others came after World War II, after 1991 and since Russia's invasion in 2022. | -
+russian | * | Jews and other religious minorities fled the Russian Empire. Another wave left the Soviet Union from the 1970s. | Russian Americans
+russian, ukrainian, eastern-european, georgian | Brooklyn NY | Soviet Jews, many from Odesa, settled in Brighton Beach from the 1970s. People call it Little Odessa. | Brighton Beach
+hungarian | * | Mill and mine workers came first, many to Ohio. Refugees followed after the failed uprising of 1956. | Hungarian Americans
+hungarian | Brunswick OH, Parma OH | Cleveland once had so many Hungarians that it was called the American Debrecen. | Hungarian Americans
+czech-and-slovak | * | Czech farmers settled Texas, Nebraska and Iowa from the 1850s. Others went to work in Chicago. | -
+romanian-and-moldovan, bulgarian-and-macedonian | * | Few could leave under communism. Many came after it ended in 1989. | -
+bosnian | * | Most came as refugees from the war of 1992 to 1995. | Bosnian Americans
+bosnian | metro:st-louis-mo | The US placed refugees from the Bosnian War here because homes were cheap and jobs were open. Relatives and friends then moved in from other cities. | History of Bosnian Americans in St. Louis
+serbian-and-croatian | * | Mines and steel mills drew the first wave around 1900. War in Yugoslavia brought more in the 1990s. | -
+albanian-and-kosovar | * | Few could leave until communism ended in the early 1990s. The war in Kosovo then brought refugees. | -
+lithuanian-and-latvian | * | Lithuanians came around 1900 for the coal mines and Chicago's stockyards. | -
+lithuanian-and-latvian | metro:chicago-il | Bridgeport was Chicago's main Lithuanian neighborhood from the 1890s to the 1950s. Families later moved out to the suburbs. | Lithuanians in the Chicago area
+mexican, tex-mex | * | Much of the Southwest was Mexico until 1848. Farms and railroads drew more workers across from the early 1900s. | -
+mexican, tex-mex, northern-and-norteno | metro:el-paso-tx, metro:mcallen-tx, metro:brownsville-tx, metro:laredo-tx, metro:san-antonio-tx, metro:corpus-christi-tx | This was Mexico before it was Texas. The food was here first. | -
+mexican, baja | metro:san-diego-ca | California was part of Mexico until 1848. Tijuana is right across the border, and people and food cross every day. | -
+mexican | metro:chicago-il | Railroads, steel mills and meatpackers hired Mexican workers from the early 1900s. | Mexicans in Chicago
+pueblan | * | Most Mexican cooks took their food to the Southwest. People from Puebla went to New York. | Mexicans in New York City
+oaxacan | * | Farm work in California drew people from Oaxaca, many of them Zapotec and Mixtec. | -
+oaxacan | metro:los-angeles-ca | Many people from Oaxaca, most of them Zapotec, have settled in Los Angeles. | -
+sonoran | * | Southern Arizona was part of Sonora until the US bought it in the 1850s. | -
+central-american, salvadoran | * | The civil war of 1980 to 1992 drove hundreds of thousands of Salvadorans north. | Salvadoran Americans
+central-american, salvadoran | metro:washington-dc, metro:los-angeles-ca | Salvadorans have lived here since the 1970s. Many more came during the civil war of 1980 to 1992. | Salvadoran Americans
+guatemalan | * | People fled a civil war that lasted from 1960 to 1996. Many are Maya. | -
+honduran | * | Many Hondurans came after Hurricane Mitch wrecked the country in 1998. | -
+honduran, central-american | metro:new-orleans-la | Bananas from Honduras came in through New Orleans, and people followed the ships. Hondurans are now Louisiana's largest immigrant group. | Honduran Americans
+nicaraguan | * | People left after the Sandinista revolution of 1979 and the war that followed, most of them for Miami. | -
+nicaraguan, central-american | metro:miami-fl | Nicaraguans fleeing revolution and war settled in and around Sweetwater, known as Little Managua. | Nicaraguans
+costa-rican-and-panamanian | * | Neither country had a mass exodus. Many Panamanians came through ties to the Canal Zone and the US military. | -
+belizean | * | Many Belizeans left after Hurricane Hattie in 1961, for Los Angeles, New York and Chicago. | -
+peruvian | * | The largest wave came in the 1980s and 1990s, driven by hyperinflation and violence. | Peruvian Americans
+peruvian | Paterson NJ, Clifton NJ, Kearny NJ, Passaic NJ | Peruvians came to work in Paterson's textile mills in the early 1900s. Its Market Street is now called Little Lima. | Peruvian Americans
+chifa-and-nikkei | * | This food started in Peru, with cooks from China and Japan. It came to the US with Peruvians. | -
+brazilian | * | Hyperinflation drove the biggest wave, in the late 1980s and early 1990s. | Brazilian Americans
+brazilian, mineiro | metro:boston-ma, metro:worcester-ma | US engineers worked in Governador Valadares, in Minas Gerais, during World War II. Some brought Brazilian workers home to Boston, and others followed. | Brazilian Americans
+mineiro | * | Minas Gerais sent more people here than any other part of Brazil. Many came from one city, Governador Valadares. | Brazilian Americans
+other-south-american, colombian | * | Colombians came for work from the 1960s, and many more fled violence in the 1980s and 1990s. | -
+venezuelan | * | People left as politics soured and the economy collapsed. They are now among the largest groups asking for asylum. | Venezuelan Americans
+ecuadorian | * | A banking crisis in the late 1990s pushed hundreds of thousands to leave, many of them for New York. | -
+bolivian | * | More than a third of all Bolivians in the US live around Washington, mostly in Northern Virginia. | Bolivian Americans
+argentine | * | People left after the coup of 1976 and again after the economy crashed in 2001. | Argentine Americans
+uruguayan-and-paraguayan | * | It's a small community. Many Uruguayans left in the hard times of the 1970s and the early 2000s. | -
+chilean | * | Some came for work or school from the 1960s. Others fled after the coup of 1973. | Chilean Americans
+cuban-puerto-rican-and-dominican, cuban | * | Cubans fled after Castro took power in 1959. Later waves came on the Freedom Flights and the Mariel boatlift. | Cuban enclave in Miami
+cuban-puerto-rican-and-dominican, cuban | metro:miami-fl | Exiles came after the 1959 revolution, then on the Freedom Flights of 1965 to 1973 and the Mariel boatlift of 1980. | Cuban enclave in Miami
+puerto-rican | * | Puerto Ricans have been US citizens since 1917. Hundreds of thousands moved to the mainland for work after World War II. | Stateside Puerto Ricans
+puerto-rican | metro:hartford-ct, metro:springfield-ma | Puerto Ricans came to pick tobacco in the Connecticut River valley, then moved into the cities. | Holyoke, Massachusetts
+puerto-rican | metro:orlando-fl, metro:lakeland-fl | Families moved here from New York and the island for jobs and cheaper homes. Orlando has the fastest-growing Puerto Rican community. | Orlando, Florida
+dominican | * | People began to leave in the last years of the dictator Trujillo. Many more came after he was killed in 1961. | Dominican Americans
+dominican, cuban-puerto-rican-and-dominican | New York NY, Bronx NY | Dominicans made Washington Heights, in northern Manhattan, their center. They became one of New York's largest immigrant groups. | History of the Dominican Republic
+jamaican-haitian-and-trinidadian, jamaican | * | Jamaicans came in much larger numbers from the 1960s, mostly to New York and South Florida. | Jamaican Americans
+haitian | * | Many fled the Duvalier dictatorship of 1957 to 1986. Later waves followed political turmoil and the 2010 earthquake. | -
+trinidadian | * | Most came after the 1965 immigration law, many of them to Brooklyn. | -
+guyanese-and-surinamese | * | Many Guyanese left after independence in 1966. More than half of those in the US live in New York City. | Guyanese Americans
+guyanese-and-surinamese, trinidadian | New York NY, Jamaica NY, South Richmond Hill NY | South Richmond Hill, in Queens, is called Little Guyana. Most families here have Indian roots. | Richmond Hill, Queens
+bajan-and-eastern-caribbean | * | Barbadians came to Brooklyn from the early 1900s, among the first Caribbean families there. | -
+bahamian | * | Bahamians helped build Miami. They came for work from the late 1800s. | -
+pacific, samoan-and-tongan | * | Samoans came through the US Navy, which ran a base in American Samoa. Many Tongans came through the Mormon church. | -
+chamorro | * | Guam has been American since 1898. Many CHamoru families moved to the mainland through military service. | -
+fijian | * | Most are Indo-Fijians, who left after the coups of 1987. | -
+marshallese-and-micronesian | * | An agreement signed in the 1980s lets them live and work in the US without a visa. | -
+australian-and-new-zealand | * | There was no wave of immigrants. Cafe owners brought flat whites and meat pies in the 2000s and 2010s. | -
+american | * | Enslaved Africans, Native peoples and immigrants from everywhere made it. | -
+soul-food | * | Enslaved cooks in the South created it. The Great Migration took it north and west between the 1910s and 1970. | -
+soul-food | metro:chicago-il, metro:detroit-mi, metro:st-louis-mo, metro:cleveland-oh, metro:milwaukee-wi | Black families moved here from the South during the Great Migration, and the food came with them. | -
+barbecue | * | Black pitmasters in the South shaped it, building on ways of slow cooking meat they learned from Native peoples and the Caribbean. | -
+barbecue | Lockhart TX, metro:austin-tx | German and Czech butchers in Central Texas smoked the meat they hadn't sold. | -
+cajun-and-creole | * | Cajuns descend from the Acadians, whom the British drove out of Canada in 1755. Creole food grew up in New Orleans. | -
+new-mexican | * | Pueblo and Spanish cooking have mixed here since 1598, long before New Mexico joined the US. | -
+hawaiian | * | Native Hawaiian food met the lunches of plantation workers from Japan, China, Portugal, Korea and the Philippines. | -
+viet-cajun | * | Vietnamese families on the Gulf Coast met Louisiana's crawfish boil and added garlic butter. | -
+jewish-deli | * | Jews from Eastern Europe came to New York between the 1880s and 1924, and opened delis on the Lower East Side. | -
+japanese-american | metro:seattle-wa | Toshi Kasahara opened Toshi's Teriyaki in Seattle in 1976. His style became the city's own fast food. | -
+japanese-american | * | Japanese cooks adapted their food for American diners: teriyaki in Seattle, and hibachi steakhouses from the 1960s. | -

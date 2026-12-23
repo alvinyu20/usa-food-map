@@ -99,3 +99,7 @@ footer ul{padding-left:18px;overflow-wrap:anywhere}
   .plates b{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.came>p{font-size:21px;line-height:1.45;max-width:36em}
+.came ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 40px;font-size:18px;line-height:1.45;color:var(--soft)}
+.came li>a:first-child{display:block;font-weight:700;color:var(--ink)}
+.came p a,.came li a:last-child:not(:first-child){font-size:15px;color:var(--soft)}

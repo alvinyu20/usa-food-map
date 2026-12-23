@@ -32,6 +32,7 @@ Food writing is not part of the score. It is shown beside it and used to test it
 
 `scripts/build_extras.py` adds these. None of them is part of a score.
 
+- **Why it's here:** how each scene got started, written by hand in `data/stories.txt` and added by `scripts/build_stories.py`. A place has its own story only where the reason is known. Elsewhere it shows how the food came to the US. Lines with a source were checked against that Wikipedia article. The rest are general history.
 - **Dishes to look for:** dishes that turn up in restaurant names more often here than in the rest of the US. The words are in `data/known-for.json`. These are names, not menus.
 - **City specialties:** a hand-picked list for 63 cities, from Wikipedia's articles on regional dishes, also in `data/known-for.json`.
 - **Groceries and bakeries:** food shops found by name and type for each community (`data/shops.json`), compared with the usual number for that many people. Many are missed. The name of a nearby town doesn't count (Lebanon Market in Lebanon, OR isn't Lebanese), shops across the border are left out, and a community needs at least 40 shops found nationwide.
@@ -56,11 +57,12 @@ python scripts/build_cities.py work/us_food.parquet   # what each city is best a
 python scripts/fetch_shops.py work                    # groceries, markets, bakeries and sweet shops
 python scripts/fetch_change.py work                   # communities now and ten years ago
 python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet work/born.parquet
+python scripts/build_stories.py                       # how each scene got started
 python scripts/build_site.py                          # guides, search data, credits
 python -m http.server
 ```
 
-No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`, `explore.js`, `cities.js`, `search.js` and `quick.js` at the root, reading from `data/map/`.
+No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`, `explore.js`, `cities.js`, `search.js`, `quick.js` and `about.js` (the How it works panel) at the root, reading from `data/map/`.
 
 ## Add a cuisine
 

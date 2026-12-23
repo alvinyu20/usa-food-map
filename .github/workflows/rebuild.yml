@@ -32,6 +32,7 @@ jobs:
       - run: python scripts/fetch_shops.py work
       - run: python scripts/fetch_change.py work
       - run: python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet work/born.parquet
+      - run: python scripts/build_stories.py
       - run: python scripts/build_site.py
       - name: Save changed data and republish
         env:

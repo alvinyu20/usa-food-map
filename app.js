@@ -1,7 +1,9 @@
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
 import { explorer } from "./explore.js";
 import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, color, ink } from "./cities.js";
+import { how } from "./about.js";
 import { quick } from "./quick.js";
+import { lib } from "./search.js";
 import { cellToParent, cellToBoundary } from "./vendor/h3-js.mjs";
 
 /* ---------- helpers ---------- */
@@ -141,6 +143,7 @@ function detail(h) {
     <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro" : "area in the US"}</span></div>
     ${h.streets.length ? `<p class="pin">${icon("pin")}${esc(h.streets.join(" and "))}</p>` : ""}
     ${shot ? `<div class="shot"><img src="img/dishes/${shot.i}.webp" alt=""><small>${esc(shot.n)}</small></div>` : ""}
+    ${why(h)}
     ${go.length ? `<h3>${known.length >= 2 ? "Stands out for" : "Order this"}</h3><div class="go-for">${go.map((g) => `<${g.to ? `a href="${g.to}"` : "div"}><span class="dish">${g.img ? `<img src="img/plates/${g.img}.webp" alt="">` : ""}</span><b>${esc(g.name)}</b>${g.sub ? `<small>${g.sub}</small>` : ""}</${g.to ? "a" : "div"}>`).join("")}</div>` : ""}
     ${h.dishes ? `<h3>Dishes to look for</h3><p class="soft">In more restaurant names here than elsewhere</p><div class="chips">${h.dishes.map(([n, t]) => `<span>${esc(n)} <b>${times(t)}</b></span>`).join("")}</div>` : ""}
     <div class="facts"><div><b>${h.likely !== undefined ? `~${Math.max(1, Math.round(h.likely), h.named)}` : short(h.restaurants)}</b>${h.likely !== undefined ? `likely restaurant${Math.max(h.likely, h.named) < 1.5 ? "" : "s"}${h.named ? `, ${num(h.named)} for sure` : ""}` : `restaurant${h.restaurants === 1 ? "" : "s"}`}</div>${people && !data.supply_only ? `<div><b>${short(Math.round(h.residents / 10) * 10)}</b>${esc(who())}</div>` : ""}
@@ -239,6 +242,10 @@ let pins = [];
 const cityLink = (r) => (!r.hub ? explorer.link(explorer.byId.get(r.id)) : r.hub.includes("/") ? `#${r.hub}` : `#${r.id}/${r.hub}`);
 const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
 
+/* How the scene got started: this place's own story where the reason is known, otherwise how the food came to the US */
+const told = ([text, source]) => `${esc(text)}${source ? ` <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(source.replace(/ /g, "_"))}" target="_blank" rel="noopener">Source</a>` : ""}`;
+const why = (h) => (h.story || data.story ? `<div class="why"><h3>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h3><p>${told(h.story || data.story)}</p></div>` : "");
+
 /* Is this community growing here? [people ten years ago, people now, 1 more, -1 fewer or 0 about the same] */
 function moved([then, now, way]) {
   const grew = now / Math.max(then, 1), who = esc(data.change_of), was = `<small>About ${about10(now)} now, ${then < 100 ? "hardly any" : about10(then)} then</small>`;
@@ -281,6 +288,7 @@ async function showCity(id) {
     <div class="go-for">${plates.join("")}</div>${plates.length > 6 ? `<button id="more">Show ${plates.length - 6} more</button>` : ""}
     ${c.local || c.known ? `<h3>Known for</h3>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><div class="chips">${c.known.map(([n, t, k]) => (k === "american" ? `<span>${esc(n)} <b>${times(t)}</b></span>` : `<a href="#${k}">${esc(n)} <b>${times(t)}</b></a>`)).join("")}</div>` : ""}` : ""}
     ${c.shops ? `<h3>Groceries and bakeries</h3><p class="soft">Communities with far more of their own shops than usual</p><div class="chips">${c.shops.map(([k, , , t]) => `<a href="#${k}">${k === "jewish-deli" ? "Kosher" : esc(explorer.byId.get(k).short)} <b>${times(t)}</b></a>`).join("")}</div>` : ""}
+    ${c.stories ? `<h3>Why they're here</h3><div class="stories">${c.stories.map(([k, ...s]) => `<div><a class="dish" href="#${k}" tabindex="-1" aria-hidden="true">${plate(k) ? `<img src="img/plates/${plate(k)}.webp" alt="" loading="lazy">` : ""}</a><p><a href="#${k}">${esc(about(k).short)}</a>${told(s)}</p></div>`).join("")}</div>` : ""}
     ${c.change ? moves(c.change) : ""}
     ${c.punch.length ? `<h3>Punches above its weight</h3><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
     ${c.all.length ? `<h3>Every cuisine here</h3><p class="soft">${c.all.length} have a score. The rest have too little to go on.</p><div class="every">${c.all.map((r, i) => `<a href="${to(r)}"${i > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${c.all.length > 8 ? `<button id="rest">Show all ${c.all.length}</button>` : ""}` : ""}
@@ -359,15 +367,7 @@ function mapCity(c) {
 }
 
 function explainCity() {
-  $("#about-body").innerHTML = `
-    <h2>How city pages work</h2>
-    <p><b>Best cuisines</b> shows how the whole metro area scores for each cuisine. Every score is on the same scale, so a 90 for Thai is a stronger scene than a 60 for Greek.</p>
-    <p><b>Punches above its weight</b> compares the city with the whole country. 5× means that people from that culture and restaurants cooking the food are, together, about five times as common here as nationwide. Where the census doesn't count a group, it goes by restaurants alone.</p>
-    <p>Cities are metro areas, so Bellevue counts toward Seattle, and #4 US metro means fourth among whole metros. A town gets its own page when it is near the top of the US for something, and there #4 means fourth among local areas, which is how the cuisine maps rank places.</p>
-    <p>Small counts are shaky. A handful of restaurants can put a small city high on a list.</p>
-    <p class="soft">US Census Bureau, American Community Survey 2020-2024. Restaurants from <a href="https://overturemaps.org">Overture Maps Foundation</a>, with cuisine labels from <a href="https://opensource.foursquare.com/os-places/">Foursquare OS Places</a> and restaurants' own websites. <a href="credits.html">Photo credits</a>.</p>`;
-  $("#about").showModal();
-  $("#about").scrollTop = 0;
+  tell(how({ city: true, items: [...city.all].sort((p, q) => q.score - p.score).map((r) => ({ name: about(r.id)?.short || r.id, score: r.score })), best: 100 }));
 }
 
 async function load(entry) {
@@ -598,37 +598,19 @@ async function drawMap() {
 }
 
 /* ---------- about ---------- */
-function explain() {
-  if (!data) return explainAll();
-  const t = data.test, s = t?.size_controlled, n = data.sources.length;
-  const row = (r) => `<tr><th>${esc(r.ranking)}</th><td>${r["strong@20"]}</td><td>${r["places@20"]}</td><td>${r["places@50"]}</td></tr>`;
-  $("#about-body").innerHTML = `
-    <h2>How the ${esc(data.name)} map works</h2>
-    <p>The map predicts where a cuisine is likely to be at its best. It scores areas, not restaurants.</p>
-    ${data.birthplace ? `<p>Where the style comes from counts too, adding up to a fifth: ${esc(and(data.birthplace))}.</p>` : ""}${data.estimate ? `<p>${esc(data.estimate)}</p>` : ""}${data.note ? `<p>${esc(data.note)}</p>` : ""}
-    ${data.hubs.some((h) => h.parts) ? `<p>This map puts several cuisines or styles together, then shows which ones stand behind each area. The percentages in an area's numbers average each group's share of people and of restaurants.</p>` : ""}
-    <h3>The score</h3>
-    ${data.supply_only ? `<p>${esc(data.supply_only)} Most other maps also count the community.</p><ul>` : `<p>Every spot gets two marks, then the two are combined so it needs both.</p>
-    <ul>
-      <li><b>Community:</b> how many ${esc(data.who ? data.who.replace(/^People/, "people") : `${data.name} residents`)} live nearby, and what share of people they are.${data.born_in ? ` People born in ${esc(data.born_in)} count double.` : ""}</li>`}
-      <li><b>Restaurants:</b> how many ${esc(data.name)} restaurants are nearby, and what share of all places to eat they are. National chains are left out. Restaurants are found by name, by cuisine labels in open map data and, for rarer cuisines, by dishes on their own websites.</li>
-    </ul>
-    <p>All cuisines share one scale. ${data.home ? "This food was made in America, so its best area gets at least 90." : `100 means a deep US scene: ${data.supply_only || !data.counted ? "about 200 restaurants" : "about 100 restaurants and 20,000 people from that culture"} in one area.`} ${data.peak >= 100 ? `The best ${esc(data.name)} area gets there.` : `The best ${esc(data.name)} area reaches ${data.peak}.`}${data.estimate ? " Estimates are marked down, because there is less to go on." : ""} The score measures how much is there, not how it tastes.</p>
-    ${t ? `<h3>Does it work?</h3>
-    <p>Partly. We compared the ${esc(data.name)} map with ${t.places} places named in ${n} national write-ups. ${t.strong} of them were named by two or more.</p>
-    <table><thead><tr><th>Ranking used</th><th>Named twice or more, in top 20</th><th>Any mention, in top 20</th><th>Any mention, in top 50</th></tr></thead>
-    <tbody>${t.rows.map(row).join("")}</tbody></table>
-    ${verdict(t)}` : `<h3>Does it work?</h3><p>The ${esc(data.name)} map has not been tested against outside sources yet.</p>`}
-    <h3>What to watch for</h3>
-    <ul>
-      <li>Population figures are survey estimates, and small areas are noisy.</li>
-      <li>Restaurant data misses some places and keeps some that have closed.</li>
-      ${n ? `<li>The write-ups are few, and some are years old.</li><li>Under the radar means missing from those write-ups, not unknown to locals.</li>` : ""}
-    </ul>
-    <h3>Data</h3>
-    <p>US Census Bureau, ${esc(data.census)}. Restaurants from <a href="https://overturemaps.org">Overture Maps Foundation</a>, release ${esc(data.restaurants)}, with cuisine labels from <a href="https://opensource.foursquare.com/os-places/">Foursquare OS Places</a> and restaurants' own websites.${data.collected ? ` Write-ups collected ${esc(data.collected)}.` : ""} Streets from <a href="https://openfreemap.org">OpenFreeMap</a>, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>`;
+function tell(html) {
+  $("#about-body").innerHTML = html;
   $("#about").showModal();
   $("#about").scrollTop = 0;
+}
+
+function explain() {
+  if (!data) return explainAll();
+  const t = data.test, row = (r) => `<tr><th>${esc(r.ranking)}</th><td>${r["strong@20"]}</td><td>${r["places@20"]}</td><td>${r["places@50"]}</td></tr>`;
+  const test = t ? `<h3>Does it work?</h3><p>Partly. We compared this map with ${t.places} places named in ${data.sources.length} national write-ups.</p>
+    <table><thead><tr><th>Ranking used</th><th>Named twice or more, in top 20</th><th>Any mention, in top 20</th><th>Any mention, in top 50</th></tr></thead><tbody>${t.rows.map(row).join("")}</tbody></table>${verdict(t)}` : "";
+  const spots = [...places()].sort((a, b) => b.score - a.score), name = about(data.id)?.short || data.name;
+  tell(how({ data, name, best: Math.round(spots[0]?.score || 0), items: spots.map((h) => ({ name: title(h), score: h.score })), test }));
 }
 
 function verdict(t) {
@@ -659,21 +641,10 @@ async function startMap() {
   document.body.dataset.map = "1";
 }
 
-function explainAll() {
-  $("#about-body").innerHTML = `
-    <h2>How it works</h2>
-    <p>Pick a cuisine to see where in the US it is likely to be at its best, or pick a city to see what it does best. These are predictions about places, not lists of restaurants.</p>
-    <p>A place scores high when many people from that culture live nearby and many restaurants there cook the food. National chains are left out.</p>
-    <p><b>Two rankings.</b> Local areas are towns and neighborhoods. Each grows until it holds about 300,000 people, so every place is judged at the same size. That is what the home page means by best. Whole metros are scored in one piece, which favors the biggest ones, but their order is steadier. When the top places are too close to call, the map says so.</p>
-    <p><b>Dishes and shops.</b> Dishes to look for turn up in more restaurant names here than elsewhere. Groceries and bakeries are found by name and type, so many are missed. Both are clues about a place and aren't part of its score. City specialties come from Wikipedia's list of regional dishes.</p>
-    <p><b>Growing and shrinking.</b> We compare how many people born in each country lived here in 2020 to 2024 and in 2010 to 2014, from Census surveys. It only shows when the surveys are clear about it. Children born here aren't counted, so a long-settled community can shrink here and still be thriving. It isn't part of the score either.</p>
-    <p><b>What a score means.</b> 80 and up is worth the trip. 60 and up is worth a detour. 40 and up is good if you're close. These cutoffs are our own call.</p>
-    <p><b>One scale for everything.</b> 100 means a deep scene, with about 100 restaurants and 20,000 people from that culture in one area. Most cuisines never get there. American styles all start their best area at 90 or more, because nowhere does them better. Singaporean food is rare in the US, so its best area scores about 30. Scores say how deep a scene is. They can't taste the food.</p>
-    <p>Regional cuisines often follow a language, so Hokkien uses where people speak it at home. Where the Census has no count, a map uses the wider community, such as everyone Mexican for Oaxacan food. When almost no restaurant names a cuisine, its map says it is an estimate.</p>
-    <p>Thai, French, most American styles, and German, British and Nordic food go by restaurants alone, because community says little about where that food is.</p>
-    <p>Treat it as a good guess. People are counted from census surveys, restaurants from an open map that misses some and keeps a few that have closed.</p>
-    <p class="soft">US Census Bureau, American Community Survey 2020-2024. Restaurants from <a href="https://overturemaps.org">Overture Maps Foundation</a>, with cuisine labels from <a href="https://opensource.foursquare.com/os-places/">Foursquare OS Places</a> and restaurants' own websites. Photos from Wikimedia Commons, credited <a href="credits.html">here</a> and on each food guide.</p>`;
-  $("#about").showModal();
+async function explainAll() {
+  await lib.load();
+  const show = ["cuban", "bosnian", "kurdish", "singaporean", ...lib.all.cuisines.map((c) => c.id)].map((k) => lib.byId.get(k)).filter((c) => c?.top);
+  tell(how({ items: show.map((c) => ({ name: `${c.short} in ${c.top.replace(/, ..$/, "")}`, score: c.score })) }));
 }
 
 async function start() {
