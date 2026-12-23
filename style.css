@@ -13,7 +13,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 #map p{padding:84px 24px 24px 430px}
 
 .exploring:not(.flat) #quick{display:none}
-.flat .bar-search,.flat .top{display:none!important}
+.flat .bar-search{display:none!important}
 body:not(.exploring) #menu .how,.flat #menu .how{display:none}
 .focused .crumb{position:sticky;top:0;z-index:2;margin:0;padding:12px 0 8px;background:var(--night)}
 #quick label{background:rgba(27,36,64,.96)}
@@ -127,23 +127,8 @@ a{color:#b9c8f5}
 .exploring #home{visibility:visible}
 .exploring #panel,.exploring #legend,.exploring #map{visibility:hidden}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px 60px}
-.top{display:none;justify-content:space-between;align-items:center}
-.hero{padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center;padding:0 0 8px}
-#home h1{margin:0;font-size:clamp(44px,5.6vw,76px);line-height:.95;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
-.hero p{margin:14px 0 0;font-size:19px;line-height:1.4;color:var(--soft);max-width:22em}
-#luck{display:inline-flex;align-items:center;gap:9px;margin-top:18px;background:var(--glow);color:var(--night);font-weight:750;font-size:18px;border-radius:14px;padding:13px 20px 10px 15px;transition:background .15s}
-#luck:hover{background:#ffd792}
-#luck svg{width:24px;height:24px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .5s var(--ease)}
-#luck circle{fill:currentColor;stroke:none}
-#luck:hover svg{transform:rotate(180deg)}
-#tour{position:relative}
-#tour>img{display:block;width:100%}
-.stop{position:absolute;width:84px;margin:-19px 0 0 -42px;text-align:center;color:var(--ink);text-decoration:none;line-height:1.15;text-shadow:0 0 5px var(--night),0 0 5px var(--night),0 0 3px var(--night)}
-.stop img{display:block;width:38px;height:38px;margin:0 auto 3px;border-radius:50%;box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--soft);transition:transform .35s var(--ease)}
-.stop b{display:block;font-size:13px;font-weight:700}
-.stop small{display:none}
-.stop:hover,.stop:focus-visible{z-index:2}
-.stop:hover img{transform:scale(1.22)}
+.hero{padding:30px 0 26px}#home h1{margin:0;line-height:1.05}
+.hero p{margin:8px 0 0;font-size:18px;line-height:1.4;color:var(--soft)}
 .bar-search{position:sticky;top:0;z-index:3;background:linear-gradient(var(--night) 92%,transparent);padding:12px 0 16px}
 .line{display:flex;gap:14px}
 .search{flex:1;min-width:0;display:flex;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:18px;transition:border-color .15s}
@@ -418,12 +403,6 @@ dialog[open]{animation:rise .22s var(--ease)}
   .trail-head{display:block;margin-bottom:22px}.trail-head .dots{margin-top:12px}
   .trail-head .dots a{width:30px;height:30px;margin:-15px 0 0 -15px;box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--soft)}
   .stops{grid-template-columns:minmax(0,1fr);gap:24px}
-  /* the short version for people who have been here before */
-  .again #tour,.again .say p{display:none}
-  .again:not(.focused) .hero{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .again .hero>div:first-child{display:contents}
-  #home.again h1{font-size:clamp(20px,6.3vw,28px)}
-  .again .say{margin:0}
   #home{inset:0 0 58px}
   #panel{top:auto;left:0;right:0;bottom:58px;width:auto;height:calc(88dvh - 58px);border-radius:18px 18px 0 0;transform:translateY(var(--y,40dvh));transition:transform .35s var(--ease)}
   #panel.drag{transition:none}
@@ -449,18 +428,9 @@ dialog[open]{animation:rise .22s var(--ease)}
   #detail .shot{height:158px}
   .place{margin-top:0}
   .wrap{padding:0 18px 60px}
-  .top{display:flex;padding:16px 0 4px}
-  .hero{display:block;padding:4px 0 0}
-  #home h1{font-size:clamp(30px,9.7vw,44px);line-height:1;white-space:nowrap}
-  .hero p{font-size:16px;line-height:1.35;margin-top:8px}
-  #tour{margin:8px 4px 0}
-  .say{display:flex;align-items:center;gap:14px;margin-top:6px}
-  .say p{flex:1;margin:0}
-  #luck{flex:none;margin:0;font-size:15.5px;min-height:44px;padding:10px 13px 7px 10px;gap:6px;border-radius:12px}
-  #luck svg{width:20px;height:20px}
-  .stop{width:64px;margin:-15px 0 0 -32px}
-  .stop img{width:30px;height:30px;margin-bottom:2px;box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--soft)}
-  .stop b{font-size:12px;font-weight:650}
+  .hero{padding:14px 0 22px}
+  #home h1{font-size:36px}
+  .hero p{font-size:16px;margin-top:4px}
   .line{flex-direction:column;gap:10px}
     #search{font-size:18px;padding:13px 12px 9px}
   .search{border-radius:15px}.search svg{margin-left:15px;width:22px;height:22px}
@@ -524,46 +494,103 @@ dialog[open]{animation:rise .22s var(--ease)}
 .sum-up button{position:relative}
 .sum-up button::after{content:"";position:absolute;inset:-9px 0}
 @media (max-width:760px){.sum-up{line-height:1.8}.city small:has(a){line-height:1.9}}
-@media (max-width:350px){#near{min-height:44px}.pick,.say{flex-wrap:wrap}.say p{flex-basis:100%}}
+@media (max-width:350px){#near{min-height:44px}.pick{flex-wrap:wrap}}
 
-/* top of the home page: what it is, who it's for, then one thing to do */
 #go{flex:none;align-self:stretch;margin:6px;padding:4px 22px 0;border-radius:13px;background:var(--glow);color:var(--night);font-weight:750;font-size:18px;transition:background .15s}
 #go:hover{background:#ffd792}
-.focused #go,.focused #try{display:none}
-#try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--soft)}
-#try span{margin-right:2px;padding-top:3px}
-#try a,#try #luck{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0;padding:3px 15px 0;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font-size:16px;font-weight:600;text-decoration:none;transition:background .15s}
-#try a:hover,#try #luck:hover{background:var(--hover)}
-#try #luck{border-color:transparent;padding-left:8px}
-#try #luck svg{width:21px;height:21px}
-#home .land{position:relative}#home .land>img{display:block;width:100%}
-#home #tour>p{margin:10px auto 0;max-width:none;text-align:center;color:var(--soft);font-size:15px}
-#home .stop b,#home .stop small{white-space:nowrap}#home .stop small i{font-style:normal}
-#home .stop small{display:block;font-size:12px;color:var(--soft)}
-#home:not(.focused) .search{border-color:var(--soft)}#home:not(.focused) .search:focus-within{border-color:var(--ink)}
-@media (min-width:761px){
-  #home:not(.focused) .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(24px,4.5vw,56px);grid-template-rows:auto auto 1fr auto}
-  #home:not(.focused) .hero{display:contents}
-  #home:not(.focused) .say{grid-area:1/1;padding-top:42px}
-  #home:not(.focused) .bar-search{grid-area:2/1;position:relative;background:none;padding:22px 0 12px}
-  #home:not(.focused) #try{grid-area:3/1;align-self:start}
-  #home:not(.focused) #tour{grid-area:1/2/4/3;padding-top:34px;align-self:start}
-  #home:not(.focused) #results{grid-column:1/-1;margin-top:44px}
-  #home .say h1{font-size:clamp(34px,4.3vw,58px);line-height:1}
-  #home .say p{max-width:30em;margin-top:16px;text-wrap:pretty}
-  #home .stop{width:110px;margin-left:-55px}#home .stop b{font-size:14px}
-}
+@media (max-width:760px){#go{padding:4px 16px 0;margin:5px;border-radius:11px;font-size:17px}}
+
+/* The Map tab: a globe you can spin, with the best places for every food on it */
+#world{position:fixed;inset:60px 0 0;z-index:5;overflow:hidden;overflow:clip;background:radial-gradient(circle at 50% 42%,#1c2747 0,var(--night) 62%);visibility:hidden}
+.onmap #world{visibility:visible}
+.onmap #home,.onmap #home *{visibility:hidden}
+.onmap #quick::before{display:none}
+#globe,#sky{position:absolute;inset:0;width:100%;height:100%}
+#sky{pointer-events:none;z-index:1}
+#globe .maplibregl-marker{z-index:2}
+#globe .maplibregl-ctrl-bottom-right{bottom:132px;right:14px;opacity:.75}
+#globe>p{position:absolute;inset:40% 24px auto;text-align:center;color:var(--soft)}
+#intro{position:absolute;z-index:3;top:34px;left:40px;width:min(440px,36vw);pointer-events:none;transition:opacity .45s,transform .45s var(--ease)}
+#intro::before{content:"";position:absolute;z-index:-1;inset:-60px -70px -50px -60px;background:radial-gradient(closest-side,rgba(20,27,46,.78) 35%,transparent);}
+#intro.away{opacity:0;transform:translateY(-10px)}
+#intro h1{margin:0;font-size:clamp(32px,3.5vw,50px);line-height:1;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+#intro p{margin:12px 0 0;font-size:17.5px;line-height:1.4;color:var(--soft);text-wrap:pretty}
+#intro a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:650;text-decoration-color:var(--soft);text-underline-offset:4px}
+#intro.away a{pointer-events:none}
+.pinned{width:0;height:0;cursor:pointer}
+.pinned button{position:absolute;left:0;top:0;width:96px;margin:-23px 0 0 -48px;text-align:center;line-height:1.1;color:var(--ink);text-shadow:0 0 5px var(--night),0 0 5px var(--night),0 0 3px var(--night);transform:scale(0);opacity:0;transform-origin:50% 23px;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .2s}
+.pinned.in button{transform:none;opacity:1}
+.pinned.out button{transform:scale(0);opacity:0;transition:transform .22s ease-in,opacity .22s}
+.pinned img{display:block;width:46px;height:46px;margin:0 auto 5px;border-radius:50%;object-fit:cover;background:var(--hover);box-shadow:0 0 0 3px var(--night),0 0 0 4.5px var(--ring,var(--soft));transition:transform .25s var(--ease)}
+.pinned button:hover img{transform:scale(1.14)}
+.pinned b{display:block;font-size:13.5px;font-weight:700}
+.pinned small{display:block;font-size:12px;color:var(--soft)}
+.pinned.home img{width:32px;height:32px;opacity:.92;box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--soft)}
+.pinned.home button{margin-top:-16px;transform-origin:50% 16px}
+.pinned.home b{font-weight:600;font-size:12px;color:var(--soft)}
+.pinned.on{z-index:4!important}
+.pinned.on img{transform:scale(1.22);box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--night)}
+.pinned.on b{padding-top:5px}
+#parts-of-world{position:absolute;z-index:3;left:0;right:0;bottom:22px;display:flex;justify-content:safe center;gap:8px;overflow-x:auto;padding:2px 24px;scrollbar-width:none}
+#parts-of-world::-webkit-scrollbar{display:none}
+#parts-of-world button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:3px 16px 0;border:1px solid var(--line);border-radius:22px;background:rgba(27,36,64,.94);font-weight:600;white-space:nowrap;transition:background .15s}
+@media (min-width:761px){#parts-of-world{gap:6px}#parts-of-world button{font-size:15px;padding:3px 13px 0}}
+#parts-of-world button:hover{background:var(--hover)}
+#parts-of-world [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night)}
+#parts-of-world svg{width:16px;height:16px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#tools{align-items:center;position:absolute;z-index:3;right:24px;bottom:82px;display:flex;gap:10px}
+#tools button{display:flex;align-items:center;gap:8px;min-height:48px;padding:3px 17px 0 13px;border-radius:14px;font-weight:700;white-space:nowrap;transition:background .15s,transform .15s}
+#tools button:active{transform:scale(.95)}
+#tools svg{width:23px;height:23px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .6s var(--ease)}
+#spin{background:rgba(27,36,64,.94);border:1px solid var(--line)}
+#spin:hover{background:var(--hover)}
+#luck{background:var(--glow);color:var(--night)}
+#luck:hover{background:#ffd792}
+#luck circle{fill:currentColor;stroke:none}
+#luck:hover svg{transform:rotate(180deg)}
+#card{position:absolute;z-index:4;left:40px;bottom:86px;width:390px;padding:16px 18px 16px;border-radius:20px;background:rgba(27,36,64,.97);box-shadow:0 18px 50px rgba(5,8,18,.55);animation:rise .45s var(--ease);touch-action:pan-y}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+#card .row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding-right:36px}
+#card .row img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+#card h2{margin:0;font-size:23px;line-height:1.1;font-weight:750;letter-spacing:-.015em;padding-top:3px}
+#card h2:focus{outline:none}
+#card .row p{margin:3px 0 0;color:var(--soft);line-height:1.25}
+#card em{font-style:normal;font-weight:750;font-size:21px;border-radius:10px;padding:8px 10px 4px;line-height:1.1;font-variant-numeric:tabular-nums}
+#card .told{margin:12px 0 0;font-size:16px;line-height:1.42;color:var(--ink)}
+#card .told a{color:var(--soft);font-size:14px;padding:12px 6px;margin:0 -2px}
+#card .trip{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 -2px;font-weight:650;color:var(--ink);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
+#card .trip svg{width:17px;height:17px;fill:var(--glow);margin-top:-3px}
+#card .acts{display:flex;gap:8px;margin-top:8px}
+#card .acts a,#card .acts button{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:3px 14px 0;font-weight:650;color:var(--ink);text-decoration:none;white-space:nowrap}
+#card .acts a:hover,#card .acts button:hover{background:var(--hover)}
+#card .acts .main{flex:1;background:var(--ink);border-color:var(--ink);color:var(--night)}
+#card .acts .main:hover{background:#fff}
+#card .acts svg,#card .shut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-top:-3px}
+#card .step{flex:none;width:46px;padding:0!important}
+#card .shut{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}
+#card .shut:hover{color:var(--ink)}
 @media (max-width:760px){
-  #home:not(.focused) .wrap{display:flex;flex-direction:column}
-  #home:not(.focused) .hero{display:contents}
-  #home:not(.focused) .top{order:0}#home .say{order:1;display:block;margin:0}
-  #home:not(.focused) .bar-search{order:2;padding:12px 0 10px}#try{order:3}#home:not(.focused) #tour{order:4;margin:16px 0 0}#home:not(.focused) #results{order:5;margin-top:22px}
-  #home .say h1{font-size:clamp(28px,8.6vw,38px);white-space:normal}
-  #home .say p{margin-top:9px}
-  #go{padding:4px 16px 0;margin:5px;border-radius:11px;font-size:17px}
-  #try{gap:6px}#try span{display:none}#try a,#try #luck{font-size:15px;padding:3px 11px 0}#try #luck{padding:3px 0 0 4px;gap:4px;border:0}
-  #home .stop small{font-size:12px}#home .stop small i{display:none}#home .stop b{font-size:12px}#home .stop{line-height:1.08}
-  #home.again .say h1{font-size:24px}
+  #world{inset:0 0 calc(58px + env(safe-area-inset-bottom))}
+  #intro{top:76px;left:18px;right:18px;width:auto}
+  #intro h1{font-size:clamp(26px,8vw,34px)}
+  #intro p{font-size:16px;margin-top:8px}
+  #parts-of-world{bottom:12px;justify-content:flex-start;padding:2px 14px}
+  #parts-of-world button{font-size:15px;padding:3px 14px 0}
+  #tools{left:14px;right:14px;bottom:68px;justify-content:space-between}
+  #tools button{font-size:15.5px}
+  #globe .maplibregl-ctrl-bottom-right{bottom:112px;right:4px}
+  .onmap .carded #globe .maplibregl-ctrl-bottom-right{visibility:hidden}
+  #card{left:10px;right:10px;bottom:10px;width:auto;padding:14px 14px 14px}
+  #card .row{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;padding-right:34px}
+  #card .row img{width:56px;height:56px}
+  #card h2{font-size:20px}
+  #card .told{font-size:15.5px;margin-top:10px}
+  #card .acts{gap:6px}#card .acts .main,#card .acts .more-of{padding:3px 8px 0;font-size:15.5px}
+  .pinned button{width:84px;margin-left:-42px;margin-top:-20px;transform-origin:50% 20px}
+  .pinned img{width:40px;height:40px;margin-bottom:4px}
+  .pinned b{font-size:12.5px}
+  .pinned.home img{width:28px;height:28px}.pinned.home button{margin-top:-14px}
+  .onmap .carded #tools,.onmap .carded #parts-of-world{visibility:hidden}
 }
-@media (min-width:761px) and (max-width:1040px){#home .stop small i{display:none}#home .stop b{font-size:12px}#home .stop small{font-size:12px}#home .stop img{width:30px;height:30px}#home #tour>p{margin-top:22px}#go{padding:4px 15px 0}}
-@media (max-width:760px){#home .stop img{width:27px;height:27px;margin-bottom:1px}#home .stop{margin-top:-13px}#try{gap:5px}#try a{padding:3px 10px 0}}
+@media (max-width:760px) and (max-height:600px){#intro p{display:none}}
+@media (max-width:350px){#tools button{padding:3px 11px 0 9px;font-size:14.5px}#card .acts .more-of{display:none}}

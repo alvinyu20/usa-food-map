@@ -1,0 +1,162 @@
+# Where each cuisine comes from, for the globe on the Map tab: cuisine | name after "from" | latitude, longitude
+# Groups (Middle Eastern) and foods born in the US have no line. Points are the middle of a region or its main city.
+chinese | China | 34.5, 109
+cantonese-and-hong-kong | Guangdong | 23.1, 113.3
+sichuan | Sichuan | 30.6, 104
+hunan | Hunan | 28.2, 112.9
+shanghainese-and-jiangnan | Shanghai | 31.2, 121.4
+beijing-and-shandong | Beijing | 39.9, 116.4
+northeastern | Northeast China | 43.9, 125.3
+xian-and-northwestern | Xi'an | 34.3, 108.9
+fuzhou | Fuzhou | 26.1, 119.3
+hokkien | Xiamen | 24.5, 118.1
+teochew | Chaozhou | 23.7, 116.6
+hakka | Meizhou | 24.3, 116.1
+yunnan | Yunnan | 25, 102.7
+guizhou-and-guangxi | Guizhou | 26.6, 106.7
+taiwanese | Taiwan | 23.8, 121
+japanese | Japan | 36, 138.5
+okinawan | Okinawa | 26.3, 127.8
+korean | Korea | 37, 127.6
+vietnamese | Vietnam | 15.5, 108
+hue-and-central-vietnamese | Hue | 16.5, 107.6
+northern-vietnamese | Hanoi | 21, 105.8
+southern-vietnamese | Saigon | 10.8, 106.7
+thai | Thailand | 14.5, 100.6
+isan | Isan | 16.4, 102.8
+northern-thai | Chiang Mai | 18.8, 99
+southern-thai | Southern Thailand | 7.9, 99.5
+filipino | the Philippines | 13.5, 121.8
+ilocano | Ilocos | 17.6, 120.4
+visayan | the Visayas | 10.3, 123.9
+malaysian | Malaysia | 3.8, 102.2
+singaporean | Singapore | 1.35, 103.8
+indonesian | Indonesia | -7, 110.4
+burmese | Burma | 20.5, 96
+cambodian | Cambodia | 12.3, 104.9
+lao | Laos | 18.3, 103.5
+hmong | the hills of Laos | 19.9, 103.2
+indian | India | 22, 79
+punjabi-and-north-indian | Punjab | 31, 75.5
+mughlai-and-awadhi | Lucknow | 26.8, 80.9
+gujarati | Gujarat | 22.7, 71.6
+mumbai-and-maharashtrian | Mumbai | 19.1, 73.2
+tamil-and-chettinad | Tamil Nadu | 11, 78.4
+telugu-andhra-and-hyderabadi | Hyderabad | 17.4, 78.5
+kerala | Kerala | 10.2, 76.5
+karnataka-and-udupi | Karnataka | 13.6, 75.6
+bengali | Bengal | 22.9, 88.2
+goan-and-konkani | Goa | 15.4, 74
+pakistani | Pakistan | 30.5, 71.5
+bangladeshi | Bangladesh | 23.8, 90.4
+nepali | Nepal | 27.9, 84.4
+sri-lankan | Sri Lanka | 7.6, 80.7
+bhutanese | Bhutan | 27.4, 90.4
+tibetan | Tibet | 30, 91
+afghan | Afghanistan | 34.3, 67
+uzbek | Uzbekistan | 40.2, 66.6
+uyghur | Xinjiang | 40.6, 82
+kazakh-and-kyrgyz | Kazakhstan | 46, 72
+mongolian | Mongolia | 47, 104
+lebanese | Lebanon | 33.9, 35.7
+syrian | Syria | 35, 38
+palestinian | Palestine | 31.9, 35.2
+jordanian | Jordan | 31.2, 36.4
+iraqi | Iraq | 33.2, 43.8
+yemeni | Yemen | 15.4, 45.5
+gulf-and-saudi | Saudi Arabia | 24.5, 45.6
+persian | Iran | 33, 53
+turkish | Turkey | 39.2, 34
+kurdish | Kurdistan | 36.8, 44
+israeli | Israel | 31.9, 34.9
+egyptian | Egypt | 28, 30.8
+moroccan | Morocco | 32, -6.5
+algerian-and-tunisian | Algeria | 35, 4
+armenian | Armenia | 40.2, 44.8
+azerbaijani | Azerbaijan | 40.4, 48.4
+ethiopian | Ethiopia | 9.3, 39.5
+eritrean | Eritrea | 15.3, 38.9
+somali | Somalia | 4, 45.6
+sudanese | Sudan | 15.6, 31.5
+kenyan-and-east-african | Kenya | 0, 37.5
+nigerian | Nigeria | 8.5, 7.6
+ghanaian | Ghana | 7.4, -1.2
+senegalese-and-gambian | Senegal | 14.6, -15
+ivorian-guinean-and-malian | Ivory Coast | 7.8, -5.5
+liberian-and-sierra-leonean | Liberia | 6.6, -9.8
+cameroonian | Cameroon | 5.2, 11.6
+congolese | the Congo | -3, 19
+cape-verdean | Cape Verde | 15.1, -23.6
+south-african | South Africa | -30, 24.7
+italian | Italy | 42.8, 12.6
+neapolitan | Naples | 40.9, 14.4
+sicilian | Sicily | 37.6, 14.2
+northern-italian | Bologna | 44.9, 10.6
+greek | Greece | 38.8, 22.4
+french | France | 46.8, 2.5
+spanish | Spain | 40, -3.8
+basque | the Basque Country | 43.1, -2.3
+portuguese | Portugal | 39.6, -8.2
+german | Germany | 50.6, 10.3
+british | Britain | 52.7, -1.7
+irish | Ireland | 53.2, -7.8
+scandinavian-and-finnish | Scandinavia | 61, 14.6
+austrian-and-swiss | Austria | 47.4, 13.4
+dutch-and-belgian | the Netherlands | 52, 5.4
+polish | Poland | 52, 19.4
+ukrainian | Ukraine | 49.2, 31.4
+russian | Russia | 55.8, 40
+hungarian | Hungary | 47.1, 19.4
+czech-and-slovak | the Czech Republic | 49.8, 15.4
+romanian-and-moldovan | Romania | 45.8, 25
+bulgarian-and-macedonian | Bulgaria | 42.7, 25.2
+bosnian | Bosnia | 44.1, 17.9
+serbian-and-croatian | Serbia | 44.1, 20.8
+albanian-and-kosovar | Albania | 41, 20
+lithuanian-and-latvian | Lithuania | 55.3, 23.9
+georgian | Georgia, by the Black Sea | 42, 43.6
+mexican | Mexico | 22.5, -101.5
+oaxacan | Oaxaca | 17, -96.6
+pueblan | Puebla | 19, -98.1
+jaliscan | Jalisco | 20.6, -103.6
+michoacan | Michoacán | 19.4, -101.8
+sinaloan-and-mariscos | Sinaloa | 24.6, -107.3
+sonoran | Sonora | 29.3, -110.6
+yucatecan | Yucatán | 20.8, -89.2
+guerrero | Guerrero | 17.6, -99.8
+veracruz | Veracruz | 19.4, -96.6
+mexico-city | Mexico City | 19.4, -99.1
+northern-and-norteno | Monterrey | 25.7, -100.3
+baja | Baja California | 31, -115.6
+salvadoran | El Salvador | 13.7, -88.9
+guatemalan | Guatemala | 15.4, -90.4
+honduran | Honduras | 14.8, -86.8
+nicaraguan | Nicaragua | 12.8, -85.4
+costa-rican-and-panamanian | Costa Rica | 9.9, -84.1
+belizean | Belize | 17.2, -88.7
+peruvian | Peru | -10, -75.4
+chifa-and-nikkei | Lima | -12, -77
+brazilian | Brazil | -12, -50
+mineiro | Minas Gerais | -18.9, -44.4
+southern-brazilian | Southern Brazil | -29.6, -53
+colombian | Colombia | 4.6, -73.8
+venezuelan | Venezuela | 8, -66.4
+ecuadorian | Ecuador | -1.4, -78.6
+bolivian | Bolivia | -17, -65
+argentine | Argentina | -35, -64.4
+uruguayan-and-paraguayan | Uruguay | -32.8, -56
+chilean | Chile | -33.5, -70.8
+cuban | Cuba | 22, -79
+puerto-rican | Puerto Rico | 18.2, -66.5
+dominican | the Dominican Republic | 18.9, -70.4
+jamaican | Jamaica | 18.1, -77.3
+haitian | Haiti | 19, -72.5
+trinidadian | Trinidad | 10.4, -61.3
+guyanese-and-surinamese | Guyana | 5.5, -58.8
+bajan-and-eastern-caribbean | Barbados | 13.2, -59.5
+bahamian | the Bahamas | 24.7, -77.8
+samoan-and-tongan | Samoa | -13.8, -172
+chamorro | Guam | 13.45, 144.8
+fijian | Fiji | -17.8, 178
+marshallese-and-micronesian | the Marshall Islands | 7.1, 171.2
+australian-and-new-zealand | Australia | -33, 146

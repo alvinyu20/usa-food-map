@@ -1,8 +1,8 @@
 """Build the parts of the site that are made from the maps and the guides:
   food/<id>/index.html   one guide page per cuisine
   data/regions.json      a small map of each part of the country for the Cities page
-  data/explore.json      what the home page shows and searches: cuisines, dishes, and the trips on its map
-  img/usa.svg            the outline map behind those trips
+  data/explore.json      what the home page shows and searches: cuisines and dishes
+  img/usa.svg            the outline map on the Stories pages
   credits.html           every photo and its license
 Run after build_scores.py and build_cities.py. Needs only numpy.
 """
@@ -168,7 +168,8 @@ def story(i):
 
 
 MENU = """<nav id="menu" aria-label="Main"><a class="brand" href="../../#">USA World Food Map</a>
-  <a href="../../#" data-menu="cuisines" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 7.5c-1.200-1.200 1.200-2 0-3.5M14 7.5c-1.200-1.200 1.200-2 0-3.5"/></svg>Cuisines</a>
+  <a href="../../#" data-menu="map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 2.600 3.800 5.400 3.800 8.500s-.8 5.900-3.800 8.500c-3-2.600-3.800-5.400-3.800-8.500s.8-5.900 3.800-8.500z"/></svg>Map</a>
+  <a href="../../#cuisines" data-menu="cuisines" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 7.5c-1.200-1.200 1.200-2 0-3.5M14 7.5c-1.200-1.200 1.200-2 0-3.5"/></svg>Cuisines</a>
   <a href="../../#cities" data-menu="cities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4h6v16M15 20v-9h5v9M2.5 20h19"/></svg>Cities</a>
   <a href="../../#stories" data-menu="stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>Stories</a>
   <button data-menu="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg>Search</button></nav>"""
@@ -211,7 +212,7 @@ def page(i):
 {MENU}
 <div id="quick" role="search"></div>
 <main>
-<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Map</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
+<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#cuisines">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Map</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
 <section class="hero">
 <div>{f'<p class="local">{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""}>{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
 {photo(h, p["name"] + " food", "plate", "dishes", True) if h else ""}
@@ -285,7 +286,7 @@ def explore():
     lost = set(tags) - set(by_dish)
     if lost:
         print("cravings without a dish:", sorted(lost))
-    return {"cravings": list(CRAVINGS), "cuisines": cuisines, "dishes": list(by_dish.values()), "trips": trips(), "trails": [[i, name] for i, name, _ in TRAILS]}
+    return {"cravings": list(CRAVINGS), "cuisines": cuisines, "dishes": list(by_dish.values()), "trails": [[i, name] for i, name, _ in TRAILS]}
 
 
 def credits():
@@ -434,37 +435,30 @@ def trails():
     return [{"id": i, "name": name, "say": say, "stops": sorted((v[1] for (t, _), v in found.items() if t == i), key=lambda s: -s["score"])} for i, name, say in TRAILS]
 
 
-PICKS = {("portland-or", "thai")}  # always on the home map (Alvin asked for something other than Leavenworth in the Northwest)
+def world(most=14):
+    """The globe on the Map tab: where each food comes from, how it got here, and the best places in the US for it.
+    foods: {cuisine: [name after "from", lon, lat, story, source]}, spots: [cuisine, id, place, state, lon, lat, score, rank, own story, its source]"""
+    homes = {}
+    for line in (ROOT / "data/homes.txt").read_text().splitlines():
+        if line.strip() and line[0] != "#":
+            who, name, at = [x.strip() for x in line.split(" | ")]
+            homes[who] = [name, *[float(v) for v in at.split(",")][::-1]]
+    assert not set(homes) - set(INDEX), set(homes) - set(INDEX)
+    foods, spots = {}, []
+    for k, c in INDEX.items():
+        if c.get("group") or k == "american":
+            continue  # its parts are on the map instead
+        d = read(f"data/map/{k}.json")
+        foods[k] = [*homes.get(k, [None, None, None]), *d["story"][:2]]
+        for n, h in enumerate(d["hubs"][:most]):
+            if n > 2 and h["score"] < 40:
+                break
+            own = h.get("story", [None, None])[:2]
+            spots.append([k, h["id"], h["name"], h["state"], round(h["lon"], 3), round(h["lat"], 3), round(h["score"]), h["rank"], *(own if own[0] else [])])
+    return {"foods": foods, "spots": spots}
 
 
-def trips(limit=18):
-    """Places worth going to for one thing: near the top of the US for it, far above the usual share, spread out."""
-    options = []
-    for c in read("data/cities.json"):
-        for r in c["top"][:1] if c["kind"] == "town" else c["top"][:3] + c["punch"][:4]:
-            cuisine, rank, times, n = r[:4]
-            if INDEX[cuisine].get("group") or INDEX[cuisine].get("wider") and cuisine not in LOCAL or INDEX[cuisine].get("est") and cuisine not in LOCAL:
-                continue  # a group, so there is a more exact name
-            # Only the best place in the US for it
-            if (c["id"], cuisine) in PICKS:
-                options.append((99, c, r))
-            elif times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and hero(cuisine) and c["name"] not in SKIP and best(cuisine)[0]["id"] == c["id"]:
-                sure = min(1, math.log1p(n) / math.log(13))
-                options.append((math.log(min(times, 30)) * sure * (1.2 if c["kind"] == "town" else 1), c, r))
-    top = lambda i: next((x["id"] for x in INDEX.values() if any(p["id"] == i for p in x.get("parts", []))), i)
-    chosen, used = [], []
-    for score, c, r in sorted(options, key=lambda o: -o[0]):
-        x, y = spot(c["lon"], c["lat"])
-        if used.count(top(r[0])) >= (1 if top(r[0]) == "british-german-and-nordic" else 2) or any(q["c"] == r[0] for q in chosen) or any(abs(x - q["x"]) < 138 and abs(y - q["y"]) < 128 for q in chosen):
-            continue
-        used.append(top(r[0]))
-        chosen.append({"city": c["id"], "place": f'{c["name"]}, {c["state"]}', "c": r[0], "name": PAGES[r[0]]["name"].split(" and ")[0],
-                       "img": img(hero(r[0])), "x": round(x, 1), "y": round(y, 1)})
-        if len(chosen) == limit:
-            break
-    return chosen
-
-MODULES = ["about.js", "cities.js", "explore.js", "quick.js", "search.js"]
+MODULES = ["about.js", "cities.js", "explore.js", "quick.js", "search.js", "world.js"]
 
 
 def version(path):
@@ -503,7 +497,8 @@ def main():
     dump("data/explore.json", x)
     dump("data/regions.json", regions())
     dump("data/trails.json", trails())
-    print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes,", len(x["trips"]), "trips")
+    dump("data/world.json", world())
+    print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes")
     print("cuisines without a photo:", [c["id"] for c in x["cuisines"] if not c["img"]])
     stamp_index()
 

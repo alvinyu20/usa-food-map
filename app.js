@@ -4,6 +4,7 @@ import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, color, ink } from "./ci
 import { how } from "./about.js";
 import { quick, sides, trail } from "./quick.js";
 import { lib } from "./search.js";
+import { world } from "./world.js";
 import { cellToParent, cellToBoundary } from "./vendor/h3-js.mjs";
 
 /* ---------- helpers ---------- */
@@ -206,13 +207,17 @@ async function route() {
   if (sid) return location.replace(`#${sid}`);  // older links to a style now go to its own map
   const moved = { "indian-and-south-asian": "indian", "spanish-and-portuguese": "spanish" }[cid];
   if (moved) return location.replace(`#${moved}`);
-  if (cid === "city" && hid) return showCity(hid);
+  if (cid === "city" && hid) { document.body.classList.remove("onmap"); world.hide(); return showCity(hid); }
   const left = city;
   if (city) leaveCity();
   let entry = index.find((c) => c.id === cid);
   document.body.classList.toggle("exploring", !entry);
-  const page = ["cities", "stories"].includes(cid) ? cid : "cuisines";
+  // With no address, or one that means nothing, it's the big map
+  const page = entry ? "cuisines" : ["cities", "stories", "cuisines"].includes(cid) ? cid : "map";
+  document.body.classList.toggle("onmap", page === "map");
   menu(page);
+  if (page === "map") { document.title = "USA World Food Map"; document.body.classList.add("flat"); world.show(index, explorer.byId); return; }
+  world.hide();
   if (!entry) { document.title = "USA World Food Map"; explorer.show(page, hid, sub); return; }
   const changed = data?.id !== entry.id;
   if (changed) { await load(entry); if (asked !== location.hash) return; }
@@ -226,7 +231,7 @@ async function route() {
   $("#panel").classList.toggle("deep", !!h);
   // Inside an area, the way back is the page that led here
   const up = about(about(data.id)?.parent), name = about(data.id)?.short || data.name;
-  $("#trail").innerHTML = trail([...(h || up ? [] : [["Cuisines", "#"]]), ...(up ? [[up.short, `#${up.id}`]] : []), ...(h ? [[name, link()], ...(came ? [[came.name, link(came)]] : []), [h.name]] : [[name]])]);
+  $("#trail").innerHTML = trail([...(h || up ? [] : [["Cuisines", "#cuisines"]]), ...(up ? [[up.short, `#${up.id}`]] : []), ...(h ? [[name, link()], ...(came ? [[came.name, link(came)]] : []), [h.name]] : [[name]])]);
   $("#ctabs").innerHTML = sides(about(data.id), "Map");
   startMap();
   if (h) {

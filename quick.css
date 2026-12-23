@@ -66,3 +66,4 @@ input:placeholder-shown+.wipe{display:none}
   .trail>a:last-of-type{position:relative;min-width:44px;padding:13px 6px 9px 17px}
   .trail>a:last-of-type::before{content:"";position:absolute;left:3px;top:50%;width:8px;height:8px;margin-top:-3px;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(-45deg);opacity:1}
 }
+@media (min-width:761px) and (max-width:1080px){#menu svg{display:none}#menu a{padding:4px 11px 0}#menu .brand{margin-right:4px}#quick{width:min(400px,33vw)}}

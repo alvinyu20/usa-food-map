@@ -5,7 +5,7 @@ import { foodIn, lib, locate, look, lost, tidy, wipe } from "./search.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 /* Neighbors on the home page. In this order they fill rows of seven */
-const WORLD = [["East Asia", "East Asia"], ["South and Central Asia", "South Asia", "Central Asia"], ["Southeast Asia", "Southeast Asia"], ["Africa", "Africa"], ["Europe", "Europe"],
+export const WORLD = [["East Asia", "East Asia"], ["South and Central Asia", "South Asia", "Central Asia"], ["Southeast Asia", "Southeast Asia"], ["Africa", "Africa"], ["Europe", "Europe"],
   ["Latin America and the Caribbean", "Latin America and the Caribbean"], ["US and Pacific", "United States and Pacific"], ["Middle East", "Middle East"]];
 const REGIONS = ["West", "Midwest", "South", "Northeast"];
 const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-12.5A7 7 0 0 0 5 9.5C5 14.9 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
@@ -128,7 +128,7 @@ function mix(dishes) {
 /* The trail and, for a cuisine, its other sides */
 function where() {
   const c = tab === "cuisines" && explorer.byId.get(asked || focus), up = c && explorer.byId.get(c.parent), t = tab === "stories" && lib.trails?.find((x) => x.id === focus);
-  const steps = c ? [up ? [up.short, `#${up.id}`] : ["Cuisines", "#"], [c.short]] : tab === "cities" ? [["Cities", "#cities"], ...(state ? [[focus, `#cities/${focus.toLowerCase()}`], [STATES[state]]] : [[focus]])] : [["Stories", "#stories"], [t?.name || ""]];
+  const steps = c ? [up ? [up.short, `#${up.id}`] : ["Cuisines", "#cuisines"], [c.short]] : tab === "cities" ? [["Cities", "#cities"], ...(state ? [[focus, `#cities/${focus.toLowerCase()}`], [STATES[state]]] : [[focus]])] : [["Stories", "#stories"], [t?.name || ""]];
   return `<div class="crumb"><nav class="trail" aria-label="Where you are">${trail(steps)}</nav>${c ? `<nav class="ctabs" aria-label="This cuisine">${sides(c, "Styles")}</nav>` : ""}</div>`;
 }
 
@@ -197,7 +197,7 @@ export const explorer = {
     if (turned) tab = next;
     const wanted = part ? sub?.toUpperCase() || null : null, moved = wanted !== state;
     state = wanted;
-    document.title = part && next === "stories" ? `${lib.all.trails.find((t) => t[0] === part)[1]}, USA World Food Map` : next === "cities" ? "Food in US cities" : next === "stories" ? "How the food got here" : "USA World Food Map";
+    document.title = part && next === "stories" ? `${lib.all.trails.find((t) => t[0] === part)[1]}, USA World Food Map` : next === "cities" ? "Food in US cities" : next === "stories" ? "How the food got here" : "Cuisines, USA World Food Map";
     if (turned || focus !== before || part || moved || turnedTo) {
       if (focus || turned) $("#search").value = "";
       draw();
@@ -215,19 +215,14 @@ export const explorer = {
   async init() {
     all = await lib.load();
     this.byId = lib.byId;
-    $("#tour .land").insertAdjacentHTML("beforeend", all.trips.map((t) => `<a class="stop" href="#city/${t.city}" style="left:${(t.x / 9.6).toFixed(2)}%;top:${(t.y / 6.1).toFixed(2)}%"><img src="img/plates/${t.img}.webp" alt=""><b>${esc(t.name)}</b><small>${esc(t.place).replace(/(, [A-Z]{2})$/, "<i>$1</i>")}</small></a>`).join(""));
     wipe($("#search"));
-    // People who have been here before get a shorter top on a phone
-    try { if (localStorage.getItem("seen")) $("#home").classList.add("again"); localStorage.setItem("seen", "1"); } catch { /* private window */ }
     $("#search").oninput = () => { if (!atlas.list) wantCities(); draw(); if ($("#search").value) toBar(); };
     $("#search").onfocus = () => { if (!atlas.list) atlas.load().catch(() => {}); };
     $("#search").onkeydown = (e) => {
       if (e.key === "Enter") { const a = $("#results [data-locate], #results .cover, #results .tile"); if (a && $("#search").value) a.click(); }
       if (e.key === "Escape") { e.target.value = ""; draw(); }
     };
-    // A cuisine you may never have tried, in the place that looks best for it
     $("#go").onclick = (e) => { e.preventDefault(); const s = $("#search"); s.focus(); s.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" })); };
-    $("#luck").onclick = () => { const l = all.cuisines.filter((c) => c.parent && c.spot && !c.est), c = l[Math.floor(Math.random() * l.length)]; location.hash = `#${c.id}/${c.spot}`; };
     $("#results").onclick = (e) => {
       const l = e.target.closest("[data-locate]");
       if (l) {

@@ -63,7 +63,7 @@ python scripts/build_site.py                          # guides, search data, cre
 python -m http.server
 ```
 
-No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`, `explore.js`, `cities.js`, `search.js`, `quick.js` and `about.js` (the How it works panel) at the root, reading from `data/map/`.
+No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`, `world.js`, `explore.js`, `cities.js`, `search.js`, `quick.js` and `about.js` (the How it works panel) at the root, reading from `data/map/`.
 
 ## Add a cuisine
 
@@ -80,15 +80,17 @@ No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`
 - Streets: [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - Bundled: MapLibre GL JS, h3-js, topojson-client, us-atlas, Overpass font
 
-## Home page, cities and food guides
+## Map tab, cuisines, cities and food guides
 
-- `explore.js` is the home page and the Cities, Stories (`#stories`) and Styles (`#cuisines/<id>`) pages. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
+- `world.js` is the Map tab, which is the front page: a globe where dishes fly in from the places they come from. It reads `data/world.json`, which `scripts/build_site.py` makes from the scores, the stories and `data/homes.txt` (where each cuisine flies in from). The world outline is `data/map/world-110m.json`.
+
+- `explore.js` is the Cuisines (`#cuisines`), Cities, Stories (`#stories`) and Styles (`#cuisines/<id>`) pages. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
 - `search.js` finds cuisines, dishes and cities, a food plus a place ("dim sum seattle"), and near misses in spelling. The home page and `quick.js`, the search box on every map, city page and guide, both use it. `quick.js` also makes the trail at the top and the Map, Guide and Styles tabs. The menu is written twice: in `index.html`, and as `MENU` in `scripts/build_site.py` for the guides.
 - The whole site names the top local area as a cuisine's best place. Score colors and the words for them (`STOPS`, `BANDS`) are in `cities.js`.
 - `.nojekyll` (empty, at the root) tells GitHub Pages to publish these files as they are. Without it Pages runs a Jekyll build, which needs GitHub Actions, and Actions is blocked for this account. Don't delete it.
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
 - Run `python scripts/build_site.py` after changing any script or style, even without new data. It stamps each one's address with a version, so browsers don't mix old scripts with a new page.
-- `scripts/build_site.py` makes the guides, `data/explore.json`, the credits and the small US map. It needs only numpy.
+- `scripts/build_site.py` makes the guides, `data/explore.json`, `data/world.json`, the credits and the small US map. It needs only numpy.
 - Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, and `#cuisines/uyghur` jumps to one cuisine on the home page.
 - Every category and subcuisine has its own map. A subcuisine stays only if a real US community or real restaurants stand behind it, so Japanese and Korean food aren't split by region (Okinawan is the exception). Dishes such as sushi are covered in their cuisine's guide. Anything created in the US sits under American.
 - The Cities side goes by region, then metro areas of 500,000 people or more, then everywhere else. Towns inside a big metro area are listed under it. The region maps are in `data/regions.json`.
