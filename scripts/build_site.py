@@ -115,14 +115,9 @@ whole = lambda v: math.floor(v + .5)  # a .5 goes up, as it does in the browser
 
 
 def best(i):
-    """The metro areas that lead a cuisine's map, each with its strongest parts. The whole site names these as best."""
+    """The places that lead a cuisine's map, each with the metro area it is part of. The whole site names these as best."""
     d = read(f"data/map/{i}.json")
-    spots = {h["id"]: h["name"] for h in d["hubs"]}
-    out = []
-    for m in d["metros"] or d["hubs"]:
-        near = list(dict.fromkeys(spots[s] for s in m.get("spots", [])))[:2]
-        out.append({**m, "around": f"Strongest in {' and '.join(near)}" if near and [n.replace(".", "") for n in near] != [m["name"].replace(".", "")] else ""})
-    return out
+    return [{**h, "around": h.get("in") or ""} for h in d["hubs"] or d["metros"]]
 
 
 # ---------- guide pages ----------
@@ -389,8 +384,8 @@ def trips(limit=18):
             cuisine, rank, times, n = r[:4]
             if INDEX[cuisine].get("group") or INDEX[cuisine].get("wider") and cuisine not in LOCAL or INDEX[cuisine].get("est") and cuisine not in LOCAL:
                 continue  # a group, so there is a more exact name
-            # Only the best place in the US for it: the top metro area, or the top town inside that same metro area
-            if rank == 1 and times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and hero(cuisine) and c["name"] not in SKIP and best(cuisine)[0]["id"] in (f'metro-{c["id"]}', f'metro-{c.get("near")}'):
+            # Only the best place in the US for it
+            if times >= 2.5 and n >= 4 and not cuisine.startswith("other-") and hero(cuisine) and c["name"] not in SKIP and best(cuisine)[0]["id"] == c["id"]:
                 sure = min(1, math.log1p(n) / math.log(13))
                 options.append((math.log(min(times, 30)) * sure * (1.2 if c["kind"] == "town" else 1), c, r))
     top = lambda i: next((x["id"] for x in INDEX.values() if any(p["id"] == i for p in x.get("parts", []))), i)

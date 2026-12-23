@@ -11,7 +11,7 @@ The map scores areas, not restaurants. A high score means a large community and 
 - **Community:** how many people of that ethnic group live nearby, and their share of the population. People born in the home country count double.
 - **Supply:** how many restaurants of that cuisine are nearby, and their share of all places to eat.
 - **Nearby is not a fixed distance.** A fixed circle favors dense cities, so each area grows until it holds 300,000 residents (`CROWD`). That is a couple of miles in Brooklyn and up to about 18 in the country.
-- **Two rankings.** `hubs` are these smaller areas. `metros` score each metro area as one place: half on everyone and every restaurant in it, half on its strongest cluster. City pages use the metro ranking.
+- **Two rankings.** `hubs` are these smaller areas, and every map opens on them. They all hold about 300,000 people, so big and small places are compared on equal terms (`python scripts/compare_sizes.py` tests this). `metros` score each metro area as one place: half on everyone and every restaurant in it, half on its strongest cluster. City pages use the metro ranking.
 - **One scale for the whole site** (`one_scale`). The best area for a cuisine gets the mark its scene has earned, and the rest of that map shrinks in step. A full 100 takes about 100 restaurants and 20,000 people from that culture in one area, or about 200 restaurants for maps scored on restaurants alone. The best area for an American style gets at least 90, because nowhere does American food better. The score says how deep the scene is, not how the food tastes.
 - **What a restaurant cooks** comes from its name, the data's own tags, cuisine labels (`scripts/fetch_labels.py`), and signature dishes on its own website (`data/dishes.json`, `scripts/read_menus.py`). Ratings and reviews are not used.
 - **Loosely labeled places:** many are only filed as, say, Eastern European. For cuisines with under 400 known restaurants, each of those counts for up to 0.6 of a restaurant, times the share of the local community that comes from that country. That is how St. Louis gets its Bosnian places.
@@ -28,6 +28,15 @@ The map scores areas, not restaurants. A high score means a large community and 
 
 Food writing is not part of the score. It is shown beside it and used to test it.
 
+## What a place is known for
+
+`scripts/build_extras.py` adds these. None of them is part of a score.
+
+- **Dishes to look for:** dishes that turn up in restaurant names more often here than in the rest of the US. The words are in `data/known-for.json`. These are names, not menus.
+- **City specialties:** a hand-picked list for 63 cities, from Wikipedia's articles on regional dishes, also in `data/known-for.json`.
+- **Groceries and bakeries:** food shops found by name and type for each community (`data/shops.json`), compared with the usual number for that many people. Many are missed.
+- **Too close to call:** a map says so when its top places are within the noise of each other.
+
 ## Does it work?
 
 It finds the well-known Vietnamese hubs. It does **not** beat simply picking the areas with the most restaurants of any kind at matching national food writing. That writing favors big cities, so the test is weak, and there is no proof yet that a higher score means better food.
@@ -43,6 +52,8 @@ python scripts/fetch_restaurants.py work        # about 8 minutes
 python scripts/build_scores.py work/us_food.parquet
 python scripts/test_scores.py                         # adds its results to the pages it can test
 python scripts/build_cities.py work/us_food.parquet   # what each city is best at
+python scripts/fetch_shops.py work                    # groceries, markets, bakeries and sweet shops
+python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet
 python scripts/build_site.py                          # guides, search data, credits
 python -m http.server
 ```
@@ -68,7 +79,7 @@ No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`
 
 - `explore.js` is the home page. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
 - `search.js` finds cuisines, dishes and cities, a food plus a place ("dim sum seattle"), and near misses in spelling. The home page and `quick.js`, the search box on every map, city page and guide, both use it.
-- The whole site names the top metro area as a cuisine's best place. Score colors and the words for them (`STOPS`, `BANDS`) are in `cities.js`.
+- The whole site names the top local area as a cuisine's best place. Score colors and the words for them (`STOPS`, `BANDS`) are in `cities.js`.
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
 - `scripts/build_site.py` makes the guides, `data/explore.json`, the credits and the small US map. It needs only numpy.
 - Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, and `#cuisines/uyghur` jumps to one cuisine on the home page.

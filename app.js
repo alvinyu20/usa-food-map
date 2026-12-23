@@ -17,7 +17,7 @@ const fetchJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${
 
 /* ---------- state ---------- */
 let index = [], data = null, map = null, mapReady = false;
-let view = "best", me = null, open = null, hot = null, city = null, size = "metro";
+let view = "best", me = null, open = null, hot = null, city = null, size = "spot";
 const cache = new Map();
 const title = (h) => `${h.name}, ${h.state}`;
 const places = () => (size === "metro" ? data.metros : data.hubs);  // whole metro areas, or the towns and neighborhoods in them
@@ -65,9 +65,9 @@ function findSpots(q) {
   if (q.length < 2) return [];
   const starts = (name) => plain(name || "").startsWith(q), short = q.length === 2 ? q.toUpperCase() : "";
   const hits = (l) => l.filter((h) => starts(title(h)) || h.state === short || (q.length > 3 && starts(STATES[h.state])));
-  const metros = hits(data.metros);
-  return [...metros, ...hits(data.hubs).filter((h) => !metros.some((m) => m.name === h.name && m.state === h.state))].slice(0, 6)
-    .map((h) => ({ to: link(h), name: title(h), sub: h.metro ? `#${h.rank} metro area` : h.in || `#${h.rank} smaller area`, score: h.score }));
+  const [first, then] = size === "metro" ? [data.metros, data.hubs] : [data.hubs, data.metros], lead = hits(first);
+  return [...lead, ...hits(then).filter((h) => !lead.some((m) => m.name === h.name && m.state === h.state))].slice(0, 6)
+    .map((h) => ({ to: link(h), name: title(h), sub: h.metro ? `#${h.rank} metro` : [`#${h.rank}`, h.in].filter(Boolean).join(", "), score: h.score }));
 }
 
 const area = (id) => data.hubs.find((x) => x.id === id);
@@ -77,7 +77,9 @@ const parts = (m, n = 2) => [...new Set(m.spots.map((s) => area(s).name))].slice
 /* ---------- list ---------- */
 function drawList() {
   const small = data.peak < 60 && !data.estimate ? `There isn't much of this in the US yet, so even the best area only scores ${data.peak}.` : "";
-  const list = picked(), note = VIEWS[view].note() || data.estimate || small;
+  const list = picked(), race = (size === "metro" ? data.close : data.close_small) || 0;
+  const tie = race > 1 && view === "best" && !me ? `${and([...new Set(places().slice(0, race).map((h) => h.name))])} are too close to call.` : "";
+  const note = [VIEWS[view].note() || data.estimate || small, tie].filter(Boolean).join(" ");
   $("#note").textContent = note;
   $("#note").hidden = !note;
   const banded = !me && view === "best";
@@ -103,6 +105,15 @@ function crown(list) {
   el.setAttribute("aria-label", `Number ${h.rank}: ${title(h)}, score ${Math.round(h.score)}`);
   el.innerHTML = `${dish ? `<img src="img/plates/${dish}.webp" alt="">` : "<i></i>"}<span><b>#${h.rank}</b> ${esc(h.name)}</span>`;
   top = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([h.lon, h.lat]).addTo(map);
+  nudge();
+}
+/* Keep the winner's name on the screen when it sits at the edge of a phone */
+function nudge() {
+  const name = top?.getElement().querySelector("span");
+  if (!name) return;
+  const x = map.project(top.getLngLat()).x, half = name.offsetWidth / 2, most = Math.max(0, half - 21);
+  const by = x < half + 8 ? Math.min(most, half + 8 - x) : x > innerWidth - half - 8 ? -Math.min(most, x - innerWidth + half + 8) : 0;
+  name.style.marginLeft = `${phone() ? by : 0}px`;
 }
 
 const ICON = { back: "M14.5 6l-6 6 6 6", next: "M9.5 6l6 6-6 6", pin: "M12 21s6.5-6.2 6.5-11a6.5 6.5 0 0 0-13 0C5.500 14.800 12 21 12 21zM12 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z" };
@@ -127,12 +138,14 @@ function detail(h) {
   const step = (x, way) => (x ? `<a class="${way}" href="${link(x)}">${way === "prev" ? icon("back") : ""}<span><small>#${x.rank}</small>${esc(x.name)}</span>${way === "next" ? icon("next") : ""}</a>` : "<i></i>");
   $("#detail").innerHTML = `
     <div class="place"><h2 tabindex="-1">${esc(title(h))}</h2><p>${esc([`${about(data.id)?.name || data.name} food`, h.metro ? "whole metro area" : part].filter(Boolean).join(", "))}</p></div>
-    <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro area" : "smaller area in the US"}</span></div>
+    <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro" : "area in the US"}</span></div>
     ${h.streets.length ? `<p class="pin">${icon("pin")}${esc(h.streets.join(" and "))}</p>` : ""}
     ${shot ? `<div class="shot"><img src="img/dishes/${shot.i}.webp" alt=""><small>${esc(shot.n)}</small></div>` : ""}
     ${go.length ? `<h3>${known.length >= 2 ? "Stands out for" : "Order this"}</h3><div class="go-for">${go.map((g) => `<${g.to ? `a href="${g.to}"` : "div"}><span class="dish">${g.img ? `<img src="img/plates/${g.img}.webp" alt="">` : ""}</span><b>${esc(g.name)}</b>${g.sub ? `<small>${g.sub}</small>` : ""}</${g.to ? "a" : "div"}>`).join("")}</div>` : ""}
+    ${h.dishes ? `<h3>Dishes to look for</h3><p class="soft">In more restaurant names here than elsewhere</p><div class="chips">${h.dishes.map(([n, t]) => `<span>${esc(n)} <b>${times(t)}</b></span>`).join("")}</div>` : ""}
     <div class="facts"><div><b>${h.likely !== undefined ? `~${Math.max(1, Math.round(h.likely), h.named)}` : short(h.restaurants)}</b>${h.likely !== undefined ? `likely restaurant${Math.max(h.likely, h.named) < 1.5 ? "" : "s"}${h.named ? `, ${num(h.named)} for sure` : ""}` : `restaurant${h.restaurants === 1 ? "" : "s"}`}</div>${people && !data.supply_only ? `<div><b>${short(Math.round(h.residents / 10) * 10)}</b>${esc(who())}</div>` : ""}
       <div class="sure" title="${sure[1]}"><b aria-hidden="true">${[1, 2, 3].map((k) => `<i${k <= sure[0] ? ' class="on"' : ""}></i>`).join("")}</b>${sure[1]}</div></div>
+    ${h.shops ? shops(h.shops) : ""}
     ${h.metro ? `<h3>Best parts of it</h3><ol class="within">${h.spots.slice(0, 5).map(area).map((x) => `<li><a href="${link(x)}"><span><b>${esc(x.name)}</b>${x.streets.length ? `<small>${esc(x.streets.join(" and "))}</small>` : ""}</span>${chip(x.score)}</a></li>`).join("")}</ol>` : ""}
     <a id="whole" hidden></a>
     <details><summary>See the numbers</summary>${numbers(h, groups, styles)}</details>
@@ -216,6 +229,14 @@ async function route() {
 /* ---------- one city: what it is best at, on a map of its own ---------- */
 let pins = [];
 const cityLink = (r) => (!r.hub ? explorer.link(explorer.byId.get(r.id)) : r.hub.includes("/") ? `#${r.hub}` : `#${r.id}/${r.hub}`);
+const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
+
+/* Groceries, markets, bakeries and sweet shops run for this community. [how many, how many sell baked goods or sweets, times the usual] */
+function shops([n, sweet, usual]) {
+  const of = `${data.id === "jewish-deli" ? "kosher" : about(data.id)?.short || data.name} groceries and bakeries`;
+  return `<div class="shops">${usual >= 1.3 ? `<b>${times(usual)}</b>` : ""}<span>${usual >= 1.3 ? `the usual number of ${esc(of)}` : `About the usual number of ${esc(of)}`}<small>About ${num(n)}${sweet ? `, ${num(sweet)} with baked goods or sweets` : ""}</small></span></div>`;
+}
+
 async function showCity(id) {
   const asked = location.hash;
   await atlas.load();
@@ -234,8 +255,7 @@ async function showCity(id) {
   top?.remove(); top = null;
   const kind = (r) => explorer.byId.get(r.id), to = (r) => cityLink(r);
   const spot = (r) => (r.place && r.place !== c.name ? `<small>${esc(r.place)}</small>` : "");
-  const rank = (r) => (r.rank && r.rank <= 60 ? `<small>${r.place && r.place !== c.name ? `${esc(r.place)}, ` : ""}#${r.rank} in the US</small>` : spot(r));
-  const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
+  const rank = (r) => (r.rank && r.rank <= 60 ? `<small>${r.place && r.place !== c.name ? `${esc(r.place)}, ` : ""}#${r.rank} ${c.kind === "metro" ? "US metro" : "in the US"}</small>` : spot(r));
   const near = c.near ? [atlas.byId.get(c.near)].filter(Boolean) : atlas.list.filter((t) => t.near === c.id).sort((a, b) => a.top[0].rank - b.top[0].rank);
   const plates = c.top.map((r, i) => `<a href="${to(r)}" data-pin="${r.id}" ${i > 5 ? "hidden" : ""}><span class="dish"><img src="img/plates/${kind(r).img}.webp" alt=""></span>${r.score ? `<em style="${ink(r.score)}">${r.score}</em>` : ""}<b>${esc(kind(r).name)}</b>${rank(r)}</a>`);
   $("#city").innerHTML = `
@@ -244,6 +264,8 @@ async function showCity(id) {
     ${c.near ? `<p class="soft">${esc(atlas.where(c))}</p>` : ""}${c.with?.length ? `<p class="soft">With ${and(c.with.map(esc))}</p>` : ""}
     <h3>Best cuisines</h3><p class="soft">Out of 100. 80 and up is worth the trip</p>
     <div class="go-for">${plates.join("")}</div>${plates.length > 6 ? `<button id="more">Show ${plates.length - 6} more</button>` : ""}
+    ${c.local || c.known ? `<h3>Known for</h3>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><div class="chips">${c.known.map(([n, t, k]) => (k === "american" ? `<span>${esc(n)} <b>${times(t)}</b></span>` : `<a href="#${k}">${esc(n)} <b>${times(t)}</b></a>`)).join("")}</div>` : ""}` : ""}
+    ${c.shops ? `<h3>Groceries and bakeries</h3><p class="soft">Communities with far more of their own shops than usual</p><div class="chips">${c.shops.map(([k, , , t]) => `<a href="#${k}">${k === "jewish-deli" ? "Kosher" : esc(explorer.byId.get(k).short)} <b>${times(t)}</b></a>`).join("")}</div>` : ""}
     ${c.punch.length ? `<h3>Punches above its weight</h3><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
     ${c.all.length ? `<h3>Every cuisine here</h3><p class="soft">${c.all.length} have a score. The rest have too little to go on.</p><div class="every">${c.all.map((r, i) => `<a href="${to(r)}"${i > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${c.all.length > 8 ? `<button id="rest">Show all ${c.all.length}</button>` : ""}` : ""}
     ${near.length ? `<h3>${c.near ? "Part of a bigger food city" : "Known for one thing"}</h3><div class="near">${near.map((t) => `<a href="#city/${t.id}">${esc(t.name)}${c.near ? "" : `<small>${esc(explorer.byId.get(t.top[0].id).short)}</small>`}</a>`).join("")}</div>` : ""}
@@ -325,7 +347,7 @@ function explainCity() {
     <h2>How city pages work</h2>
     <p><b>Best cuisines</b> shows how the whole metro area scores for each cuisine. Every score is on the same scale, so a 90 for Thai is a stronger scene than a 60 for Greek.</p>
     <p><b>Punches above its weight</b> compares the city with the whole country. 5× means that people from that culture and restaurants cooking the food are, together, about five times as common here as nationwide. Where the census doesn't count a group, it goes by restaurants alone.</p>
-    <p>Cities are metro areas, so Bellevue counts toward Seattle, and #4 means fourth among US metro areas. A town gets its own page when it is near the top of the US for something, and there #4 means fourth among smaller areas.</p>
+    <p>Cities are metro areas, so Bellevue counts toward Seattle, and #4 US metro means fourth among whole metros. A town gets its own page when it is near the top of the US for something, and there #4 means fourth among local areas, which is how the cuisine maps rank places.</p>
     <p>Small counts are shaky. A handful of restaurants can put a small city high on a list.</p>
     <p class="soft">US Census Bureau, American Community Survey 2020-2024. Restaurants from <a href="https://overturemaps.org">Overture Maps Foundation</a>, with cuisine labels from <a href="https://opensource.foursquare.com/os-places/">Foursquare OS Places</a> and restaurants' own websites. <a href="credits.html">Photo credits</a>.</p>`;
   $("#about").showModal();
@@ -342,7 +364,7 @@ async function load(entry) {
   
   drawParts();
   $(".sizes").hidden = !data.metros.length;
-  size = data.metros.length ? picked_size || "metro" : "spot";
+  size = data.metros.length ? picked_size || "spot" : "spot";
   document.querySelectorAll("[data-size]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.size === size));
   if (!data.sources.length || size === "metro") setView("best"); else drawList();
   if (mapReady) paintHexes();
@@ -493,6 +515,7 @@ async function drawMap() {
     bounds: frame(), fitBoundsOptions: { padding: room() },
     style: { version: 8, transition: { duration: 250, delay: 0 }, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#141b2e" } }] },
   });
+  map.on("move", nudge);
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "US Census Bureau, Overture Maps Foundation" }), "bottom-right");
@@ -539,7 +562,7 @@ async function drawMap() {
       const h = places().find((x) => x.id === hub.properties.id);
       canvas.style.cursor = "pointer";
       setHot(h.id);
-      tip.setLngLat([h.lon, h.lat]).setHTML(`<b>${esc(title(h))}</b><br>${Math.round(h.score)}, ${word(h.score).toLowerCase()}<br>#${h.rank} ${h.metro ? "metro area" : "smaller area"}`).addTo(map);
+      tip.setLngLat([h.lon, h.lat]).setHTML(`<b>${esc(title(h))}</b><br>${Math.round(h.score)}, ${word(h.score).toLowerCase()}<br>#${h.rank} ${h.metro ? "US metro" : "area in the US"}`).addTo(map);
       return;
     }
     canvas.style.cursor = "";
@@ -625,7 +648,8 @@ function explainAll() {
     <h2>How it works</h2>
     <p>Pick a cuisine to see where in the US it is likely to be at its best, or pick a city to see what it does best. These are predictions about places, not lists of restaurants.</p>
     <p>A place scores high when many people from that culture live nearby and many restaurants there cook the food. National chains are left out.</p>
-    <p><b>Two rankings.</b> Metro areas are scored whole: half on everyone and every restaurant in them, half on their strongest cluster. Smaller areas are towns and neighborhoods. Each grows until it holds about 300,000 people, so spread-out places aren't at a disadvantage against dense ones.</p>
+    <p><b>Two rankings.</b> Local areas are towns and neighborhoods. Each grows until it holds about 300,000 people, so every place is judged at the same size. That is what the home page means by best. Whole metros are scored in one piece, which favors the biggest ones, but their order is steadier. When the top places are too close to call, the map says so.</p>
+    <p><b>Dishes and shops.</b> Dishes to look for turn up in more restaurant names here than elsewhere. Groceries and bakeries are found by name and type, so many are missed. Both are clues about a place and aren't part of its score. City specialties come from Wikipedia's list of regional dishes.</p>
     <p><b>What a score means.</b> 80 and up is worth the trip. 60 and up is worth a detour. 40 and up is good if you're close. These cutoffs are our own call.</p>
     <p><b>One scale for everything.</b> 100 means a deep scene, with about 100 restaurants and 20,000 people from that culture in one area. Most cuisines never get there. American styles all start their best area at 90 or more, because nowhere does them better. Singaporean food is rare in the US, so its best area scores about 30. Scores say how deep a scene is. They can't taste the food.</p>
     <p>Regional cuisines often follow a language, so Hokkien uses where people speak it at home. Where the Census has no count, a map uses the wider community, such as everyone Mexican for Oaxacan food. When almost no restaurant names a cuisine, its map says it is an estimate.</p>

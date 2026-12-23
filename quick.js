@@ -13,7 +13,7 @@ export function quick(root, { base = "", here = () => null } = {}) {
   const map = (c) => (c.top ? `#${c.id}` : `food/${c.id}/`);
   const cuisine = (c) => row({ to: map(c), pic: img(c.img), name: c.short, sub: c.top ? `Best in ${c.top}` : "", score: c.score });
   const group = (head, rows) => (rows.length ? `<h3>${esc(head)}</h3>${rows.join("")}` : "");
-  const answered = ({ food, place, rows }) => group(`${food.label} in ${place.name}`, rows.map((r) => row({ to: r.to, pic: img(r.c.img), name: `${r.c.short} in ${r.city.name}`, sub: `#${r.rank} in the US`, score: r.score })))
+  const answered = ({ food, place, rows }) => group(`${food.label} in ${place.name}`, rows.map((r) => row({ to: r.to, pic: img(r.c.img), name: `${r.c.short} in ${r.city.name}`, sub: `#${r.rank} ${r.city.kind === "metro" ? "US metro" : "in the US"}`, score: r.score })))
     + (rows.length ? "" : `<p>Too little ${esc(food.c.short)} food in ${esc(place.name)} to score.</p>`) + group("Best in the US", [cuisine(food.c)]);
 
   function draw() {

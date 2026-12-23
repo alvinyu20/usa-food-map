@@ -14,7 +14,7 @@ const phone = matchMedia("(max-width:760px)");
 let all = null, tab = "cuisines", chip = null, focus = null, state = null, was = 0;
 const more = new Set();  // lists that were opened with Show all
 
-const tile = ({ to, img, name, sub, badge }) => `<a class="tile" href="${to}"><span class="dish">${img ? `<img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280">` : ""}</span>${badge ? `<em style="${ink(badge)}">${badge}</em>` : ""}<b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</a>`;
+const tile = ({ to, img, name, sub, near, badge }) => `<a class="tile" href="${to}"><span class="dish">${img ? `<img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280">` : ""}</span>${badge ? `<em style="${ink(badge)}">${badge}</em>` : ""}<b>${esc(name)}</b>${sub ? `<small>${esc(sub)}${near ? `<i>${esc(near)}</i>` : ""}</small>` : ""}</a>`;
 const dishTile = (d) => { const c = explorer.byId.get(d.c); return tile({ to: explorer.link(c), img: d.i, name: d.n, sub: c.short }); };
 
 /* A cuisine: what it is, leading to its guide, and where it's best, leading to its map */
@@ -89,7 +89,7 @@ const nested = (c) => all.cuisines.some((k) => k.parent === c.id);
 function cuisinePage() {
   if (focus) return shelf(explorer.byId.get(focus));
   const tops = all.cuisines.filter((c) => !c.parent && (!chip || world(c) === chip));
-  return `<div class="tiles">${tops.map((c) => tile({ to: nested(c) ? `#cuisines/${c.id}` : `food/${c.id}/`, img: c.img, name: c.name, sub: c.top ? `Best in ${c.top.split(",")[0]}` : "" })).join("")}</div>`;
+  return `<div class="tiles">${tops.map((c) => tile({ to: nested(c) ? `#cuisines/${c.id}` : `food/${c.id}/`, img: c.img, name: c.name, sub: c.top ? `Best in ${c.top.split(",")[0]}` : "", near: c.in })).join("")}</div>`;
 }
 const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `<h2>${esc(head)}</h2>` : ""}${more}<div class="${kind}">${tiles.join("")}</div></section>`;
 
@@ -120,7 +120,7 @@ function draw() {
 
 /* A food in a place: how it does there, then where it is strongest */
 function answered({ food, place: at, rows }) {
-  const cards = rows.map((r) => `<article class="book"><span class="dish"><img src="img/plates/${r.c.img}.webp" alt="" width="280" height="280"></span><div><b><a class="cover" href="${r.to}">${esc(r.c.short)} in ${esc(r.city.name)}</a></b><small>#${r.rank} in the US</small></div><em class="score" style="${ink(r.score)}">${r.score}</em></article>`);
+  const cards = rows.map((r) => `<article class="book"><span class="dish"><img src="img/plates/${r.c.img}.webp" alt="" width="280" height="280"></span><div><b><a class="cover" href="${r.to}">${esc(r.c.short)} in ${esc(r.city.name)}</a></b><small>#${r.rank} ${r.city.kind === "metro" ? "US metro" : "in the US"}</small></div><em class="score" style="${ink(r.score)}">${r.score}</em></article>`);
   return section(`${food.label} in ${at.name}`, cards, "books", rows.length ? "" : `<p>There is too little ${esc(food.c.short)} food in ${esc(at.name)} to score.</p>`)
     + section("Where it's best", [book(food.c)], "books");
 }

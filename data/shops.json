@@ -1,0 +1,279 @@
+{
+ "about": "Words that show which community a grocery, market or bakery serves. named: only that community. shared: a word several communities use, counted by who lives nearby. quiet: too rare or too broad to name on city pages.",
+ "kinds": "grocery|food_and_beverage_store|specialty_food|butcher|bakery|patisserie|cake|dessert|candy|confection|chocolat|produce|seafood_market|fishmonger|spice|import|delicatessen|convenience_store|/market$|supermarket|cheese_shop|pasta_store|sweets",
+ "bakery": "bakery|patisserie|cake|dessert|candy|confection|chocolat|sweets|donut|pie_shop",
+ "bakery_words": "baker(?:y|ies)|panader(?:ia|ias)|pasteler(?:ia|ias)|sweets?|mithai|patisserie|dulceria|cakes?|konditorei|padaria",
+ "named": {
+  "chinese": "chinese|china(?! ?town)|(?:ranch )?99(?: ranch)? market|99 ranch|great wall(?: super)?|hong kong|good fortune|jusgo|canton(?:ese)?|shanghai|beijing|sichuan|mooncakes?",
+  "taiwanese": "taiwan(?:ese)?|85 ?c|85 degrees",
+  "japanese": "japan(?:ese)?|mitsuwa|uwajimaya|marukai|nijiya|tokyo|osaka|kyoto|mochi",
+  "korean": "korean?|h mart|hmart|zion market|hannam|lotte|assi (?:market|plaza)|galleria market|paris baguette|tous les jours|kimchi|seoul|gangnam",
+  "vietnamese": "viet(?:nam(?:ese)?)?|sai ?gon|lee s sandwiches|hoa binh|thuan phat|my thuan|cho lon|ha ?noi|banh(?: mi)?|gio cha",
+  "thai": "thai(?:land)?|bangkok",
+  "lao": "lao(?:s|tian)?|vientiane",
+  "hmong": "hmong",
+  "cambodian": "cambodian?|khmer|phnom penh|angkor",
+  "burmese": "burm(?:a|ese)|myanmar|yangon",
+  "filipino": "filipin[oa]s?|philippines?|pinoy|seafood city|island pacific|goldilocks|red ribbon|valerio s?|manila|kababayan|pandesal|sari sari",
+  "indonesian": "indonesian?|jakarta|bali",
+  "indian": "india(?: (?:bazaa?r|grocer(?:y|ies|s)|market|spices?|sweets?|foods?|store|mart|imports?|cash).*)?$|indian (?:bazaa?r|grocer(?:y|ies|s)|market|spices?|sweets?|foods?|store|super.*)|patel|desi|bharat|apna|apni|swagat|namaste|bombay|mumbai|delhi|hyderabad|kerala|gujarat|mithai|subzi|sabzi|punjab|mirchi|masala|ganesh|triveni",
+  "pakistani": "pakistani?|karachi|lahore|zabiha",
+  "bangladeshi": "bangla(?:desh(?:i)?)?|dhaka|bengal|sylhet",
+  "nepali": "nepal(?:i|ese)?|himalayan?|kathmandu|everest|gurkha|namaste nepal",
+  "sri-lankan": "sri lankan?|ceylon",
+  "afghan": "afghan(?:istan)?|kabul|khyber|maiwand|kandahar",
+  "middle-eastern": "middle east(?:ern)?|arab(?:ic|ian)?|mediterranean|baklava|jerusalem|aladdin s?|sahara",
+  "lebanese": "leban(?:on|ese)|beirut|phoenicia|shatila",
+  "palestinian": "palestin(?:e|ian)",
+  "syrian": "syrian?|damascus|aleppo",
+  "iraqi": "iraqi?|baghdad|babylon",
+  "yemeni": "yemeni?|sana ?a",
+  "egyptian": "egypt(?:ian)?|cairo|nile",
+  "persian": "persian?|iran(?:ian)?|tehran|shiraz|parsian?|tavazo|isfahan",
+  "turkish": "turk(?:ish|iye)?|istanbul|anatolian?|gulluoglu",
+  "armenian": "armenian?|yerevan|ararat|lavash",
+  "ethiopian": "ethiopian?|habesha|injera|addis|merkato|abyssinian?",
+  "somali": "somali?|mogadishu",
+  "nigerian": "nigerian?|lagos|naija",
+  "ghanaian": "ghana(?:ian)?|accra|kumasi|makola",
+  "italian": "italian?|salumeria|biscotti|cannoli|sicilian?|napoli|pastificio|panettone",
+  "greek": "greek|hellas|hellenic|athens|athenian|titan foods",
+  "polish": "pol(?:ish|ska|ski|skie|and)|krakow|krakus|warsaw|delikatesy|kielbas[ay]|pierogi|syrena",
+  "ukrainian": "ukrainian?|ukraine|kyiv|kiev|odess?a|lviv",
+  "russian": "russian?|moscow|gastronom|netcost|matryoshka|berezka|kalinka",
+  "bosnian": "bosn(?:a|ia|ian)|balkan|sarajevo",
+  "romanian-and-moldovan": "roman(?:ia|ian)|moldova|bucharest|transylvania",
+  "german": "german|bavarian|konditorei|wurst(?:haus)?",
+  "portuguese": "portug(?:al|uese|alia)|lisbon|lisboa|azor(?:es|ean)",
+  "scandinavian-and-finnish": "scandinavian|swedish|norwegian|danish (?:bakery|baker)|lefse",
+  "british": "british|english (?:tea|bakery|market)",
+  "irish": "irish (?:bakery|import|store|shop|market|butcher)",
+  "mexican": "mexic(?:o|an|ana|ano|anos)|tortiller(?:ia|ias)|michoacana?|jalisco|oaxaca|oaxaquena?|guerrero|puebla|tapatio|azteca|guadalajara|zacatecas|guanajuato|northgate(?: market| gonzalez)?|vallarta super.*|cardenas market.*|mi pueblo|la bonita|churros?",
+  "salvadoran": "salvador(?:ena|eno|ean)?|cuscatlan|quesadilla salvadorena|san miguel",
+  "guatemalan": "guatemal(?:a|teca|teco|tecan)|chapin(?:a|es)?|quetzal",
+  "honduran": "hondur(?:as|ena|eno|an)|catrach[oa]",
+  "nicaraguan": "nicaragua|nica",
+  "cuban": "cuban?[ao]?|havana|habana|vicky bakery|porto s|pinecrest bakery|pastelitos?|sedano s?",
+  "puerto-rican": "puerto ric(?:o|an)|boricua|borinquen|borincana",
+  "dominican": "dominican[ao]?|quisqueya|cibao|bizcocho",
+  "colombian": "colombian?[ao]?|pandebono|bogota|medellin|antioquia",
+  "venezuelan": "venezuel(?:a|an|ana)|caracas",
+  "peruvian": "peru(?:ano|ana|vian)?|inca",
+  "ecuadorian": "ecuador(?:ian)?|ecuatorian[ao]|quito",
+  "argentine": "argentin(?:a|e|ian|o)|buenos aires|alfajor(?:es)?",
+  "brazilian": "bra[sz]il(?:ian|eira|eiro)?|padaria|brigadeiro",
+  "jamaican": "jamaican?|kingston|golden krust|patt(?:y|ies)",
+  "haitian": "haitian?|port au prince|kreyol",
+  "trinidadian": "trini(?:dad(?:ian)?)?|tobago",
+  "guyanese-and-surinamese": "guyan(?:a|ese)|sybil s?",
+  "jewish-deli": "kosher|glatt|jewish|challah|babka|rugelach"
+ },
+ "tags": {
+  "mexican": "mexican_grocery",
+  "indian": "indian_grocery|indian_sweets",
+  "korean": "korean_grocery",
+  "japanese": "japanese_grocery|japanese_confection",
+  "russian": "russian_grocery",
+  "jewish-deli": "kosher_grocery"
+ },
+ "shared": [
+  {
+   "words": "panader(?:ia|ias)|pasteler(?:ia|ias)|carnicer(?:ia|ias)|supermercados?|mercad(?:o|ito)|tiendas?|tiendita|dulceria|abarrotes|latin[oa]?s?|hispan[oa]s?|bodega|la (?:favorita|esperanza|mexicana)",
+   "people": {
+    "mexican": [
+     "B03001_004E"
+    ],
+    "salvadoran": [
+     "B03001_014E"
+    ],
+    "guatemalan": [
+     "B03001_010E"
+    ],
+    "honduran": [
+     "B03001_011E"
+    ],
+    "nicaraguan": [
+     "B03001_012E"
+    ],
+    "cuban": [
+     "B03001_006E"
+    ],
+    "puerto-rican": [
+     "B03001_005E"
+    ],
+    "dominican": [
+     "B03001_007E"
+    ],
+    "colombian": [
+     "B03001_020E"
+    ],
+    "venezuelan": [
+     "B03001_025E"
+    ],
+    "peruvian": [
+     "B03001_023E"
+    ],
+    "ecuadorian": [
+     "B03001_021E"
+    ],
+    "argentine": [
+     "B03001_017E"
+    ]
+   }
+  },
+  {
+   "words": "asian?|oriental|orient|far east",
+   "tags": "asian_grocery",
+   "people": {
+    "chinese": [
+     "B02018_002E"
+    ],
+    "taiwanese": [
+     "B02018_008E"
+    ],
+    "japanese": [
+     "B02018_004E"
+    ],
+    "korean": [
+     "B02018_005E"
+    ],
+    "vietnamese": [
+     "B02018_019E"
+    ],
+    "thai": [
+     "B02018_018E"
+    ],
+    "lao": [
+     "B02018_014E"
+    ],
+    "hmong": [
+     "B02018_003E"
+    ],
+    "cambodian": [
+     "B02018_011E"
+    ],
+    "burmese": [
+     "B02018_010E"
+    ],
+    "filipino": [
+     "B02018_012E"
+    ],
+    "indonesian": [
+     "B02018_013E"
+    ]
+   }
+  },
+  {
+   "words": "halal",
+   "people": {
+    "pakistani": [
+     "B02018_025E"
+    ],
+    "bangladeshi": [
+     "B02018_022E"
+    ],
+    "afghan": [
+     "B02018_029E"
+    ],
+    "somali": [
+     "B02023_012E"
+    ],
+    "yemeni": [
+     "B02024_049E"
+    ],
+    "iraqi": [
+     "B02024_042E",
+     "B02024_038E",
+     "B02024_039E"
+    ],
+    "egyptian": [
+     "B02024_040E"
+    ],
+    "syrian": [
+     "B02024_048E"
+    ],
+    "palestinian": [
+     "B02024_047E"
+    ],
+    "turkish": [
+     "B02024_033E"
+    ]
+   }
+  },
+  {
+   "words": "africa(?:n|ine)?|afro",
+   "people": {
+    "ethiopian": [
+     "B02023_006E"
+    ],
+    "somali": [
+     "B02023_012E"
+    ],
+    "nigerian": [
+     "B02023_010E"
+    ],
+    "ghanaian": [
+     "B02023_007E"
+    ]
+   }
+  },
+  {
+   "words": "euro(?:pean|pa)?|slavic|international deli|east europe(?:an)?",
+   "people": {
+    "polish": [
+     "B02024_022E"
+    ],
+    "ukrainian": [
+     "B02024_034E"
+    ],
+    "russian": [
+     "B02024_025E"
+    ],
+    "bosnian": [
+     "B02024_006E"
+    ],
+    "romanian-and-moldovan": [
+     "B02024_024E"
+    ]
+   }
+  },
+  {
+   "words": "caribbean|west indian|tropical (?:foods?|market|grocery)|island (?:grocery|market)",
+   "people": {
+    "jamaican": [
+     "B02023_017E"
+    ],
+    "haitian": [
+     "B02023_016E"
+    ],
+    "trinidadian": [
+     "B02023_018E"
+    ],
+    "guyanese-and-surinamese": [
+     "B04006_045E"
+    ]
+   }
+  }
+ ],
+ "quiet": [
+  "american",
+  "british",
+  "british-german-and-nordic",
+  "burmese-cambodian-and-lao",
+  "central-american",
+  "central-asian",
+  "cuban-puerto-rican-and-dominican",
+  "eastern-european",
+  "ethiopian-and-eritrean",
+  "irish",
+  "italian",
+  "jamaican-haitian-and-trinidadian",
+  "malaysian-singaporean-and-indonesian",
+  "middle-eastern",
+  "other-african",
+  "other-south-american",
+  "other-south-asian",
+  "pacific",
+  "scandinavian-and-finnish"
+ ]
+}

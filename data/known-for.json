@@ -1,0 +1,1231 @@
+{
+ "about": "words: dishes to look for in restaurant names (p is a pattern, c the map each belongs to). local: dishes a city is known for, from Wikipedia's List of regional dishes of the United States and the articles it links to.",
+ "words": [
+  {
+   "n": "Roast beef",
+   "p": "roast beef",
+   "c": "american"
+  },
+  {
+   "n": "Coney dogs",
+   "p": "coneys?",
+   "c": "american"
+  },
+  {
+   "n": "Hot dogs",
+   "p": "hot ?dogs?",
+   "c": "american"
+  },
+  {
+   "n": "Italian beef",
+   "p": "italian beef",
+   "c": "italian-american"
+  },
+  {
+   "n": "Cheesesteaks",
+   "p": "cheese ?steaks?",
+   "c": "american"
+  },
+  {
+   "n": "Hoagies",
+   "p": "hoagies?",
+   "c": "american"
+  },
+  {
+   "n": "Soft pretzels",
+   "p": "pretzels?",
+   "c": "american"
+  },
+  {
+   "n": "Bagels",
+   "p": "bagels?",
+   "c": "jewish-deli"
+  },
+  {
+   "n": "Crabs",
+   "p": "crabs?(?! rangoon)",
+   "c": "american"
+  },
+  {
+   "n": "Crab cakes",
+   "p": "crab ?cakes?",
+   "c": "american"
+  },
+  {
+   "n": "Pit beef",
+   "p": "pit beef",
+   "c": "barbecue"
+  },
+  {
+   "n": "Lobster",
+   "p": "lobsters?",
+   "c": "american"
+  },
+  {
+   "n": "Clams",
+   "p": "clams?",
+   "c": "american"
+  },
+  {
+   "n": "Chowder",
+   "p": "chowders?",
+   "c": "american"
+  },
+  {
+   "n": "Oysters",
+   "p": "oysters?",
+   "c": "american"
+  },
+  {
+   "n": "Fish fry",
+   "p": "fish fry",
+   "c": "american"
+  },
+  {
+   "n": "Fried fish",
+   "p": "(?:fried|fresh|jumbo) fish",
+   "c": "soul-food"
+  },
+  {
+   "n": "Crawfish",
+   "p": "craw ?fish",
+   "c": "viet-cajun"
+  },
+  {
+   "n": "Boudin",
+   "p": "boudin",
+   "c": "cajun-and-creole"
+  },
+  {
+   "n": "Po'boys",
+   "p": "po ?boys?",
+   "c": "cajun-and-creole"
+  },
+  {
+   "n": "Gumbo",
+   "p": "gumbo",
+   "c": "cajun-and-creole"
+  },
+  {
+   "n": "Beignets",
+   "p": "beignets?",
+   "c": "cajun-and-creole"
+  },
+  {
+   "n": "Snoballs",
+   "p": "sno ?balls?",
+   "c": "cajun-and-creole"
+  },
+  {
+   "n": "Shave ice",
+   "p": "shaved? ice",
+   "c": "hawaiian"
+  },
+  {
+   "n": "Wings",
+   "p": "wings?",
+   "c": "soul-food"
+  },
+  {
+   "n": "Hot chicken",
+   "p": "(?:hot|nashville) chicken",
+   "c": "soul-food"
+  },
+  {
+   "n": "Fried chicken",
+   "p": "fried chicken",
+   "c": "soul-food"
+  },
+  {
+   "n": "Biscuits",
+   "p": "biscuits?",
+   "c": "american"
+  },
+  {
+   "n": "Catfish",
+   "p": "cat ?fish",
+   "c": "soul-food"
+  },
+  {
+   "n": "Brisket",
+   "p": "brisket",
+   "c": "barbecue"
+  },
+  {
+   "n": "Ribs",
+   "p": "ribs?",
+   "c": "barbecue"
+  },
+  {
+   "n": "Donuts",
+   "p": "dou?gh?nuts?",
+   "c": "american"
+  },
+  {
+   "n": "Kolaches",
+   "p": "kolaches?",
+   "c": "tex-mex"
+  },
+  {
+   "n": "Custard",
+   "p": "custard",
+   "c": "american"
+  },
+  {
+   "n": "Pancakes",
+   "p": "pancakes?",
+   "c": "american"
+  },
+  {
+   "n": "Pasties",
+   "p": "past(?:y|ies)",
+   "c": "british"
+  },
+  {
+   "n": "Pierogi",
+   "p": "pierog(?:i|y|ies|ie)",
+   "c": "polish"
+  },
+  {
+   "n": "Gyros",
+   "p": "gyros?",
+   "c": "greek"
+  },
+  {
+   "n": "Kabobs",
+   "p": "k[ae]b[aou]b?s?",
+   "c": "middle-eastern"
+  },
+  {
+   "n": "Shawarma",
+   "p": "sh[ae]warma",
+   "c": "middle-eastern"
+  },
+  {
+   "n": "Falafel",
+   "p": "falafel",
+   "c": "middle-eastern"
+  },
+  {
+   "n": "Halal food",
+   "p": "halal",
+   "c": "middle-eastern"
+  },
+  {
+   "n": "Subs",
+   "p": "subs?",
+   "c": "american"
+  },
+  {
+   "n": "Chop suey",
+   "p": "chop suey",
+   "c": "chinese-american"
+  },
+  {
+   "n": "Chow mein",
+   "p": "chow mein",
+   "c": "chinese-american"
+  },
+  {
+   "n": "Dim sum",
+   "p": "dim ?sum",
+   "c": "cantonese-and-hong-kong"
+  },
+  {
+   "n": "Dumplings",
+   "p": "dumplings?",
+   "c": "chinese"
+  },
+  {
+   "n": "Hot pot",
+   "p": "hot ?pot",
+   "c": "chinese"
+  },
+  {
+   "n": "Hand-pulled noodles",
+   "p": "(?:hand pulled|lanzhou|la ?mian)",
+   "c": "chinese"
+  },
+  {
+   "n": "Noodles",
+   "p": "noodles?",
+   "c": "chinese"
+  },
+  {
+   "n": "Congee",
+   "p": "congee",
+   "c": "cantonese-and-hong-kong"
+  },
+  {
+   "n": "Mala",
+   "p": "mala",
+   "c": "sichuan"
+  },
+  {
+   "n": "Bubble tea",
+   "p": "boba|bubble tea",
+   "c": "taiwanese"
+  },
+  {
+   "n": "Teriyaki",
+   "p": "teriyaki",
+   "c": "japanese-american"
+  },
+  {
+   "n": "Hibachi",
+   "p": "hibachi",
+   "c": "japanese-american"
+  },
+  {
+   "n": "Sushi",
+   "p": "sushi",
+   "c": "japanese"
+  },
+  {
+   "n": "Ramen",
+   "p": "ramen",
+   "c": "japanese"
+  },
+  {
+   "n": "Udon",
+   "p": "udon",
+   "c": "japanese"
+  },
+  {
+   "n": "Omakase",
+   "p": "omakase",
+   "c": "japanese"
+  },
+  {
+   "n": "Poke",
+   "p": "pok[ei]",
+   "c": "hawaiian"
+  },
+  {
+   "n": "Musubi",
+   "p": "musubi",
+   "c": "hawaiian"
+  },
+  {
+   "n": "Malasadas",
+   "p": "malasadas?",
+   "c": "hawaiian"
+  },
+  {
+   "n": "Korean barbecue",
+   "p": "korean b(?:ar)? ?b ?q",
+   "c": "korean"
+  },
+  {
+   "n": "Korean fried chicken",
+   "p": "(?:bb ?q|bonchon|korean fried) chicken",
+   "c": "korean"
+  },
+  {
+   "n": "Tofu",
+   "p": "tofu|soondubu",
+   "c": "korean"
+  },
+  {
+   "n": "Kimbap",
+   "p": "[gk]imbap",
+   "c": "korean"
+  },
+  {
+   "n": "Pho",
+   "p": "pho",
+   "c": "vietnamese"
+  },
+  {
+   "n": "Banh mi",
+   "p": "banh mi",
+   "c": "vietnamese"
+  },
+  {
+   "n": "Com tam",
+   "p": "com tam",
+   "c": "southern-vietnamese"
+  },
+  {
+   "n": "Bun bo Hue",
+   "p": "bun bo(?: hue)?",
+   "c": "hue-and-central-vietnamese"
+  },
+  {
+   "n": "Vietnamese coffee",
+   "p": "ca ?phe",
+   "c": "vietnamese"
+  },
+  {
+   "n": "Chaat",
+   "p": "chaat",
+   "c": "indian"
+  },
+  {
+   "n": "Dosa",
+   "p": "dosas?",
+   "c": "tamil-and-chettinad"
+  },
+  {
+   "n": "Biryani",
+   "p": "biryanis?",
+   "c": "indian"
+  },
+  {
+   "n": "Tandoori",
+   "p": "tandoor[i]?",
+   "c": "indian"
+  },
+  {
+   "n": "Curry",
+   "p": "curry",
+   "c": "indian"
+  },
+  {
+   "n": "Momo",
+   "p": "momos?",
+   "c": "nepali"
+  },
+  {
+   "n": "Pupusas",
+   "p": "pupusas?|pupuseria",
+   "c": "salvadoran"
+  },
+  {
+   "n": "Tacos",
+   "p": "tacos?",
+   "c": "mexican"
+  },
+  {
+   "n": "Birria",
+   "p": "birri(?:a|eria)",
+   "c": "jaliscan"
+  },
+  {
+   "n": "Barbacoa",
+   "p": "barbacoa",
+   "c": "mexican"
+  },
+  {
+   "n": "Carnitas",
+   "p": "carnitas",
+   "c": "michoacan"
+  },
+  {
+   "n": "Mariscos",
+   "p": "mariscos",
+   "c": "sinaloan-and-mariscos"
+  },
+  {
+   "n": "Ostionerias",
+   "p": "ostioneria",
+   "c": "mexican"
+  },
+  {
+   "n": "Tortas",
+   "p": "tortas?",
+   "c": "mexican"
+  },
+  {
+   "n": "Tamales",
+   "p": "tamales?",
+   "c": "mexican"
+  },
+  {
+   "n": "Carne asada",
+   "p": "(?:carnes? asadas?|asadero)",
+   "c": "sonoran"
+  },
+  {
+   "n": "Burritos",
+   "p": "burritos?",
+   "c": "mexican"
+  },
+  {
+   "n": "Sonoran hot dogs",
+   "p": "hot ?dogs? (?:estilo )?sonora|sonoran hot ?dogs?",
+   "c": "sonoran"
+  },
+  {
+   "n": "Fish tacos",
+   "p": "fish tacos?",
+   "c": "baja"
+  },
+  {
+   "n": "Menudo",
+   "p": "menudo",
+   "c": "mexican"
+  },
+  {
+   "n": "Pozole",
+   "p": "pozole(?:ria)?",
+   "c": "mexican"
+  },
+  {
+   "n": "Elotes",
+   "p": "elotes?",
+   "c": "mexican"
+  },
+  {
+   "n": "Raspados",
+   "p": "raspados?|refresqueria",
+   "c": "mexican"
+  },
+  {
+   "n": "Paletas",
+   "p": "palet(?:as?|eria)",
+   "c": "michoacan"
+  },
+  {
+   "n": "Gorditas",
+   "p": "gorditas?",
+   "c": "mexican"
+  },
+  {
+   "n": "Pollo asado",
+   "p": "pollos? (?:asados?|al carbon|regio)",
+   "c": "northern-and-norteno"
+  },
+  {
+   "n": "Breakfast tacos",
+   "p": "breakfast tacos?",
+   "c": "tex-mex"
+  },
+  {
+   "n": "Green chile",
+   "p": "green chil[ei]",
+   "c": "new-mexican"
+  },
+  {
+   "n": "Fritanga",
+   "p": "fritanga",
+   "c": "nicaraguan"
+  },
+  {
+   "n": "Ceviche",
+   "p": "ceviche?s?",
+   "c": "peruvian"
+  },
+  {
+   "n": "Pollo a la brasa",
+   "p": "pollo (?:a la brasa|rico)|peruvian chicken",
+   "c": "peruvian"
+  },
+  {
+   "n": "Arepas",
+   "p": "arep(?:as?|era)",
+   "c": "venezuelan"
+  },
+  {
+   "n": "Empanadas",
+   "p": "empanadas?",
+   "c": "other-south-american"
+  },
+  {
+   "n": "Lechon",
+   "p": "lechon(?:era)?",
+   "c": "puerto-rican"
+  },
+  {
+   "n": "Pinchos",
+   "p": "pinchos?",
+   "c": "puerto-rican"
+  },
+  {
+   "n": "Mofongo",
+   "p": "mofongo",
+   "c": "puerto-rican"
+  },
+  {
+   "n": "Cuban coffee",
+   "p": "cafecito",
+   "c": "cuban"
+  },
+  {
+   "n": "Jerk chicken",
+   "p": "jerk",
+   "c": "jamaican"
+  },
+  {
+   "n": "Patties",
+   "p": "patt(?:y|ies)",
+   "c": "jamaican"
+  },
+  {
+   "n": "Roti",
+   "p": "roti",
+   "c": "jamaican-haitian-and-trinidadian"
+  },
+  {
+   "n": "Griot",
+   "p": "griot",
+   "c": "haitian"
+  },
+  {
+   "n": "Pastelitos",
+   "p": "pastelitos?",
+   "c": "cuban"
+  },
+  {
+   "n": "Pao de queijo",
+   "p": "pao de queijo",
+   "c": "brazilian"
+  },
+  {
+   "n": "Churrasco",
+   "p": "churrasc(?:o|aria)",
+   "c": "brazilian"
+  },
+  {
+   "n": "Injera",
+   "p": "injera",
+   "c": "ethiopian"
+  },
+  {
+   "n": "Suya",
+   "p": "suya",
+   "c": "nigerian"
+  },
+  {
+   "n": "Banitsa",
+   "p": "banitsa",
+   "c": "bulgarian-and-macedonian"
+  },
+  {
+   "n": "Burek",
+   "p": "bureks?",
+   "c": "bosnian"
+  },
+  {
+   "n": "Cheese curds",
+   "p": "curds?",
+   "c": "american"
+  },
+  {
+   "n": "Bratwurst",
+   "p": "brats?(?:wurst)?",
+   "c": "german"
+  },
+  {
+   "n": "Pizza",
+   "p": "pizz(?:a|eria|as)",
+   "c": "italian"
+  },
+  {
+   "n": "Neapolitan pizza",
+   "p": "(?:napoletana|neapolitan|napoli)",
+   "c": "neapolitan"
+  },
+  {
+   "n": "Pizza by the slice",
+   "p": "slices?",
+   "c": "italian"
+  },
+  {
+   "n": "Cannoli",
+   "p": "cannolis?",
+   "c": "sicilian"
+  },
+  {
+   "n": "Espresso",
+   "p": "espresso",
+   "c": "italian"
+  },
+  {
+   "n": "Chili",
+   "p": "chili(?:s)?",
+   "c": "american"
+  },
+  {
+   "n": "Seafood boils",
+   "p": "(?:boil(?:ing|s)?|juicy) (?:crab|seafood|crawfish|shrimp)|(?:crab|seafood|crawfish|shrimp) boils?",
+   "c": "viet-cajun"
+  },
+  {
+   "n": "Shrimp",
+   "p": "shrimp",
+   "c": "american"
+  },
+  {
+   "n": "Meat pies",
+   "p": "meat pies?",
+   "c": "cajun-and-creole"
+  },
+  {
+   "n": "Kava",
+   "p": "kava",
+   "c": "pacific"
+  },
+  {
+   "n": "Burgers",
+   "p": "burgers?|hamburgers?",
+   "c": "american"
+  },
+  {
+   "n": "Steak sandwiches",
+   "p": "steaks? (?:and )?(?:hoagies|subs|sandwich)",
+   "c": "american"
+  },
+  {
+   "n": "Pastrami",
+   "p": "pastrami",
+   "c": "jewish-deli"
+  },
+  {
+   "n": "Corned beef",
+   "p": "corned beef",
+   "c": "jewish-deli"
+  },
+  {
+   "n": "Plate lunch",
+   "p": "plate lunch",
+   "c": "hawaiian"
+  },
+  {
+   "n": "Tapas",
+   "p": "tapas",
+   "c": "spanish"
+  },
+  {
+   "n": "Cider donuts",
+   "p": "cider",
+   "c": "american"
+  }
+ ],
+ "local": {
+  "new-york-ny": [
+   [
+    "Bacon, egg and cheese",
+    "The corner-deli breakfast"
+   ],
+   [
+    "Chopped cheese",
+    "Chopped beef and melted cheese on a hero, from the bodegas"
+   ],
+   [
+    "Pastrami on rye",
+    "Hand-sliced, with spicy brown mustard"
+   ],
+   [
+    "Halal over rice",
+    "Street-cart chicken or lamb over yellow rice"
+   ]
+  ],
+  "boston-ma": [
+   [
+    "Lobster roll",
+    "Lobster in a toasted bun, cold or buttered"
+   ],
+   [
+    "Boston cream pie",
+    "Custard-filled cake under chocolate"
+   ],
+   [
+    "Baked beans",
+    "Slow-baked with molasses and pork"
+   ]
+  ],
+  "philadelphia-pa": [
+   [
+    "Cheesesteak",
+    "Thin-sliced beef and cheese on a long roll"
+   ],
+   [
+    "Roast pork sandwich",
+    "With provolone and broccoli rabe"
+   ],
+   [
+    "Water ice",
+    "Smooth Italian ice, scooped soft"
+   ]
+  ],
+  "pittsburgh-pa": [
+   [
+    "Primanti-style sandwich",
+    "With the fries and slaw inside"
+   ],
+   [
+    "Pittsburgh salad",
+    "A salad with fries on top"
+   ],
+   [
+    "Turkey Devonshire",
+    "Open-faced, under cheese sauce"
+   ]
+  ],
+  "baltimore-md": [
+   [
+    "Pit beef",
+    "Charred over charcoal, sliced rare on a roll"
+   ],
+   [
+    "Crab soup",
+    "Spicy, with blue crab and tomato"
+   ]
+  ],
+  "washington-dc": [
+   [
+    "Half-smoke",
+    "A coarse, spicy sausage under chili"
+   ]
+  ],
+  "buffalo-ny": [
+   [
+    "Buffalo wings",
+    "Fried, then tossed in hot sauce and butter"
+   ],
+   [
+    "Beef on weck",
+    "Roast beef and horseradish on a salty caraway roll"
+   ]
+  ],
+  "rochester-ny": [
+   [
+    "Garbage Plate",
+    "Two mains and two sides under meat sauce"
+   ],
+   [
+    "White hots",
+    "Mild, uncured pork sausage"
+   ]
+  ],
+  "syracuse-ny": [
+   [
+    "Salt potatoes",
+    "New potatoes boiled in very salty water"
+   ]
+  ],
+  "utica-ny": [
+   [
+    "Chicken riggies",
+    "Rigatoni and chicken in a spicy pink sauce"
+   ]
+  ],
+  "binghamton-ny": [
+   [
+    "Spiedies",
+    "Marinated, grilled cubes of meat on soft bread"
+   ]
+  ],
+  "trenton-nj": [
+   [
+    "Tomato pie",
+    "Cheese first, sauce on top"
+   ]
+  ],
+  "atlantic-city-nj": [
+   [
+    "Salt water taffy",
+    "Sold on the boardwalk since the 1880s"
+   ]
+  ],
+  "new-haven-ct": [
+   [
+    "Apizza",
+    "Thin, charred and chewy pizza"
+   ]
+  ],
+  "providence-ri": [
+   [
+    "Hot wieners",
+    "Small dogs with meat sauce, mustard and onion"
+   ],
+   [
+    "Stuffed clams",
+    "Baked in the shell with breadcrumbs"
+   ]
+  ],
+  "fall-river-ma": [
+   [
+    "Chow mein sandwich",
+    "Crisp noodles and gravy on a bun"
+   ]
+  ],
+  "chicago-il": [
+   [
+    "Italian beef",
+    "Thin roast beef on a roll, dipped in its juices"
+   ],
+   [
+    "Deep-dish pizza",
+    "Baked in a pan, sauce on top"
+   ],
+   [
+    "Chicago dog",
+    "Mustard, relish and peppers, never ketchup"
+   ],
+   [
+    "Jibarito",
+    "A sandwich on fried plantains instead of bread"
+   ]
+  ],
+  "detroit-mi": [
+   [
+    "Coney dog",
+    "Topped with chili, mustard and onions"
+   ],
+   [
+    "Detroit-style pizza",
+    "Thick, square and crisp at the edges"
+   ]
+  ],
+  "flint-mi": [
+   [
+    "Flint coney",
+    "Topped with a dry, finely ground beef"
+   ]
+  ],
+  "cleveland-oh": [
+   [
+    "Polish Boy",
+    "Kielbasa on a bun with fries, slaw and barbecue sauce"
+   ]
+  ],
+  "cincinnati-oh": [
+   [
+    "Cincinnati chili",
+    "Spiced meat sauce over spaghetti, piled with cheese"
+   ],
+   [
+    "Goetta",
+    "Fried slices of pork, beef and oats"
+   ]
+  ],
+  "youngstown-oh": [
+   [
+    "Brier Hill pizza",
+    "Thick sauce, peppers and Romano"
+   ]
+  ],
+  "indianapolis-in": [
+   [
+    "Breaded pork tenderloin",
+    "Pounded thin and far wider than its bun"
+   ]
+  ],
+  "fort-wayne-in": [
+   [
+    "Fort Wayne coney",
+    "Small dogs with meat sauce and onions"
+   ]
+  ],
+  "evansville-in": [
+   [
+    "Fried-brain sandwich",
+    "An old river-town specialty, now rare"
+   ]
+  ],
+  "springfield-il": [
+   [
+    "Horseshoe",
+    "Meat and fries on toast under cheese sauce"
+   ]
+  ],
+  "davenport-ia": [
+   [
+    "Quad Cities pizza",
+    "Malty crust cut into strips"
+   ]
+  ],
+  "des-moines-ia": [
+   [
+    "Steak de Burgo",
+    "Tenderloin with butter, garlic and herbs"
+   ]
+  ],
+  "sioux-city-ia": [
+   [
+    "Loose meat sandwich",
+    "Seasoned ground beef on a bun, no sauce"
+   ]
+  ],
+  "omaha-ne": [
+   [
+    "Reuben",
+    "Corned beef, sauerkraut and Swiss. New York claims it too"
+   ]
+  ],
+  "lincoln-ne": [
+   [
+    "Runza",
+    "A bread pocket of beef and cabbage"
+   ]
+  ],
+  "minneapolis-mn": [
+   [
+    "Juicy Lucy",
+    "A burger with the cheese melted inside"
+   ]
+  ],
+  "green-bay-wi": [
+   [
+    "Booyah",
+    "A thick stew cooked in huge kettles"
+   ]
+  ],
+  "sheboygan-wi": [
+   [
+    "Sheboygan brats",
+    "Charcoal-grilled, on a hard roll"
+   ]
+  ],
+  "milwaukee-wi": [
+   [
+    "Beer brats",
+    "Simmered in beer, then grilled"
+   ]
+  ],
+  "st-louis-mo": [
+   [
+    "Toasted ravioli",
+    "Breaded and deep-fried"
+   ],
+   [
+    "St. Louis pizza",
+    "Cracker-thin, with Provel cheese"
+   ],
+   [
+    "Gooey butter cake",
+    "Flat, dense and very sweet"
+   ],
+   [
+    "St. Paul sandwich",
+    "An egg foo young patty on white bread"
+   ]
+  ],
+  "kansas-city-mo": [
+   [
+    "Kansas City barbecue",
+    "Slow-smoked, with a thick, sweet sauce"
+   ],
+   [
+    "Burnt ends",
+    "Crusty, smoky chunks of brisket"
+   ]
+  ],
+  "springfield-mo": [
+   [
+    "Cashew chicken",
+    "Fried chicken in brown sauce with cashews"
+   ]
+  ],
+  "memphis-tn": [
+   [
+    "Memphis ribs",
+    "Pit-cooked pork, dry-rubbed or wet"
+   ],
+   [
+    "Barbecue spaghetti",
+    "Topped with smoked pork and sauce"
+   ]
+  ],
+  "nashville-tn": [
+   [
+    "Hot chicken",
+    "Fried, then painted with cayenne"
+   ]
+  ],
+  "louisville-ky": [
+   [
+    "Hot brown",
+    "Open-faced turkey under bubbling cheese sauce"
+   ],
+   [
+    "Rolled oysters",
+    "A few at a time, battered and fried"
+   ]
+  ],
+  "atlanta-ga": [
+   [
+    "Lemon pepper wings",
+    "Fried, buttery and tangy"
+   ]
+  ],
+  "savannah-ga": [
+   [
+    "Red rice",
+    "Cooked with tomato and smoked meat"
+   ]
+  ],
+  "charleston-sc": [
+   [
+    "She-crab soup",
+    "Creamy, with crab roe and sherry"
+   ],
+   [
+    "Shrimp and grits",
+    "Once a fisherman's breakfast"
+   ]
+  ],
+  "winston-salem-nc": [
+   [
+    "Moravian sugar cake",
+    "Yeast cake with butter and cinnamon"
+   ],
+   [
+    "Moravian chicken pie",
+    "Just chicken, broth and crust"
+   ]
+  ],
+  "tampa-fl": [
+   [
+    "Cuban sandwich",
+    "Tampa adds salami"
+   ],
+   [
+    "Deviled crab",
+    "A spicy crab croquette from Ybor City"
+   ]
+  ],
+  "miami-fl": [
+   [
+    "Cuban sandwich",
+    "Ham, roast pork, Swiss and pickles, pressed"
+   ]
+  ],
+  "new-orleans-la": [
+   [
+    "Muffuletta",
+    "Italian meats, cheese and olive salad on a round loaf"
+   ],
+   [
+    "Po'boy",
+    "Fried seafood or roast beef on French bread"
+   ],
+   [
+    "Yaka mein",
+    "Beef noodle soup with Creole spice"
+   ],
+   [
+    "Bananas Foster",
+    "Bananas flamed in rum over ice cream"
+   ]
+  ],
+  "lafayette-la": [
+   [
+    "Boudin",
+    "Rice-and-pork sausage"
+   ],
+   [
+    "Rice and gravy",
+    "Slow-cooked meat gravy over rice"
+   ]
+  ],
+  "austin-tx": [
+   [
+    "Central Texas barbecue",
+    "Brisket with little more than salt, pepper and smoke"
+   ]
+  ],
+  "houston-tx": [
+   [
+    "Viet-Cajun crawfish",
+    "Boiled Cajun style, tossed in garlic butter"
+   ]
+  ],
+  "san-antonio-tx": [
+   [
+    "Puffy tacos",
+    "The shell is fried until it puffs up"
+   ]
+  ],
+  "denver-co": [
+   [
+    "Denver sandwich",
+    "An omelet with ham, onion and pepper, on bread"
+   ]
+  ],
+  "boise-id": [
+   [
+    "Finger steaks",
+    "Battered, deep-fried strips of steak"
+   ]
+  ],
+  "salt-lake-city-ut": [
+   [
+    "Pastrami burger",
+    "A cheeseburger piled with pastrami"
+   ],
+   [
+    "Funeral potatoes",
+    "Cheesy hash-brown casserole"
+   ]
+  ],
+  "tucson-az": [
+   [
+    "Sonoran hot dog",
+    "Wrapped in bacon, with beans and salsa"
+   ]
+  ],
+  "santa-maria-ca": [
+   [
+    "Santa Maria barbecue",
+    "Tri-tip grilled over red oak"
+   ]
+  ],
+  "los-angeles-ca": [
+   [
+    "French dip",
+    "Roast beef on a roll, dipped in juices"
+   ],
+   [
+    "Korean taco",
+    "Made famous by food trucks"
+   ],
+   [
+    "Cobb salad",
+    "Invented in Hollywood"
+   ]
+  ],
+  "san-diego-ca": [
+   [
+    "Carne asada fries",
+    "Fries under steak, cheese and guacamole"
+   ],
+   [
+    "California burrito",
+    "With the fries inside"
+   ]
+  ],
+  "san-francisco-ca": [
+   [
+    "Mission burrito",
+    "Huge, and wrapped in foil"
+   ],
+   [
+    "Cioppino",
+    "Tomato stew of whatever the boats brought in"
+   ]
+  ],
+  "seattle-wa": [
+   [
+    "Seattle teriyaki",
+    "Charred chicken in sweet sauce over rice"
+   ],
+   [
+    "Seattle dog",
+    "With cream cheese and grilled onions"
+   ]
+  ],
+  "honolulu-hi": [
+   [
+    "Poke",
+    "Raw fish with soy, sesame and seaweed"
+   ],
+   [
+    "Loco moco",
+    "Rice, a burger patty, egg and gravy"
+   ],
+   [
+    "Spam musubi",
+    "Grilled Spam on rice, wrapped in nori"
+   ]
+  ],
+  "albuquerque-nm": [
+   [
+    "Biscochitos",
+    "Anise and cinnamon cookies"
+   ]
+  ]
+ }
+}
