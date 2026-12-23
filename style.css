@@ -10,7 +10,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 #map{position:fixed;inset:0;background:var(--night)}
-#map p{padding:24px 24px 24px 430px}
+#map p{padding:84px 24px 24px 430px}
 
 .exploring:not(.flat) #quick{display:none}
 .flat .bar-search,.flat .top{display:none!important}
