@@ -1,4 +1,4 @@
-/* The search box on every map, city and guide. Empty, it's a way to switch cuisine */
+/* The search box on every page. Empty, it shows examples of everything it can find */
 import { atlas, ink } from "./cities.js";
 import { foodIn, lib, locate, look, lost, tidy, wipe } from "./search.js";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -9,6 +9,14 @@ export const trail = (steps, base = "") => steps.map(([name, to], i) => (to === 
 export const sides = (c, on) => {
   const styles = c.parent || lib.all.cuisines.some((k) => k.parent === c.id);
   return [["Map", `#${c.id}`], ...(c.guide ? [["Guide", `food/${c.id}/`]] : []), ...(styles ? [["Styles", `#cuisines/${c.id}`]] : [])].map(([n, to]) => `<a href="${to}"${n === on ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+};
+
+/* With nothing typed: a few of each kind of thing you can look for */
+const TRY = {
+  cuisines: ["korean", "ethiopian", "mexican", "sichuan", "thai", "filipino", "oaxacan", "indian", "greek", "peruvian"],
+  dishes: ["Pho", "Birria", "Dim sum", "Khachapuri", "Jerk chicken", "Poke", "Pierogi", "Pupusas", "Khao soi", "Jollof rice"],
+  cities: [["houston-tx", "Houston"], ["seattle-wa", "Seattle"], ["new-york-ny", "New York"], ["minneapolis-mn", "Minneapolis"], ["los-angeles-ca", "Los Angeles"], ["atlanta-ga", "Atlanta"], ["san-antonio-tx", "San Antonio"], ["miami-fl", "Miami"]],
+  both: ["Thai in Portland", "Korean in Atlanta", "Ramen in Seattle", "Somali in Minneapolis"],
 };
 
 export function quick(root, { base = "", here = () => null } = {}) {
@@ -31,12 +39,26 @@ export function quick(root, { base = "", here = () => null } = {}) {
   const answered = ({ food, place, rows }) => group(`${food.label} in ${place.name}`, rows.map((r) => row({ to: r.to, pic: img(r.c.img), name: `${r.c.short} in ${r.city.name}`, sub: `#${r.rank} ${r.city.kind === "metro" ? "US metro" : "in the US"}`, score: r.score })))
     + (rows.length ? "" : `<p>Too little ${esc(food.c.short)} food in ${esc(place.name)} to score.</p>`) + group("Best in the US", [cuisine(food.c)]);
 
+  // Each row is one stop for Tab. The arrow keys move along it
+  const strip = (head, more, items, kind = "") => `<div class="group">${head}${more}</div><div class="peek ${kind}" role="group" aria-label="${head}">${items.map((x, i) => (i ? x.replace(/^<\w+/, '$& tabindex="-1"') : x)).join("")}</div>`;
+  const peek = (to, pic, name, on) => `<a href="${base}${to}"${on ? ' aria-current="true"' : ""}>${pic}<b>${esc(name)}</b></a>`;
+  let whole = false;
+  function ideas(on) {
+    const list = lib.all.cuisines.filter((c) => !c.parent);
+    if (whole) return `<div class="group">All cuisines<button class="link" type="button" data-whole>Back</button></div><div class="wall">${list.map((c, i) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}${(on ? c.id === on : !i) ? "" : ' tabindex="-1"'}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
+    const some = [...new Set([on, ...TRY.cuisines])].map((id) => lib.byId.get(id)).filter(Boolean);
+    const dishes = TRY.dishes.map((n) => lib.all.dishes.find((d) => d.n === n)).filter(Boolean);
+    return strip("Cuisines", `<button class="link" type="button" data-whole>See all ${list.length}</button>`, some.map((c) => peek(map(c), img(c.img), c.short, c.id === on)))
+      + strip("Dishes", "", dishes.map((d) => peek(map(lib.byId.get(d.c)), img(d.i), d.n)))
+      + strip("Cities", `<a class="link" href="${base}#cities">See all</a>`, TRY.cities.map(([id, name]) => peek(`#city/${id}`, img(id, "cities"), name)), "wide")
+      + strip("A food in a place", "", [`<button type="button" data-locate="">Near me</button>`, ...TRY.both.map((t) => `<button type="button" data-ask="${t}">${t}</button>`)], "asks");
+  }
   function draw() {
     if (!lib.all) { drop.innerHTML = "<p>Loading</p>"; return; }
     const typed = input.value.trim(), q = tidy(typed), at = here();
     if (!q) {
       const on = at && (lib.byId.get(at.id)?.parent || at.id);
-      drop.innerHTML = `<div class="group">${on ? "Switch cuisine" : "Browse cuisines"}</div><div class="wall">${lib.all.cuisines.filter((c) => !c.parent).map((c, i) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}${(on ? c.id === on : !i) ? "" : ' tabindex="-1"'}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
+      drop.innerHTML = ideas(on);
       return;
     }
     const spots = at?.find(q) || [], hit = look(typed), part = ["West", "Midwest", "South", "Northeast"].find((r) => r.toLowerCase() === q.replace(/^the /, ""));
@@ -64,20 +86,35 @@ export function quick(root, { base = "", here = () => null } = {}) {
     lib.load().then(draw, () => { drop.innerHTML = "<p>Search couldn't load. Refresh the page to try again.</p>"; });
     atlas.load().then(() => { if (!drop.hidden && input.value) draw(); }, () => {});
   };
-  const close = () => { show(false); said.textContent = ""; };
+  const close = () => { show(false); whole = false; said.textContent = ""; };
   input.onfocus = open;
   input.onclick = () => { if (drop.hidden) open(); };
-  input.oninput = () => { show(true); draw(); drop.scrollTop = 0; };
+  input.oninput = () => { whole = false; show(true); draw(); drop.scrollTop = 0; };
   root.addEventListener("keydown", (e) => {
     const links = [...drop.querySelectorAll("a,button")], at = links.indexOf(document.activeElement);
     if (e.key === "Escape") { e.stopPropagation(); input.value = ""; input.focus(); close(); }
     if (e.key === "Enter" && e.target === input && input.value.trim()) { e.preventDefault(); links[0]?.click(); }
-    // The cuisines count as one stop for Tab. The arrow keys move between them
+    // A row of examples counts as one stop for Tab. The arrow keys move along it, and up or down to the next row
+    const row = at >= 0 && links[at].closest(".peek");
+    if (row && e.key.startsWith("Arrow")) {
+      e.preventDefault();
+      const side = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1, along = e.key === "ArrowRight" || e.key === "ArrowLeft";
+      const next = along ? row.contains(links[at + side]) && links[at + side] : side > 0 ? links.slice(at + 1).find((l) => !row.contains(l) && l.tabIndex >= 0) : links.slice(0, at).findLast((l) => !row.contains(l) && l.tabIndex >= 0) || input;
+      if (next) next.focus();
+      return;
+    }
     if (at >= 0 && links[at].closest(".wall") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); (links[at + (e.key === "ArrowRight" ? 1 : -1)] || input).focus(); return; }
     if (e.key === "ArrowDown" && drop.hidden) { e.preventDefault(); open(); return; }
     if (e.key === "ArrowDown" || (e.key === "ArrowUp" && at >= 0)) { e.preventDefault(); (links[at + (e.key === "ArrowDown" ? 1 : -1)] || input).focus(); }
   });
   drop.onclick = (e) => {
+    const ask = e.target.closest("[data-ask]")?.dataset.ask;
+    if (ask) { input.value = ask; input.focus({ preventScroll: true }); draw(); drop.scrollTop = 0; return; }
+    if (e.target.closest("[data-whole]")) {
+      whole = !whole; draw(); drop.scrollTop = 0;
+      drop.querySelector(whole ? ".wall a:not([tabindex])" : "[data-whole]").focus({ preventScroll: true });
+      return;
+    }
     const b = e.target.closest("[data-locate]");
     if (b) {
       b.textContent = said.textContent = "Finding you"; b.disabled = true;

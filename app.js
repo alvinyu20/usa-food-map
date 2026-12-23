@@ -415,7 +415,7 @@ function mapCity(c) {
   const mid = cam ? spot(cam.center.lat, cam.center.lng) : [0, 0], W = innerWidth, H = innerHeight;
   const boxes = groups.map((g, k) => { const [x, y] = spot(g[0].lat, g[0].lon), a = [x - mid[0] + W / 2, y - mid[1] + H / 2]; return { x: a[0], y: a[1], from: a, w: els[k].offsetWidth + 6, h: els[k].offsetHeight + 6 }; });
   tray.remove();
-  const edge = phone() ? { l: 4, r: W - 4, t: 66, b: H * 0.5 } : { l: 404, r: W - 8, t: 68, b: H - 30 };
+  const edge = phone() ? { l: 4, r: W - 4, t: 78, b: H * 0.5 } : { l: 404, r: W - 8, t: 68, b: H - 30 };
   const zoom = phone() ? { x: W - 66, y: 204 } : { x: W - 68, y: 172 };
   const keep = (b) => { b.x = Math.min(edge.r - b.w / 2, Math.max(edge.l + b.w / 2, b.x)); b.y = Math.min(edge.b - b.h / 2, Math.max(edge.t + b.h / 2, b.y)); };
   for (let turn = 0, moved = true; moved && turn < 400; turn++) {
@@ -488,7 +488,7 @@ function setView(v) {
 /* ---------- phone: a sheet you can drag to three heights ---------- */
 const sheet = {
   at: 1, spots: () => [0, innerHeight * 0.38, innerHeight * 0.88 - 176],
-  to(i) { this.at = i; $("#panel").style.setProperty("--y", `${this.spots()[i]}px`); },
+  to(i) { this.at = i; document.body.classList.toggle("sheet-up", phone() && i === 0); $("#panel").style.setProperty("--y", `${this.spots()[i]}px`); },
   init() {
     let from = null, start = 0, moved = false;
     for (const el of [$("#handle"), $("#head")]) {
@@ -514,6 +514,15 @@ const sheet = {
     addEventListener("pointerup", end);
     addEventListener("pointercancel", end);
     $("#handle").addEventListener("click", () => this.to(this.at === 0 ? 1 : this.at - 1));
+    // Swiping up on the list opens the sheet all the way, and pulling down from its top lowers it again
+    const list = $("#scroll");
+    let y0 = null;
+    list.addEventListener("touchstart", (e) => { y0 = phone() && list.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    list.addEventListener("touchmove", (e) => {
+      if (!phone()) return;
+      if (this.at !== 0 && list.scrollTop > 6) this.to(0);
+      if (y0 !== null && this.at === 0 && list.scrollTop <= 0 && e.touches[0].clientY - y0 > 70) { y0 = null; this.to(1); }
+    }, { passive: true });
     const fit = () => { if (phone()) this.to(this.at); else $("#panel").style.removeProperty("--y"); };
     addEventListener("resize", fit);
     fit();
@@ -533,7 +542,7 @@ const hubPoints = (list, seen = new Set()) => ({ type: "FeatureCollection", feat
   type: "Feature", geometry: { type: "Point", coordinates: [h.lon, h.lat] },
   // One label per city, even where a big city has several areas. The best one is named on its own marker,
   // so here it is an unseen block of letters that keeps other names from landing under it
-  properties: { id: h.id, name: h.id === winner(list)?.id ? "MMMMMMM\nMMMMMMM\nMMMMMMM\nMMMMMMM" : seen.has(title(h)) ? "" : (seen.add(title(h)), h.name), score: Math.round(h.score), rank: h.rank, east: h.lon > -90, top: h.id === winner(list)?.id } })) });
+  properties: { id: h.id, name: h.id === winner(list)?.id ? "MMMMMMM\nMMMMMMM\nMMMMMMM\nMMMMMMM" : seen.has(title(h)) ? "" : (seen.add(title(h)), h.name), score: Math.round(h.score), rank: h.rank, east: h.lon > -90, edge: phone() && (h.lon < -114 || h.lon > -78), top: h.id === winner(list)?.id } })) });
 
 const LEVELS = { 4: [0, 5.2], 5: [5.2, 6.8], 6: [6.8, 8.6], 7: [8.6, 24] };
 const hexOpacity = (res) => (+res === 7 ? 0.72 : 0.8);
@@ -636,7 +645,7 @@ async function drawMap() {
   map.addLayer({ id: "hub-names", type: "symbol", source: "hubs",
     layout: { "text-field": ["get", "name"], "text-font": ["Overpass"], "text-size": 14, "symbol-sort-key": ["get", "rank"],
       // Names lean inland, so the ones on either coast stay on the screen
-      "text-variable-anchor-offset": ["case", ["get", "top"], ["literal", ["center", [0, 0.8]]], ["get", "east"], ["literal", ["right", [-0.95, 0], "bottom", [0, -0.95], "top", [0, 0.95]]], ["literal", ["left", [0.95, 0], "top", [0, 0.95], "bottom", [0, -0.95]]]], "text-justify": "auto" },
+      "text-variable-anchor-offset": ["case", ["get", "top"], ["literal", ["center", [0, 0.8]]], ["get", "edge"], ["case", ["get", "east"], ["literal", ["right", [-0.95, 0]]], ["literal", ["left", [0.95, 0]]]], ["get", "east"], ["literal", ["right", [-0.95, 0], "bottom", [0, -0.95], "top", [0, 0.95]]], ["literal", ["left", [0.95, 0], "top", [0, 0.95], "bottom", [0, -0.95]]]], "text-justify": "auto" },
     paint: { "text-opacity": ["case", ["get", "top"], 0, 1], "text-color": "#f1f3f9", "text-halo-color": "#141b2e", "text-halo-width": 1.8 } });
 
   const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14 });
@@ -737,7 +746,7 @@ async function start() {
   };
   $("#about").addEventListener("click", (e) => { if (e.target === $("#about")) $("#about").close(); });
   document.querySelectorAll(".how").forEach((b) => { b.onclick = () => (document.body.classList.contains("exploring") ? explainAll() : city ? explainCity() : explain()); });
-  $("#about-close").onclick = () => $("#about").close();
+  $("#about-x").onclick = $("#about-close").onclick = () => $("#about").close();
   addEventListener("keydown", (e) => {
     if (e.target.matches("input") || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") { e.preventDefault(); box.focus(); }

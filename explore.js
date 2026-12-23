@@ -129,7 +129,7 @@ function storyPage() {
     <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}">${usMap(x)}<b>${esc(x.name)}</b><small>${esc(x.say)}</small></a>`).join("")}</div>`;
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
   return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t, true)}</div>
-    <div class="stops">${t.stops.map((s) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(dish(s.c))}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>, ${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`).join("")}</div>
+    <div class="stops">${t.stops.map((s) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(dish(s.c))}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`).join("")}</div>
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }
 const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `<h2>${esc(head)}</h2>` : ""}${more}<div class="${kind}">${tiles.join("")}</div></section>`;
@@ -147,6 +147,7 @@ function draw() {
   $("#home").classList.toggle("focused", !!focus || tab !== "cuisines");
   box.innerHTML = (focus ? where() : "") + (tab === "cities" ? cityPage() : tab === "stories" ? storyPage() : cuisinePage());
   timeline.start();
+  document.querySelector(".states [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });  // the picked state may be far along the row
 }
 
 const wantCities = () => (atlas.list ? Promise.resolve() : atlas.load().then(draw)).catch(() => { if (tab === "cities") $("#results").innerHTML = `<p class="none">The cities couldn't load. Refresh the page to try again.</p>`; });
@@ -172,7 +173,6 @@ export const explorer = {
     document.title = part && next === "stories" ? `${lib.all.trails.find((t) => t[0] === part)[1]}, USA World Food Map` : next === "cities" ? "Food in US cities" : next === "stories" ? "How the food got here" : "Cuisines, USA World Food Map";
     if (turned || focus !== before || part || moved || turnedTo) {
       draw();
-      document.querySelector(".states [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
       if (focus !== before) home.scrollTop = focus ? 0 : turned ? 0 : was;
       else if (moved) home.scrollTop = focus ? Math.min(home.scrollTop, 60) : $("#results").offsetTop;
     }

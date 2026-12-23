@@ -173,7 +173,8 @@ const room = () => {
   if (!phone()) return { top: 60, bottom: 100, left: Math.min(500, W * 0.37), right: 50 };
   const b = box(); return { top: Math.max(100, b.top - 6), bottom: H - b.bottom - 10, left: 14, right: 14 };
 };
-const toUSA = (time = 1500) => map.fitBounds(USA, { padding: room(), duration: calm ? 0 : time, essential: true, easing: ease });
+const side = () => !phone() && H < 480;  // a phone on its side: the country goes to the right of the words
+const toUSA = (time = 1500) => side() ? map.easeTo({ center: [-96, 38.5], zoom: Math.log2(Math.min((W * 0.6 - 30) / 82, (H - 90) / 46)), offset: [W * 0.17, -26], duration: calm ? 0 : time, essential: true, easing: ease }) : map.fitBounds(USA, { padding: room(), duration: calm ? 0 : time, essential: true, easing: ease });
 const wide = () => Math.log2((Math.min(W, H * (phone() ? 0.62 : 0.84)) * 0.96 * Math.PI) / 512);  // the zoom that shows the whole globe
 const isWide = () => map.getZoom() < wide() + 0.45;
 
@@ -239,7 +240,7 @@ function pick(s, still) {
   stop(); away();
   chosen = s; card(s); mark(); busy = 0;
   if (!still) {
-    map.flyTo({ center: [s.lon, s.lat], zoom: Math.max(map.getZoom(), phone() ? 4.4 : 4.9), duration: calm ? 0 : 1500, curve: 1.3, essential: true, offset: phone() ? [0, -($("#card").offsetHeight / 2) + 10] : [0, 0] });
+    map.flyTo({ center: [s.lon, s.lat], zoom: Math.max(map.getZoom(), phone() ? 4.4 : 4.9), duration: calm ? 0 : 1500, curve: 1.3, essential: true, offset: phone() ? [0, -($("#card").offsetHeight / 2) + 10] : side() ? [W * 0.22, -10] : [0, 0] });
     if (!calm) flight(s, { time: 1500 });
   }
   arrange();
@@ -261,7 +262,7 @@ function journey(s) {
     const far = way([h.lon, h.lat], [s.lon, s.lat]).far;
     flight(s, { time: 2000 + far * 750, follow: true, wait: 250,
       move: (t) => { if (me !== trip) return; const at = flights.find((f) => f.follow)?.way.at(t); if (at) map.jumpTo({ center: at, zoom: z + (end - z) * t ** 3 - Math.sin(Math.PI * t) * Math.min(0.6, far * 0.3) }); },
-      done: () => { if (me !== trip) return; busy = 0; drop(start.key, pins.get(start.key) || { el: document.createElement("i"), m: { remove() {} } }); pick(s, true); map.easeTo({ center: [s.lon, s.lat], zoom: end, offset: phone() ? [0, -($("#card").offsetHeight / 2) + 10] : [0, 0], duration: 500, essential: true }); } });
+      done: () => { if (me !== trip) return; busy = 0; drop(start.key, pins.get(start.key) || { el: document.createElement("i"), m: { remove() {} } }); pick(s, true); map.easeTo({ center: [s.lon, s.lat], zoom: end, offset: phone() ? [0, -($("#card").offsetHeight / 2) + 10] : side() ? [W * 0.22, -10] : [0, 0], duration: 500, essential: true }); } });
   }, 1350);
 }
 function stop() { trip++; busy = 0; flights = flights.filter((f) => !f.follow); }

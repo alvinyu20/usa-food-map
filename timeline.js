@@ -13,7 +13,7 @@ const key = (s) => `${s.c}/${s.at}`;
 const plate = (s) => `<img src="img/plates/${about.get(s.c).img}.webp" alt="">`;
 
 function card(s) {
-  return `<article class="book" data-era="${key(s)}"><span class="dish">${plate(s)}</span><div><b><a class="cover" href="#${key(s)}">${esc(short(s))}${s.us ? "" : ` in ${esc(s.name)}`}</a>${s.us ? "" : `<i>, ${s.state}</i>`}</b><p>${esc(s.text)}${checked(s.source)}</p>${s.us ? `<small>Best in ${esc(s.name)}, ${s.state}</small>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
+  return `<article class="book" data-era="${key(s)}"><span class="dish">${plate(s)}</span><div><b><a class="cover" href="#${key(s)}">${esc(short(s))}${s.us ? "" : ` in ${esc(s.name)}`}</a>${s.us ? "" : `<i>,&nbsp;${s.state}</i>`}</b><p>${esc(s.text)}${checked(s.source)}</p>${s.us ? `<small>Best in ${esc(s.name)}, ${s.state}</small>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
 }
 
 /* Put the map, the year and the cards on one decade */

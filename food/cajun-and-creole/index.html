@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#141b2e">
 <title>Cajun and Creole food guide</title>
 <meta name="description" content="Roux, peppers, sausage and seafood. Louisiana&#x27;s two great kitchens, cooked side by side.">
-<link rel="stylesheet" href="../../quick.css?v=bc21e26e">
-<link rel="stylesheet" href="../guide.css?v=35ec25f8">
-<script type="importmap">{"imports": {"../../about.js": "../../about.js?v=0fbca010", "../../cities.js": "../../cities.js?v=54add276", "../../explore.js": "../../explore.js?v=7e440b86", "../../quick.js": "../../quick.js?v=ca4be42a", "../../search.js": "../../search.js?v=0598a9c5", "../../timeline.js": "../../timeline.js?v=02cbbb7a", "../../world.js": "../../world.js?v=e6bc539b"}}</script>
+<link rel="stylesheet" href="../../quick.css?v=20ebeda4">
+<link rel="stylesheet" href="../guide.css?v=544fc078">
+<script type="importmap">{"imports": {"../../about.js": "../../about.js?v=0fbca010", "../../cities.js": "../../cities.js?v=54add276", "../../explore.js": "../../explore.js?v=d8517379", "../../quick.js": "../../quick.js?v=3c9fcad8", "../../search.js": "../../search.js?v=0598a9c5", "../../timeline.js": "../../timeline.js?v=12eb7dec", "../../world.js": "../../world.js?v=f4fa9dbf"}}</script>
 </head>
 <body class="flat">
 <a class="skip" href="#content">Skip to content</a>
@@ -40,13 +40,22 @@
 </footer>
 <script type="module">
 import { quick } from "../../quick.js";
-quick(document.querySelector("#quick"), { base: "../../" });
+quick(document.querySelector("#quick"), { base: "../../", here: () => ({ id: "cajun-and-creole", name: "", find: () => [] }) });
 </script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   document.querySelectorAll(".taste").forEach((t) => t.hidden = t.id !== "taste-" + b.dataset.taste);
 });
+// On a phone a long list of dishes starts short, and rows that swipe can be reached from a keyboard
+const list = document.querySelector(".rows"), extra = list ? list.children.length - 5 : 0;
+if (extra > 1) {
+  list.classList.add("short");
+  list.insertAdjacentHTML("afterend", `<button class="rest" type="button">Show ${extra} more</button>`);
+  list.nextElementSibling.onclick = (e) => { list.classList.remove("short"); e.target.remove(); const a = list.children[5]; a.tabIndex = -1; a.focus({ preventScroll: true }); };
+}
+const reach = () => document.querySelectorAll(".cards").forEach((c) => { if (c.scrollWidth > c.clientWidth + 2) { c.tabIndex = 0; c.role = "group"; c.ariaLabel = "Dishes, swipe for more"; } else c.removeAttribute("tabindex"); });
+addEventListener("resize", reach); reach();
 </script>
 </body>
 </html>

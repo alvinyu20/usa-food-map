@@ -248,13 +248,22 @@ def page(i):
 </footer>
 <script type="module">
 import {{ quick }} from "../../quick.js";
-quick(document.querySelector("#quick"), {{ base: "../../" }});
+quick(document.querySelector("#quick"), {{ base: "../../", here: () => ({{ id: "{i}", name: "", find: () => [] }}) }});
 </script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {{
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   document.querySelectorAll(".taste").forEach((t) => t.hidden = t.id !== "taste-" + b.dataset.taste);
 }});
+// On a phone a long list of dishes starts short, and rows that swipe can be reached from a keyboard
+const list = document.querySelector(".rows"), extra = list ? list.children.length - 5 : 0;
+if (extra > 1) {{
+  list.classList.add("short");
+  list.insertAdjacentHTML("afterend", `<button class="rest" type="button">Show ${{extra}} more</button>`);
+  list.nextElementSibling.onclick = (e) => {{ list.classList.remove("short"); e.target.remove(); const a = list.children[5]; a.tabIndex = -1; a.focus({{ preventScroll: true }}); }};
+}}
+const reach = () => document.querySelectorAll(".cards").forEach((c) => {{ if (c.scrollWidth > c.clientWidth + 2) {{ c.tabIndex = 0; c.role = "group"; c.ariaLabel = "Dishes, swipe for more"; }} else c.removeAttribute("tabindex"); }});
+addEventListener("resize", reach); reach();
 </script>
 </body>
 </html>

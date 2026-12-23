@@ -15,7 +15,7 @@ input:placeholder-shown+.wipe{display:none}
 .drop p{margin:12px 8px 6px;font-size:16px;line-height:1.4;color:var(--soft)}
 .drop p b{color:var(--ink)}
 .quick .drop>a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:13px;align-items:center;min-height:58px;padding:6px 8px;border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.25}
-.quick .drop a:hover,.quick .drop a:focus-visible{background:var(--hover)}
+.quick .drop a:focus-visible{background:var(--hover)}@media (hover:hover){.quick .drop a:hover{background:var(--hover)}}
 .drop>a img,.drop>a>i{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--hover)}
 .drop>a b{display:block;font-size:17px;font-weight:650;padding-top:2px}
 .drop>a small{display:block;font-size:14px;color:var(--soft)}
@@ -25,7 +25,7 @@ input:placeholder-shown+.wipe{display:none}
 /* The menu: along the top on a wide screen, at the bottom under your thumb on a phone */
 #menu{position:fixed;z-index:6;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:4px;padding:0 16px;background:rgba(20,27,46,.98);border-bottom:1px solid var(--line);font:650 16px/1 Overpass,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box}
 #menu a,#menu button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 0;border-radius:11px;color:var(--soft);text-decoration:none;font:inherit;background:none;border:0;cursor:pointer;box-sizing:border-box;transition:color .15s,background .15s}
-#menu a:hover,#menu button:hover{color:var(--ink)}
+@media (hover:hover){#menu a:hover,#menu button:hover{color:var(--ink)}}
 #menu [aria-current]{color:var(--ink);background:var(--hover)}
 #menu .brand{font-weight:750;color:var(--ink);padding-left:6px;margin-right:14px}
 #menu svg{width:22px;height:22px;margin-top:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -36,14 +36,14 @@ input:placeholder-shown+.wipe{display:none}
 .trail{display:flex;align-items:center;min-width:0;font-size:15px;font-weight:600;white-space:nowrap}
 .trail>*{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .trail a{color:var(--soft);text-decoration:none;padding-top:13px;padding-bottom:9px}
-.trail a:hover{color:var(--ink);text-decoration:underline}
+@media (hover:hover){.trail a:hover{color:var(--ink);text-decoration:underline}}
 .trail b{color:var(--ink);font-weight:650;padding-top:4px;flex-shrink:.4}
 .trail>*+*{padding-left:20px;position:relative}
 .trail>*+*::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-2px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
 .ctabs{flex:none;display:flex;gap:2px;border:1px solid var(--edge,#6a779f);border-radius:12px;padding:2px}
 .ctabs:empty{display:none}
 .ctabs a{display:flex;align-items:center;min-height:44px;padding:3px 12px 0;border-radius:9px;color:var(--soft);font-weight:650;font-size:15px;line-height:1;text-decoration:none}
-.ctabs a:hover{color:var(--ink)}
+@media (hover:hover){.ctabs a:hover{color:var(--ink)}}
 .ctabs [aria-current]{background:var(--ink);color:var(--night)!important}
 @media (max-width:760px){
   #menu{background:var(--night);top:auto;bottom:0;height:calc(58px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);justify-content:space-around;gap:0;font-size:12.5px}
@@ -70,6 +70,18 @@ input:placeholder-shown+.wipe{display:none}
 .quick .wall a[aria-current]{background:var(--hover)}
 .wall img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
 .wall b{font-size:15px;line-height:1.2;font-weight:600;padding-top:3px;min-width:0}
+/* Examples of each kind of search, one row a kind */
+.drop .group:has(.link){display:flex;justify-content:space-between;align-items:center;margin-top:0;margin-bottom:-4px}
+.drop .group .link{display:flex;align-items:center;min-height:44px;margin:0;padding:3px 0 0 16px;background:none;color:var(--ink);font:600 15px/1 Overpass,Arial,sans-serif;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
+.peek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.quick .peek a{display:block;padding:6px 2px 5px;border-radius:12px;color:var(--ink);text-decoration:none;text-align:center}
+.quick .peek a[aria-current]{background:var(--hover)}
+.peek img{display:block;width:60px;height:60px;margin:0 auto 7px;border-radius:50%;object-fit:cover;background:var(--hover)}
+.peek.wide img{width:calc(100% - 6px);height:52px;border-radius:10px}
+.peek b{display:block;font-size:14px;line-height:1.2;font-weight:600}
+.peek.asks{display:flex;flex-wrap:wrap;gap:8px;padding:4px 8px 6px}
+.drop .asks button{min-height:44px;margin:0;padding:4px 15px 0;border:1px solid var(--edge,#6a779f);border-radius:22px;background:none;color:var(--ink);font-size:15px;white-space:nowrap}
+@media (min-width:761px){.peek:not(.asks)>:nth-child(n+5){display:none}}
 .quick .done{display:none}
 @media (max-width:760px){
   /* Searching takes over the whole screen, so nothing peeks out from behind it */
@@ -78,4 +90,10 @@ input:placeholder-shown+.wipe{display:none}
   html.searching #quick.open::before{content:"";display:block;position:fixed;z-index:-1;inset:0;height:auto;background:var(--night)}
   .quick.open .done{display:block;align-self:center;min-height:48px;padding:4px 16px 0 14px;font:650 16px/1 Overpass,Arial,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer}
   .quick.open .drop{position:static;grid-column:1/3;max-height:none;margin:8px 0 0 -12px;padding:0 10px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:0;background:none;box-shadow:none}
+  /* On a phone the rows swipe sideways, and the last one showing is cut off to say so */
+  .peek,.peek.asks{display:flex;flex-wrap:nowrap;gap:2px;margin:0 -10px;padding:0 12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding:12px}
+  .peek::-webkit-scrollbar{display:none}
+  .quick .peek a{flex:0 0 86px;padding:5px 0 4px}.peek:not(.wide) img{width:54px;height:54px;margin-bottom:6px}.quick .peek.wide a{flex-basis:112px}
+  .peek.asks{gap:8px;padding:4px 18px 6px}
+  .drop .group{margin-top:10px}
 }
