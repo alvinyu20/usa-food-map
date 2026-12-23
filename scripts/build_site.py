@@ -6,6 +6,7 @@
   credits.html           every photo and its license
 Run after build_scores.py and build_cities.py. Needs only numpy.
 """
+import hashlib
 from urllib.parse import quote
 import html
 import json
@@ -195,8 +196,9 @@ def page(i):
 <meta name="theme-color" content="#141b2e">
 <title>{e(p["name"])} food guide</title>
 <meta name="description" content="{e(p["intro"])}">
-<link rel="stylesheet" href="../../quick.css">
-<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../../quick.css?v={version("quick.css")}">
+<link rel="stylesheet" href="../guide.css?v={version("food/guide.css")}">
+{import_map("../../")}
 </head>
 <body>
 <header class="top"><a href="../../">USA World Food Map</a><div id="quick" role="search"></div><a class="lib" href="../../#cuisines/{i}">Cuisines</a><a class="go" href="../../#{i}"><span>{e(p["name"])} </span>map</a></header>
@@ -418,6 +420,26 @@ def trips(limit=18):
             break
     return chosen
 
+MODULES = ["about.js", "cities.js", "explore.js", "quick.js", "search.js"]
+
+
+def version(path):
+    return hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:8]
+
+
+def import_map(base="./"):
+    """Browsers keep a script for ten minutes. A new address for every new version stops them mixing old scripts with a new page."""
+    return '<script type="importmap">' + json.dumps({"imports": {f"{base}{m}": f"{base}{m}?v={version(m)}" for m in MODULES}}) + "</script>"
+
+
+def stamp_index():
+    path = ROOT / "index.html"
+    html = re.sub(r'<script type="importmap">.*?</script>\n', "", path.read_text())
+    html = html.replace('<script type="module"', import_map() + '\n<script type="module"', 1)
+    html = re.sub(r'(href|src)="((?:quick|style)\.css|app\.js)(?:\?v=\w+)?"', lambda m: f'{m[1]}="{m[2]}?v={version(m[2])}"', html)
+    path.write_text(html)
+
+
 def main():
     food = ROOT / "food"
     css = (food / "guide.css").read_text() if (food / "guide.css").exists() else ""
@@ -438,6 +460,7 @@ def main():
     dump("data/regions.json", regions())
     print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes,", len(x["trips"]), "trips")
     print("cuisines without a photo:", [c["id"] for c in x["cuisines"] if not c["img"]])
+    stamp_index()
 
 
 if __name__ == "__main__":

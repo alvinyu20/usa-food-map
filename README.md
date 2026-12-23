@@ -86,6 +86,7 @@ No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`
 - The whole site names the top local area as a cuisine's best place. Score colors and the words for them (`STOPS`, `BANDS`) are in `cities.js`.
 - `.nojekyll` (empty, at the root) tells GitHub Pages to publish these files as they are. Without it Pages runs a Jekyll build, which needs GitHub Actions, and Actions is blocked for this account. Don't delete it.
 - `food/<cuisine>/` holds the guides, one for every cuisine and subcuisine. Edit the text in `data/pages/guides-*.txt`, not the HTML. Pushing a change there rebuilds the pages.
+- Run `python scripts/build_site.py` after changing any script or style, even without new data. It stamps each one's address with a version, so browsers don't mix old scripts with a new page.
 - `scripts/build_site.py` makes the guides, `data/explore.json`, the credits and the small US map. It needs only numpy.
 - Links: `#chinese` opens a map, `#chinese:sichuan` narrows it to a style, `#chinese/flushing-ny` opens an area, `#cities` and `#city/seattle-wa` open the city side, and `#cuisines/uyghur` jumps to one cuisine on the home page.
 - Every category and subcuisine has its own map. A subcuisine stays only if a real US community or real restaurants stand behind it, so Japanese and Korean food aren't split by region (Okinawan is the exception). Dishes such as sushi are covered in their cuisine's guide. Anything created in the US sits under American.
