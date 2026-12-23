@@ -211,12 +211,12 @@ async function route() {
   const left = city;
   if (city) leaveCity();
   let entry = index.find((c) => c.id === cid);
-  document.body.classList.toggle("exploring", !entry);
+  document.body.classList.toggle("exploring", !entry); document.body.classList.toggle("flat", !entry);
   // With no address, or one that means nothing, it's the big map
   const page = entry ? "cuisines" : ["cities", "stories", "cuisines"].includes(cid) ? cid : "map";
   document.body.classList.toggle("onmap", page === "map");
   menu(page);
-  if (page === "map") { document.title = "USA World Food Map"; document.body.classList.add("flat"); world.show(index, explorer.byId); return; }
+  if (page === "map") { document.title = "USA World Food Map"; world.show(index, explorer.byId); return; }
   world.hide();
   if (!entry) { document.title = "USA World Food Map"; explorer.show(page, hid, sub); return; }
   const changed = data?.id !== entry.id;
@@ -314,7 +314,7 @@ async function showCity(id) {
   const c = atlas.byId.get(id);
   if (!c) { location.hash = "#cities"; return; }
   city = c; open = null;
-  document.body.classList.remove("exploring");
+  document.body.classList.remove("exploring", "flat");
   document.body.classList.add("in-city");
   document.title = `Food in ${c.title}`;
   $("#panel").classList.remove("deep");
@@ -723,7 +723,6 @@ async function start() {
   document.querySelectorAll("[data-view]").forEach((b) => { b.onclick = () => setView(b.dataset.view); });
   $("#longer").onclick = () => { const at = shown; shown += 20; drawList(true); $(`#list li:not(.band) button[data-id="${picked()[at].id}"]`)?.focus({ preventScroll: true }); };
   $("#detail").onclick = (e) => { const b = e.target.closest("[data-go]"); if (!b) return; if (phone() && sheet.at === 1) sheet.to(0); document.getElementById(b.dataset.go)?.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); };
-  $('#menu [data-menu="search"]').onclick = () => { if (document.body.classList.contains("exploring") && !document.body.classList.contains("flat")) explorer.find(); else box.focus(); };
   $("#list").onclick = (e) => { const b = e.target.closest("button"); if (b) location.hash = link({ id: b.dataset.id }); };
   $("#list").onpointerover = (e) => { const b = e.target.closest("button"); if (e.pointerType === "mouse") setHot(b?.dataset.id || null); };
   $("#list").onpointerleave = () => setHot(null);
@@ -741,7 +740,7 @@ async function start() {
   $("#about-close").onclick = () => $("#about").close();
   addEventListener("keydown", (e) => {
     if (e.target.matches("input") || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "/") { e.preventDefault(); if (document.body.classList.contains("exploring") && !document.body.classList.contains("flat")) $("#search").focus(); else box.focus(); }
+    if (e.key === "/") { e.preventDefault(); box.focus(); }
     if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = $("#trail .up-one")?.getAttribute("href") || "#";
   });
   // From a keyboard on a small screen: open the panel all the way, so nothing you land on is hidden under it

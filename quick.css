@@ -8,7 +8,7 @@
 .quick input::-webkit-search-cancel-button{display:none}
 .wipe{flex:none;align-self:stretch;width:54px;min-height:48px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation}
 input:placeholder-shown+.wipe{display:none}
-.quick label .wipe svg,.search .wipe svg{width:30px;height:30px;margin:0;padding:6px;box-sizing:border-box;border-radius:50%;background:var(--line);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.quick label .wipe svg{width:30px;height:30px;margin:0;padding:6px;box-sizing:border-box;border-radius:50%;background:var(--line);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 .drop{position:absolute;z-index:9;top:calc(100% + 8px);left:0;right:0;max-height:min(640px,calc(100dvh - 100px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:6px 8px 10px;box-shadow:0 18px 50px rgba(5,8,18,.6);text-align:left}
 .drop[hidden]{display:none}
 .drop .group{margin:12px 8px 4px;font-size:15px;line-height:1.3;font-weight:650;color:var(--soft)}
@@ -21,11 +21,6 @@ input:placeholder-shown+.wipe{display:none}
 .drop>a small{display:block;font-size:14px;color:var(--soft)}
 .drop em{font-style:normal;font-weight:700;font-size:16px;min-width:42px;text-align:center;border-radius:8px;padding:6px 6px 3px;line-height:1.3}
 .drop button{font:650 16px/1 Overpass,Arial,sans-serif;cursor:pointer;color:var(--night);background:var(--ink);border:0;border-radius:11px;padding:16px 18px 12px;margin:6px 8px}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:4px}
-.quick .wall a{display:block;text-align:center;color:var(--ink);text-decoration:none;border-radius:12px;padding:9px 1px 7px}
-.wall a[aria-current]{background:var(--hover)}
-.wall img{display:block;width:52px;height:52px;border-radius:50%;margin:0 auto 7px;object-fit:cover}
-.wall b{display:block;font-size:13px;line-height:1.2;font-weight:600;overflow-wrap:break-word}
 
 /* The menu: along the top on a wide screen, at the bottom under your thumb on a phone */
 #menu{position:fixed;z-index:6;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:4px;padding:0 16px;background:rgba(20,27,46,.98);border-bottom:1px solid var(--line);font:650 16px/1 Overpass,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box}
@@ -34,8 +29,7 @@ input:placeholder-shown+.wipe{display:none}
 #menu [aria-current]{color:var(--ink);background:var(--hover)}
 #menu .brand{font-weight:750;color:var(--ink);padding-left:6px;margin-right:14px}
 #menu svg{width:22px;height:22px;margin-top:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#menu [data-menu=search]{display:none}
-#menu .how{margin-left:auto;font-weight:600}
+#menu .how{font-weight:600}
 #quick{position:fixed;z-index:7;top:6px;right:16px;width:min(400px,34vw)}
 #quick label{height:48px}
 .crumb{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px}
@@ -57,7 +51,6 @@ input:placeholder-shown+.wipe{display:none}
   #menu [aria-current]{background:none}
   #menu svg{width:24px;height:24px}
   #menu .brand,#menu .how{display:none}
-  #menu [data-menu=search]{display:flex}
   #quick{top:12px;left:12px;right:12px;width:auto}
   .flat #quick::before{content:"";position:fixed;z-index:-1;top:0;left:0;right:0;height:70px;background:var(--night)}
   .ctabs a{padding:3px 10px 0}
@@ -71,3 +64,18 @@ input:placeholder-shown+.wipe{display:none}
 .sr{position:absolute!important;width:1px;height:1px;margin:0!important;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:fixed;z-index:20;top:8px;left:8px;padding:14px 18px 10px;border-radius:11px;background:var(--ink);color:var(--night);font:700 16px/1.2 Overpass,Arial,sans-serif;text-decoration:none;transform:translateY(-90px)}
 .skip:focus{transform:none}
+/* All the cuisines, when nothing is typed: a plain list in two columns, so long names have room */
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;padding-bottom:6px}
+.quick .wall a{display:flex;align-items:center;gap:11px;min-height:60px;padding:5px 8px 5px 6px;border-radius:12px;color:var(--ink);text-decoration:none}
+.quick .wall a[aria-current]{background:var(--hover)}
+.wall img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
+.wall b{font-size:15px;line-height:1.2;font-weight:600;padding-top:3px;min-width:0}
+.quick .done{display:none}
+@media (max-width:760px){
+  /* Searching takes over the whole screen, so nothing peeks out from behind it */
+  html.searching,html.searching body{overflow:hidden}
+  #quick.open{z-index:12;top:var(--top,0);left:0;right:0;height:var(--view,100dvh);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);background:var(--night);padding:12px 0 0 12px;box-sizing:border-box}
+  html.searching #quick.open::before{content:"";display:block;position:fixed;z-index:-1;inset:0;height:auto;background:var(--night)}
+  .quick.open .done{display:block;align-self:center;min-height:48px;padding:4px 16px 0 14px;font:650 16px/1 Overpass,Arial,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer}
+  .quick.open .drop{position:static;grid-column:1/3;max-height:none;margin:8px 0 0 -12px;padding:0 10px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:0;background:none;box-shadow:none}
+}

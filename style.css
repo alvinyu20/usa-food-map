@@ -12,9 +12,8 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 #map{position:fixed;inset:0;background:var(--night)}
 #map p{padding:84px 24px 24px 430px}
 
-.exploring:not(.flat) #quick{display:none}
-.flat .bar-search{display:none!important}
-body:not(.exploring) #menu .how,.flat #menu .how{display:none}
+body:not(.exploring) #menu .how{display:none}
+@media (max-width:1080px){#menu .how{display:none!important}}
 .focused .crumb{position:sticky;top:0;z-index:2;margin:0;padding:12px 0 8px;background:var(--night)}
 #quick label{background:rgba(27,36,64,.96)}
 #panel{position:fixed;z-index:2;top:76px;left:16px;bottom:16px;width:380px;background:rgba(27,36,64,.94);backdrop-filter:blur(14px);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
@@ -49,7 +48,6 @@ body:not(.exploring) #menu .how,.flat #menu .how{display:none}
 #near svg{width:18px;height:18px;margin-top:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 #near[aria-pressed=true]{background:var(--ink);color:var(--night)}#near[aria-pressed=true] svg{fill:currentColor}
 #near.busy svg{animation:beat .8s infinite alternate}
-#search::placeholder{color:var(--soft);opacity:1}
 @keyframes beat{to{opacity:.3}}
 #note{color:var(--soft);font-size:15px;margin:12px 0 6px}
 
@@ -129,13 +127,6 @@ a{color:#b9c8f5}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px 60px}
 .hero{padding:30px 0 26px}#home h1{margin:0;line-height:1.05}
 .hero p{margin:8px 0 0;font-size:18px;line-height:1.4;color:var(--soft)}
-.bar-search{position:sticky;top:0;z-index:3;background:linear-gradient(var(--night) 92%,transparent);padding:12px 0 16px}
-.line{display:flex;gap:14px}
-.search{flex:1;min-width:0;display:flex;align-items:center;background:var(--panel);border:2px solid var(--edge);border-radius:18px;transition:border-color .15s}
-.search:focus-within{border-color:var(--ink)}
-.search svg{flex:none;width:26px;height:26px;margin-left:20px;fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round}
-#search{flex:1;min-width:0;background:none;border:0;outline:none;font-size:21px;font-weight:600;padding:18px 18px 13px 14px;-webkit-appearance:none;appearance:none}
-#search::-webkit-search-cancel-button{display:none}
 #results{padding-top:14px}
 #results section+section{margin-top:52px}
 #results h1,#results h2{margin:0;font-size:28px;line-height:1.1;font-weight:750;letter-spacing:-.015em}
@@ -431,9 +422,6 @@ dialog[open]{animation:rise .22s var(--ease)}
   .hero{padding:14px 0 22px}
   #home h1{font-size:36px}
   .hero p{font-size:16px;margin-top:4px}
-  .line{flex-direction:column;gap:10px}
-    #search{font-size:18px;padding:13px 12px 9px}
-  .search{border-radius:15px}.search svg{margin-left:15px;width:22px;height:22px}
     .pic{border-radius:12px}
   .plates a,.plates i{width:42px;height:42px}.plates>div{max-width:112px}.plates span{max-width:122px}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
@@ -496,9 +484,6 @@ dialog[open]{animation:rise .22s var(--ease)}
 @media (max-width:760px){.sum-up{line-height:1.8}.city small:has(a){line-height:1.9}}
 @media (max-width:350px){#near{min-height:44px}.pick{flex-wrap:wrap}}
 
-#go{flex:none;align-self:stretch;margin:6px;padding:4px 22px 0;border-radius:13px;background:var(--glow);color:var(--night);font-weight:750;font-size:18px;transition:background .15s}
-#go:hover{background:#ffd792}
-@media (max-width:760px){#go{padding:4px 16px 0;margin:5px;border-radius:11px;font-size:17px}}
 
 /* The Map tab: a globe you can spin, with the best places for every food on it */
 #world{position:fixed;inset:60px 0 0;z-index:5;overflow:hidden;overflow:clip;background:radial-gradient(circle at 50% 42%,#1c2747 0,var(--night) 62%);visibility:hidden}

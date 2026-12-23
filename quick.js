@@ -14,7 +14,7 @@ export const sides = (c, on) => {
 export function quick(root, { base = "", here = () => null } = {}) {
   root.classList.add("quick");
   root.innerHTML = `<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="drop" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><div class="drop" id="drop" role="dialog" aria-label="Search results" hidden></div><p class="sr" role="status"></p>`;
+    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="drop" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><button class="done" type="button">Cancel</button><div class="drop" id="drop" role="dialog" aria-label="Search results" hidden></div><p class="sr" role="status"></p>`;
   const input = root.querySelector("input"), drop = root.querySelector(".drop"), said = root.querySelector(".sr");
   // Tell a screen reader what turned up, once the typing stops
   let wait;
@@ -36,11 +36,12 @@ export function quick(root, { base = "", here = () => null } = {}) {
     const typed = input.value.trim(), q = tidy(typed), at = here();
     if (!q) {
       const on = at && (lib.byId.get(at.id)?.parent || at.id);
-      drop.innerHTML = `<div class="group">Switch cuisine</div><div class="wall">${lib.all.cuisines.filter((c) => !c.parent).map((c, i) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}${(on ? c.id === on : !i) ? "" : ' tabindex="-1"'}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
+      drop.innerHTML = `<div class="group">${on ? "Switch cuisine" : "Browse cuisines"}</div><div class="wall">${lib.all.cuisines.filter((c) => !c.parent).map((c, i) => `<a href="${base}${map(c)}"${c.id === on ? ' aria-current="true"' : ""}${(on ? c.id === on : !i) ? "" : ' tabindex="-1"'}>${img(c.img)}<b>${esc(c.short)}</b></a>`).join("")}</div>`;
       return;
     }
-    const spots = at?.find(q) || [], hit = look(typed);
-    let html = group(`On the ${at?.name} map`, spots.map((s) => row({ ...s, pic: img(lib.byId.get(at.id)?.img) })));
+    const spots = at?.find(q) || [], hit = look(typed), part = ["West", "Midwest", "South", "Northeast"].find((r) => r.toLowerCase() === q.replace(/^the /, ""));
+    let html = part ? group("Part of the country", [row({ to: `#cities/${part.toLowerCase()}`, pic: "<i></i>", name: `Cities in the ${part}`, sub: "What each one does best" })]) : "";
+    html += group(`On the ${at?.name} map`, spots.map((s) => row({ ...s, pic: img(lib.byId.get(at.id)?.img) })));
     if (hit?.near) html += `<div class="group">Near you</div><button data-locate="${esc(hit.food)}">Use my location</button>`;
     else if (hit?.pair) html += answered(hit.pair);
     else if (hit) {
@@ -54,15 +55,19 @@ export function quick(root, { base = "", here = () => null } = {}) {
     drop.innerHTML = html || `<p>Nothing for “${esc(typed)}”. Try pho, Houston, or Thai in Portland.</p>`;
     tell();
   }
+  // On a phone the panel fills the screen, down to the top of the keyboard
+  const show = (on) => { drop.hidden = !on; root.classList.toggle("open", on); document.documentElement.classList.toggle("searching", on); input.setAttribute("aria-expanded", on); };
+  const view = window.visualViewport, fit = () => { root.style.setProperty("--view", `${view.height}px`); root.style.setProperty("--top", `${view.offsetTop}px`); };
+  if (view) { fit(); view.addEventListener("resize", fit); view.addEventListener("scroll", fit); }
   const open = () => {
-    drop.hidden = false; input.setAttribute("aria-expanded", true); draw();
+    show(true); draw();
     lib.load().then(draw, () => { drop.innerHTML = "<p>Search couldn't load. Refresh the page to try again.</p>"; });
     atlas.load().then(() => { if (!drop.hidden && input.value) draw(); }, () => {});
   };
-  const close = () => { drop.hidden = true; input.setAttribute("aria-expanded", false); said.textContent = ""; };
+  const close = () => { show(false); said.textContent = ""; };
   input.onfocus = open;
   input.onclick = () => { if (drop.hidden) open(); };
-  input.oninput = () => { drop.hidden = false; input.setAttribute("aria-expanded", true); draw(); drop.scrollTop = 0; };
+  input.oninput = () => { show(true); draw(); drop.scrollTop = 0; };
   root.addEventListener("keydown", (e) => {
     const links = [...drop.querySelectorAll("a,button")], at = links.indexOf(document.activeElement);
     if (e.key === "Escape") { e.stopPropagation(); input.value = ""; input.focus(); close(); }
@@ -83,10 +88,9 @@ export function quick(root, { base = "", here = () => null } = {}) {
       }).catch((x) => { drop.innerHTML = `<p>${lost(x)}</p>`; said.textContent = drop.textContent; });
     } else if (e.target.closest("a")) { input.value = ""; input.blur(); setTimeout(close, 0); }
   };
+  root.querySelector(".done").onclick = () => { input.value = ""; input.blur(); close(); };
+  drop.addEventListener("touchmove", () => { if (document.activeElement === input) input.blur(); }, { passive: true });  // scrolling puts the keyboard away
   document.addEventListener("pointerdown", (e) => { if (!root.contains(e.target)) close(); });
   root.addEventListener("focusout", (e) => { if (e.relatedTarget && !root.contains(e.relatedTarget)) close(); });
-  // On a guide the menu's Search button leads here. The main page decides for itself
-  const ask = document.querySelector('#menu [data-menu="search"]');
-  if (base && ask) ask.onclick = () => { scrollTo(0, 0); input.focus(); };
   return { focus: () => input.focus(), close };
 }
