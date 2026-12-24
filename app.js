@@ -16,7 +16,7 @@ const plain = (s) => s.toLowerCase().replace(/đ/g, "d").normalize("NFD").replac
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth <= 760;
 const chip = (v) => `<span class="chip" style="${ink(v)}">${Math.round(v)}</span>`;
-const fetchJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
+const fetchJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 
 /* ---------- state ---------- */
 let index = [], data = null, map = null, mapReady = false;

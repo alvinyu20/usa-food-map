@@ -7,7 +7,7 @@ import { WORLD, esc } from "./explore.js";
 const $ = (s) => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth <= 760;
-const get = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
+const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 const rad = Math.PI / 180;
 const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const USA = [[-124.6, 25], [-67, 49.3]];

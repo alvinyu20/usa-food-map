@@ -18,13 +18,14 @@ const trim = (q) => q.replace(EDGE, "").trim();
 export const lib = {
   all: null, byId: new Map(), wait: null,
   load() {
-    this.wait ||= fetch(new URL("data/explore.json", import.meta.url)).then((r) => { if (!r.ok) throw Error(`explore: ${r.status}`); return r.json(); })
+    this.wait ||= fetch(new URL("data/explore.json", import.meta.url), { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(`explore: ${r.status}`); return r.json(); })
       .then((d) => { this.all = d; this.byId = new Map(d.cuisines.map((c) => [c.id, c])); return d; }).catch((e) => { this.wait = null; throw e; });
     return this.wait;
   },
   trails: null,
   loadTrails() {
-    const get = (f) => fetch(new URL(f, import.meta.url)).then((r) => { if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json(); });
+    // no-cache: always ask if the data changed, so a new page never meets old data
+    const get = (f) => fetch(new URL(f, import.meta.url), { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json(); });
     return Promise.all([get("data/trails.json"), get("data/timeline.json")]).then(([t, l]) => { this.timeline = l; this.trails = t; });
   },
 };
