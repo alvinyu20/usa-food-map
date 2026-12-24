@@ -80,6 +80,7 @@ main>.hero{padding-top:30px}
 h1.plain{font-size:38px;line-height:1.1;margin-bottom:28px}main:focus{outline:none}html{scroll-padding:80px 0 90px}
 .rest{display:none}
 .dishes article:focus{outline:none}
+.native{word-break:keep-all}
 /* On a phone: the plate sits beside the name, dishes and styles swipe sideways, and a long list starts short */
 @media (max-width:760px){
   body:has(#menu){padding:72px 0 calc(58px + env(safe-area-inset-bottom))}
@@ -135,4 +136,41 @@ h1.plain{font-size:38px;line-height:1.1;margin-bottom:28px}main:focus{outline:no
   .go{display:block;text-align:center;border-radius:12px;padding:14px 18px 10px}
   footer{padding-top:34px;padding-bottom:24px}
   footer details{padding:4px 0}
+}
+/* On a laptop: a short top, taste bars in two columns, and dishes as small rows, three across */
+@media (min-width:761px){
+  body{font-size:16px;line-height:1.45}
+  .top,main>section,.band>div,footer,.crumb{max-width:1080px}
+  main>section{padding-top:42px}
+  h2{font-size:25px;margin-bottom:16px}
+  main>.hero{grid-template-columns:minmax(0,1fr) 196px;gap:48px;padding-top:14px;padding-bottom:4px}
+  .hero .plate{width:184px;margin:6px;box-shadow:0 0 0 5px var(--panel),0 0 0 6px var(--line)}
+  h1{font-size:60px;line-height:1}h1.long{font-size:42px;line-height:1.06}h1.plain{font-size:32px}
+  .local{font-size:21px;margin-bottom:2px}
+  .intro{font-size:18.5px;margin-top:12px;max-width:36em}
+  main>.points{padding-top:26px;gap:16px 36px}.points h3{font-size:17px}.points p{margin-top:2px}
+  main>.band{margin-top:32px}.band>div{padding-top:28px;padding-bottom:24px}
+  .tabs{margin:-2px 0 18px}.tabs button{font-size:15px;padding:4px 14px 0}
+  .say{font-size:17px;margin-bottom:16px}
+  .bars,.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px}
+  .bar,.two .bar{grid-template-columns:76px minmax(0,1fr);gap:3px 14px}
+  .bar b{font-size:16px}.bar small{font-size:14.5px}.bar small:not(:empty){grid-column:2}.bar small:empty{display:none}
+  .bars:not(.two) .bar{align-content:start}
+  .seg i{height:13px;border-radius:4px}
+  .how{margin-top:16px;font-size:14px}
+  .order>h3{font-size:16px;margin-bottom:12px}.order>.dishes+h3{margin-top:28px}
+  .dishes{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px 28px}
+  .dishes article{display:grid;grid-template-columns:96px minmax(0,1fr);gap:15px;align-items:center}
+  .dishes img,.dishes .blank{aspect-ratio:1;margin:0;border-radius:12px}
+  .dishes h3,.dishes h4{font-size:17px}.native{font-size:15px}
+  .dishes p{font-size:15px;line-height:1.35;margin-top:2px;color:var(--soft)}
+  .plates{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 12px;font-size:15px;margin:0 -10px}
+  .plates .plate{width:84px;margin:0 auto 9px}
+  .eat ul{grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px 32px;font-size:16px}
+  .eat li{padding:0!important}
+  .came>p{font-size:17px;max-width:44em}
+  .came ul{margin-top:10px;gap:12px 36px;font-size:15.5px}.came li{padding:0!important}
+  .where ol{gap:4px 32px;margin-bottom:14px;font-size:18px}
+  .where li small{font-size:14px}.where li em{font-size:15px;padding:5px 8px 2px;margin-top:0}
+  footer{padding-top:44px;padding-bottom:32px}footer details{padding:4px 0}
 }
