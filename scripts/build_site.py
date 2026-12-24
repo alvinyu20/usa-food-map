@@ -199,11 +199,14 @@ def page(i):
                     + (f'<p class="say">{e(PAGES[t]["intro"])}</p>' if t != i else "") + bars(t) + "</div>" for t in tabs)
     pick = (f'<div class="tabs" role="group" aria-label="Compare by region">' + "".join(
         f'<button data-taste="{t}" aria-pressed="{str(t == i).lower()}">{"Overall" if t == i else e(PAGES[t]["name"])}</button>' for t in tabs) + "</div>") if sub else ""
-    cards = "".join(f'<article>{photo(d["wiki"], d["name"])}<h3>{e(d["name"])}</h3>{native(i, d["wiki"])}<p>{e(d["line"])}</p></article>' for d in p["popular"])
-    rows = "".join(f'<article>{photo(d["wiki"], d["name"]) or "<span class=blank></span>"}<div><h3>{e(d["name"])} {native(i, d["wiki"])}</h3><p>{e(d["line"])}</p></div></article>' for d in p["deeper"])
+    # Every dish looks the same, whichever group it is in
+    both = p["popular"] and p["deeper"]
+    tag = "h4" if both else "h3"
+    dishes = lambda some: '<div class="dishes">' + "".join(f'<article>{photo(d["wiki"], d["name"]) or "<span class=blank></span>"}<div><{tag}>{e(d["name"])} {native(i, d["wiki"])}</{tag}><p>{e(d["line"])}</p></div></article>' for d in some) + "</div>"
+    order = (f'<section class="order"><h2>What to order</h2>' + (f'<h3>Start with these</h3>{dishes(p["popular"])}<h3>Then try</h3>{dishes(p["deeper"])}' if both else dishes(p["popular"] or p["deeper"])) + "</section>") if p["popular"] or p["deeper"] else ""
     points = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in p["points"])
     row = lambda some: '<div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in some if hero(s["id"])) + "</div>"
-    plates = f"<section><h2>Go deeper</h2>{row(sub)}</section>" if sub else ""
+    plates = f"<section><h2>Styles of {e(p["name"])} food</h2>{row(sub)}</section>" if sub else ""
     where = "".join(f'<li><a href="../../#{i}/{x["id"]}"><b>{e(x["name"])}</b>, {e(x["state"])}{f"<small>{e(x['around'])}</small>" if x["around"] else ""}</a><em>{whole(x["score"])}</em></li>' for x in top)
     used = {d["wiki"] for d in p["popular"] + p["deeper"] if img(d["wiki"])} | {hero(s["id"]) for s in sub if hero(s["id"])} | ({h} if h else set())
     credit = "".join(
@@ -227,43 +230,44 @@ def page(i):
 {MENU}
 <div id="quick" role="search"></div>
 <main id="content" tabindex="-1">
-<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#cuisines">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Map</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
+<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#cuisines">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Places</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
 <section class="hero">
 <div>{f'<p class="local"{f' lang="{NAMED[i]}"' if i in NAMED else ""}>{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""}>{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
 {photo(h, p["name"] + " food", "plate", "dishes", True) if h else ""}
 </section>
 {f'<section class="points"><h2 class="sr">What sets it apart</h2>{points}</section>' if points else ""}
 <section class="band"><div><h2>What it tastes like</h2>{pick}{taste}</div></section>
-{f'<section><h2>{"Start with these" if up else "The ones everybody orders"}</h2><div class="cards n{len(p["popular"])}">{cards}</div></section>' if cards else ""}
-{f'<section><h2>{"Then try" if cards else "What to try"}</h2><div class="rows">{rows}</div></section>' if rows else ""}
+{order}
 {plates}
 {f'<section class="eat"><h2>How to eat it</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in p["eat"])}</ul></section>' if p["eat"] else ""}
 {story(i)}
-{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">Open the map</a>'}</section>' if where else ""}
-{f'<section><h2>More {e(up["name"])}</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
+{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">See all places</a>'}</section>' if where else ""}
+{f'<section><h2>Other {e(up["name"])} styles</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul>{credit}{"".join(f'<li>{e(PHOTOS[hero(s["id"])]["img"])}: <a href="{e(PHOTOS[hero(s["id"])]["source"])}">{e(PHOTOS[hero(s["id"])]["author"])}</a>, {e(PHOTOS[hero(s["id"])]["licence"])}</li>' for s in siblings if hero(s["id"]) not in used)}</ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
 <script type="module">
-import {{ quick }} from "../../quick.js";
+import {{ cuisinePage, quick, track, trail }} from "../../quick.js";
 quick(document.querySelector("#quick"), {{ base: "../../", here: () => ({{ id: "{i}", name: "", find: () => [] }}) }});
+const nav = document.querySelector(".trail"), steps = nav.innerHTML;
+const back = () => {{ nav.innerHTML = trail([], "../../", track(cuisinePage({{ id: "{i}", short: {json.dumps(p["name"], ensure_ascii=False)} }}, {json.dumps({"id": up["id"], "short": up["name"]}, ensure_ascii=False) if up else "null"}, "food/{i}/"))) + steps; }};
+back(); addEventListener("pageshow", (e) => {{ if (e.persisted) back(); }});
 </script>
 <script>
 document.querySelectorAll("[data-taste]").forEach((b) => b.onclick = () => {{
   document.querySelectorAll("[data-taste]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   document.querySelectorAll(".taste").forEach((t) => t.hidden = t.id !== "taste-" + b.dataset.taste);
 }});
-// On a phone a long list of dishes starts short, and rows that swipe can be reached from a keyboard
-const list = document.querySelector(".rows"), extra = list ? list.children.length - 5 : 0;
+// On a phone a long list of dishes starts short
+const lists = [...document.querySelectorAll(".dishes")], list = lists[lists.length - 1], first = lists.length > 1 ? 3 : 5, extra = list ? list.children.length - first : 0;
 if (extra > 1) {{
   list.classList.add("short");
+  [...list.children].slice(first).forEach((a) => a.classList.add("later"));
   list.insertAdjacentHTML("afterend", `<button class="rest" type="button">Show ${{extra}} more</button>`);
-  list.nextElementSibling.onclick = (e) => {{ list.classList.remove("short"); e.target.remove(); const a = list.children[5]; a.tabIndex = -1; a.focus({{ preventScroll: true }}); }};
+  list.nextElementSibling.onclick = (e) => {{ list.classList.remove("short"); e.target.remove(); const a = list.children[first]; a.tabIndex = -1; a.focus({{ preventScroll: true }}); }};
 }}
-const reach = () => document.querySelectorAll(".cards").forEach((c) => {{ if (c.scrollWidth > c.clientWidth + 2) {{ c.tabIndex = 0; c.role = "group"; c.ariaLabel = "Dishes, swipe for more"; }} else c.removeAttribute("tabindex"); }});
-addEventListener("resize", reach); reach();
 </script>
 </body>
 </html>

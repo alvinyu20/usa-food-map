@@ -1,7 +1,7 @@
 /* The Map tab: a globe where foods fly in from the places they come from and land where they're best in the US.
    MapLibre draws the globe and handles the gestures. Flights are drawn on a canvas laid over it. */
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
-import { checked, color, ink, miles, word } from "./cities.js";
+import { atlas, checked, color, ink, miles, word } from "./cities.js";
 import { WORLD, esc } from "./explore.js";
 
 const $ = (s) => document.querySelector(s);
@@ -119,33 +119,74 @@ function box() {
   if (phone()) return { top: open ? intro.offsetTop + intro.offsetHeight + 26 : 96, left: 24, right: W - 26, bottom: chosen ? $("#card").offsetTop - 34 : H - 150 };
   return { top: 40, left: 44, right: W - 44, bottom: H - 96, keep: [...(open ? [[0, 0, intro.offsetLeft + intro.offsetWidth + 14, intro.offsetTop + intro.offsetHeight + 24]] : []), ...(chosen ? [[0, $("#card").offsetTop - 40, 480, H]] : []), [W - 400, H - 190, W, H]] };
 }
+/* Every plate gets one fixed zoom level where it first fits next to the stronger ones. So zooming in only adds plates,
+   zooming out only takes them away, and moving around never swaps one for another */
+const TOP = 9, plans = new Map();
+function plan() {
+  const key = `${mode.food || ""}/${mode.part ?? ""}/${phone()}`;
+  if (plans.has(key)) return plans.get(key);
+  const born = new Map(), w = phone() ? 80 : 98, h = phone() ? 72 : 82, taken = [], pixels = (z) => (512 * 2 ** z) / 360;
+  const plates = wanted().filter((s) => !mode.food || s.food === mode.food), near = [...plates].sort((a, b) => rate(b) - rate(a));
+  const close = [...plates].sort((a, b) => rate(b) + (b.alone ? 0 : 45) - rate(a) - (a.alone ? 0 : 45));  // styles catch up with their cuisine further in
+  const hits = (a, b, px) => {
+    const cos = Math.cos(a.lat * rad), flat = a.home || b.home, dx = Math.abs(a.lon - b.lon) * px * (flat ? cos : 1), dy = (Math.abs(a.lat - b.lat) * px) / (flat ? 1 : cos), ww = a.home ? 70 : w, hh = a.home ? 54 : h, w2 = b.home ? 70 : w, h2 = b.home ? 54 : h;
+    return (dx < (ww + w2) / 2 && dy < (hh + h2) / 2) || (!mode.food && !flat && a.food === b.food && Math.hypot(dx, dy) < 220);
+  };
+  // The view of the whole country decides who comes first. Further out, the weakest of those step back one by one
+  const start = Math.min(4, usZoom() - (mode.all ? 0.15 : 0.5));
+  const add = (list, z) => { const px = pixels(z); for (const s of list) if (!born.has(s.key) && !(z < 3.6 && mode.all && s.score < 60) && !taken.some((t) => hits(s, t, px))) { taken.push(s); born.set(s.key, z); } };
+  add(near, start);
+  for (let z = start, left = [...taken]; left.length > 1 && z > 0; z -= 0.25) {
+    const px = pixels(z - 0.25), stay = [];
+    for (const s of left) if (!stay.some((t) => hits(s, t, px))) stay.push(s);
+    for (const s of left) born.set(s.key, stay.includes(s) ? 0 : z - 0.2);
+    left = stay;
+  }
+  for (let z = start + 0.25; z <= TOP; z += z < 6 ? 0.25 : 0.5) add(z > 5 ? close : near, z);
+  // The countries foods come from fill in around them, countries before their regions
+  const lands = [...wantedHomes()].sort((a, b) => b.weight - a.weight), set = [];
+  for (let z = 0.5; z <= 6; z += 0.25) {
+    for (const m of lands) {
+      if (born.has(m.key) || (z < 2.6 && !m.alone && !mode.food) || set.some((t) => hits(m, t, pixels(z))) || taken.some((t) => hits(m, t, pixels(Math.max(z, born.get(t.key)))))) continue;
+      set.push(m); born.set(m.key, z);
+    }
+  }
+  plans.set(key, born);
+  return born;
+}
 let settle = 0;
 function arrange(slow) {
   if (!ready || !on || busy) return;
-  const b = box(), w = phone() ? 80 : 98, h = phone() ? 72 : 82, taken = [], keep = new Map(), most = phone() ? 22 : 46, z = map.getZoom(), globe = globeNow();
-  const here = (x) => { if (globe && behind(globe, [x.lon, x.lat])) return null; const p = map.project([x.lon, x.lat]); return p.x < b.left || p.x > b.right || p.y < b.top || p.y > b.bottom || b.keep?.some((k) => p.x > k[0] && p.x < k[2] && p.y > k[1] && p.y < k[3]) ? null : p; };
-  const clear = (p, ww, hh) => !taken.some((t) => Math.abs(t.x - p.x) < (t.w + ww) / 2 && Math.abs(t.y - p.y) < (t.h + hh) / 2);
-  const line = wanted().map((s) => [rate(s) + (pins.has(s.key) ? 14 : 0) + (chosen === s ? 999 : 0) + (z > 5 && !s.alone ? 45 : 0), s]).sort((a, c) => c[0] - a[0]);
-  const near = [], far = isWide() && !chosen;
-  // Looking at the whole globe, the plates are the places foods come from
-  for (const [, s] of far ? [] : line) {
-    if (keep.size >= most) break;
-    if (z < 3.6 && mode.all && s.score < 60 && s !== chosen) continue;  // from far away, only the strong ones
-    const p = here(s); if (!p || !clear(p, w, h)) continue;
-    // Not the same dish twice side by side, unless it's the one you asked for
-    if (!mode.food && near.some((n) => n.food === s.food && Math.hypot(n.x - p.x, n.y - p.y) < 220)) continue;
-    taken.push({ x: p.x, y: p.y, w: s === chosen ? w + 14 : w, h: s === chosen ? h + 26 : h }); near.push({ food: s.food, x: p.x, y: p.y }); keep.set(s.key, s);
-  }
-  for (const m of wantedHomes().sort((a, c) => c.weight - a.weight)) {
-    if (z > 5.2 && !mode.food) break;
-    if (far && !m.alone && !mode.food) continue;  // countries before their regions
-    const p = here(m), ww = far ? 60 : 70, hh = far ? 46 : 54; if (!p || !clear(p, ww, hh)) continue;
-    taken.push({ x: p.x, y: p.y, w: ww, h: hh }); keep.set(m.key, m);
+  const born = plan(), z = map.getZoom() + 0.01, globe = globeNow(), keep = new Map(), intro = $("#intro"), w = phone() ? 80 : 98, h = phone() ? 72 : 82;
+  const under = !intro.classList.contains("away") && [intro.offsetLeft + intro.offsetWidth + 14, intro.offsetTop + intro.offsetHeight + 24], mine = chosen && map.project([chosen.lon, chosen.lat]);
+  const c = map.getCenter(), up = vec([c.lng, c.lat]), whole = mode.all && atUSA();
+  let seen = 0;
+  for (const s of [...wanted(), ...wantedHomes()]) {
+    if (s !== chosen && !(born.get(s.key) <= z)) continue;
+    if (s.home && whole) continue;  // the opening view is about the US
+    const v = vec([s.lon, s.lat]), facing = v[0] * up[0] + v[1] * up[1] + v[2] * up[2];
+    if (facing < (z < 3 ? 0.42 : 0.7) || (globe && behind(globe, [s.lon, s.lat]))) continue;  // around the back, or squeezed at the edge
+    const p = map.project([s.lon, s.lat]);
+    if (p.x < -70 || p.x > W + 70 || p.y < -70 || p.y > H + 70) continue;  // plates wait just off the screen, so they don't pop in at the edge
+    if (under && p.x < under[0] && p.y < under[1]) continue;  // the headline
+    if (mine && s !== chosen && Math.abs(p.x - mine.x) < w + 6 && Math.abs(p.y - mine.y) < h + 24) continue;  // room for the one you picked
+    keep.set(s.key, s);
+    if (p.x > 0 && p.x < W && p.y > 60 && p.y < H - 60) seen++;
   }
   for (const [k, pin] of pins) if (!keep.has(k)) drop(k, pin);
   let n = 0;
-  for (const [k, s] of keep) if (!pins.has(k)) add(s, slow ? 40 * n++ : 25 * n++);
-  mark();
+  for (const [k, s] of keep) if (!pins.has(k)) add(s, slow ? 40 * n++ : Math.min(12 * n++, 200));
+  mark(); lost(seen);
+}
+/* Nothing on the screen: point to the closest dish */
+function lost(seen) {
+  const b = $("#nearest"), c = map.getCenter();
+  b.hidden = !!(seen || chosen || isWide() || map.isMoving());
+  if (b.hidden) return;
+  const s = wanted().filter((x) => plan().has(x.key)).map((x) => [miles(c.lat, c.lng, x.lat, x.lon), x]).sort((x, y) => x[0] - y[0])[0]?.[1];
+  if (!s) { b.hidden = true; return; }
+  b.innerHTML = `<span>Nearest: ${esc(about.get(s.food).short)} in ${esc(s.name)}</span>${RIGHT}`;
+  b.onclick = () => { b.hidden = true; map.flyTo({ center: [s.lon, s.lat], zoom: Math.max(plan().get(s.key), Math.min(map.getZoom(), 6.5)), duration: calm ? 0 : 1100, essential: true }); };
 }
 function add(s, wait) {
   const el = document.createElement("div"), a = about.get(s.food);
@@ -177,24 +218,29 @@ const side = () => !phone() && H < 480;  // a phone on its side: the country goe
 const toUSA = (time = 1500) => side() ? map.easeTo({ center: [-96, 38.5], zoom: Math.log2(Math.min((W * 0.6 - 30) / 82, (H - 90) / 46)), offset: [W * 0.17, -26], duration: calm ? 0 : time, essential: true, easing: ease }) : map.fitBounds(USA, { padding: room(), duration: calm ? 0 : time, essential: true, easing: ease });
 const wide = () => Math.log2((Math.min(W, H * (phone() ? 0.62 : 0.84)) * 0.96 * Math.PI) / 512);  // the zoom that shows the whole globe
 const isWide = () => map.getZoom() < wide() + 0.45;
+/* Are we looking at the whole country? If not, the button takes you back to it */
+const usZoom = () => { const p = phone() ? { x: 28, y: 330 } : { x: Math.min(500, W * 0.37) + 50, y: 160 }; return Math.log2(Math.min((W - p.x) / 57.6, (H - p.y) / 31) * (360 / 512)); };
+const atUSA = () => { const c = map.getCenter(); return !isWide() && map.getZoom() < Math.min(usZoom(), 4.2) + 0.7 && c.lng > -128 && c.lng < -64 && c.lat > 14 && c.lat < 56; };
 
 /* ---------- what you picked ---------- */
 function headline() {
   const box = $("#intro"), f = mode.food && about.get(mode.food), told = f && foods[mode.food];
-  box.innerHTML = f ? `<h1>${esc(f.short)}</h1><p>${esc(told.story)}</p><a href="#${f.id}">Open the full map</a>`
-    : mode.part !== undefined ? `<h1>${esc(WORLD[mode.part][0])}</h1><p>Tap a dish to see how it got there.</p>`
+  const leave = `<button class="leave" type="button">All cuisines</button>`;
+  box.innerHTML = f ? `${leave}<div class="one"><h1>${esc(f.short)}</h1><a href="#${f.id}">See all places</a></div><p>${esc(told.story)}</p>`
+    : mode.part !== undefined ? `${leave}<h1>${esc(WORLD[mode.part][0])}</h1><p>Tap a dish to see how it got there.</p>`
     : `<h1>Where every world cuisine is best in the US</h1><p>Our picks follow immigrant communities and where cuisines cluster, not reviews.</p>`;
   box.classList.remove("away");
+  box.querySelector(".leave")?.addEventListener("click", everything);
 }
 function globeLine() { $("#intro").innerHTML = "<h1>Spin the globe</h1><p>Tap a dish to see where in the US it landed.</p>"; $("#intro").classList.remove("away"); }
+const everything = () => { change({ all: true }); const h = $("#intro h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
 const away = () => $("#intro").classList.add("away");
 function rail() {
-  const f = mode.food && about.get(mode.food), chip = (k, name, here) => `<button data-part="${k}" aria-pressed="${here}">${esc(name)}</button>`;
+  const f = mode.food, chip = (k, name, here) => `<button data-part="${k}" aria-pressed="${here}">${esc(name)}</button>`;
   const held = $("#parts-of-world").contains(document.activeElement);
-  $("#parts-of-world").innerHTML = (f ? `<button data-part="all" aria-pressed="true" aria-label="Stop showing only ${esc(f.short)}">${esc(f.short)}${X}</button>` : "")
-    + chip("all", "All", !f && mode.part === undefined) + WORLD.map(([name], i) => chip(i, name, mode.part === i)).join("");
-  if (held) $("#parts-of-world [aria-pressed=true]")?.focus({ preventScroll: true });
-  $("#parts-of-world [aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "center", behavior: calm ? "auto" : "smooth" });
+  $("#parts-of-world").innerHTML = chip("all", "All", !f && mode.part === undefined) + WORLD.map(([name], i) => chip(i, name, mode.part === i)).join("");
+  if (held) ($("#parts-of-world [aria-pressed=true]") || $("#parts-of-world button")).focus({ preventScroll: true });
+  ($("#parts-of-world [aria-pressed=true]") || $("#parts-of-world button")).scrollIntoView({ block: "nearest", inline: "center", behavior: calm ? "auto" : "smooth" });
 }
 /* Dishes leave home and land on the places on screen */
 function send(list, gap = 90) {
@@ -223,11 +269,11 @@ function card(s) {
     <div class="row"><img src="img/plates/${a.img}.webp" alt=""><div><h2 tabindex="-1">${esc(a.short)}</h2><p>${esc(s.name)}, ${s.state}<br>${word(s.score)}</p></div><em style="${ink(s.score)}">${s.score}</em></div>
     <p class="told">${esc(text)}${checked(source)}</p>
     ${far && !calm ? `<button class="trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>${far.toLocaleString("en-US")} miles from ${esc(h.name.split(",")[0])}</button>` : ""}
-    <div class="acts"><button class="step" data-by="-1" aria-label="Previous">${LEFT}</button><a class="main" href="#${s.food}/${s.id}">See the details</a>${mode.food ? "" : `<button class="more-of">All spots</button>`}<button class="step" data-by="1" aria-label="Next">${RIGHT}</button></div>`;
+    <div class="acts"><button class="step" data-by="-1" aria-label="Previous">${LEFT}</button><a class="main" href="#${s.food}/${s.id}">Details</a>${mode.food ? "" : `<button class="more-of">${a.short.length < 12 ? `All ${esc(a.short)} spots` : "All spots"}</button>`}<button class="step" data-by="1" aria-label="Next">${RIGHT}</button></div>`;
   el.hidden = false;
   el.querySelector("h2").focus({ preventScroll: true });
   $("#world").classList.add("carded");
-  el.querySelector(".shut").onclick = () => { shut(); if (phone()) toUSA(); };
+  el.querySelector(".shut").onclick = () => { shut(); if (phone() || mode.food) { headline(); toUSA(); } };
   el.querySelector(".trip")?.addEventListener("click", () => journey(s));
   el.querySelector(".more-of")?.addEventListener("click", () => pickFood(s.food));
   el.querySelectorAll(".step").forEach((b) => { b.onclick = () => step(+b.dataset.by); });
@@ -274,7 +320,7 @@ async function build() {
   spots = data.spots.filter(([food]) => about.get(food)?.img).map(([food, id, name, state, lon, lat, score, rank, story, source]) => ({ key: `${food}/${id}`, food, id, name, state, lon, lat, score, rank, story, source, part: partOf(food), alone: alone(food) }));
   homes = Object.entries(foods).filter(([k, h]) => h.lon != null && about.get(k)?.img).map(([food, h]) => ({ key: `home/${food}`, food, home: true, alone: alone(food), lon: h.lon, lat: h.lat, part: partOf(food), weight: (alone(food) ? 100 : 0) + (about.get(food).score || 0) / 2 + (about.get(food).parent ? 0 : 60), label: h.name.replace(/^the ([A-Z])/, "$1").split(",")[0] }));
   fitSky();
-  map = new maplibregl.Map({ container: "globe", attributionControl: false, minZoom: 0, maxZoom: 9, dragRotate: false, pitchWithRotate: false, touchPitch: false, center: [-58, 30], zoom: wide(),
+  map = new maplibregl.Map({ container: "globe", attributionControl: false, minZoom: 0, maxZoom: TOP, dragRotate: false, pitchWithRotate: false, touchPitch: false, center: [-58, 30], zoom: wide(),
     style: { version: 8, projection: { type: "globe" }, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#1a2442" } }] } });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "US Census Bureau, Overture Maps Foundation, Natural Earth" }), "bottom-right");
@@ -293,8 +339,21 @@ async function build() {
   const tint = ["step", ["get", "score"], "#743570", 40, "#a13a70", 50, "#c9486c", 60, "#f0785a", 80, "#ffc66b"];
   map.addLayer({ id: "glow", type: "circle", source: "spots", paint: { "circle-color": tint, "circle-blur": 1, "circle-opacity": 0.3, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 3, 3, ["*", 0.17, ["get", "score"]], 8, ["*", 0.5, ["get", "score"]]] } });
   map.addLayer({ id: "dots", type: "circle", source: "spots", layout: { "circle-sort-key": ["get", "score"] }, paint: { "circle-color": tint, "circle-opacity": ["interpolate", ["linear"], ["zoom"], 1, 0.55, 4, 0.95], "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 0.8, 3, 2.6, 8, 7] } });
+  map.addSource("names", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "names", type: "symbol", source: "names", minzoom: 4.6, layout: { "text-field": ["get", "n"], "text-font": ["Overpass"], "text-size": ["interpolate", ["linear"], ["zoom"], 4.6, 12, 8, 15], "symbol-sort-key": ["-", 0, ["get", "p"]], "text-padding": 14, "text-max-width": 8, "text-anchor": "top", "text-offset": [0, 0.7] },
+    paint: { "text-color": "#c3cbe0", "text-halo-color": "#232d4c", "text-halo-width": 1.6, "text-opacity": ["interpolate", ["linear"], ["zoom"], 4.6, 0, 5.2, 1] } }, "glow");
+  const closer = () => {
+    if (map.getZoom() < 4.2) return;
+    map.off("zoom", closer);
+    Promise.all([atlas.load(), get("data/map/counties-10m.json"), document.fonts.load("600 14px Overpass").catch(() => {})]).then(([, counties]) => {
+      map.getSource("names").setData({ type: "FeatureCollection", features: atlas.list.map((c) => ({ type: "Feature", properties: { n: c.name, p: c.people || 0 }, geometry: { type: "Point", coordinates: [c.lon, c.lat] } })) });
+      map.addSource("counties", { type: "geojson", data: topo.mesh(counties, counties.objects.counties, (a, b) => a !== b) });
+      map.addLayer({ id: "counties", type: "line", source: "counties", minzoom: 5, paint: { "line-color": "#2b3659", "line-width": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0, 6.2, 1] } }, "states");
+    }).catch(() => map.on("zoom", closer));
+  };
+  map.on("zoom", closer);
   ready = true;
-  map.on("move", () => { again(); if (!busy) soon(160); $("#spin").setAttribute("aria-pressed", isWide()); $("#spin span").textContent = isWide() ? "Back to the US" : "Whole world"; });
+  map.on("move", () => { again(); if (!busy) soon(160); $("#spin span").textContent = atUSA() ? "Whole world" : "Whole US"; $("#nearest").hidden = true; });
   map.on("moveend", () => { clearTimeout(settle); settle = 0; arrange(); });
   for (const e of ["dragstart", "zoomstart"]) map.on(e, (x) => { if (x.originalEvent) { stop(); if (!mode.food) away(); } });
   map.on("click", (e) => {
@@ -326,8 +385,8 @@ export const world = {
     headline(); rail();
     $("#parts-of-world").onclick = (e) => { const b = e.target.closest("[data-part]"); if (b && ready) change(b.dataset.part === "all" ? { all: true } : { part: +b.dataset.part }); };
     $("#luck").onclick = () => { if (!ready) return; const l = spots.filter((s) => s.rank <= 3 && s.score >= 55 && s.food !== chosen?.food && foods[s.food].lon != null && from(s) > 1000); mode = { all: true }; rail(); journey(l[Math.floor(Math.random() * l.length)]); lights(); };
-    $("#spin").onclick = () => { if (!ready) return; stop(); if (isWide()) { headline(); toUSA(); } else { shut(true); globeLine(); map.easeTo({ zoom: wide(), center: mode.food && foods[mode.food].lon != null ? [foods[mode.food].lon, foods[mode.food].lat] : [38, 24], duration: calm ? 0 : 2200, easing: ease, essential: true }); } };
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && on && chosen && !document.querySelector("dialog[open]")) shut(); });
+    $("#spin").onclick = () => { if (!ready) return; stop(); if (!atUSA()) { shut(true); headline(); toUSA(); } else { shut(true); globeLine(); map.easeTo({ zoom: wide(), center: mode.food && foods[mode.food].lon != null ? [foods[mode.food].lon, foods[mode.food].lat] : [38, 24], duration: calm ? 0 : 2200, easing: ease, essential: true }); } };
+    addEventListener("keydown", (e) => { if (e.key !== "Escape" || !on || document.querySelector("dialog[open]")) return; if (chosen) { shut(); if (mode.food) headline(); } else if (!mode.all) everything(); });
     let x0 = null;  // swipe the card for the next place
     $("#card").addEventListener("pointerdown", (e) => { x0 = e.clientX; });
     $("#card").addEventListener("pointerup", (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 60) step(e.clientX < x0 ? 1 : -1); x0 = null; });
@@ -348,5 +407,7 @@ export const world = {
     toUSA(2900);
     send(order().slice(0, phone() ? 18 : 28), 75);
   },
+  /* The Map tab pressed while already on it: start over */
+  reset() { if (ready && on) { shut(true); change({ all: true }); } },
   hide() { if (!on) return; on = false; stop(); flights = []; rings = []; if (ready) ink2d.clearRect(0, 0, W, H); },
 };

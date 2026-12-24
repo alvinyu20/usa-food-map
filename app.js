@@ -2,7 +2,7 @@ import * as maplibregl from "./vendor/maplibre-gl.mjs";
 import { explorer } from "./explore.js";
 import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, checked, color, ink } from "./cities.js";
 import { how } from "./about.js";
-import { quick, sides, trail } from "./quick.js";
+import { cuisinePage, quick, sides, track, trail } from "./quick.js";
 import { lib } from "./search.js";
 import { world } from "./world.js";
 import { cellToParent, cellToBoundary } from "./vendor/h3-js.mjs";
@@ -138,14 +138,14 @@ function detail(h) {
   const main = [...known].sort((a, b) => b.restaurants - a.restaurants)[0], own = main ? explorer.dishesOf(main.id).filter((d) => d.i !== plate(main.id)) : [];
   const shots = own.length ? own : menu, shot = shots[(h.rank - 1) % Math.max(shots.length, 1)];
   const go = known.length >= 2
-    ? known.map((p) => ({ name: p.short || p.name, sub: `${num(p.restaurants)} spot${p.restaurants === 1 ? "" : "s"}`, img: plate(p.id), to: `#${p.id}` }))
+    ? known.map((p) => ({ name: p.short || p.name, sub: `${num(p.restaurants)} spot${p.restaurants === 1 ? "" : "s"}`, img: plate(p.id), to: `#${p.id}/${h.id}` }))
     : menu.filter((d) => d !== shot).slice(0, 3).map((d) => ({ name: d.n, sub: "", img: d.i, to: about(d.c).guide ? `food/${d.c}/` : null }));
   const sure = { high: [3, "Strong evidence"], medium: [2, "Decent evidence"], low: [1, "Thin evidence"] }[h.confidence];
   const people = data.counted ? about10(h.residents) : 0;
   const part = h.in ? `part of ${h.in.replace(/^Greater/, "greater").replace(/^(San Francisco Bay|Inland)/, "the $1")}` : "";
   const step = (x, way) => (x ? `<a class="${way}" href="${link(x)}">${way === "prev" ? icon("back") : ""}<span><small>#${x.rank}</small>${esc(x.name)}</span>${way === "next" ? icon("next") : ""}</a>` : "<i></i>");
   $("#detail").innerHTML = `
-    <div class="place"><h1 tabindex="-1">${esc(title(h))}</h1><p>${esc([`${about(data.id)?.name || data.name} food`, h.metro ? "whole metro area" : part].filter(Boolean).join(", "))}</p></div>
+    <div class="place"><h1 tabindex="-1">${esc(title(h))}</h1><p><a href="${link()}">${esc(about(data.id)?.name || data.name)} food</a>${h.metro || part ? `, ${esc(h.metro ? "whole metro area" : part)}` : ""}</p></div>
     <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro" : "area in the US"}</span></div>
     ${sumUp(h)}
     ${h.streets.length ? `<p class="pin">${icon("pin")}${esc(h.streets.join(" and "))}</p>` : ""}
@@ -153,7 +153,7 @@ function detail(h) {
     ${also(h)}
     ${why(h)}
     ${go.length ? `<h2>${known.length >= 2 ? "Stands out for" : "Order this"}</h2><div class="go-for">${go.map((g) => `<${g.to ? `a href="${g.to}"` : "div"}><span class="dish">${g.img ? `<img src="img/plates/${g.img}.webp" alt="">` : ""}</span><b>${esc(g.name)}</b>${g.sub ? `<small>${g.sub}</small>` : ""}</${g.to ? "a" : "div"}>`).join("")}</div>` : ""}
-    ${h.dishes ? `<h2 id="dishes">Dishes to look for</h2><p class="soft">In more restaurant names here than elsewhere</p><div class="chips">${h.dishes.map(([n, t]) => `<span>${esc(n)} <b>${times(t)}</b></span>`).join("")}</div>` : ""}
+    ${h.dishes ? `<h2 id="dishes">Dishes to look for</h2><p class="soft">In more restaurant names here than elsewhere</p><ul class="names">${h.dishes.map(([n, t]) => `<li>${esc(n)} <b>${times(t)}</b></li>`).join("")}</ul>` : ""}
     <div class="facts"><div><b>${h.likely !== undefined ? `~${Math.max(1, Math.round(h.likely), h.named)}` : short(h.restaurants)}</b>${h.likely !== undefined ? `likely restaurant${Math.max(h.likely, h.named) < 1.5 ? "" : "s"}${h.named ? `, ${num(h.named)} for sure` : ""}` : `restaurant${h.restaurants === 1 ? "" : "s"}`}</div>${people && !data.supply_only ? `<div><b>${short(Math.round(h.residents / 10) * 10)}</b>${esc(who())}</div>` : ""}
       <div class="sure" title="${sure[1]}"><b aria-hidden="true">${[1, 2, 3].map((k) => `<i${k <= sure[0] ? ' class="on"' : ""}></i>`).join("")}</b>${sure[1]}</div></div>
     ${h.shops ? shops(h.shops) : ""}
@@ -197,7 +197,7 @@ function numbers(h, groups, styles) {
 }
 
 /* ---------- moving around: #vietnamese or #vietnamese/westminster-ca ---------- */
-let came = null;  // the metro area whose page led to this smaller area, so Back returns there
+let lastSpot = null;  // the last place you looked at
 /* Which part of the site you are in */
 const menu = (on) => document.querySelectorAll("#menu [data-menu]").forEach((a) => (a.dataset.menu === on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
 
@@ -216,14 +216,19 @@ async function route() {
   const page = entry ? "cuisines" : ["cities", "stories", "cuisines"].includes(cid) ? cid : "map";
   document.body.classList.toggle("onmap", page === "map");
   menu(page);
-  if (page === "map") { document.title = "USA World Food Map"; world.show(index, explorer.byId); return; }
+  if (page === "map") { track({ url: "#", label: "Map" }, true); document.title = "USA World Food Map"; world.show(index, explorer.byId); return; }
   world.hide();
   if (!entry) { document.title = "USA World Food Map"; explorer.show(page, hid, sub); return; }
   const changed = data?.id !== entry.id;
   if (changed) { await load(entry); if (asked !== location.hash) return; }
   const h = data.hubs.find((x) => x.id === hid) || data.metros.find((x) => x.id === hid) || null, had = open;
+  // This food has no area by that name: the one next door will do, so following a link from Portland stays in Portland
+  if (hid && !h) {
+    const spot = lastSpot, best = spot && data.hubs.map((x) => [miles(spot.lat, spot.lon, x.lat, x.lon), x]).sort((a, b) => a[0] - b[0])[0];
+    return location.replace(best && best[0] < 25 ? link(best[1]) : `#${data.id}`);
+  }
+  if (h) lastSpot = h;
   if (h && !h.metro !== (size !== "metro")) setSize(h.metro ? "metro" : "spot");
-  came = h && !h.metro && had?.metro ? had : null;
   open = h;
   $("#browse").hidden = !!h;
   $("#detail").hidden = !h;
@@ -231,8 +236,9 @@ async function route() {
   $("#panel").classList.toggle("deep", !!h);
   // Inside an area, the way back is the page that led here
   const up = about(about(data.id)?.parent), name = about(data.id)?.short || data.name;
-  $("#trail").innerHTML = trail([...(h || up ? [] : [["Cuisines", "#cuisines"]]), ...(up ? [[up.short, `#${up.id}`]] : []), ...(h ? [[name, link()], ...(came ? [[came.name, link(came)]] : []), [h.name]] : [[name]])]);
-  $("#ctabs").innerHTML = sides(about(data.id), "Map");
+  const from = track(h ? { url: link(h), label: `${name} in ${h.name}`, group: `${h.metro ? "metros" : "areas"}/${data.id}`, up: { url: `#${data.id}`, label: name } } : cuisinePage(about(data.id), up, `#${data.id}`));
+  $("#trail").innerHTML = trail([...(h || up ? [] : [["Cuisines", "#cuisines"]]), ...(up ? [[up.short, `#${up.id}`]] : []), ...(h ? [[name, link()], [h.name]] : [[name]])], "", from);
+  $("#ctabs").innerHTML = sides(about(data.id), "Places");
   startMap();
   if (h) {
     detail(h);
@@ -257,13 +263,14 @@ const land = () => requestAnimationFrame(() => { const a = document.activeElemen
 
 /* Communities that grew or shrank in a city: [cuisine, people gained or lost] */
 function moves(list) {
-  const row = (on) => `<div class="chips">${list.filter(on).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, n]) => `<a href="#${k}">${esc(explorer.byId.get(k).short)} <b>${n > 0 ? "+" : "−"}${short(Math.abs(n))}</b></a>`).join("")}</div>`;
+  const row = (on) => `<div class="chips">${list.filter(on).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, n]) => `<a href="${local(k)}">${esc(explorer.byId.get(k).short)} <b>${n > 0 ? "+" : "−"}${short(Math.abs(n))}</b></a>`).join("")}</div>`;
   const up = list.some((x) => x[1] > 0), down = list.some((x) => x[1] < 0), what = "Change in residents born there, over ten years";
   return (up ? `<h2 data-jump="Growing">Growing communities</h2><p class="soft">${what}</p>${row((x) => x[1] > 0)}` : "") + (down ? `<h2${up ? "" : ' data-jump="Shrinking"'}>Shrinking communities</h2>${up ? "" : `<p class="soft">${what}</p>`}${row((x) => x[1] < 0)}` : "");
 }
 
 /* ---------- one city: what it is best at, on a map of its own ---------- */
 let pins = [];
+const local = (k) => { const r = city?.all.find((x) => x.id === k); return r ? cityLink(r) : `#${k}`; };  // that food in this city, where it has a score
 const cityLink = (r) => (!r.hub ? explorer.link(explorer.byId.get(r.id)) : r.hub.includes("/") ? `#${r.hub}` : `#${r.id}/${r.hub}`);
 const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
 
@@ -313,7 +320,7 @@ async function showCity(id) {
   if (asked !== location.hash) return;
   const c = atlas.byId.get(id);
   if (!c) { location.hash = "#cities"; return; }
-  city = c; open = null;
+  city = c; open = null; lastSpot = c;
   document.body.classList.remove("exploring", "flat");
   document.body.classList.add("in-city");
   document.title = `Food in ${c.title}`;
@@ -322,7 +329,7 @@ async function showCity(id) {
   $("#city").hidden = false;
   menu("cities");
   const big = c.near && atlas.byId.get(c.near);
-  $("#trail").innerHTML = trail([["Cities", "#cities"], [c.region, `#cities/${c.region.toLowerCase()}`], ...(big ? [[big.name, `#city/${big.id}`]] : []), [c.name]]);
+  $("#trail").innerHTML = trail([["Cities", "#cities"], [c.region, `#cities/${c.region.toLowerCase()}`], ...(big ? [[big.name, `#city/${big.id}`]] : []), [c.name]], "", track({ url: `#city/${c.id}`, label: c.name, group: `city/${c.id}`, up: big ? { url: `#city/${big.id}`, label: big.name } : { url: `#cities/${c.region.toLowerCase()}`, label: c.region } }));
   top?.remove(); top = null;
   const kind = (r) => explorer.byId.get(r.id), to = (r) => cityLink(r);
   const spot = (r) => (r.place && r.place !== c.name ? `<small>${esc(r.place)}</small>` : "");
@@ -336,9 +343,9 @@ async function showCity(id) {
     <nav class="jump" aria-label="On this page"></nav>
     <h2 data-jump="Best">Best cuisines</h2><p class="soft">Out of 100. 80 and up is worth the trip</p>
     <div class="go-for">${plates.join("")}</div>${plates.length > 6 ? `<button id="more">Show ${plates.length - 6} more</button>` : ""}
-    ${c.local || c.known ? `<h2 data-jump="Known for">Known for</h2>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><div class="chips">${c.known.map(([n, t, k]) => (k === "american" ? `<span>${esc(n)} <b>${times(t)}</b></span>` : `<a href="#${k}">${esc(n)} <b>${times(t)}</b></a>`)).join("")}</div>` : ""}` : ""}
-    ${c.shops ? `<h2 data-jump="Groceries">Groceries and bakeries</h2><p class="soft">Communities with far more of their own shops than usual</p><div class="chips">${c.shops.map(([k, , , t]) => `<a href="#${k}">${k === "jewish-deli" ? "Kosher" : esc(explorer.byId.get(k).short)} <b>${times(t)}</b></a>`).join("")}</div>` : ""}
-    ${c.stories ? `<h2 data-jump="Stories">Why they're here</h2><div class="stories">${c.stories.map(([k, ...s]) => `<div><a class="dish" href="#${k}" tabindex="-1" aria-hidden="true">${plate(k) ? `<img src="img/plates/${plate(k)}.webp" alt="" loading="lazy">` : ""}</a><p><a href="#${k}">${esc(about(k).short)}</a>${told(s)}</p></div>`).join("")}</div>` : ""}
+    ${c.local || c.known ? `<h2 data-jump="Known for">Known for</h2>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><ul class="names">${c.known.map(([n, t]) => `<li>${esc(n)} <b>${times(t)}</b></li>`).join("")}</ul>` : ""}` : ""}
+    ${c.shops ? `<h2 data-jump="Groceries">Groceries and bakeries</h2><p class="soft">Communities with far more of their own shops than usual</p><div class="chips">${c.shops.map(([k, , , t]) => `<a href="${local(k)}">${k === "jewish-deli" ? "Kosher" : esc(explorer.byId.get(k).short)} <b>${times(t)}</b></a>`).join("")}</div>` : ""}
+    ${c.stories ? `<h2 data-jump="Stories">Why they're here</h2><div class="stories">${c.stories.map(([k, ...s]) => `<div><a class="dish" href="${local(k)}" tabindex="-1" aria-hidden="true">${plate(k) ? `<img src="img/plates/${plate(k)}.webp" alt="" loading="lazy">` : ""}</a><p><a href="${local(k)}">${esc(about(k).short)}</a>${told(s)}</p></div>`).join("")}</div>` : ""}
     ${c.change ? moves(c.change) : ""}
     ${c.punch.length ? `<h2 data-jump="Stands out">Punches above its weight</h2><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
     ${c.all.length ? `<h2 data-jump="All">Every cuisine here</h2><p class="soft">${c.all.length} have a score. The rest have too little to go on.</p><div class="every">${c.all.map((r, i) => `<a href="${to(r)}"${i > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${c.all.length > 8 ? `<button id="rest">Show all ${c.all.length}</button>` : ""}` : ""}
@@ -744,13 +751,16 @@ async function start() {
     if (!navigator.geolocation) return fail();
     navigator.geolocation.getCurrentPosition((p) => { me = [p.coords.longitude, p.coords.latitude]; done(true); }, fail, { timeout: 10000 });
   };
+  // Pressing the tab you're on starts it over
+  document.querySelectorAll('#menu [data-menu]').forEach((a) => a.addEventListener("click", () => { if (a.hash !== (location.hash || "#") && !(a.dataset.menu === "map" && !location.hash)) return; if (a.dataset.menu === "map") world.reset(); else $("#home").scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }));
+  addEventListener("pageshow", (e) => { if (e.persisted) route(); });
   $("#about").addEventListener("click", (e) => { if (e.target === $("#about")) $("#about").close(); });
   document.querySelectorAll(".how").forEach((b) => { b.onclick = () => (document.body.classList.contains("exploring") ? explainAll() : city ? explainCity() : explain()); });
   $("#about-x").onclick = $("#about-close").onclick = () => $("#about").close();
   addEventListener("keydown", (e) => {
     if (e.target.matches("input") || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") { e.preventDefault(); box.focus(); }
-    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = $("#trail .up-one")?.getAttribute("href") || "#";
+    if (e.key === "Escape" && !document.body.classList.contains("exploring")) location.hash = $("#trail .back")?.getAttribute("href") || "#";
   });
   // From a keyboard on a small screen: open the panel all the way, so nothing you land on is hidden under it
   $("#panel").addEventListener("focusin", (e) => {

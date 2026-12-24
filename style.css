@@ -255,6 +255,9 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
 .tray{position:absolute;visibility:hidden;display:flex;align-items:flex-start}.tray>*{flex:none;width:max-content}
 .none{padding:22px 0;color:var(--soft);font-size:19px}
 
+.names{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin:10px 0 0;padding:0;font-weight:600;line-height:1.35}
+.names b{font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}
+.place p a{color:inherit;text-decoration-color:var(--soft);text-underline-offset:4px;padding:12px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chips>*{display:flex;align-items:center;gap:7px;min-height:44px;border:1px solid var(--edge);border-radius:22px;padding:3px 14px 0;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.2}
 @media (hover:hover){.chips>a:hover{background:var(--hover)}}
@@ -512,6 +515,14 @@ dialog[open]{animation:rise .22s var(--ease)}
 #intro p{margin:12px 0 0;font-size:17.5px;line-height:1.4;color:var(--soft);text-wrap:pretty}
 #intro a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:650;text-decoration-color:var(--soft);text-underline-offset:4px}
 #intro.away a{pointer-events:none}
+#intro .one{display:flex;align-items:flex-end;justify-content:space-between;gap:4px 16px}#intro .one h1{min-width:0}#intro .one a{flex:none;margin-bottom:-9px}
+#intro .leave{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:-10px 0 4px -14px;padding:3px 15px 0 12px;border:1px solid var(--edge);border-radius:22px;background:rgba(27,36,64,.95);color:var(--ink);font-weight:650;font-size:15.5px}
+#intro .leave::before{content:"";width:8px;height:8px;margin:-3px 0 0 3px;border:solid currentColor;border-width:2.2px 0 0 2.2px;transform:rotate(-45deg)}
+#intro.away .leave{pointer-events:none}
+#nearest{position:absolute;z-index:3;left:50%;bottom:160px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);min-height:46px;padding:3px 14px 0 18px;border-radius:23px;background:var(--ink);color:var(--night);font-weight:650;font-size:15.5px;box-shadow:0 10px 30px rgba(5,8,18,.5)}
+#nearest[hidden]{display:none}
+#nearest span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nearest svg{flex:none;width:18px;height:18px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pinned{width:0;height:0;cursor:pointer}
 .pinned button{position:absolute;left:0;top:0;width:96px;margin:-23px 0 0 -48px;text-align:center;line-height:1.1;color:var(--ink);text-shadow:none;transform:scale(0);opacity:0;transform-origin:50% 23px;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .2s}
 .pinned.in button{transform:none;opacity:1}
@@ -571,6 +582,8 @@ dialog[open]{animation:rise .22s var(--ease)}
   #world{inset:0 0 calc(58px + env(safe-area-inset-bottom))}
   #intro{top:76px;left:18px;right:18px;width:auto}
   #intro h1{font-size:clamp(26px,8vw,34px)}
+  #intro .leave{margin:-4px 0 6px -4px}#intro .one+p{margin-top:5px;font-size:15px;line-height:1.35}
+  #nearest{bottom:134px}
   #intro p{font-size:16px;margin-top:8px}
   #parts-of-world{bottom:12px;justify-content:flex-start;padding:2px 14px}
   #parts-of-world button{font-size:15px;padding:3px 14px 0}

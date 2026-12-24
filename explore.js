@@ -1,6 +1,6 @@
 /* The home page: every cuisine and every city, each with a line on what it is, and one search for both */
 import { atlas, checked, ink, STATES } from "./cities.js";
-import { sides, trail } from "./quick.js";
+import { cuisinePage as sidePage, sides, track, trail } from "./quick.js";
 import { lib } from "./search.js";
 import { timeline } from "./timeline.js";
 const $ = (s) => document.querySelector(s);
@@ -138,7 +138,10 @@ const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `
 function where() {
   const c = tab === "cuisines" && explorer.byId.get(asked || focus), up = c && explorer.byId.get(c.parent), t = tab === "stories" && lib.trails?.find((x) => x.id === focus);
   const steps = c ? [up ? [up.short, `#${up.id}`] : ["Cuisines", "#cuisines"], [c.short]] : tab === "cities" ? [["Cities", "#cities"], ...(state ? [[focus, `#cities/${focus.toLowerCase()}`], [STATES[state]]] : [[focus]])] : [["Stories", "#stories"], [t?.name || ""]];
-  return `<div class="crumb"><nav class="trail" aria-label="Where you are">${trail(steps)}</nav>${c ? `<nav class="ctabs" aria-label="This cuisine">${sides(c, "Styles")}</nav>` : ""}</div>`;
+  const region = focus && focus.toLowerCase(), page = c ? sidePage(c, up, `#cuisines/${c.id}`)
+    : tab === "cities" ? (state ? { url: `#cities/${region}/${state.toLowerCase()}`, label: STATES[state], group: `states/${region}`, up: { url: `#cities/${region}`, label: focus } } : { url: `#cities/${region}`, label: focus, group: "regions", up: { url: "#cities", label: "Cities" } })
+    : { url: `#stories/${focus}`, label: t?.name || "Stories", group: "trails", up: { url: "#stories", label: "Stories" } };
+  return `<div class="crumb"><nav class="trail" aria-label="Where you are">${trail(steps, "", track(page))}</nav>${c ? `<nav class="ctabs" aria-label="This cuisine">${sides(c, "Styles")}</nav>` : ""}</div>`;
 }
 
 function draw() {
@@ -176,6 +179,7 @@ export const explorer = {
       if (focus !== before) home.scrollTop = focus ? 0 : turned ? 0 : was;
       else if (moved) home.scrollTop = focus ? Math.min(home.scrollTop, 60) : $("#results").offsetTop;
     }
+    if (!focus) track({ url: `#${tab}`, label: { cuisines: "Cuisines", cities: "Cities", stories: "Stories" }[tab] }, true);
     if (tab === "cities") wantCities();
     if (tab === "stories" && !lib.trails) lib.loadTrails().then(draw, () => { $("#results").innerHTML = `<p class="none">The stories couldn't load. Refresh the page to try again.</p>`; });
     // Coming back from a guide lands on that cuisine, not at the top

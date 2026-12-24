@@ -37,6 +37,7 @@ input:placeholder-shown+.wipe{display:none}
 .trail>*{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .trail a{color:var(--soft);text-decoration:none;padding-top:13px;padding-bottom:9px}
 @media (hover:hover){.trail a:hover{color:var(--ink);text-decoration:underline}}
+.trail>.back{display:none}.trail>.back+*{padding-left:0!important}.trail>.back+*::before{content:none!important}
 .trail b{color:var(--ink);font-weight:650;padding-top:4px;flex-shrink:.4}
 .trail>*+*{padding-left:20px;position:relative}
 .trail>*+*::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-2px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
@@ -54,10 +55,11 @@ input:placeholder-shown+.wipe{display:none}
   #quick{top:12px;left:12px;right:12px;width:auto}
   .flat #quick::before{content:"";position:fixed;z-index:-1;top:0;left:0;right:0;height:70px;background:var(--night)}
   .ctabs a{padding:3px 10px 0}
+  .trail>.back{display:block}
   /* One step back is enough on a phone: the page's own name is right below, and the whole trail doesn't fit */
-  .trail b,.trail a:not(:last-of-type){display:none}
-  .trail>a:last-of-type{position:relative;min-width:44px;padding:13px 6px 9px 17px}
-  .trail>a:last-of-type::before{content:"";position:absolute;left:3px;top:50%;width:8px;height:8px;margin-top:-3px;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(-45deg);opacity:1}
+  .trail b,.trail a:not(:last-of-type):not(.back),.trail:has(.back)>:not(.back){display:none}
+  .trail>.back,.trail>a:last-of-type{position:relative;min-width:44px;padding:13px 6px 9px 17px}
+  .trail>.back::before,.trail>a:last-of-type::before{content:"";position:absolute;left:3px;top:50%;width:8px;height:8px;margin-top:-3px;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(-45deg);opacity:1}
 }
 @media (min-width:761px) and (max-width:1080px){#menu svg{display:none}#menu a{padding:4px 11px 0}#menu .brand{margin-right:4px}#quick{width:min(400px,33vw)}}
 /* For screen readers only, and the link that skips the menu for a keyboard */
