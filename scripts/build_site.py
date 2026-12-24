@@ -230,7 +230,7 @@ def page(i):
 {MENU}
 <div id="quick" role="search"></div>
 <main id="content" tabindex="-1">
-<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#cuisines">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Places</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
+<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#cuisines">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Top cities</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
 <section class="hero">
 <div>{f'<p class="local"{f' lang="{NAMED[i]}"' if i in NAMED else ""}>{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""}>{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
 {photo(h, p["name"] + " food", "plate", "dishes", True) if h else ""}
@@ -241,7 +241,7 @@ def page(i):
 {plates}
 {f'<section class="eat"><h2>How to eat it</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in p["eat"])}</ul></section>' if p["eat"] else ""}
 {story(i)}
-{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">See all places</a>'}</section>' if where else ""}
+{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">See the top cities</a>'}</section>' if where else ""}
 {f'<section><h2>Other {e(up["name"])} styles</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
 </main>
 <footer>
@@ -446,6 +446,12 @@ TRAILS = [  # how people came, in the order the Stories page shows them. Places 
     ("home", "Made in America", "New food from people who moved, met and cooked with what they had."),
 ]
 
+COVERS = {  # the place whose photo stands for each reason, and what to call its food. It has to be one of the reason's own stops
+    "mills": ("cambodian/lowell-ma", "Cambodian"), "refuge": ("bosnian/st-louis-mo", "Bosnian"), "fields": ("filipino/waipahu-hi", "Filipino"),
+    "sea": ("greek/tarpon-springs-fl", "Greek"), "mines": ("italian-american/scranton-pa", "Italian American"), "revolution": ("cuban/hialeah-fl", "Cuban"),
+    "little": ("greek/astoria-ny", "Greek"), "school": ("brazilian/framingham-ma", "Brazilian"), "border": ("sonoran/tucson-az", "Sonoran"),
+    "towns": ("scandinavian-and-finnish/solvang-ca", "Danish"), "home": ("cajun-and-creole/new-orleans-la", "Creole"),
+}
 
 def trails():
     """Every place with a story of its own, sorted by how people came there."""
@@ -460,7 +466,14 @@ def trails():
                 if key not in found or rank < found[key][0]:
                     x, y = spot(h["lon"], h["lat"])
                     found[key] = (rank, {"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "text": h["story"][0], "source": h["story"][1], "x": round(x, 1), "y": round(y, 1)})
-    return [{"id": i, "name": name, "say": say, "stops": sorted((v[1] for (t, _), v in found.items() if t == i), key=lambda s: -s["score"])} for i, name, say in TRAILS]
+    photos = {c["id"]: c["photo"] for c in read("data/cities.json")}
+
+    def cover(i, stops):
+        at, food = COVERS[i]
+        s = next(s for s in stops if f"{s['c']}/{s['at']}" == at)
+        return {"c": s["c"], "food": food, "name": s["name"], "photo": photos[s["at"]]}
+    by = {i: sorted((v[1] for (t, _), v in found.items() if t == i), key=lambda s: -s["score"]) for i, _, _ in TRAILS}
+    return [{"id": i, "name": name, "say": say, "cover": cover(i, by[i]), "stops": by[i]} for i, name, say in TRAILS]
 
 
 DECADES = [  # what was happening, for the timeline on the Stories page. The first one holds everything before the 1840s

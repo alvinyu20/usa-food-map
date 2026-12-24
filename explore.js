@@ -100,7 +100,7 @@ function cuisinePage() {
 }
 /* The stories tab: food scenes sorted by how people came */
 const dish = (id) => explorer.byId.get(id)?.img;
-const pinned = (s, lead) => { const at = `left:${(s.x / 9.6).toFixed(2)}%;top:${(s.y / 6.1).toFixed(2)}%`, pic = `<img src="img/plates/${dish(s.c)}.webp" alt="" loading="lazy">`; return lead ? `<a href="#${s.c}/${s.at}" style="${at}" data-stop="${s.c}/${s.at}" aria-label="${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}">${pic}</a>` : `<i style="${at}">${pic}</i>`; };
+const pinned = (s) => { const at = `left:${(s.x / 9.6).toFixed(2)}%;top:${(s.y / 6.1).toFixed(2)}%`, pic = `<img src="img/plates/${dish(s.c)}.webp" alt="" loading="lazy">`; return `<a href="#${s.c}/${s.at}" style="${at}" data-stop="${s.c}/${s.at}" aria-label="${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}">${pic}</a>`; };
 /* Nudge plates apart until each can be tapped, with a line back to the real spot */
 export function apart(stops, wide) {
   const w = wide || (phone.matches ? Math.min(innerWidth - 36, 724) : 460), k = w / 960, gap = (phone.matches ? 34 : 44) / k, edge = gap / 2, l = stops.map((s) => ({ ...s, x0: s.x, y0: s.y }));
@@ -115,10 +115,10 @@ export function apart(stops, wide) {
   }
   return l;
 }
-function usMap(t, lead) {
-  const l = lead ? apart(t.stops) : t.stops;
-  const lines = lead ? `<svg viewBox="0 0 960 610" aria-hidden="true">${l.filter((s) => Math.hypot(s.x - s.x0, s.y - s.y0) > 14).map((s) => `<path d="M${s.x0} ${s.y0}L${s.x.toFixed(0)} ${s.y.toFixed(0)}"/><circle cx="${s.x0}" cy="${s.y0}" r="6"/>`).join("")}</svg>` : "";
-  return `<span class="dots"${lead ? "" : ' aria-hidden="true"'}><img src="img/usa.svg" alt="">${lines}${l.map((s) => pinned(s, lead)).join("")}</span>`;
+function usMap(t) {
+  const l = apart(t.stops);
+  const lines = `<svg viewBox="0 0 960 610" aria-hidden="true">${l.filter((s) => Math.hypot(s.x - s.x0, s.y - s.y0) > 14).map((s) => `<path d="M${s.x0} ${s.y0}L${s.x.toFixed(0)} ${s.y.toFixed(0)}"/><circle cx="${s.x0}" cy="${s.y0}" r="6"/>`).join("")}</svg>`;
+  return `<span class="dots"><img src="img/usa.svg" alt="">${lines}${l.map(pinned).join("")}</span>`;
 }
 function storyPage() {
   if (!lib.trails) return `<p class="none">Loading stories</p>`;
@@ -126,9 +126,9 @@ function storyPage() {
   const t = focus && lib.trails.find((x) => x.id === focus);
   if (!t) return `<div class="page-head"><h1>How the food got here</h1><p>Drag through the years, or press play.</p></div>${timeline.html()}
     <h2 class="why-came">Why people came</h2><p class="why-say">Pick a reason and follow it across the country.</p>
-    <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}">${usMap(x)}<b>${esc(x.name)}</b><small>${esc(x.say)}</small></a>`).join("")}</div>`;
+    <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}"><img class="photo" src="img/cities/${x.cover.photo}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/plates/${dish(x.cover.c)}.webp" alt="" loading="lazy"><div><h3>${esc(x.name)}</h3><small>${esc(x.cover.food)} in ${esc(x.cover.name)}</small></div></a>`).join("")}</div>`;
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
-  return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t, true)}</div>
+  return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t)}</div>
     <div class="stops">${t.stops.map((s) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(dish(s.c))}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`).join("")}</div>
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }

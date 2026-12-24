@@ -6,7 +6,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 /* Where you are, from the top down: [name, address], and the page itself without an address */
 export const trail = (steps, base = "", from = null) => (from ? `<a class="back" href="${base}${from.url}" aria-label="Back to ${esc(from.label)}">${esc(from.label)}</a>` : "") + steps.map(([name, to], i) => (to === undefined ? `<b>${esc(name)}</b>` : `<a href="${base}${to}"${i === steps.findLastIndex((s) => s[1] !== undefined) ? ' class="up-one"' : ""}>${esc(name)}</a>`)).join("");
 /* The way back names the page you came from, not the page above this one: open Thai in Portland from the globe and it says Map.
-   A page is { url, label, group, up }. Pages in one group sit side by side (a cuisine's Places and Guide, the next area over), so moving between them keeps the same way back */
+   A page is { url, label, group, up }. Pages in one group sit side by side (a cuisine's Top cities and Guide, the next area over), so moving between them keeps the same way back */
 export function track(page, root = false) {
   let path = [];
   try { path = JSON.parse(sessionStorage.getItem("path")) || []; } catch {}
@@ -24,7 +24,7 @@ export const cuisinePage = (c, up, url) => ({ url, label: c.short, group: up ? `
 /* Every cuisine is one place with up to three sides */
 export const sides = (c, on) => {
   const styles = c.parent || lib.all.cuisines.some((k) => k.parent === c.id);
-  return [["Places", `#${c.id}`], ...(c.guide ? [["Guide", `food/${c.id}/`]] : []), ...(styles ? [["Styles", `#cuisines/${c.id}`]] : [])].map(([n, to]) => `<a href="${to}"${n === on ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+  return [["Top cities", `#${c.id}`], ...(c.guide ? [["Guide", `food/${c.id}/`]] : []), ...(styles ? [["Styles", `#cuisines/${c.id}`]] : [])].map(([n, to]) => `<a href="${to}"${n === on ? ' aria-current="page"' : ""}>${n}</a>`).join("");
 };
 
 /* With nothing typed: a few of each kind of thing you can look for */

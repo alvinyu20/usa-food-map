@@ -184,7 +184,7 @@ function lost(seen) {
   b.hidden = !!(seen || chosen || isWide() || map.isMoving());
   if (b.hidden) return;
   const s = wanted().filter((x) => plan().has(x.key)).map((x) => [miles(c.lat, c.lng, x.lat, x.lon), x]).sort((x, y) => x[0] - y[0])[0]?.[1];
-  if (!s) { b.hidden = true; return; }
+  if (!s || miles(c.lat, c.lng, s.lat, s.lon) > 900) { b.hidden = true; return; }
   b.innerHTML = `<span>Nearest: ${esc(about.get(s.food).short)} in ${esc(s.name)}</span>${RIGHT}`;
   b.onclick = () => { b.hidden = true; map.flyTo({ center: [s.lon, s.lat], zoom: Math.max(plan().get(s.key), Math.min(map.getZoom(), 6.5)), duration: calm ? 0 : 1100, essential: true }); };
 }
@@ -226,7 +226,7 @@ const atUSA = () => { const c = map.getCenter(); return !isWide() && map.getZoom
 function headline() {
   const box = $("#intro"), f = mode.food && about.get(mode.food), told = f && foods[mode.food];
   const leave = `<button class="leave" type="button">All cuisines</button>`;
-  box.innerHTML = f ? `${leave}<div class="one"><h1>${esc(f.short)}</h1><a href="#${f.id}">See all places</a></div><p>${esc(told.story)}</p>`
+  box.innerHTML = f ? `${leave}<div class="one"><h1>${esc(f.short)}</h1></div><p>${esc(told.story)}</p><div class="go">${goes(f)}</div>`
     : mode.part !== undefined ? `${leave}<h1>${esc(WORLD[mode.part][0])}</h1><p>Tap a dish to see how it got there.</p>`
     : `<h1>Where every world cuisine is best in the US</h1><p>Our picks follow immigrant communities and where cuisines cluster, not reviews.</p>`;
   box.classList.remove("away");
@@ -261,21 +261,22 @@ const pickFood = (food) => { change({ food }); const h = $("#intro h1"); h.tabIn
 
 const from = (s) => { const h = foods[s.food]; return h?.lon == null ? 0 : Math.round(miles(h.lat, h.lon, s.lat, s.lon) / 100) * 100; };
 const order = () => { const used = new Set(), l = [...wanted()].sort((a, b) => rate(b) - rate(a)); return mode.food ? l : l.filter((s) => s.alone && !used.has(s.food) && used.add(s.food)); };
+/* From any dish: what the food is, and where else it's best */
+const BOWL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11h17a8.500 8.500 0 0 1-17 0zM9 7.500c-1.200-1.200 1.200-2 0-3.500M14 7.500c-1.200-1.200 1.200-2 0-3.500"/></svg>', TOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4h6v16M15 20v-9h5v9M2.500 20h19"/></svg>';
+const goes = (c) => `${c.guide ? `<a href="food/${c.id}/">${BOWL}Food guide</a>` : ""}<a href="#${c.id}">${TOWN}Top cities</a>`;
 function card(s) {
-  const a = about.get(s.food), h = foods[s.food], far = from(s), text = s.story || h.story, source = s.story ? s.source : h.source;
+  const a = about.get(s.food), h = foods[s.food], text = s.story || h.story, source = s.story ? s.source : h.source;
   const el = $("#card");
   el.hidden = true; void el.offsetWidth;  // so it slides in again
   el.innerHTML = `<button class="shut" aria-label="Close">${X}</button>
     <div class="row"><img src="img/plates/${a.img}.webp" alt=""><div><h2 tabindex="-1">${esc(a.short)}</h2><p>${esc(s.name)}, ${s.state}<br>${word(s.score)}</p></div><em style="${ink(s.score)}">${s.score}</em></div>
     <p class="told">${esc(text)}${checked(source)}</p>
-    ${far && !calm ? `<button class="trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>${far.toLocaleString("en-US")} miles from ${esc(h.name.split(",")[0])}</button>` : ""}
-    <div class="acts"><button class="step" data-by="-1" aria-label="Previous">${LEFT}</button><a class="main" href="#${s.food}/${s.id}">Details</a>${mode.food ? "" : `<button class="more-of">${a.short.length < 12 ? `All ${esc(a.short)} spots` : "All spots"}</button>`}<button class="step" data-by="1" aria-label="Next">${RIGHT}</button></div>`;
+    <div class="go">${goes(a)}</div>
+    <div class="acts"><button class="step" data-by="-1" aria-label="Previous">${LEFT}</button><a class="main" href="#${s.food}/${s.id}"><span>More on ${esc(s.name)}</span></a><button class="step" data-by="1" aria-label="Next">${RIGHT}</button></div>`;
   el.hidden = false;
   el.querySelector("h2").focus({ preventScroll: true });
   $("#world").classList.add("carded");
   el.querySelector(".shut").onclick = () => { shut(); if (phone() || mode.food) { headline(); toUSA(); } };
-  el.querySelector(".trip")?.addEventListener("click", () => journey(s));
-  el.querySelector(".more-of")?.addEventListener("click", () => pickFood(s.food));
   el.querySelectorAll(".step").forEach((b) => { b.onclick = () => step(+b.dataset.by); });
 }
 function step(by) {
@@ -315,7 +316,7 @@ function stop() { trip++; busy = 0; flights = flights.filter((f) => !f.follow); 
 
 /* ---------- start ---------- */
 async function build() {
-  const [data, states, countries] = await Promise.all([get("data/world.json"), get("data/map/states-10m.json"), get("data/map/world-110m.json")]);
+  const [data, states, countries] = await Promise.all([get("data/world.json"), get("data/map/states-10m.json"), get("data/map/world.json")]);
   foods = Object.fromEntries(Object.entries(data.foods).map(([k, [name, lon, lat, story, source]]) => [k, { name, lon, lat, story, source }]));
   spots = data.spots.filter(([food]) => about.get(food)?.img).map(([food, id, name, state, lon, lat, score, rank, story, source]) => ({ key: `${food}/${id}`, food, id, name, state, lon, lat, score, rank, story, source, part: partOf(food), alone: alone(food) }));
   homes = Object.entries(foods).filter(([k, h]) => h.lon != null && about.get(k)?.img).map(([food, h]) => ({ key: `home/${food}`, food, home: true, alone: alone(food), lon: h.lon, lat: h.lat, part: partOf(food), weight: (alone(food) ? 100 : 0) + (about.get(food).score || 0) / 2 + (about.get(food).parent ? 0 : 60), label: h.name.replace(/^the ([A-Z])/, "$1").split(",")[0] }));
@@ -326,9 +327,9 @@ async function build() {
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "US Census Bureau, Overture Maps Foundation, Natural Earth" }), "bottom-right");
   $("#globe .maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
   await new Promise((r) => map.once("load", r));
-  const topo = window.topojson, c = countries.objects.countries, us = (g) => g.id === "840";
-  map.addSource("land", { type: "geojson", data: topo.merge(countries, c.geometries.filter((g) => !us(g))) });
-  map.addSource("borders", { type: "geojson", data: topo.mesh(countries, c, (a, b) => a !== b && !us(a) && !us(b)) });
+  const topo = window.topojson, c = countries.objects.countries;  // every country but the US, cut at the date line (scripts/build_world.py)
+  map.addSource("land", { type: "geojson", data: topo.merge(countries, c.geometries) });
+  map.addSource("borders", { type: "geojson", data: topo.mesh(countries, c, (a, b) => a !== b) });
   map.addSource("usa", { type: "geojson", data: topo.merge(states, states.objects.states.geometries) });
   map.addSource("states", { type: "geojson", data: topo.mesh(states, states.objects.states, (a, b) => a !== b) });
   map.addSource("spots", { type: "geojson", data: { type: "FeatureCollection", features: [] } });

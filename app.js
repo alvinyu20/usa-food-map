@@ -238,7 +238,7 @@ async function route() {
   const up = about(about(data.id)?.parent), name = about(data.id)?.short || data.name;
   const from = track(h ? { url: link(h), label: `${name} in ${h.name}`, group: `${h.metro ? "metros" : "areas"}/${data.id}`, up: { url: `#${data.id}`, label: name } } : cuisinePage(about(data.id), up, `#${data.id}`));
   $("#trail").innerHTML = trail([...(h || up ? [] : [["Cuisines", "#cuisines"]]), ...(up ? [[up.short, `#${up.id}`]] : []), ...(h ? [[name, link()], [h.name]] : [[name]])], "", from);
-  $("#ctabs").innerHTML = sides(about(data.id), "Places");
+  $("#ctabs").innerHTML = sides(about(data.id), h ? "" : "Top cities");
   startMap();
   if (h) {
     detail(h);
@@ -248,9 +248,9 @@ async function route() {
     fly(h);
   } else if (had || changed || left) {
     if (changed) $("#scroll").scrollTop = 0;
-    const at = had ? picked().findIndex((x) => x.id === had.id) : -1;
+    const same = had && !changed, at = same ? picked().findIndex((x) => x.id === had.id) : -1;
     if (at >= shown) { shown = Math.ceil((at + 1) / STEP) * STEP; drawList(true); }
-    if (had) document.querySelector(`#list [data-id="${had.id}"]`)?.focus();
+    if (same) document.querySelector(`#list [data-id="${had.id}"]`)?.focus();
     if (had || left || changed) home();
   }
   if (mapReady) map.setFilter("hub-on", ["==", ["get", "id"], h ? h.id : ""]);

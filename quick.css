@@ -99,3 +99,4 @@ input:placeholder-shown+.wipe{display:none}
   .peek.asks{gap:8px;padding:4px 18px 6px}
   .drop .group{margin-top:10px}
 }
+@media (max-width:350px){.ctabs a{padding:3px 7px 0;font-size:14px}.crumb{gap:8px}}

@@ -82,6 +82,7 @@ No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`
 
 ## Map tab, cuisines, cities and food guides
 
+- `scripts/build_world.py` makes `data/map/world.json`, the outlines of every other country, from Natural Earth. It cuts them at the date line, because shapes that cross it get drawn right around the globe.
 - `world.js` is the Map tab, which is the front page: a globe where dishes fly in from the places they come from. It reads `data/world.json`, which `scripts/build_site.py` makes from the scores, the stories and `data/homes.txt` (where each cuisine flies in from). The world outline is `data/map/world-110m.json`.
 
 - `explore.js` is the Cuisines (`#cuisines`), Cities, Stories (`#stories`) and Styles (`#cuisines/<id>`) pages. It lists every cuisine by category and every city by region, and searches both. `cities.js` loads what each city is best at.
