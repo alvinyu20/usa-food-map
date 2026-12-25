@@ -1,6 +1,6 @@
 """Work out what every US metro area, and some smaller towns, are best at. Feeds the city views.
 
-Usage: python scripts/build_cities.py work/us_food.parquet      (after build_scores.py)
+Usage: python scripts/build_cities.py      (after build_scores.py)
 Writes data/cities.json, data/region-food.json, data/city-names.json (which city each town belongs to) and
 data/cuisine-cities.json (the metro areas where each cuisine stands out most, for the food guides).
 
@@ -12,7 +12,6 @@ are outside any metro area.
 """
 import json
 import re
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +19,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 import build_scores as B
+import matches as M
 
 ROOT = Path(__file__).resolve().parent.parent
 TOWN_KM = 9
@@ -44,7 +44,8 @@ def main():
     tracts["metro"] = tracts.geoid.str[:5].map(county)
     tx = B.xyz(tracts.lat, tracts.lon)
     ttree = cKDTree(tx)
-    rest = B.add_labels(B.load_restaurants(sys.argv[1]).reset_index(drop=True), config)
+    rest = M.clean(config)[0]
+    counts = M.Matches(rest).get
     rx = B.xyz(rest.lat, rest.lon)
     near = ttree.query(rx)[1]
     rest["metro"], rest["st"] = tracts.metro.to_numpy()[near], tracts.geoid.str[:2].map(B.STATES).to_numpy()[near]
@@ -57,8 +58,8 @@ def main():
     for top in config:
         parts = top.get("parts", [])
         for p in parts:
-            hits[p["id"]] = B.matches(p, rest)
-        whole = B.matches(top, rest)
+            hits[p["id"]] = counts(p["id"], M.SURE | M.STATE)
+        whole = counts(top["id"])
         for p in parts:
             whole |= hits[p["id"]] & (not p.get("apart"))
         hits[top["id"]] = whole
@@ -90,14 +91,17 @@ def main():
     spots = {i: np.flatnonzero(h) for i, h in hits.items()}
     shown = {i: sum(i in x for x in hubs.lean[hubs.c == root[i]]) for i in ids}
 
+    usual, shares = {i: h.mean() for i, h in hits.items()}, {i: None if x is None else x.sum() / pop.sum() for i, x in people.items()}
+    town, lat, lon = rest.town.to_numpy(object), rest.lat.to_numpy(), rest.lon.to_numpy()
+
     def heart(i, inside):
         """The point with the most restaurants of this kind around it."""
         mine = spots[i][np.isin(spots[i], inside, assume_unique=True)]
         tree = cKDTree(rx[mine])
         best = mine[int(np.argmax(tree.query_ball_point(rx[mine], 2.5, return_length=True)))]
         around = mine[tree.query_ball_point(rx[best], 2.5)]
-        towns = rest.town.iloc[around][lambda s: s != ""].value_counts()
-        return round(float(rest.lat[best]), 4), round(float(rest.lon[best]), 4), towns.index[0] if len(towns) else ""
+        towns = pd.Series([x for x in town[around] if x != ""], dtype=object).value_counts()
+        return round(float(lat[best]), 4), round(float(lon[best]), 4), towns.index[0] if len(towns) else ""
 
     def view(inside, folk, mine):
         """inside: restaurants, folk: tracts, mine: hubs. Returns the two lists for one city."""
@@ -105,10 +109,10 @@ def main():
         n = {i: int(h[inside].sum()) for i, h in hits.items()}
         times = {}
         for i in ids:
-            rate = hits[i].mean()
+            rate = usual[i]
             s = (n[i] + STEADY_PLACES * rate) / (places + STEADY_PLACES) / max(rate, 1e-9)
             if people[i] is not None and not one[i]:
-                share = people[i].sum() / pop.sum()
+                share = shares[i]
                 s = np.sqrt(s * (people[i][folk].sum() + STEADY_PEOPLE * share) / (heads + STEADY_PEOPLE) / share)
             times[i] = float(s)
         first = mine.sort_values("rank").drop_duplicates("c").set_index("c")

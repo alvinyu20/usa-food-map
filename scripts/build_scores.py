@@ -1,7 +1,7 @@
 """Turn Census + restaurant data into a predicted score for every part of the US.
 
-Usage: python scripts/build_scores.py work/us_food.parquet
-Then run test_scores.py, which adds its results to the maps that have write-ups.
+Usage: python scripts/build_scores.py      (after matches.py. update.py runs both, and everything that comes after)
+Only maps whose restaurants, people, rules or formula changed are rebuilt.
 
 The formula was first fixed before it was compared with what food writers praise, and adjusted later (see README):
   community = size and local share of the ethnic group nearby (immigrants count double)
@@ -152,29 +152,6 @@ def add_labels(rest, cfg):
     return rest
 
 
-def matches(c, rest):
-    """Restaurants of one cuisine, by Overture tag or by name. A tag starting with = must match exactly."""
-    hit = np.zeros(len(rest), bool)
-    for t in c["restaurant_tags"]:
-        hit |= (rest.path.str.endswith(f"/{t[1:]}/") if t[0] == "=" else
-                rest.path.str.contains(f"/{t}/", regex=False) | rest.alts.str.contains(f"|{t}|", regex=False)).to_numpy()
-    for state, tags in c.get("also_in", {}).items():  # New Mexico's Mexican restaurants mostly cook New Mexican food
-        there = (rest.region.fillna("").str[-2:] == state).to_numpy()
-        for t in tags:
-            hit |= there & (rest.path.str.contains(f"/{t}/", regex=False) | rest.alts.str.contains(f"|{t}|", regex=False)).to_numpy()
-    if c["name_pattern"]:
-        hit |= rest.plain.str.contains(c["name_pattern"], regex=True).to_numpy()
-    if "labels" in rest and not c.get("no_labels"):
-        hit |= rest.labels.str.contains(f"|{c['id']}|", regex=False).to_numpy()
-    if c.get("only_tags"):  # names that only count at the right kind of place, such as Golden Dragon at a Chinese restaurant
-        hit &= (rest.path + rest.alts).str.contains("|".join(c["only_tags"]), regex=True).to_numpy()
-    if c.get("not"):  # names that look right but mean something else, such as Korean barbecue
-        hit &= ~rest.plain.str.contains(c["not"], regex=True).to_numpy()
-    if c.get("not_tags"):
-        hit &= ~(rest.path + rest.alts).str.contains("|".join(c["not_tags"]), regex=True).to_numpy()
-    return hit & ~rest.chain.to_numpy()
-
-
 # National chains and supermarket counters are everywhere, so they say nothing about a place.
 # They still count as places to eat, just not as a sign of any cuisine.
 CHAINS = re.compile(r"^(?:" + "|".join(x.strip() for x in (ROOT / "chains.txt").read_text().splitlines()
@@ -210,11 +187,23 @@ def columns(c, kind=None):
     return [g["column"] for g in c.get("community", []) if kind in (None, g["kind"])]
 
 
-def load_restaurants(path):
-    r = pd.read_parquet(path, columns=["name", "lat", "lon", "hierarchy", "alternates",
-                                       "confidence", "status", "locality", "region", "street"])
-    r = r[r.hierarchy.str.contains("/restaurant") | r.hierarchy.str.contains("cafe|coffee|bakery|sandwich|deli")]
-    r = r[(r.confidence >= MIN_CONF) & (r.status != "permanently_closed") & r.name.notna()]
+COLUMNS = ["name", "lat", "lon", "hierarchy", "alternates", "confidence", "locality", "region", "street"]
+EATING = "/restaurant|cafe|coffee|bakery|sandwich|deli"  # places to eat, by their path in Overture's list of kinds
+SOURCE, RELEASE = ROOT / "data/source/restaurants.parquet", ROOT / "data/source/release.txt"
+
+
+MAPS = ROOT / "work/maps"  # each map before one_scale, with what it was made from. Can be deleted any time, then every map is rebuilt
+
+
+def load_source(path):
+    d = pd.read_parquet(path)
+    return d.assign(lat=d.lat / 1e7, lon=d.lon / 1e7)
+
+
+def load_restaurants(path=SOURCE):
+    """Every place to eat, once. "row" is its line in data/source, which is how data/matches.parquet points to it."""
+    r = load_source(path)
+    r["row"] = np.arange(len(r), dtype="int32")
     r["key"] = r.name.str.lower().str.replace(r"[^\w]", "", regex=True).str[:12]
     # A big city's name with the wrong state (San Francisco, VA) is an address mistake, not a town
     here = r.groupby(["region", "locality"]).locality.transform("size")
@@ -230,38 +219,34 @@ def load_restaurants(path):
     r["plain"] = [n.replace(t, " ") if t and len(t) > 3 and t in n else n for n, t in zip(r.plain, r.locality.fillna("").map(plain))]
     r["path"], r["alts"] = "/" + r.hierarchy + "/", "|" + r.alternates.fillna("") + "|"
     r["block"] = [h3.cell_to_parent(x, 8) for x in r.cell]  # ~1 km blocks, for fast totals
-    return r.drop(columns=["key", "cell", "status"])
+    return r.drop(columns=["key", "cell"])
 
 
 def main():
+    import matches as M
     cfg = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
     tracts = pd.read_parquet(ROOT / "data/census/tracts.parquet")
     tracts = tracts[~tracts.geoid.str.startswith("72")].reset_index(drop=True)
-    rest = load_restaurants(sys.argv[1])
-    print(len(tracts), "tracts;", len(rest), "restaurants after cleaning")
+    rest, made = M.clean(cfg)
+    counts = M.Matches(rest).get
     tracts = add_people(tracts, cfg)
-    rest = add_labels(rest.reset_index(drop=True), cfg)
     near = cKDTree(xyz(tracts.lat, tracts.lon)).query(xyz(rest.lat, rest.lon))[1]
     rest["metro"] = tracts.geoid.str[:5].map(CBSA).to_numpy()[near]
-    global TRACTS, REST, REACHES
-    TRACTS, REST, REACHES = tracts, rest, reach_of(tracts, rest)  # shared with the worker processes
     jobs, by = [], {c["id"]: c for c in cfg}
     for c in cfg:
         for p in c.get("parts", []):
-            p["hit"] = matches({**p, "also_in": {}}, rest)
+            p["hit"] = counts(p["id"])
             if c["id"] != "american":  # "Soul food" on a sign is soul food, but Tuscany Grill may not cook Tuscan
-                p["backed"] = matches({**p, "also_in": {}, "name_pattern": ""}, rest) | rest.cooks.str.contains(f"|{p['id']}|", regex=False).to_numpy()
+                p["backed"] = counts(p["id"], M.TAG | M.LABEL | M.DISH)
     # Places tagged only African could belong to several categories. Each gets a share, by which of their communities lives nearby
     pools = {}
     for c in cfg:
         if "shared_tags" in c:
-            kin = [by[i] for i in c["shared_with"]]
-            owned = np.logical_or.reduce([p["hit"] for q in kin for p in q.get("parts", [])] + [matches(q, rest) & bool(q["name_pattern"]) for q in kin])
-            pools[c["id"]] = matches({"id": "", "name_pattern": "", "no_labels": True, "restaurant_tags": c["shared_tags"]}, rest) & ~owned, \
-                sorted({x for q in kin for y in (q, *q.get("parts", [])) for x in columns(y, "group")})
+            pools[c["id"]] = counts(c["id"], M.SHARED), \
+                sorted({x for i in c["shared_with"] for y in (by[i], *by[i].get("parts", [])) for x in columns(y, "group")})
     for c in cfg:
         parts = c.get("parts", [])
-        hit, own = matches(c, rest), c["community"]
+        hit, own = counts(c["id"]), c["community"]
         # Styles (ramen, Sichuan) sit inside the category already. Groups (Lao, Pakistani) add to it
         for p in parts:
             if not p.get("apart"):  # so common that it would swamp the category's own map
@@ -277,11 +262,10 @@ def main():
         jobs.append((c, hit if pool is None else hit | pool, [{**p, "community": []} for p in parts] if c.get("supply_only") else parts))
         for p in parts:
             if "also_in" in p:  # only on its own map, so it doesn't swamp the category's
-                p = {**p, "hit": matches(p, rest)}
-            q, use = alone(p, c, own), p["hit"]
+                p = {**p, "hit": counts(p["id"], M.SURE | M.STATE)}
+            q, use = alone(p, c, own, tracts), p["hit"]
             if "loose_pattern" in p:  # any seafood boil can be Viet-Cajun, and it likely is in a Vietnamese neighborhood
-                # Hunan Wok is a name found in every town, but near many Chinese families it more likely means it
-                use = p["hit"] | matches({**p, "name_pattern": p["loose_pattern"], "restaurant_tags": [], "also_in": {}, "no_labels": True}, rest)
+                use = p["hit"] | counts(p["id"], M.NEAR)
                 q["kin"] = ["=people"]
             elif p["hit"].sum() < (SOME if c.get("group") and columns(q) and not q.get("wider") and not q.get("supply_only") else FEW):
                 if columns(q) and not q.get("wider"):
@@ -298,14 +282,46 @@ def main():
                 else:
                     use = p["hit"] | hit
             jobs.append((q, use, ()))
-    with ProcessPoolExecutor(min(4, os.cpu_count()), mp_context=get_context("fork")) as pool:
-        index = list(pool.map(run, jobs))
+    # A map only needs work when something it is made from has changed
+    MAPS.mkdir(parents=True, exist_ok=True)
+    base = M.digest(made, Path(__file__).read_bytes(), *((ROOT / f"data/census/{f}").read_bytes() for f in ("tracts.parquet", "metros.csv", "source.json")),
+                    (ROOT / "data/across-the-border.json").read_bytes(), RELEASE.read_bytes())
+    todo = []
+    for job in jobs:
+        c, hit, parts = job
+        cols = sorted({x for y in (c, *parts) for x in columns(y)} | {x for x in (*c.get("kin", []), *c.get("pool_kin", []), *c.get("doubt", {}).get("people", [])) if x in tracts})
+        praise = ROOT / f"data/reputation/{c['id']}.json"
+        c["key"] = M.digest(base, flat(job), tracts[cols].to_numpy().tobytes(), praise.read_bytes() if praise.exists() else b"")
+        done = MAPS / f"{c['id']}.json"
+        if not (done.exists() and (MAPS / f"{c['id']}.npz").exists() and json.loads(done.read_text())["key"] == c["key"]):
+            todo.append(job)
+    print(len(todo), "of", len(jobs), "maps to rebuild:", ", ".join(c["id"] for c, *_ in todo[:12]) + (", ..." if len(todo) > 12 else ""), flush=True)
+    if todo:
+        global TRACTS, REST, REACHES
+        TRACTS, REST, REACHES = tracts, rest, reach_of(tracts, rest)  # shared with the worker processes
+        with ProcessPoolExecutor(min(4, os.cpu_count()), mp_context=get_context("fork")) as pool:
+            list(pool.map(run, todo))
+    index = []
+    for c, *_ in jobs:
+        d = json.loads((MAPS / f"{c['id']}.json").read_text())
+        (ROOT / f"data/map/{c['id']}.json").write_text(json.dumps(d["map"], ensure_ascii=False, separators=(",", ":")))
+        index.append(d["entry"])
     one_scale(cfg, index)
-    keep = {x["id"] for x in index} | {"index", "states-10m", "counties-10m"}
-    for f in (ROOT / "data/map").glob("*.json"):
-        if f.stem not in keep:
+    keep = {x["id"] for x in index}
+    for f in [*(ROOT / "data/map").glob("*.json"), *MAPS.iterdir()]:
+        if f.stem not in keep | {"index", "states-10m", "counties-10m", "world"}:
             f.unlink()
     (ROOT / "data/map/index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
+    return [c["id"] for c, *_ in todo]
+
+
+def flat(x):
+    """Everything a map is made from, as text, so two of them can be compared."""
+    if isinstance(x, np.ndarray):
+        return np.packbits(x).tobytes() if x.dtype == bool else x.tobytes()
+    if isinstance(x, dict):
+        return [(k, flat(v)) for k, v in sorted(x.items())]
+    return [flat(v) for v in x] if isinstance(x, (list, tuple)) else x
 
 
 def one_scale(cfg, index):
@@ -350,12 +366,12 @@ def one_scale(cfg, index):
         (folder / f"{x['id']}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
 
 
-def alone(p, c, own):
+def alone(p, c, own, tracts):
     """One cuisine out of a category, ready for a map of its own: who cooks it, and how much its name can be trusted."""
     p = {**p, "region": c["region"], "parent": c["id"]}
     if p.get("supply_only"):
         pass
-    elif f"L_{p['id']}" in TRACTS:
+    elif f"L_{p['id']}" in tracts:
         p["community"] = [{"column": f"L_{p['id']}", "kind": "group"}]
     elif not p.get("community") and c.get("supply_only"):
         p["supply_only"] = c["supply_only"]
@@ -457,10 +473,13 @@ def build(c, tracts, rest, hit, parts=()):
                        "community": 100 * comm / max(comm.max(), 1e-9), "supply": 100 * supp / supp.max(),
                        "allrest": A, "pop": T[:, 1], "spread": spread})
     hubs = find_hubs(df, c, mine, tracts, rest, parts)
-    (ROOT / "work").mkdir(exist_ok=True)
-    df.to_parquet(ROOT / f"work/{c['id']}_cells.parquet")
-    out = export(c, df, hubs, whole_metros(c, people, mine, rest, tracts, hubs, parts), parts)
-    return entry(c, out, parts)
+    if (ROOT / f"data/reputation/{c['id']}.json").exists():  # test_scores.py compares these with food writers
+        df.to_parquet(ROOT / f"work/{c['id']}_cells.parquet")
+    good = df[df.score >= 5]  # rank_cities.py scores cities from this
+    np.savez_compressed(MAPS / f"{c['id']}.npz", place=mine.index.to_numpy("int32"), w=mine.w.to_numpy(float), folk=people, cell=good.cell.to_numpy("U15"), score=good.score.to_numpy(float),
+                        many=len(mine), estimate="estimate" in c, counted=bool(people.any() and not c.get("supply_only")))
+    data = export(c, df, hubs, whole_metros(c, people, mine, rest, tracts, hubs, parts), parts)
+    (MAPS / f"{c['id']}.json").write_text(json.dumps({"key": c["key"], "entry": entry(c, data["hubs"], parts), "map": data}, ensure_ascii=False, separators=(",", ":")))
 
 
 def entry(c, out, parts):
@@ -732,16 +751,13 @@ def export(c, df, hubs, metros, parts=()):
     shown = df[df.score >= 30]
     cells = {x[:-6]: round(s) for x, s in zip(shown.cell, shown.score)}  # trailing f's are padding
     src = json.loads((ROOT / "data/census/source.json").read_text())
-    rel = Path(sys.argv[1]).with_name("overture_release.txt").read_text().strip()
+    rel = RELEASE.read_text().strip()
     data = {"id": c["id"], "name": c["name"], "born_in": c.get("born_in"), "note": c.get("note"),
             "supply_only": c.get("supply_only"), "counted": bool(columns(c)), **({"birthplace": [b[0] for b in c["birthplace"]]} if c.get("birthplace") else {}), "who": c.get("who"), "estimate": c.get("estimate"),
             "census": src["dataset"], "restaurants": rel,
             "sources": rep["sources"], "collected": rep["collected"], "by_name": "backed" in c, "hubs": out, "metros": metros, "cells": cells}
-    folder = ROOT / "data/map"
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{c['id']}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print("exported", len(out), "areas,", len(cells), "cells")
-    return out
+    return data
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Add what a place is known for to the finished maps and city pages. Run after build_scores.py and build_cities.py.
 
-Usage: python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet work/born.parquet
+Usage: python scripts/build_extras.py      (after build_cities.py)
 Dishes   dishes that turn up in more restaurant names here than elsewhere (words and local specialties in data/known-for.json)
 Shops    groceries, markets, butchers, bakeries and sweet shops run for a community (words in data/shops.json)
 Change   how many people born in a country live here now and ten years ago (from fetch_change.py)
@@ -9,7 +9,6 @@ Only counts and "times the usual" are kept, never a restaurant or a shop.
 """
 import json
 import re
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +16,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 import build_scores as B
+import matches as M
 
 ROOT = B.ROOT
 TOWN_KM = 9
@@ -24,7 +24,7 @@ WHO = {"puerto-rican": "Puerto Ricans", "cuban-puerto-rican-and-dominican": "Cub
        "costa-rican-and-panamanian": "people born in Costa Rica or Panama", "gulf-and-saudi": "people born in Saudi Arabia or Kuwait",
        "bulgarian-and-macedonian": "people born in Bulgaria or North Macedonia"}
 dump = lambda path, x: path.write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
-words = lambda s: s.map(B.plain).str.replace(r"[^a-z0-9 ]", " ", regex=True).str.split().str.join(" ")
+words = lambda s: s.map(B.plain).str.replace(r"[^a-z0-9 ]", " ", regex=True).str.split().str.join(" ").astype("str")
 hit = lambda names, p: names.str.contains(rf"\b(?:{p})\b", regex=True).to_numpy()
 
 
@@ -45,7 +45,7 @@ def without_towns(shop, rest, patterns):
             if town in out[i]:
                 out[i] = re.sub(rf"\b{re.escape(town)}\b", " ", out[i])
     print(len(t), "towns share a name with a cuisine, such as", ", ".join(sorted(set(t.town))[:40]))
-    return pd.Series(out, index=shop.index).str.split().str.join(" ")
+    return pd.Series(out, index=shop.index).str.split().str.join(" ").astype("str")
 
 
 class Areas:
@@ -92,7 +92,8 @@ def main():
 
     # ---- dishes in restaurant names
     known = json.loads((ROOT / "data/known-for.json").read_text())
-    rest = B.load_restaurants(sys.argv[1])
+    config = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
+    rest = M.clean(config)[0]
     rest = rest[~rest.chain].reset_index(drop=True)
     rest["words"] = words(rest.name)
     rx = B.xyz(rest.lat, rest.lon)
@@ -123,8 +124,8 @@ def main():
 
     # ---- shops
     cfg = json.loads((ROOT / "data/shops.json").read_text())
-    shop = pd.read_parquet(sys.argv[2])
-    shop = shop[(shop.confidence >= B.MIN_CONF) & (shop.status != "permanently_closed") & shop.name.notna() & shop.path.str.contains(cfg["kinds"])].reset_index(drop=True)
+    shop = B.load_source(ROOT / "data/source/shops.parquet")
+    shop = shop[shop.path.str.contains(cfg["kinds"])].reset_index(drop=True)
     shop["words"] = words(shop.name)
     shop["cell"] = (shop.lat * 300).round().astype(int).astype(str) + "," + (shop.lon * 240).round().astype(int).astype(str)
     shop = shop.drop_duplicates(["words", "cell"]).reset_index(drop=True)
@@ -147,7 +148,6 @@ def main():
         part = here / here.sum(1, keepdims=True).clip(1)
         for j, k in enumerate(cols):
             weight.setdefault(k, np.zeros(len(shop)))[mine] += part[:, j]
-    config = json.loads((ROOT / "cuisines.json").read_text())["cuisines"]
     parent = {p["id"]: c["id"] for c in config for p in c.get("parts", [])}
     for c in config:  # a category has all the shops of its parts
         kids = [weight[p["id"]] for p in c.get("parts", []) if p["id"] in weight and not p.get("apart")]
@@ -166,12 +166,11 @@ def main():
     per_metro = {"eat": {m: has[x].sum(0) for m, x in eat.metro.items()}, "buy": {m: len(x) for m, x in buy.metro.items()}}
 
     # ---- people, now and ten years ago
-    born = pd.read_parquet(sys.argv[3]) if len(sys.argv) > 3 else None
+    born = pd.read_parquet(ROOT / "data/source/born.parquet")
     folk = {}  # cuisine: [(tree, people, margins, metros) ten years ago, the same today]
-    if born is not None:
-        years = sorted(born.year.unique())
-        for (k, y), g in born.groupby(["cuisine", "year"], observed=True):
-            folk.setdefault(k, {})[y] = (cKDTree(B.xyz(g.lat, g.lon)), g.people.to_numpy(float), g.moe.to_numpy(float), pd.Series(np.arange(len(g))).groupby(g.metro.astype(object).to_numpy()).apply(np.array).to_dict(), B.xyz(g.lat, g.lon))
+    years = sorted(born.year.unique())
+    for (k, y), g in born.groupby(["cuisine", "year"], observed=True):
+        folk.setdefault(k, {})[y] = (cKDTree(B.xyz(g.lat, g.lon)), g.people.to_numpy(float), g.moe.to_numpy(float), pd.Series(np.arange(len(g))).groupby(g.metro.astype(object).to_numpy()).apply(np.array).to_dict(), B.xyz(g.lat, g.lon))
 
     def moved(k, metro=None, at=None, km=0):
         """[then, now, 1 grew, -1 shrank, 0 about the same] for a metro area or a circle, or None when the surveys can't tell."""

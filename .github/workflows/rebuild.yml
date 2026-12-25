@@ -1,11 +1,8 @@
 name: Rebuild map data
+# Only by hand. It used to run on every rule change and pull new restaurant data each time, so one small fix could move every map.
+# To use new data, run the fetch steps in the README first.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 9 1 2 *" # once a year, 1 February, after the yearly Census release
-  push:
-    branches: [main]
-    paths: [cuisines.json, chains.txt, "data/labels/**", "data/reputation/**"]
 permissions:
   contents: write
   pages: write
@@ -21,19 +18,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python scripts/fetch_census.py
-      # The language counts are a big download, so only the yearly run and manual runs refresh them
-      - if: github.event_name != 'push'
-        run: python scripts/fetch_languages.py
-      - run: python scripts/fetch_restaurants.py work
-      - run: python scripts/build_scores.py work/us_food.parquet
-      - run: python scripts/test_scores.py
-      - run: python scripts/build_cities.py work/us_food.parquet
-      - run: python scripts/fetch_shops.py work
-      - run: python scripts/fetch_change.py work
-      - run: python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet work/born.parquet
-      - run: python scripts/build_stories.py
-      - run: python scripts/build_site.py
+      - run: python scripts/update.py
       - name: Save changed data and republish
         env:
           GH_TOKEN: ${{ github.token }}

@@ -34,9 +34,11 @@ PLAIN = re.compile(r"/(burger|pizza|sandwich|coffee|fast_food|donut|ice_cream|ba
 
 
 def listing(path):
-    r = B.load_restaurants(path)
-    web = pd.read_parquet(path, columns=["name", "lat", "lon", "web"]).drop_duplicates(["name", "lat", "lon"])
-    r = r.merge(web, on=["name", "lat", "lon"], how="left")
+    r = B.load_restaurants()
+    web = pd.read_parquet(path, columns=["name", "lat", "lon", "web"])
+    for d in (r, web):
+        d["a"], d["b"] = d.lat.round(6), d.lon.round(6)
+    r = r.merge(web[["name", "a", "b", "web"]].drop_duplicates(["name", "a", "b"]), on=["name", "a", "b"], how="left").drop(columns=["a", "b"])
     r = r[~r.chain & r.web.notna()]
     r["host"] = [urlsplit(x if "//" in x else "http://" + x).netloc.lower().removeprefix("www.") for x in r.web]
     r = r[(r.host != "") & ~r.web.str.lower().str.contains(NOT_OWN) & ~r.path.str.contains(PLAIN)]

@@ -1,0 +1,70 @@
+# Names that have fooled the rules before, or that a rule must keep. matches.py checks them first and stops if one goes wrong.
+# yes, no or near (counts only near the community) | cuisine | names, separated by ; with the kind of place in brackets if it matters
+no | northern-italian | Milano's Pizza ; Emilia's Mexican Grill ; Emiliano's ; Tuscany Grill ; Lombardi's Pizza ; Carmine's Steak House
+yes | northern-italian | Northern Italian Kitchen ; Osteria Bolognese ; Emilia-Romagna Trattoria ; Toscana Ristorante
+no | neapolitan | Napoli Pizza ; The Annapolis Grill ; Napoli's Italian Restaurant
+yes | neapolitan | Pizzeria Napoletana ; Punch Neapolitan Pizza
+no | sicilian | Sicily's Pizza ; Palermo Pizza ; Sicilia's Pizzeria
+yes | sicilian | Licari's Sicilian Pizza Kitchen ; Il Siciliano Ristorante
+no | italian | La Mexicana Italian Tacos (italian_restaurant)
+no | greek | Cafe Europa ; Scopa ; New York Halal Gyro
+yes | greek | Opa Grill ; Nicky's Gyros ; Athens Restaurant
+no | german | Wienerschnitzel ; Mariscos German
+yes | german | Austrian Schnitzel and German Beer ; Bavaria Bier Haus
+no | spanish | Mi Casa Tapas ; El Sabor Dominicano (spanish_restaurant) ; Mofongo House (spanish_restaurant)
+yes | spanish | Barcelona Wine Bar ; Paella House ; Rioja Grille
+no | portuguese | Porto-Fino Pizza ; Porto's Bakery ; Porto Bello
+yes | portuguese | Porto Cafe ; Old Lisbon
+no | colombian | Tacos El Paisa ; El Paisa Mexican Restaurant ; El Paisa
+yes | colombian | Sabor Paisa Restaurant ; Casa Colombia
+no | guatemalan | Antigua Mexican Restaurant ; Taqueria El Quetzal ; Quetzalcoatl
+yes | guatemalan | El Sabor Chapin ; Taqueria Guatemalteca
+no | salvadoran | Salvador's Sicilian Grill ; Salvadore's
+yes | salvadoran | El Salvador Restaurant ; Pupuseria La Familiar
+no | nicaraguan | Fritangas Mexican Restaurant
+no | peruvian | Ceviche 76 ; Mariscos y Ceviche El Primo
+yes | peruvian | Machu Picchu ; Sabor Peruano
+no | ghanaian | De Afghanan Kabob House
+yes | ghanaian | Ghana House Restaurant
+no | congolese | Congo Wings ; Congo River Market
+no | algerian-and-tunisian | Tunis Seafood and Wings
+no | nigerian | Los Lagos Mexican Restaurant
+no | south-african | Nando's Peri-Peri ; Peri Peri Grill
+no | uzbek | Bukhara Grill (indian_restaurant)
+yes | uzbek | Samarkand ; Bukhara
+no | nepali | Momo Sushi ; Momo Izakaya
+yes | nepali | Himalayan Momo House ; Everest Kitchen
+no | indian | Indiana Fried Chicken ; Indian Lake Tavern
+yes | indian | Taste of India ; Bombay Grill
+no | bengali | Kathi's Kitchen
+no | goan-and-konkani | Goa Taco
+no | kerala | Malabar Coffee
+no | yemeni | Sabzi Mandi ; Mandi's Seafood
+yes | yemeni | Mandi House ; Haraz Coffee House
+no | palestinian | Jerusalem Pizza ; Jerusalem Glatt Kosher
+no | lao | Lao Sze Chuan (chinese_restaurant)
+no | burmese | Mandalay Prime Steakhouse
+no | chamorro | Don Chamorro (mexican_restaurant)
+yes | chamorro | Nana's Chamorro Restaurant
+no | yucatecan | Maya Mexican Grill
+no | oaxacan | Guaca-Mole ; Hole Mole
+yes | oaxacan | Casa Oaxaca
+no | northern-and-norteno | Pregio Pizza ; Durango Joes Coffee
+no | trinidadian | La Trinidad Bakery ; Doubles Beachside
+yes | trinidadian | A&A Bake & Doubles Shop ; Sonny's Roti Shop
+no | uruguayan-and-paraguayan | El Chivito (mexican_restaurant)
+no | bahamian | Tommy Bahama Restaurant
+no | jewish-deli | Kosher Pizza Palace
+no | korean | KPOT Korean BBQ & Hot Pot
+no | hawaiian | Bad Ass Coffee of Hawaii ; Mo' Bettahs Hawaiian Style Food
+near | hunan | Hunan Wok
+near | sichuan | Szechuan Garden
+near | shanghainese-and-jiangnan | Shanghai Restaurant
+near | beijing-and-shandong | Beijing Restaurant
+near | cantonese-and-hong-kong | Hong Kong Express
+near | southern-vietnamese | Saigon Cafe
+near | mumbai-and-maharashtrian | Bombay Grill
+near | guerrero | Acapulco Mexican Restaurant
+near | baja | Baja Grill
+yes | chinese | Hunan Wok ; Hong Kong Express
+yes | vietnamese | Saigon Cafe ; Pho Hoa

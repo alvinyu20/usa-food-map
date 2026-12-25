@@ -1,6 +1,6 @@
 """Do the predictions line up with places food writers praise, and do they beat simple guesses?
 
-Usage: python scripts/test_scores.py work/us_food.parquet
+Usage: python scripts/test_scores.py      (after build_scores.py, before build_extras.py)
 Every ranking picks its own top areas with the same rules (hubs at least 25 km apart).
 A praised place is "found" if one of the top K hubs is within 30 km of it.
 """
@@ -56,8 +56,7 @@ def size_controlled(df, m, k=50):
 def main():
     for c in json.loads((ROOT / "cuisines.json").read_text())["cuisines"]:
         if not (ROOT / f"data/reputation/{c['id']}.json").exists():
-            print(c["name"], "| no write-ups collected yet, skipping")
-            continue
+            continue  # no write-ups collected yet
         df = pd.read_parquet(ROOT / f"work/{c['id']}_cells.parquet")
         rep = json.loads((ROOT / f"data/reputation/{c['id']}.json").read_text())
         m = pd.DataFrame(rep["mentions"])

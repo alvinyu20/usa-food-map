@@ -6,3 +6,4 @@ h3
 fsspec
 aiohttp
 requests
+geopandas
