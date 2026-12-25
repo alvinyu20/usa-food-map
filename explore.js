@@ -121,14 +121,15 @@ function cityPage() {
     <div class="stops">${varied(atlas.rising.slice(0, 3), risingCard)}</div><a class="more" href="#cities/rising">See all ${atlas.rising.length}</a>`;
 }
 
-/* The top 10s: side by side on a wide screen, one at a time on a phone */
+/* The top 5s: side by side on a wide screen, one at a time on a phone */
 let topped = "cities";
 function topLists() {
   const table = (key, head) => `<table class="${key === topped ? "on" : ""}" id="top-${key}"><caption>${head}</caption><thead><tr><th><span class="unseen">Rank</span></th><th><span class="unseen">Place</span></th><th>Cuisines</th><th>Quality</th></tr></thead><tbody>${atlas.top[key].map((p, i) => `<tr><td>${i + 1}</td><td><a href="#city/${p.id}">${esc(p.name)}<i>, ${p.state}</i></a><small>${esc(start(list(p.eat.map((k) => first(explorer.byId.get(k))))))}</small></td><td>${p.n}</td><td><em style="${ink(p.q)}">${p.q}</em></td></tr>`).join("")}</tbody></table>`;
-  return `<h2 class="why-came">Top 10 for food</h2><p class="why-say">Half for how many cuisines a place does well, half for how good its best ones are.</p>
-    <div class="pick-top" role="group" aria-label="Which top 10">${[["cities", "Cities"], ["metros", "Metro areas"]].map(([k, n]) => `<button data-top="${k}" aria-pressed="${k === topped}">${n}</button>`).join("")}</div>
+  const { cities, metros } = atlas.top.close, tie = cities || metros ? ` ${[cities && `${esc(cities)} just missed the cities list`, metros && `${esc(metros)} just missed the metro list`].filter(Boolean).join(", and ")}.` : "";
+  return `<h2 class="why-came">Top 5 for food</h2><p class="why-say">Half for how many cuisines a place does well, half for how good its best ones are.</p>
+    <div class="pick-top" role="group" aria-label="Which top 5">${[["cities", "Cities"], ["metros", "Metro areas"]].map(([k, n]) => `<button data-top="${k}" aria-pressed="${k === topped}">${n}</button>`).join("")}</div>
     <div class="tops">${table("cities", "Cities")}${table("metros", "Metro areas")}</div>
-    <p class="fine">Cuisines: how many of ${atlas.top.of} score 40 or more. Quality: the average of its 25 best scores. Cities have at least 100,000 people and count only what's inside the city limits. Metro areas include the suburbs. Cities 7 to 10 are almost tied, with Austin and Boston right behind.</p>`;
+    <p class="fine">Cities count only what's inside the city limits.${tie}</p>`;
 }
 
 /* When a cuisine comes up twice in one list, the second time shows another of its dishes */
@@ -187,10 +188,10 @@ function storyPage() {
   timeline.use(lib.timeline, explorer.byId, apart);
   if (focus === "born") return bornPage();
   const t = focus && lib.trails.find((x) => x.id === focus);
-  if (!t) return `<div class="page-head"><h1>How the food got here</h1><p>Drag through the years, or press play.</p></div>${timeline.html()}
+  if (!t) return `<div class="page-head"><h1>How the food got here</h1></div>${timeline.html()}
     <h2 class="why-came">Born in the US</h2><p class="why-say">Foods that immigrants invented or changed after they got here.</p>
     <div class="tiles born-row">${FAMOUS.map((id) => lib.born.find((b) => b.id === id)).map((b) => tile({ to: `#stories/born/${b.id}`, img: b.img, name: b.name, sub: b.when })).join("")}</div><a class="more" href="#stories/born">See all ${lib.born.length}</a>
-    <h2 class="why-came">Why people came</h2><p class="why-say">Pick a reason and follow it across the country.</p>
+    <h2 class="why-came">Why people came</h2>
     <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}"><img class="photo" src="img/cities/${x.cover.photo}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/plates/${dish(x.cover.c)}.webp" alt="" loading="lazy"><div><h3>${esc(x.name)}</h3><small>${esc(x.cover.food)} in ${esc(x.cover.name)}</small></div></a>`).join("")}</div>`;
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
   return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t)}</div>

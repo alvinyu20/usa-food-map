@@ -61,9 +61,6 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 #list small i{font-style:normal;color:var(--ink)}
 .chip{min-width:42px;text-align:center;border-radius:8px;padding:6px 6px 3px;font-weight:700;font-variant-numeric:tabular-nums}
 .chip.plain{background:var(--hover)}
-button.how{min-height:44px;color:var(--soft);font-weight:600}
-@media (hover:hover){button.how:hover{color:var(--ink)}}
-#browse .how{margin:12px 0 0}
 
 /* one area */
 #panel.deep #parts,#panel.deep .who{display:none}
@@ -98,11 +95,6 @@ button.how{min-height:44px;color:var(--soft);font-weight:600}
 .dish{display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--night) 56%,var(--line) 57%,var(--hover) 60%);margin-bottom:9px;overflow:hidden;transition:transform .4s var(--ease)}
 .dish img{display:block;width:100%;height:100%;object-fit:cover}
 @media (hover:hover){a:hover>.dish{transform:rotate(9deg) scale(1.04)}}
-.facts{display:flex;gap:8px;justify-content:space-between;margin:26px 0 22px;padding:16px 0 12px;border:solid var(--line);border-width:1px 0;color:var(--soft);font-size:14px;line-height:1.3}
-.facts b{display:block;color:var(--ink);font-size:25px;line-height:1.25;font-weight:750;font-variant-numeric:tabular-nums}
-.sure b{display:flex;gap:4px;height:31px;align-items:center}
-.sure i{width:14px;height:14px;border-radius:50%;background:var(--line)}
-.sure .on{background:var(--ink)}
 #detail summary{cursor:pointer;min-height:44px;padding-top:12px;font-weight:600;color:var(--soft)}
 @media (hover:hover){#detail summary:hover{color:var(--ink)}}
 #detail table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
@@ -239,7 +231,6 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
 .near a{color:var(--ink);text-decoration:none;border:1px solid var(--edge);border-radius:12px;min-height:44px;padding:11px 13px 7px;font-weight:600;line-height:1.2}
 @media (hover:hover){.near a:hover{background:var(--hover)}}
 .near small{display:block;font-weight:400}
-#city .how{margin-top:26px}
 #whole{display:flex;align-items:center;gap:13px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:12px;background:var(--hover);overflow:hidden;margin:0 0 20px}
 @media (hover:hover){#whole:hover{background:var(--line)}}
 #whole img{width:92px;height:56px;object-fit:cover}
@@ -298,12 +289,17 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
 @media (hover:hover){.sum-up button:hover{text-decoration-color:currentColor}}
 /* other foods in the same place */
 .also{margin:16px 0 0}
-#detail .also h2{margin:0 0 8px}
+#detail .also h2{margin:0 0 2px}
+#detail .go-for{margin-bottom:22px}
+.jump[hidden]+h2{clear:both;margin-top:44px!important}
+.also h2 a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.also h2 svg{width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2.5;margin:-3px 0 0 4px}
+@media (hover:hover){.also h2 a:hover{text-decoration:underline}}
 .also>div{display:flex;gap:7px;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none}
 .also>div::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}
-.also a{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:3px 6px 0 14px;border:1px solid var(--edge);border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600}
-@media (hover:hover){.also a:hover{background:var(--hover)}}
-.also img{width:34px;height:34px;border-radius:50%;margin:-3px 0 0 -11px}
+.also>div a{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:3px 6px 0 14px;border:1px solid var(--edge);border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600}
+@media (hover:hover){.also>div a:hover{background:var(--hover)}}
+.also>div img{width:34px;height:34px;border-radius:50%;margin:-3px 0 0 -11px}
 .also em{font-style:normal;font-size:14px;font-weight:700;min-width:32px;text-align:center;border-radius:14px;padding:6px 6px 2px;margin-top:-3px}
 /* jump to a part of a city page */
 .jump{position:sticky;top:0;z-index:3;display:flex;gap:2px;overflow-x:auto;margin:14px -22px 0;padding:4px 14px 0;background:var(--panel);border-bottom:1px solid var(--line);scrollbar-width:none}
@@ -633,7 +629,7 @@ h1[tabindex="-1"]:focus{outline:none}
   .shot,#detail .shot{height:110px}
 }
 
-/* a small city's own story, rising scenes, foods born here and the top 10s */
+/* a small city's own story, rising scenes, foods born here and the top 5s */
 #results .shelf .why-say{margin-top:6px}
 .fine{margin:28px 0 0;font-size:14.5px;line-height:1.45;color:var(--soft);max-width:44em}
 .grew{display:grid;grid-template-columns:auto minmax(0,1fr) 58px;gap:3px 10px;align-items:center;margin:8px 0 10px;max-width:400px;font-size:14.5px;line-height:1.3;color:var(--soft);font-variant-numeric:tabular-nums}

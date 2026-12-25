@@ -246,32 +246,22 @@ def main():
 
     # ---- and onto the city pages
     cities = json.loads((ROOT / "data/cities.json").read_text())
-    tops = [k for k in weight if k not in cfg["quiet"]]
     grouped = {c["id"] for c in config if c.get("group")}
     for c in cities:
         metro = code.get(c["id"]) if c["kind"] == "metro" else None
         a = eat.metro_of(metro) if metro else eat.around(c["lat"], c["lon"], TOWN_KM)
-        b = buy.metro_of(metro) if metro else buy.around(c["lat"], c["lon"], TOWN_KM)
-        for x in ("known", "local", "shops", "change"):
+        for x in ("known", "local", "shops", "change"):  # shops are only on the maps now
             c.pop(x, None)
         if x := city_dishes(a):
             c["known"] = x
         if c["id"] in known["local"]:
             c["local"] = known["local"][c["id"]]
-        rows = [[k, *shop_row(k, b, len(b))] for k in tops]
-        rows = sorted([r for r in rows if r[1] >= 4 and r[3] >= 1.8], key=lambda r: -np.log(r[3]) * min(1, np.log1p(r[1]) / np.log(30)))
-        keep = []
-        for r in rows:  # Vietnamese or Southeast Asian, not both
-            if not any(parent.get(r[0], r[0]) == parent.get(x[0], x[0]) for x in keep):
-                keep.append(r)
-        if keep:
-            c["shops"] = keep[:5]
         m = [[k, *x] for k in folk if k not in grouped and (x := moved(k, metro=metro) if metro else moved(k, at=(c["lat"], c["lon"]), km=TOWN_KM)) and x[2] and max(x[:2]) >= 1000]
         pull = lambda r: abs(np.log((r[2] + 100) / (r[1] + 100))) * abs(r[2] - r[1]) ** .5  # big for its size, and big
         up, down = (sorted([r for r in m if r[3] == s], key=pull, reverse=True)[:n] for s, n in ((1, 5), (-1, 3)))
         if up or down:
             c["change"] = [[r[0], r[2] - r[1]] for r in up + down]
-        for x in ("known", "local", "shops", "change"):
+        for x in ("known", "local", "change"):
             count["city " + x] = count.get("city " + x, 0) + (x in c)
     dump(ROOT / "data/cities.json", cities)
     print(len(rest), "restaurants,", len(shop), "shops;", count)

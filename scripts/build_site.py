@@ -156,10 +156,7 @@ def bars(i):
         n = step(lv[k])
         rows += (f'<div class="bar"><b>{name}</b><span class="seg" role="img" aria-label="{n} out of 5">'
                  + "".join(f'<i{" class=on" if j < n else ""}></i>' for j in range(5)) + f'</span><small>{e(where.get(k, ""))}</small></div>')
-    t = TASTE[i]
-    how = (f'Two thirds from {t["dishes"]} typical dishes, marked by what goes into them, and one third from {t["recipes"]:,} real recipes.'
-           if t["recipes"] else f'From {t["dishes"]} typical dishes, marked by what goes into them.')
-    return f'<div class="bars{"" if where else " two"}">{rows}</div><p class="how">{how}</p>'
+    return f'<div class="bars{"" if where else " two"}">{rows}</div>'
 
 
 def photo(wiki, name, cls="", size="dishes", eager=False):
@@ -263,11 +260,11 @@ def page(i):
 {plates}
 {f'<section class="eat"><h2>How to eat it</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in p["eat"])}</ul></section>' if p["eat"] else ""}
 {story(i)}
-{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">See all top places</a>'}</section>' if where else ""}
+{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol></section>' if where else ""}
 {f'<section><h2>Other {e(up["name"])} styles</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
 </main>
 <footer>
-<details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
+<details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third. This page used {TASTE[i]["dishes"]} dishes{f' and {TASTE[i]["recipes"]:,} recipes' if TASTE[i]["recipes"] else ""}.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
 <details><summary>Photo credits</summary><ul>{credit}{"".join(f'<li>{e(PHOTOS[hero(s["id"])]["img"])}: <a href="{e(PHOTOS[hero(s["id"])]["source"])}">{e(PHOTOS[hero(s["id"])]["author"])}</a>, {e(PHOTOS[hero(s["id"])]["licence"])}</li>' for s in siblings if hero(s["id"]) not in used)}</ul><p>Photos are resized, and round ones are cropped.</p></details>
 </footer>
 <script type="module">
@@ -546,7 +543,7 @@ def rising(most=12, twice=2):
     return out[:most]
 
 
-def top_places(most=10, best=25, good=40):
+def top_places(most=5, best=25, good=40):
     """The best food cities and metro areas, half for diversity and half for quality.
     Diversity: how many cuisines score 40 or more, out of the place that has most. Regional styles such as Sichuan count, broad groups don't.
     Quality: the average of its 25 best scores, one per country or American style so that ten kinds of Chinese food can't fill it. Also out of the best place."""
@@ -567,13 +564,14 @@ def top_places(most=10, best=25, good=40):
             p["q"] = sum(sorted((s.get(k, 0) for k in whole), reverse=True)[:best]) / best
         n, q = max(p["n"] for p in places), max(p["q"] for p in places)
         out = []
-        for p in sorted(places, key=lambda p: -(p["n"] / n + p["q"] / q))[:most]:
+        for p in sorted(places, key=lambda p: -(p["n"] / n + p["q"] / q))[:most + 1]:
             # What to name it for: foods that are strong here and close to the best anywhere
             eat = sorted((k for k in every if k in whole and p["scores"].get(k, 0) >= 60), key=lambda k: (-round(p["scores"][k] / lead[k], 1), -p["scores"][k]))[:3]
             out.append({"id": towns.get((p["name"], p["state"])) or names.get(f"{p['name']}, {p['state']}"), "name": p["name"], "state": p["state"], "n": p["n"], "q": round(p["q"]), "eat": eat,
                         "points": round(50 * (p["n"] / n + p["q"] / q))})
-        return out
-    return {"cities": rank(cities), "metros": rank(list(metros.values())), "of": len(every)}
+        return out[:most], out[most]["name"] if out[most - 1]["points"] - out[most]["points"] <= 1 else ""
+    (a, near_a), (b, near_b) = rank(cities), rank(list(metros.values()))
+    return {"cities": a, "metros": b, "close": {"cities": near_a, "metros": near_b}}  # close: who just missed the list, by a point or less
 
 
 DECADES = [  # what was happening, for the timeline on the Stories page. The first one holds everything before the 1840s
