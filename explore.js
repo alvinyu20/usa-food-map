@@ -113,23 +113,24 @@ const byState = (l) => [...new Set(l.map((c) => c.state))].sort((a, b) => (STATE
 /* While a page loads: its real heading, and the shape of what's coming */
 const waiting = (head) => `<div class="page-head"><h1>${esc(head)}</h1></div><div class="waiting" role="status"><span class="unseen">Loading</span>${"<div><i></i><p></p></div>".repeat(6)}</div>`;
 function cityPage() {
-  if (!atlas.list) return waiting(EXTRA[focus] || focus || "Cities");
+  // The overview opens on its list: the menu already says Cities, so its headings are only for screen readers
+  if (!atlas.list) return focus ? waiting(EXTRA[focus] || focus) : waiting("Cities").replace(/<div class="page-head">.*?<\/div>/, `<h1 class="unseen">Cities</h1>${topBar()}`);
   if (focus === "rising") return risingPage();
-  return focus ? regionShelf(focus) : `<div class="page-head"><h1>Cities</h1></div>${topLists()}
-    <h2 class="why-came">By region</h2><p class="why-say">Pick a part of the country to see what each city does best.</p><div class="regions">${REGIONS.map(regionCard).join("")}</div>
+  return focus ? regionShelf(focus) : `<h1 class="unseen">Cities</h1>${topLists()}
+    <h2 class="why-came">By region</h2><div class="regions">${REGIONS.map(regionCard).join("")}</div>
     <h2 class="why-came">Rising scenes</h2><p class="why-say">Where communities are growing fastest, and what to eat there. Scores are for the whole metro area.</p>
     <div class="stops">${varied(atlas.rising.slice(0, 3), risingCard)}</div><a class="more" href="#cities/rising">See all ${atlas.rising.length}</a>`;
 }
 
 /* The top 5s, or 10s after a tap: side by side on a wide screen, one at a time on a phone */
 let topped = "cities", ten = false;
+const topBar = () => `<div class="top-bar"><h2 class="unseen">Best places for food</h2><div class="sizes" role="group" aria-label="Which list">${[["cities", "Cities"], ["metros", "Metro areas"]].map(([k, n]) => `<button data-top="${k}" aria-pressed="${k === topped}">${n}</button>`).join("")}</div></div>`;
 function topLists() {
-  const table = (key, head) => `<table class="${key === topped ? "on" : ""}" id="top-${key}"><caption>${head}</caption><thead><tr><th><span class="unseen">Rank</span></th><th><span class="unseen">Place</span></th><th>Cuisines</th><th>Quality</th></tr></thead><tbody>${atlas.top[key].map((p, i) => `<tr${i > 4 && !ten ? " hidden" : ""}><td>${i + 1}</td><td><a href="#city/${p.id}">${esc(p.name)}<i>, ${p.state}</i></a><small>${esc(start(list(p.eat.map((k) => first(explorer.byId.get(k))))))}</small></td><td>${p.n}</td><td><em style="${ink(p.q)}">${p.q}</em></td></tr>`).join("")}</tbody></table>`;
-  return `<h2 class="why-came" id="top-head">Top ${ten ? 10 : 5} for food</h2><p class="why-say">Half for how many cuisines a place does well, half for how good its best ones are.</p>
-    <div class="pick-top" role="group" aria-label="Which list">${[["cities", "Cities"], ["metros", "Metro areas"]].map(([k, n]) => `<button data-top="${k}" aria-pressed="${k === topped}">${n}</button>`).join("")}</div>
+  const table = (key, head) => `<table class="${key === topped ? "on" : ""}" id="top-${key}"><caption>${head}</caption><thead><tr><th><span class="unseen">Rank</span></th><th><span class="unseen">Place</span></th><th>Cuisines</th><th>Quality</th></tr></thead><tbody>${atlas.top[key].map((p, i) => `<tr${i > 4 && !ten ? " hidden" : ""}><td>${i + 1}</td><td><a href="#city/${p.id}">${esc(p.name)}<i>, ${p.state}</i></a><small>${p.eat.map((k, j) => { const n = first(explorer.byId.get(k)); return `<span>${j ? ",&nbsp;" : ""}${esc(j ? n : start(n))}</span>`; }).join("")}</small></td><td>${p.n}</td><td><em style="${ink(p.q)}">${p.q}</em></td></tr>`).join("")}</tbody></table>`;
+  return `${topBar()}
     <div class="tops">${table("cities", "Cities")}${table("metros", "Metro areas")}</div>
     <button class="more" data-ten aria-expanded="${ten}">Show top ${ten ? 5 : 10}</button>
-    <p class="fine">Cities count only what's inside the city limits.</p>`;
+    <p class="fine">Ranked half on how many cuisines a place does well, half on how good its best ones are. Cities count only what's inside the city limits.</p>`;
 }
 
 /* When a cuisine comes up twice in one list, the second time shows another of its dishes */
@@ -270,7 +271,6 @@ export const explorer = {
       if (all) {
         ten = !ten;
         document.querySelectorAll(".tops tbody tr").forEach((r) => { r.hidden = !ten && r.sectionRowIndex > 4; });
-        document.querySelector("#top-head").textContent = `Top ${ten ? 10 : 5} for food`;
         all.textContent = `Show top ${ten ? 5 : 10}`; all.setAttribute("aria-expanded", ten);
         return;
       }

@@ -660,11 +660,13 @@ h1[tabindex="-1"]:focus{outline:none}
 .tops td:nth-child(3){width:66px;font-size:18px;font-weight:650}
 .tops td:nth-child(4){width:66px}
 .tops em{display:inline-block;font-style:normal;font-weight:750;font-size:16px;line-height:1.2;border-radius:8px;padding:6px 8px 2px}
-.pick-top{display:none}
+/* Foods on one line: one that doesn't fit wraps out of sight */
+.tops td small{display:flex;flex-wrap:wrap;height:1.35em;overflow:hidden}.tops small span{white-space:nowrap}
+.top-bar{position:relative}.top-bar .sizes{display:none}
 @media (hover:hover){.tops tr:hover a{text-decoration:underline;text-underline-offset:3px}}
 @media (max-width:760px){
   #results .page-head~.why-came{margin-top:38px}
-  .fine{margin-top:20px}
+  .fine{margin-top:14px;font-size:14px}
   .page-head+.stops{margin-top:22px}
   .stops .book:has(.score) b{padding-right:50px}
   a.more{width:100%}
@@ -673,12 +675,16 @@ h1[tabindex="-1"]:focus{outline:none}
   .stops.born .book b{align-self:center;padding-right:0}
   .stops.born .to-map{grid-column:1/-1;margin:-6px 0 0;justify-self:start}
   .born-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin-top:18px}
-  .tops{display:block;margin-top:12px}
+  #results .top-bar .sizes{display:flex;margin:0}.top-bar .sizes button{flex:1 1 0}
+  #home:has(.top-bar) #results{padding-top:0}#results .top-bar{margin-top:10px}
+  #results .tops{display:block;margin-top:10px}
+  .tops th{font-size:13px;padding:2px 0 3px}
+  .tops td{padding:8px 0 5px}
+  .tops td:first-child{width:28px;font-size:19px}
+  .tops td:nth-child(3){width:58px}.tops td:nth-child(4){width:58px}
+  .tops+.more{margin-top:12px}
   .tops caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .tops table:not(.on){display:none}
-  .pick-top{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:13px;background:var(--panel)}
-  .pick-top button{min-height:44px;border-radius:10px;font-size:15.5px;font-weight:650;color:var(--soft);padding:3px 8px 0;text-align:center}
-  .pick-top button[aria-pressed=true]{background:var(--hover);color:var(--ink)}
 }
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -711,3 +717,4 @@ h1[tabindex="-1"]:focus{outline:none}
 @media (max-width:760px){#results .page-head+.why-came{margin-top:10px!important}}
 #results .lead h3{margin:0;line-height:1.1}#results .region small{margin-top:7px}
 @media (max-width:760px){#results .lead h3{font-size:25px}#results .region small{margin-top:3px}}
+@media (max-width:350px){.tops td a{font-size:16px}.tops td:nth-child(2){padding-right:0}.tops td:nth-child(3){width:50px}.tops td:nth-child(4){width:50px}}
