@@ -181,7 +181,7 @@
   ],
   "spot": "san-francisco-ca",
   "in": null,
-  "areas": 127,
+  "areas": 130,
   "score": 100,
   "metro": "San Francisco, CA"
  },
@@ -202,9 +202,9 @@
   ],
   "spot": "flushing-ny",
   "in": "New York City",
-  "areas": 139,
+  "areas": 138,
   "wider": "Chinese",
-  "score": 89,
+  "score": 87,
   "metro": "New York, NY"
  },
  {
@@ -219,11 +219,11 @@
   "top": [
    "San Gabriel, CA",
    "San Francisco, CA",
-   "Cupertino, CA"
+   "Flushing, NY"
   ],
   "spot": "san-gabriel-ca",
   "in": "Greater Los Angeles",
-  "areas": 91,
+  "areas": 93,
   "wider": "Chinese",
   "score": 81,
   "metro": "San Francisco, CA"
@@ -245,7 +245,7 @@
   ],
   "spot": "flushing-ny",
   "in": "New York City",
-  "areas": 59,
+  "areas": 57,
   "wider": "Chinese",
   "score": 83,
   "metro": "New York, NY"
@@ -267,9 +267,9 @@
   ],
   "spot": "alhambra-ca",
   "in": "Greater Los Angeles",
-  "areas": 107,
+  "areas": 111,
   "wider": "Chinese",
-  "score": 70,
+  "score": 68,
   "metro": "New York, NY"
  },
  {
@@ -307,14 +307,14 @@
   "parent": "chinese",
   "top": [
    "Flushing, NY",
-   "New York, NY",
+   "Long Island City, NY",
    "Rosemead, CA"
   ],
   "spot": "flushing-ny",
   "in": "New York City",
-  "areas": 20,
+  "areas": 22,
   "wider": "Chinese",
-  "score": 77,
+  "score": 72,
   "metro": "New York, NY"
  },
  {
@@ -330,14 +330,14 @@
   "top": [
    "Flushing, NY",
    "Brooklyn, NY",
-   "Rowland Heights, CA"
+   "Philadelphia, PA"
   ],
   "spot": "flushing-ny",
   "in": "New York City",
   "areas": 19,
   "est": true,
   "wider": "Chinese",
-  "score": 68,
+  "score": 66,
   "metro": "New York, NY"
  },
  {
@@ -396,7 +396,7 @@
   "parent": "chinese",
   "top": [
    "Redmond, WA",
-   "Fremont, CA",
+   "New York, NY",
    "San Francisco, CA"
   ],
   "spot": "redmond-wa",
@@ -404,8 +404,8 @@
   "areas": 14,
   "est": true,
   "wider": "Chinese",
-  "score": 50,
-  "metro": "Seattle, WA"
+  "score": 45,
+  "metro": "New York, NY"
  },
  {
   "id": "yunnan",
@@ -425,7 +425,7 @@
   "in": "Greater Los Angeles",
   "areas": 47,
   "wider": "Chinese",
-  "score": 62,
+  "score": 57,
   "metro": "New York, NY"
  },
  {
@@ -447,7 +447,7 @@
   "areas": 19,
   "est": true,
   "wider": "Chinese",
-  "score": 57,
+  "score": 53,
   "metro": "Los Angeles, CA"
  },
  {
@@ -628,7 +628,7 @@
   "in": "Greater Los Angeles",
   "areas": 14,
   "wider": "Vietnamese",
-  "score": 83,
+  "score": 79,
   "metro": "Los Angeles, CA"
  },
  {
@@ -650,7 +650,7 @@
   "in": "Greater Los Angeles",
   "areas": 15,
   "wider": "Vietnamese",
-  "score": 77,
+  "score": 73,
   "metro": "Los Angeles, CA"
  },
  {
@@ -670,9 +670,9 @@
   ],
   "spot": "westminster-ca",
   "in": "Greater Los Angeles",
-  "areas": 75,
+  "areas": 77,
   "wider": "Vietnamese",
-  "score": 92,
+  "score": 90,
   "metro": "Los Angeles, CA"
  },
  {
@@ -740,14 +740,14 @@
   ],
   "parent": "thai",
   "top": [
-   "Portland, OR",
    "Seattle, WA",
-   "Nashville, TN"
+   "Vancouver, WA",
+   "Watertown, MA"
   ],
-  "spot": "portland-or",
+  "spot": "seattle-wa",
   "in": null,
-  "areas": 27,
-  "score": 45,
+  "areas": 26,
+  "score": 43,
   "metro": "Seattle, WA"
  },
  {
@@ -761,15 +761,15 @@
   ],
   "parent": "thai",
   "top": [
+   "Redmond, WA",
    "San Francisco, CA",
-   "Valley Village, CA",
-   "Redmond, WA"
+   "Studio City, CA"
   ],
-  "spot": "san-francisco-ca",
-  "in": null,
-  "areas": 12,
-  "score": 34,
-  "metro": "San Francisco, CA"
+  "spot": "redmond-wa",
+  "in": "Greater Seattle",
+  "areas": 11,
+  "score": 28,
+  "metro": "Seattle, WA"
  },
  {
   "id": "southern-thai",
@@ -781,16 +781,16 @@
   ],
   "parent": "thai",
   "top": [
-   "Honolulu, HI",
    "Seattle, WA",
+   "Honolulu, HI",
    "Portland, OR"
   ],
-  "spot": "honolulu-hi",
+  "spot": "seattle-wa",
   "in": null,
   "areas": 25,
   "est": true,
-  "score": 31,
-  "metro": "Honolulu, HI"
+  "score": 30,
+  "metro": "Seattle, WA"
  },
  {
   "id": "filipino",
@@ -854,7 +854,7 @@
   ],
   "spot": "waipahu-hi",
   "in": "Greater Honolulu",
-  "areas": 18,
+  "areas": 16,
   "est": true,
   "score": 62,
   "metro": "Honolulu, HI"
@@ -876,10 +876,10 @@
   ],
   "spot": "houston-tx",
   "in": null,
-  "areas": 59,
+  "areas": 62,
   "est": true,
-  "score": 26,
-  "metro": "Los Angeles, CA"
+  "score": 24,
+  "metro": "Houston, TX"
  },
  {
   "id": "malaysian-singaporean-and-indonesian",
@@ -955,7 +955,7 @@
   ],
   "spot": "flushing-ny",
   "in": "New York City",
-  "areas": 51,
+  "areas": 50,
   "score": 52,
   "metro": "New York, NY"
  },
@@ -975,7 +975,7 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 36,
+  "areas": 35,
   "score": 28,
   "metro": "New York, NY"
  },
@@ -1064,7 +1064,7 @@
   "in": "Greater Boston",
   "areas": 108,
   "group": true,
-  "score": 83,
+  "score": 82,
   "metro": "Minneapolis, MN"
  },
  {
@@ -1083,7 +1083,7 @@
   ],
   "spot": "indianapolis-in",
   "in": null,
-  "areas": 60,
+  "areas": 59,
   "score": 67,
   "metro": "San Francisco, CA"
  },
@@ -1104,8 +1104,8 @@
   ],
   "spot": "lowell-ma",
   "in": "Greater Boston",
-  "areas": 46,
-  "score": 83,
+  "areas": 45,
+  "score": 82,
   "metro": "Boston, MA"
  },
  {
@@ -1121,12 +1121,12 @@
   "top": [
    "Fresno, CA",
    "Haltom City, TX",
-   "Hercules, CA"
+   "Rockford, IL"
   ],
   "spot": "fresno-ca",
   "in": null,
-  "areas": 90,
-  "score": 55,
+  "areas": 86,
+  "score": 52,
   "metro": "Dallas, TX"
  },
  {
@@ -1142,11 +1142,11 @@
   "top": [
    "St Paul, MN",
    "Fresno, CA",
-   "Wausau, WI"
+   "Sacramento, CA"
   ],
   "spot": "st-paul-mn",
   "in": "Greater Minneapolis-St. Paul",
-  "areas": 32,
+  "areas": 31,
   "est": true,
   "score": 69,
   "metro": "Minneapolis, MN"
@@ -1312,7 +1312,7 @@
   "spot": "lathrop-ca",
   "in": "Greater Stockton",
   "areas": 160,
-  "score": 73,
+  "score": 71,
   "metro": "New York, NY"
  },
  {
@@ -1327,14 +1327,14 @@
   "parent": "indian",
   "top": [
    "Monmouth Junction, NJ",
-   "Edison, NJ",
-   "Columbus, OH"
+   "Columbus, OH",
+   "Edison, NJ"
   ],
   "spot": "monmouth-junction-nj",
   "in": "Greater New York",
-  "areas": 14,
+  "areas": 15,
   "wider": "Indian",
-  "score": 59,
+  "score": 57,
   "metro": "New York, NY"
  },
  {
@@ -1349,14 +1349,14 @@
   "parent": "indian",
   "top": [
    "Edison, NJ",
-   "North Brunswick, NJ",
-   "Schaumburg, IL"
+   "Schaumburg, IL",
+   "North Brunswick, NJ"
   ],
   "spot": "edison-nj",
   "in": "Greater New York",
   "areas": 160,
   "est": true,
-  "score": 78,
+  "score": 77,
   "metro": "New York, NY"
  },
  {
@@ -1377,7 +1377,7 @@
   "spot": "sunnyvale-ca",
   "in": "Greater San Jose",
   "areas": 36,
-  "score": 60,
+  "score": 58,
   "metro": "San Jose, CA"
  },
  {
@@ -1398,7 +1398,7 @@
   "spot": "fremont-ca",
   "in": "San Francisco Bay Area",
   "areas": 48,
-  "score": 67,
+  "score": 66,
   "metro": "San Jose, CA"
  },
  {
@@ -1418,8 +1418,8 @@
   ],
   "spot": "mckinney-tx",
   "in": "Greater Dallas-Fort Worth",
-  "areas": 64,
-  "score": 66,
+  "areas": 65,
+  "score": 65,
   "metro": "Dallas, TX"
  },
  {
@@ -1435,13 +1435,13 @@
   "top": [
    "Missouri City, TX",
    "Floral Park, NY",
-   "Philadelphia, PA"
+   "Bensalem, PA"
   ],
   "spot": "missouri-city-tx",
   "in": "Greater Houston",
   "areas": 160,
   "est": true,
-  "score": 65,
+  "score": 64,
   "metro": "Houston, TX"
  },
  {
@@ -1461,7 +1461,7 @@
   "spot": "santa-clara-ca",
   "in": "Greater San Jose",
   "areas": 31,
-  "score": 53,
+  "score": 51,
   "metro": "San Jose, CA"
  },
  {
@@ -1482,7 +1482,7 @@
   "spot": "iselin-nj",
   "in": "Greater New York",
   "areas": 11,
-  "score": 36,
+  "score": 35,
   "metro": "New York, NY"
  },
  {
@@ -1498,7 +1498,7 @@
   "top": [
    "Sunnyvale, CA",
    "Fremont, CA",
-   "Seattle, WA"
+   "San Diego, CA"
   ],
   "spot": "sunnyvale-ca",
   "in": "Greater San Jose",
@@ -1615,7 +1615,7 @@
   "in": "New York City",
   "areas": 160,
   "group": true,
-  "score": 92,
+  "score": 91,
   "metro": "New York, NY"
  },
  {
@@ -1657,7 +1657,7 @@
   "spot": "jackson-heights-ny",
   "in": "New York City",
   "areas": 48,
-  "score": 92,
+  "score": 91,
   "metro": "New York, NY"
  },
  {
@@ -1673,12 +1673,12 @@
   "top": [
    "New York, NY",
    "Irving, TX",
-   "Reynoldsburg, OH"
+   "Harrisburg, PA"
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 113,
-  "score": 85,
+  "areas": 109,
+  "score": 84,
   "metro": "Dallas, TX"
  },
  {
@@ -1698,7 +1698,7 @@
   ],
   "spot": "staten-island-ny",
   "in": "New York City",
-  "areas": 72,
+  "areas": 74,
   "score": 46,
   "metro": "New York, NY"
  },
@@ -1735,13 +1735,13 @@
   "parent": "other-south-asian",
   "top": [
    "Jackson Heights, NY",
-   "Minneapolis, MN",
+   "El Cerrito, CA",
    "Madison, WI"
   ],
   "spot": "jackson-heights-ny",
   "in": "New York City",
   "areas": 14,
-  "score": 73,
+  "score": 72,
   "metro": "New York, NY"
  },
  {
@@ -1809,7 +1809,7 @@
   "in": "New York City",
   "areas": 90,
   "group": true,
-  "score": 82,
+  "score": 81,
   "metro": "New York, NY"
  },
  {
@@ -1830,7 +1830,7 @@
   "spot": "sacramento-ca",
   "in": null,
   "areas": 70,
-  "score": 77,
+  "score": 76,
   "metro": "Washington, DC"
  },
  {
@@ -1845,13 +1845,13 @@
   "parent": "central-asian",
   "top": [
    "Brooklyn, NY",
-   "Rego Park, NY",
-   "Philadelphia, PA"
+   "Philadelphia, PA",
+   "Rego Park, NY"
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
   "areas": 25,
-  "score": 82,
+  "score": 81,
   "metro": "New York, NY"
  },
  {
@@ -1871,8 +1871,8 @@
   ],
   "spot": "newark-ca",
   "in": "San Francisco Bay Area",
-  "areas": 27,
-  "score": 37,
+  "areas": 26,
+  "score": 35,
   "metro": "Washington, DC"
  },
  {
@@ -2015,7 +2015,7 @@
   "in": "Greater Detroit",
   "areas": 160,
   "group": true,
-  "score": 85,
+  "score": 84,
   "metro": "Detroit, MI"
  },
  {
@@ -2031,12 +2031,12 @@
   "top": [
    "Dearborn, MI",
    "Toledo, OH",
-   "Canton, MI"
+   "Sterling Heights, MI"
   ],
   "spot": "dearborn-mi",
   "in": "Greater Detroit",
-  "areas": 155,
-  "score": 85,
+  "areas": 154,
+  "score": 84,
   "metro": "Detroit, MI"
  },
  {
@@ -2051,12 +2051,12 @@
   "parent": "middle-eastern",
   "top": [
    "Allentown, PA",
-   "Brooklyn, NY",
-   "Paterson, NJ"
+   "Paterson, NJ",
+   "Brooklyn, NY"
   ],
   "spot": "allentown-pa",
   "in": null,
-  "areas": 144,
+  "areas": 142,
   "score": 57,
   "metro": "New York, NY"
  },
@@ -2077,8 +2077,8 @@
   ],
   "spot": "bridgeview-il",
   "in": "Greater Chicago",
-  "areas": 92,
-  "score": 71,
+  "areas": 87,
+  "score": 69,
   "metro": "Chicago, IL"
  },
  {
@@ -2119,8 +2119,8 @@
   ],
   "spot": "sterling-heights-mi",
   "in": "Greater Detroit",
-  "areas": 61,
-  "score": 85,
+  "areas": 60,
+  "score": 84,
   "metro": "Detroit, MI"
  },
  {
@@ -2140,8 +2140,8 @@
   ],
   "spot": "dearborn-mi",
   "in": "Greater Detroit",
-  "areas": 35,
-  "score": 81,
+  "areas": 30,
+  "score": 80,
   "metro": "Detroit, MI"
  },
  {
@@ -2155,13 +2155,13 @@
   "parent": "middle-eastern",
   "top": [
    "Dearborn, MI",
-   "Vienna, VA",
-   "Hoboken, NJ"
+   "Astoria, NY",
+   "Vienna, VA"
   ],
   "spot": "dearborn-mi",
   "in": "Greater Detroit",
-  "areas": 124,
-  "score": 47,
+  "areas": 126,
+  "score": 46,
   "metro": "Detroit, MI"
  },
  {
@@ -2181,9 +2181,9 @@
   ],
   "spot": "nashville-tn",
   "in": null,
-  "areas": 21,
+  "areas": 20,
   "est": true,
-  "score": 43,
+  "score": 42,
   "metro": "Nashville, TN"
  },
  {
@@ -2198,12 +2198,12 @@
   "parent": "middle-eastern",
   "top": [
    "New York, NY",
-   "Encino, CA",
-   "Miami, FL"
+   "Miami, FL",
+   "Encino, CA"
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 73,
+  "areas": 72,
   "score": 74,
   "metro": "New York, NY"
  },
@@ -2319,7 +2319,7 @@
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 15,
+  "areas": 16,
   "score": 79,
   "metro": "New York, NY"
  },
@@ -2340,7 +2340,7 @@
   ],
   "spot": "glendale-ca",
   "in": "Greater Los Angeles",
-  "areas": 31,
+  "areas": 30,
   "score": 94,
   "metro": "Los Angeles, CA"
  },
@@ -2361,9 +2361,9 @@
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 9,
+  "areas": 10,
   "est": true,
-  "score": 55,
+  "score": 53,
   "metro": "New York, NY"
  },
  {
@@ -2483,7 +2483,7 @@
   ],
   "spot": "oakland-ca",
   "in": "San Francisco Bay Area",
-  "areas": 57,
+  "areas": 58,
   "est": true,
   "score": 55,
   "metro": "San Francisco, CA"
@@ -2505,7 +2505,7 @@
   ],
   "spot": "minneapolis-mn",
   "in": null,
-  "areas": 34,
+  "areas": 33,
   "est": true,
   "score": 79,
   "metro": "Minneapolis, MN"
@@ -2521,15 +2521,15 @@
   ],
   "parent": "ethiopian-and-east-african",
   "top": [
-   "Aurora, CO",
+   "Des Moines, IA",
    "Coralville, IA",
-   "Des Moines, IA"
+   "Aurora, CO"
   ],
-  "spot": "aurora-co",
-  "in": "Greater Denver",
-  "areas": 40,
+  "spot": "des-moines-ia",
+  "in": null,
+  "areas": 43,
   "est": true,
-  "score": 37,
+  "score": 35,
   "metro": "Iowa City, IA"
  },
  {
@@ -2544,13 +2544,13 @@
   "parent": "ethiopian-and-east-african",
   "top": [
    "St Paul, MN",
-   "Tukwila, WA",
-   "Brooklyn Park, MN"
+   "Brooklyn Park, MN",
+   "Kent, WA"
   ],
   "spot": "st-paul-mn",
   "in": "Greater Minneapolis-St. Paul",
-  "areas": 73,
-  "score": 39,
+  "areas": 68,
+  "score": 38,
   "metro": "Minneapolis, MN"
  },
  {
@@ -2660,7 +2660,7 @@
   "in": null,
   "areas": 146,
   "group": true,
-  "score": 89,
+  "score": 88,
   "metro": "Houston, TX"
  },
  {
@@ -2676,12 +2676,12 @@
   "top": [
    "Houston, TX",
    "Newark, NJ",
-   "Hyattsville, MD"
+   "Bowie, MD"
   ],
   "spot": "houston-tx",
   "in": null,
   "areas": 103,
-  "score": 89,
+  "score": 88,
   "metro": "Houston, TX"
  },
  {
@@ -2701,9 +2701,9 @@
   ],
   "spot": "bronx-ny",
   "in": "New York City",
-  "areas": 56,
+  "areas": 55,
   "est": true,
-  "score": 68,
+  "score": 67,
   "metro": "New York, NY"
  },
  {
@@ -2723,8 +2723,8 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 24,
-  "score": 59,
+  "areas": 23,
+  "score": 58,
   "metro": "New York, NY"
  },
  {
@@ -2740,13 +2740,13 @@
   "top": [
    "New York, NY",
    "Philadelphia, PA",
-   "Newark, NJ"
+   "Richmond Heights, OH"
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 28,
+  "areas": 29,
   "est": true,
-  "score": 40,
+  "score": 38,
   "metro": "New York, NY"
  },
  {
@@ -2765,9 +2765,9 @@
   ],
   "spot": "philadelphia-pa",
   "in": null,
-  "areas": 31,
+  "areas": 33,
   "est": true,
-  "score": 68,
+  "score": 67,
   "metro": "Philadelphia, PA"
  },
  {
@@ -2905,12 +2905,12 @@
   "top": [
    "Revere, MA",
    "Lake Buena Vista, FL",
-   "Arlington, VA"
+   "Astoria, NY"
   ],
   "spot": "revere-ma",
   "in": "Greater Boston",
   "areas": 46,
-  "score": 58,
+  "score": 56,
   "metro": "New York, NY"
  },
  {
@@ -2925,12 +2925,12 @@
   "parent": "north-african",
   "top": [
    "Astoria, NY",
-   "Nashville, TN",
+   "Antioch, TN",
    "Bayonne, NJ"
   ],
   "spot": "astoria-ny",
   "in": "New York City",
-  "areas": 117,
+  "areas": 121,
   "score": 67,
   "metro": "New York, NY"
  },
@@ -2951,7 +2951,7 @@
   ],
   "spot": "philadelphia-pa",
   "in": null,
-  "areas": 33,
+  "areas": 34,
   "est": true,
   "score": 32,
   "metro": "Philadelphia, PA"
@@ -3045,13 +3045,13 @@
   "top": [
    "New York, NY",
    "Miami Beach, FL",
-   "Burlington, MA"
+   "Lexington, MA"
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 82,
+  "areas": 83,
   "wider": "Italian",
-  "score": 69,
+  "score": 66,
   "metro": "New York, NY"
  },
  {
@@ -3065,14 +3065,14 @@
   ],
   "parent": "italian",
   "top": [
-   "Rochester, NY",
    "Shelby Township, MI",
-   "Buffalo, NY"
+   "Rochester, NY",
+   "New York, NY"
   ],
-  "spot": "rochester-ny",
-  "in": null,
-  "areas": 73,
-  "score": 45,
+  "spot": "shelby-township-mi",
+  "in": "Greater Detroit",
+  "areas": 74,
+  "score": 42,
   "metro": "New York, NY"
  },
  {
@@ -3094,7 +3094,7 @@
   "in": null,
   "areas": 122,
   "wider": "Italian",
-  "score": 90,
+  "score": 89,
   "metro": "New York, NY"
  },
  {
@@ -3187,7 +3187,7 @@
   ],
   "spot": "boise-id",
   "in": null,
-  "areas": 34,
+  "areas": 33,
   "score": 49,
   "metro": "Boise, ID"
  },
@@ -3253,7 +3253,7 @@
   "in": null,
   "areas": 114,
   "group": true,
-  "score": 48,
+  "score": 45,
   "metro": "New York, NY"
  },
  {
@@ -3269,12 +3269,12 @@
   "top": [
    "Saint Ignace, MI",
    "New York, NY",
-   "Calumet, MI"
+   "Las Vegas, NV"
   ],
   "spot": "saint-ignace-mi",
   "in": null,
-  "areas": 65,
-  "score": 48,
+  "areas": 64,
+  "score": 44,
   "metro": "New York, NY"
  },
  {
@@ -3289,13 +3289,13 @@
   "parent": "british-and-irish",
   "top": [
    "New York, NY",
-   "South Yarmouth, MA",
+   "Yonkers, NY",
    "Troy, NY"
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 49,
-  "score": 47,
+  "areas": 47,
+  "score": 45,
   "metro": "New York, NY"
  },
  {
@@ -3363,7 +3363,7 @@
   "in": null,
   "areas": 160,
   "group": true,
-  "score": 70,
+  "score": 69,
   "metro": "New York, NY"
  },
  {
@@ -3384,7 +3384,7 @@
   "spot": "leavenworth-wa",
   "in": "Greater Wenatchee",
   "areas": 160,
-  "score": 50,
+  "score": 51,
   "metro": "Wenatchee, WA"
  },
  {
@@ -3404,8 +3404,8 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 130,
-  "score": 64,
+  "areas": 129,
+  "score": 63,
   "metro": "New York, NY"
  },
  {
@@ -3426,7 +3426,7 @@
   "spot": "new-york-ny",
   "in": null,
   "areas": 160,
-  "score": 70,
+  "score": 69,
   "metro": "New York, NY"
  },
  {
@@ -3446,8 +3446,8 @@
   ],
   "spot": "solvang-ca",
   "in": "Greater Santa Maria",
-  "areas": 23,
-  "score": 51,
+  "areas": 22,
+  "score": 49,
   "metro": "Santa Maria, CA"
  },
  {
@@ -3607,7 +3607,7 @@
   ],
   "spot": "chicago-il",
   "in": null,
-  "areas": 86,
+  "areas": 88,
   "score": 82,
   "metro": "Chicago, IL"
  },
@@ -3627,8 +3627,8 @@
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 32,
-  "score": 78,
+  "areas": 33,
+  "score": 77,
   "metro": "New York, NY"
  },
  {
@@ -3643,12 +3643,12 @@
   "parent": "eastern-european",
   "top": [
    "Brooklyn, NY",
-   "Sunny Isles Beach, FL",
-   "New York, NY"
+   "New York, NY",
+   "Sunny Isles Beach, FL"
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 49,
+  "areas": 48,
   "score": 91,
   "metro": "New York, NY"
  },
@@ -3663,15 +3663,15 @@
   ],
   "parent": "eastern-european",
   "top": [
-   "Southgate, MI",
    "Toledo, OH",
-   "Kiryas Joel, NY"
+   "Southgate, MI",
+   "Brunswick, OH"
   ],
-  "spot": "southgate-mi",
-  "in": "Greater Detroit",
+  "spot": "toledo-oh",
+  "in": null,
   "areas": 30,
-  "score": 59,
-  "metro": "Cleveland, OH"
+  "score": 56,
+  "metro": "Toledo, OH"
  },
  {
   "id": "czech-and-slovak",
@@ -3684,14 +3684,14 @@
   "parent": "eastern-european",
   "top": [
    "West, TX",
-   "Cedar Rapids, IA",
-   "College Station, TX"
+   "College Station, TX",
+   "Cedar Rapids, IA"
   ],
   "spot": "west-tx",
   "in": "Greater Waco",
-  "areas": 63,
-  "score": 63,
-  "metro": "Cedar Rapids, IA"
+  "areas": 65,
+  "score": 60,
+  "metro": "Houston, TX"
  },
  {
   "id": "romanian-and-moldovan",
@@ -3727,8 +3727,8 @@
   "parent": "eastern-european",
   "top": [
    "Des Plaines, IL",
-   "Chicago, IL",
-   "Ridgewood, NY"
+   "Ridgewood, NY",
+   "Fort Lauderdale, FL"
   ],
   "spot": "des-plaines-il",
   "in": "Greater Chicago",
@@ -3748,13 +3748,13 @@
   "parent": "eastern-european",
   "top": [
    "St Louis, MO",
-   "Chicago, IL",
-   "Grand Rapids, MI"
+   "Grand Rapids, MI",
+   "Chicago, IL"
   ],
   "spot": "st-louis-mo",
   "in": null,
-  "areas": 16,
-  "score": 61,
+  "areas": 17,
+  "score": 59,
   "metro": "St. Louis, MO"
  },
  {
@@ -3768,14 +3768,14 @@
   ],
   "parent": "eastern-european",
   "top": [
-   "Mogadore, OH",
-   "Des Plaines, IL",
+   "Barberton, OH",
+   "Mt Prospect, IL",
    "Phoenix, AZ"
   ],
-  "spot": "mogadore-oh",
+  "spot": "barberton-oh",
   "in": "Greater Akron",
-  "areas": 28,
-  "score": 46,
+  "areas": 29,
+  "score": 40,
   "metro": "Chicago, IL"
  },
  {
@@ -3789,16 +3789,16 @@
   ],
   "parent": "eastern-european",
   "top": [
-   "Shelby Township, MI",
    "Bronx, NY",
+   "Shelby Township, MI",
    "Dedham, MA"
   ],
-  "spot": "shelby-township-mi",
-  "in": "Greater Detroit",
-  "areas": 9,
+  "spot": "bronx-ny",
+  "in": "New York City",
+  "areas": 8,
   "est": true,
-  "score": 52,
-  "metro": "Detroit, MI"
+  "score": 54,
+  "metro": "New York, NY"
  },
  {
   "id": "lithuanian-and-latvian",
@@ -3816,9 +3816,9 @@
   ],
   "spot": "darien-il",
   "in": "Greater Chicago",
-  "areas": 15,
+  "areas": 16,
   "est": true,
-  "score": 45,
+  "score": 43,
   "metro": "Chicago, IL"
  },
  {
@@ -3986,14 +3986,14 @@
   "parent": "mexican",
   "top": [
    "Los Angeles, CA",
-   "Selma, CA",
-   "Phoenix, AZ"
+   "Los Angeles, CA",
+   "Selma, CA"
   ],
   "spot": "los-angeles-ca",
   "in": null,
-  "areas": 43,
+  "areas": 44,
   "wider": "Mexican",
-  "score": 71,
+  "score": 66,
   "metro": "Los Angeles, CA"
  },
  {
@@ -4013,9 +4013,9 @@
   ],
   "spot": "los-angeles-ca",
   "in": null,
-  "areas": 87,
+  "areas": 88,
   "wider": "Mexican",
-  "score": 81,
+  "score": 77,
   "metro": "Los Angeles, CA"
  },
  {
@@ -4037,7 +4037,7 @@
   "in": null,
   "areas": 160,
   "wider": "Mexican",
-  "score": 94,
+  "score": 90,
   "metro": "San Antonio, TX"
  },
  {
@@ -4052,14 +4052,14 @@
   "parent": "mexican",
   "top": [
    "Los Angeles, CA",
-   "Chicago, IL",
-   "Los Angeles, CA"
+   "Los Angeles, CA",
+   "Chicago, IL"
   ],
   "spot": "los-angeles-ca",
   "in": null,
   "areas": 160,
   "wider": "Mexican",
-  "score": 75,
+  "score": 71,
   "metro": "Los Angeles, CA"
  },
  {
@@ -4081,7 +4081,7 @@
   "in": "Greater Los Angeles",
   "areas": 160,
   "wider": "Mexican",
-  "score": 97,
+  "score": 94,
   "metro": "Los Angeles, CA"
  },
  {
@@ -4101,9 +4101,9 @@
   ],
   "spot": "tucson-az",
   "in": null,
-  "areas": 25,
+  "areas": 24,
   "wider": "Mexican",
-  "score": 84,
+  "score": 80,
   "metro": "Tucson, AZ"
  },
  {
@@ -4118,14 +4118,14 @@
   "parent": "mexican",
   "top": [
    "San Francisco, CA",
-   "Houston, TX",
-   "Austin, TX"
+   "Austin, TX",
+   "Houston, TX"
   ],
   "spot": "san-francisco-ca",
   "in": null,
   "areas": 9,
   "wider": "Mexican",
-  "score": 78,
+  "score": 74,
   "metro": "San Francisco, CA"
  },
  {
@@ -4138,15 +4138,15 @@
   ],
   "parent": "mexican",
   "top": [
+   "Santa Ana, CA",
    "Chicago, IL",
-   "Los Angeles, CA",
-   "Santa Ana, CA"
+   "Los Angeles, CA"
   ],
-  "spot": "chicago-il",
-  "in": null,
-  "areas": 108,
+  "spot": "santa-ana-ca",
+  "in": "Greater Los Angeles",
+  "areas": 105,
   "wider": "Mexican",
-  "score": 71,
+  "score": 66,
   "metro": "Los Angeles, CA"
  },
  {
@@ -4168,7 +4168,7 @@
   "in": null,
   "areas": 47,
   "wider": "Mexican",
-  "score": 77,
+  "score": 72,
   "metro": "Austin, TX"
  },
  {
@@ -4184,13 +4184,13 @@
   "top": [
    "Houston, TX",
    "McAllen, TX",
-   "Los Angeles, CA"
+   "Dallas, TX"
   ],
   "spot": "houston-tx",
   "in": null,
-  "areas": 86,
+  "areas": 90,
   "wider": "Mexican",
-  "score": 77,
+  "score": 72,
   "metro": "Houston, TX"
  },
  {
@@ -4204,15 +4204,15 @@
   ],
   "parent": "mexican",
   "top": [
-   "Mission, TX",
+   "Brownsville, TX",
    "Pharr, TX",
    "San Antonio, TX"
   ],
-  "spot": "mission-tx",
-  "in": "Greater McAllen",
-  "areas": 158,
+  "spot": "brownsville-tx",
+  "in": null,
+  "areas": 160,
   "wider": "Mexican",
-  "score": 81,
+  "score": 76,
   "metro": "McAllen, TX"
  },
  {
@@ -4228,13 +4228,13 @@
   "top": [
    "San Ysidro, CA",
    "Santa Ana, CA",
-   "La Puente, CA"
+   "Montclair, CA"
   ],
   "spot": "san-ysidro-ca",
   "in": "Greater San Diego",
-  "areas": 139,
+  "areas": 143,
   "wider": "Mexican",
-  "score": 84,
+  "score": 82,
   "metro": "San Diego, CA"
  },
  {
@@ -4362,7 +4362,7 @@
   "spot": "los-angeles-ca",
   "in": null,
   "areas": 90,
-  "score": 87,
+  "score": 85,
   "metro": "Los Angeles, CA"
  },
  {
@@ -4381,8 +4381,8 @@
   ],
   "spot": "miami-fl",
   "in": null,
-  "areas": 121,
-  "score": 93,
+  "areas": 122,
+  "score": 92,
   "metro": "Houston, TX"
  },
  {
@@ -4402,8 +4402,8 @@
   ],
   "spot": "miami-fl",
   "in": null,
-  "areas": 79,
-  "score": 94,
+  "areas": 75,
+  "score": 93,
   "metro": "Miami, FL"
  },
  {
@@ -4440,14 +4440,14 @@
   "parent": "central-american",
   "top": [
    "Los Angeles, CA",
-   "Chicago, IL",
-   "Waukegan, IL"
+   "Waukegan, IL",
+   "Chicago, IL"
   ],
   "spot": "los-angeles-ca",
   "in": null,
-  "areas": 12,
+  "areas": 15,
   "est": true,
-  "score": 57,
+  "score": 55,
   "metro": "Los Angeles, CA"
  },
  {
@@ -4492,12 +4492,12 @@
   ],
   "parent": "peruvian",
   "top": [
-   "Miami, FL",
    "North Miami Beach, FL",
+   "Miami, FL",
    "Clifton, NJ"
   ],
-  "spot": "miami-fl",
-  "in": null,
+  "spot": "north-miami-beach-fl",
+  "in": "Greater Miami",
   "areas": 11,
   "wider": "Peruvian",
   "score": 64,
@@ -4566,7 +4566,7 @@
   "in": "Greater New York",
   "areas": 32,
   "wider": "Brazilian",
-  "score": 73,
+  "score": 68,
   "metro": "New York, NY"
  },
  {
@@ -4586,9 +4586,9 @@
   ],
   "spot": "orlando-fl",
   "in": null,
-  "areas": 87,
+  "areas": 84,
   "wider": "Brazilian",
-  "score": 71,
+  "score": 68,
   "metro": "Miami, FL"
  },
  {
@@ -4686,7 +4686,7 @@
   "in": null,
   "areas": 160,
   "group": true,
-  "score": 99,
+  "score": 100,
   "metro": "Miami, FL"
  },
  {
@@ -4706,8 +4706,8 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 138,
-  "score": 99,
+  "areas": 139,
+  "score": 100,
   "metro": "Miami, FL"
  },
  {
@@ -4727,7 +4727,7 @@
   ],
   "spot": "miami-fl",
   "in": null,
-  "areas": 130,
+  "areas": 126,
   "score": 96,
   "metro": "Miami, FL"
  },
@@ -4748,7 +4748,7 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 36,
+  "areas": 38,
   "score": 93,
   "metro": "New York, NY"
  },
@@ -4765,13 +4765,13 @@
   "top": [
    "Falls Church, VA",
    "Sterling, VA",
-   "Springfield, VA"
+   "Silver Spring, MD"
   ],
   "spot": "falls-church-va",
   "in": "Greater Washington, DC",
   "areas": 14,
   "est": true,
-  "score": 66,
+  "score": 65,
   "metro": "Washington, DC"
  },
  {
@@ -4787,7 +4787,7 @@
   "top": [
    "Miami Beach, FL",
    "Key Biscayne, FL",
-   "Miami, FL"
+   "Doral, FL"
   ],
   "spot": "miami-beach-fl",
   "in": "Greater Miami",
@@ -4813,7 +4813,7 @@
   "in": "Greater New York",
   "areas": 14,
   "est": true,
-  "score": 47,
+  "score": 45,
   "metro": "New York, NY"
  },
  {
@@ -4832,9 +4832,9 @@
   ],
   "spot": "orem-ut",
   "in": "Greater Provo",
-  "areas": 22,
+  "areas": 25,
   "est": true,
-  "score": 43,
+  "score": 41,
   "metro": "Provo, UT"
  },
  {
@@ -4910,7 +4910,7 @@
   ],
   "spot": "hialeah-fl",
   "in": "Greater Miami",
-  "areas": 160,
+  "areas": 158,
   "score": 100,
   "metro": "Miami, FL"
  },
@@ -4931,7 +4931,7 @@
   ],
   "spot": "kissimmee-fl",
   "in": "Greater Orlando",
-  "areas": 159,
+  "areas": 160,
   "score": 94,
   "metro": "Orlando, FL"
  },
@@ -5082,8 +5082,8 @@
   ],
   "spot": "north-miami-fl",
   "in": "Greater Miami",
-  "areas": 44,
-  "score": 90,
+  "areas": 45,
+  "score": 89,
   "metro": "Miami, FL"
  },
  {
@@ -5103,8 +5103,8 @@
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 52,
-  "score": 91,
+  "areas": 51,
+  "score": 89,
   "metro": "New York, NY"
  },
  {
@@ -5124,9 +5124,9 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 50,
+  "areas": 52,
   "est": true,
-  "score": 82,
+  "score": 81,
   "metro": "New York, NY"
  },
  {
@@ -5147,7 +5147,7 @@
   "in": "New York City",
   "areas": 24,
   "est": true,
-  "score": 61,
+  "score": 60,
   "metro": "New York, NY"
  },
  {
@@ -5166,9 +5166,9 @@
   ],
   "spot": "pompano-beach-fl",
   "in": "Greater Miami",
-  "areas": 34,
+  "areas": 33,
   "est": true,
-  "score": 32,
+  "score": 33,
   "metro": "Miami, FL"
  },
  {
@@ -5233,7 +5233,7 @@
   "in": "San Francisco Bay Area",
   "areas": 33,
   "group": true,
-  "score": 51,
+  "score": 48,
   "metro": "Honolulu, HI"
  },
  {
@@ -5249,13 +5249,13 @@
   "top": [
    "Anchorage, AK",
    "Laie, HI",
-   "West Valley City, UT"
+   "Honolulu, HI"
   ],
   "spot": "anchorage-ak",
   "in": null,
-  "areas": 26,
+  "areas": 27,
   "est": true,
-  "score": 51,
+  "score": 47,
   "metro": "Anchorage, AK"
  },
  {
@@ -5269,16 +5269,16 @@
   ],
   "parent": "pacific",
   "top": [
-   "San Diego, CA",
    "Modesto, CA",
-   "Long Beach, CA"
+   "Long Beach, CA",
+   "San Diego, CA"
   ],
-  "spot": "san-diego-ca",
+  "spot": "modesto-ca",
   "in": null,
-  "areas": 22,
+  "areas": 23,
   "est": true,
   "score": 30,
-  "metro": "San Diego, CA"
+  "metro": "Modesto, CA"
  },
  {
   "id": "fijian",
@@ -5290,12 +5290,12 @@
   ],
   "parent": "pacific",
   "top": [
-   "Hayward, CA",
    "Sacramento, CA",
+   "Hayward, CA",
    "Tukwila, WA"
   ],
-  "spot": "hayward-ca",
-  "in": "San Francisco Bay Area",
+  "spot": "sacramento-ca",
+  "in": null,
   "areas": 7,
   "est": true,
   "score": 48,
@@ -5317,9 +5317,9 @@
   ],
   "spot": "honolulu-hi",
   "in": null,
-  "areas": 8,
+  "areas": 9,
   "est": true,
-  "score": 42,
+  "score": 39,
   "metro": "Honolulu, HI"
  },
  {

@@ -41,6 +41,7 @@ METRO_W = .6       # for a whole metro area, size counts a little less than it d
 ACROSS = .25       # how much someone living just across the border counts
 ROOTS = .2         # how much being the birthplace of an American style adds, fading out over about 60 miles
 LIKELY = .6        # a restaurant only filed under the wider cuisine counts this much, times the share of locals from this one
+NAME_ONLY = .7     # a regional style known only by the restaurant's name. Where such places are also filed under a cuisine, it agrees about 68% of the time
 GUESS = .9         # estimates can't score as high as cuisines we can count
 SIZE_W = 0.7       # weight of size versus local share
 MIN_CONF = 0.6     # Overture's "does this place exist" confidence
@@ -113,7 +114,7 @@ def plain(s):
 def add_labels(rest, cfg):
     """What each restaurant cooks, from more than its name: cuisine labels in open map data (fetch_labels.py) and signature
     dishes on its own website (read_menus.py). Gives each restaurant a string such as |bosnian|."""
-    found = [set() for _ in range(len(rest))]
+    found, cooks = [set() for _ in range(len(rest))], [set() for _ in range(len(rest))]
     tree, names = cKDTree(xyz(rest.lat, rest.lon)), [re.sub(r"[^a-z0-9]", "", x) for x in rest.plain]
     def pair(d, km):
         """The same restaurant in our data: close by, and with much the same name."""
@@ -135,6 +136,9 @@ def add_labels(rest, cfg):
             best = {}
             for i, (head, body, dishes) in json.loads(d.got.iloc[k]).items():
                 i = merged.get(i, i)
+                if dishes and i in top:  # one signature dish proves little alone, but it backs up a name
+                    for x in same:
+                        cooks[x].add(i)
                 # Calling itself Bosnian in its title and cooking one Bosnian dish, or less talk and more dishes
                 if i in top and (head and dishes >= 1 or body >= 2 and dishes >= 2 or body and dishes >= 3 or dishes >= 5):
                     best.setdefault(top[i], []).append((4 * bool(head) + min(body, 4) + dishes, i))
@@ -143,6 +147,7 @@ def add_labels(rest, cfg):
                 for i in same:
                     found[i] |= {x for n, x in kin if n >= .8 * most}
     rest["labels"] = ["|" + "|".join(sorted(x)) + "|" if x else "" for x in found]
+    rest["cooks"] = ["|" + "|".join(sorted(x)) + "|" if x else "" for x in cooks]
     print(sum(map(bool, found)), "restaurants with a label or a menu match")
     return rest
 
@@ -244,6 +249,8 @@ def main():
     for c in cfg:
         for p in c.get("parts", []):
             p["hit"] = matches({**p, "also_in": {}}, rest)
+            if c["id"] != "american":  # "Soul food" on a sign is soul food, but Tuscany Grill may not cook Tuscan
+                p["backed"] = matches({**p, "also_in": {}, "name_pattern": ""}, rest) | rest.cooks.str.contains(f"|{p['id']}|", regex=False).to_numpy()
     # Places tagged only African could belong to several categories. Each gets a share, by which of their communities lives nearby
     pools = {}
     for c in cfg:
@@ -317,7 +324,7 @@ def one_scale(cfg, index):
     for x in index:
         d, best = maps[x["id"]], 0
         for h in d["hubs"][:5]:
-            places = h.get("likely", h["restaurants"])
+            places = h.get("likely", h.get("worth", h["restaurants"])) if d.get("by_name") else h.get("likely", h["restaurants"])
             if d["counted"] and not d["supply_only"]:
                 # Few restaurants put a small cuisine in their name, so an estimate leans more on the people
                 lean = 2 / 3 if d["estimate"] and not x.get("wider") else 1 / 2
@@ -333,7 +340,9 @@ def one_scale(cfg, index):
         d, k = maps[x["id"]], top[x["id"]]
         for h in d["hubs"] + d["metros"]:
             h["score"] = round(h["score"] * k, 1)
+            h.pop("worth", None)
         d["cells"] = {a: max(1, round(v * k)) for a, v in d["cells"].items()}
+        d.pop("by_name", None)
         d["peak"] = x["score"] = round(100 * k)
         x["metro"] = next((f"{m['name']}, {m['state']}" for m in d["metros"]), None)
         if part_of.get(x["id"]) == "american" or x["id"] == "american":
@@ -392,6 +401,10 @@ def build(c, tracts, rest, hit, parts=()):
         here = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[tracts[list(dict.fromkeys(columns(c, "group")))].sum(axis=1), wider, pooled], xyz(mine.lat, mine.lon), np.full(len(mine), 6.0))
         among = np.where(c["pool"][hit], here[:, 2], here[:, 1]) if "pool" in c else here[:, 1]
         mine["w"] = np.where(mine.named, 1.0, LIKELY * np.clip(here[:, 0] / np.maximum(among, 50), 0, 1))
+    mine["sure"], mine["base"] = mine.named, mine.w
+    if "backed" in c:
+        mine["sure"] = mine.named & c["backed"][hit]
+        mine["w"] *= np.where(mine.named & ~mine.sure, NAME_ONLY, 1.0)
     if "doubt" in c:
         # A place filed as Spanish may cook the food of its Dominican or Cuban neighbors, so unless its name says Spain
         # it counts less as they grow, and not at all once they are a fifth of the area
@@ -566,7 +579,7 @@ def whole_metros(c, people, mine, rest, tracts, hubs, parts):
         m, near = names[i], hubs[hubs.metro == names[i]]
         q, r = tracts[area == m], mine[mine.metro == m]
         # At least a few restaurants, or for a rare cuisine one that names it
-        if len(near) == 0 or r.w.sum() < (3 if len(mine) > 100 else 1) and not ("estimate" in c and (r.named.any() or folk[i] > 1000)):
+        if len(near) == 0 or r.base.sum() < (3 if len(mine) > 100 else 1) and not ("estimate" in c and (r.named.any() or folk[i] > 1000)):
             continue
         x = METRO_INFO.loc[m]
         out.append({"id": "metro-" + re.sub(r"[^a-z0-9]+", "-", plain(f"{x['name']}-{x.state}")).strip("-"), "name": x["name"], "state": x.state, "metro": True,
@@ -574,7 +587,7 @@ def whole_metros(c, people, mine, rest, tracts, hubs, parts):
                     "community": 100 * comm[i] / max(comm.max(), 1e-9), "supply": 100 * supp[i] / max(supp.max(), 1e-9),
                     "residents": int(q[group].to_numpy().sum()), "born": int(q[born].to_numpy().sum()) if born else None,
                     "moe": int(np.sqrt((q[margins].clip(lower=0).to_numpy() ** 2).sum())), "one_signal": bool(c.get("supply_only")),
-                    "named": int(r.named.sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(r.w.sum()), 1),
+                    "named": int(r.named.sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(r.w.sum()), 1), "sure": int(r.sure.sum()),
                     **({"parts": makeup(parts, r, q, usual)} if parts else {}),
                     "population": int(pop[i]), "restaurants": len(r), "all_restaurants": int(every[i])})
     return out
@@ -646,7 +659,7 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
         hubs.append({
             "name": name, "state": state, "in": greater(name, county), "metro": CBSA.get(county), "lat": mine.lat[peak], "lon": mine.lon[peak],
             "score": top[i], "community": order.community[i], "supply": order.supply[i],
-            "streets": [x for x, n in streets.items() if n >= 3][:2], "named": int(mine.named.iloc[r].sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(mine.w.iloc[r].sum()), 1),
+            "streets": [x for x, n in streets.items() if n >= 3][:2], "named": int(mine.named.iloc[r].sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(mine.w.iloc[r].sum()), 1), "sure": int(mine.sure.iloc[r].sum()),
             "residents": int(t[group].iloc[q].to_numpy().sum()),
             "born": int(t[born].iloc[q].to_numpy().sum()) if born else None, "one_signal": bool(c.get("supply_only")),
             "moe": int(np.sqrt((t[margins].iloc[q].clip(lower=0).to_numpy() ** 2).sum())),
@@ -697,7 +710,10 @@ def export(c, df, hubs, metros, parts=()):
                  **{k: round(h[k], 1) for k in ("score", "community", "supply")})
         if "estimate" not in c and "kin" not in c:
             h.pop("named")
-            h.pop("likely")
+            h["worth"] = h.pop("likely")  # only for one_scale
+        else:
+            h["named"] = h["sure"]
+        h.pop("sure")
         if not isinstance(h["in"], str):
             h.pop("in")
         h.pop("metro")
@@ -707,7 +723,10 @@ def export(c, df, hubs, metros, parts=()):
                  spots=[out[k]["id"] for k in m["spots"]], **{k: round(m[k], 1) for k in ("score", "community", "supply")})
         if "estimate" not in c and "kin" not in c:
             m.pop("named")
-            m.pop("likely")
+            m["worth"] = m.pop("likely")  # only for one_scale
+        else:
+            m["named"] = m["sure"]
+        m.pop("sure")
         for s in m["spots"]:  # each area points back to its metro
             next(h for h in out if h["id"] == s)["of"] = m["id"]
     shown = df[df.score >= 30]
@@ -717,7 +736,7 @@ def export(c, df, hubs, metros, parts=()):
     data = {"id": c["id"], "name": c["name"], "born_in": c.get("born_in"), "note": c.get("note"),
             "supply_only": c.get("supply_only"), "counted": bool(columns(c)), **({"birthplace": [b[0] for b in c["birthplace"]]} if c.get("birthplace") else {}), "who": c.get("who"), "estimate": c.get("estimate"),
             "census": src["dataset"], "restaurants": rel,
-            "sources": rep["sources"], "collected": rep["collected"], "hubs": out, "metros": metros, "cells": cells}
+            "sources": rep["sources"], "collected": rep["collected"], "by_name": "backed" in c, "hubs": out, "metros": metros, "cells": cells}
     folder = ROOT / "data/map"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{c['id']}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
