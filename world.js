@@ -27,6 +27,8 @@ function way(a, b) {
 /* ---------- drawing over the globe ---------- */
 const sky = $("#sky"), ink2d = sky.getContext("2d"), faces = new Map();
 let W = 0, H = 0, asked = 0;
+/* Dishes in flight fade out before they reach the headline */
+new ResizeObserver(() => { const i = $("#intro"), s = $("#world").style; s.setProperty("--w", `${i.offsetLeft + i.offsetWidth}px`); s.setProperty("--h", `${i.offsetTop + i.offsetHeight}px`); }).observe($("#intro"));
 function fitSky() { const d = Math.min(devicePixelRatio || 1, 2); W = sky.clientWidth; H = sky.clientHeight; sky.width = W * d; sky.height = H * d; ink2d.setTransform(d, 0, 0, d, 0, 0); }
 /* A photo cut to a circle once, so drawing it in flight is cheap */
 function face(id) {
@@ -116,7 +118,7 @@ const wantedHomes = () => (mode.food ? homes.filter((h) => h.food === mode.food)
 function box() {
   // The part of the screen that is free: under the headline, above the buttons
   const intro = $("#intro"), open = !intro.classList.contains("away");
-  if (phone()) return { top: open ? intro.offsetTop + intro.offsetHeight + 26 : 96, left: 24, right: W - 26, bottom: chosen ? $("#card").offsetTop - 34 : H - 150 };
+  if (phone()) return { top: open ? intro.offsetTop + intro.offsetHeight + 26 : 96, left: 24, right: W - 26, bottom: chosen ? $("#card").offsetTop - 34 : H - 176 };
   return { top: 40, left: 44, right: W - 44, bottom: H - 96, keep: [...(open ? [[0, 0, intro.offsetLeft + intro.offsetWidth + 14, intro.offsetTop + intro.offsetHeight + 24]] : []), ...(chosen ? [[0, $("#card").offsetTop - 40, 480, H]] : []), [W - 400, H - 190, W, H]] };
 }
 /* Every plate gets one fixed zoom level where it first fits next to the stronger ones. So zooming in only adds plates,
@@ -263,7 +265,7 @@ const from = (s) => { const h = foods[s.food]; return h?.lon == null ? 0 : Math.
 const order = () => { const used = new Set(), l = [...wanted()].sort((a, b) => rate(b) - rate(a)); return mode.food ? l : l.filter((s) => s.alone && !used.has(s.food) && used.add(s.food)); };
 /* From any dish: what the food is, and where else it's best */
 const BOWL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11h17a8.500 8.500 0 0 1-17 0zM9 7.500c-1.200-1.200 1.200-2 0-3.500M14 7.500c-1.200-1.200 1.200-2 0-3.500"/></svg>', TOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4h6v16M15 20v-9h5v9M2.500 20h19"/></svg>';
-const goes = (c) => `${c.guide ? `<a href="food/${c.id}/">${BOWL}Food guide</a>` : ""}<a href="#${c.id}">${TOWN}Top cities</a>`;
+const goes = (c) => `${c.guide ? `<a href="food/${c.id}/">${BOWL}Food guide</a>` : ""}<a href="#${c.id}">${TOWN}Top places</a>`;
 function card(s) {
   const a = about.get(s.food), h = foods[s.food], text = s.story || h.story, source = s.story ? s.source : h.source;
   const el = $("#card");

@@ -240,7 +240,7 @@
 > Many restaurants have a regional dish or two hiding on a generic menu. Ask.
 ~ Korma 111033|Dal tadka 110023|Aloo gobi 200013|Sambar 230013|Goan fish curry 220023|Lamb curry 210023|Vegetable biryani 211023
 
-@other-south-asian||Other South Asian||India's neighbors, from the Himalayas to the Indian Ocean: Pakistani grills, Nepali dumplings, Sri Lankan coconut curries.
+@other-south-asian||Pakistani, Bangladeshi and Nepali||India's neighbors, from the Himalayas to the Indian Ocean: Pakistani grills, Nepali dumplings, Sri Lankan coconut curries.
 + Momo (food)|Momo|Himalayan dumplings with fiery tomato chutney.|210112
 + Nihari|Nihari|Beef shank stewed overnight. Pakistani.|210133
 + Seekh kebab|Seekh kebab|Spiced ground meat on a skewer.|200023

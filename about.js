@@ -1,5 +1,6 @@
 /* How it works: one short, visual panel for the home page, every map and every city */
 import { BANDS, STOPS, color, ink, word } from "./cities.js";
+import { lib } from "./search.js";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const SOURCES = `People: US Census Bureau, American Community Survey. Restaurants and shops: <a href="https://overturemaps.org">Overture Maps</a>, <a href="https://opensource.foursquare.com/os-places/">Foursquare OS Places</a> and restaurants' own websites. Streets: <a href="https://openfreemap.org">OpenFreeMap</a>, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. <a href="credits.html">Photo credits</a>.`;
 const icon = (d) => `<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;
@@ -47,4 +48,25 @@ export function how({ data, name, best, items, city, test = "" }) {
     ${scale(items)}
     <h3>Clues that don't change the score</h3><div class="clues">${CLUES.map(([t, i]) => `<div>${i}<span>${t}</span></div>`).join("")}</div>
     <details><summary>The fine print</summary><ul>${fine.map((x) => `<li>${/[<&]/.test(x) ? x : esc(x)}</li>`).join("")}</ul>${test}<p class="soft">${SOURCES}</p></details>`;
+}
+
+/* The panel itself, made the first time someone asks */
+export function tell(html) {
+  let box = document.querySelector("#about");
+  if (!box) {
+    box = document.createElement("dialog");
+    box.id = "about"; box.setAttribute("aria-label", "How it works");
+    box.innerHTML = `<button id="about-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="about-body"></div><button id="about-close">Close</button>`;
+    box.onclick = (e) => { if (e.target === box || e.target.closest("#about-x,#about-close")) box.close(); };
+    document.body.append(box);
+  }
+  box.querySelector("#about-body").innerHTML = html;
+  box.showModal();
+  box.scrollTop = 0;
+}
+/* For pages that aren't about one place or food */
+export async function tellAll() {
+  await lib.load();
+  const show = ["cuban", "bosnian", "kurdish", "singaporean", ...lib.all.cuisines.map((c) => c.id)].map((k) => lib.byId.get(k)).filter((c) => c?.top);
+  tell(how({ items: show.map((c) => ({ name: `${c.short} in ${c.top.replace(/, ..$/, "")}`, score: c.score })) }));
 }

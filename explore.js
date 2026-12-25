@@ -90,7 +90,7 @@ const standsOut = (name) => `Stands out for ${esc(list(atlas.regions[name].food.
 /* A region on the overview: the whole card leads into it */
 function regionCard(name) {
   const r = atlas.regions[name], [w, h] = r.box;
-  return `<a class="lead region" href="#cities/${name.toLowerCase()}"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${Object.values(r.states).map((s) => `<path d="${s.d}"/>`).join("")}</svg><div><h2>${name}</h2><small>${standsOut(name)}</small></div></a>`;
+  return `<a class="lead region" href="#cities/${name.toLowerCase()}"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${Object.values(r.states).map((s) => `<path d="${s.d}"/>`).join("")}</svg><div><h3>${name}</h3><small>${standsOut(name)}</small></div></a>`;
 }
 /* Inside a region: a map of its states to tap, the same states as buttons, then its cities by size */
 function regionShelf(name) {
@@ -110,13 +110,15 @@ function regionShelf(name) {
     }).join("")}</section>`;
 }
 const byState = (l) => [...new Set(l.map((c) => c.state))].sort((a, b) => (STATES[a] < STATES[b] ? -1 : 1)).map((s) => `<h3>${STATES[s]}</h3><div class="books">${l.filter((c) => c.state === s).map((c) => place(c)).join("")}</div>`).join("");
+/* While a page loads: its real heading, and the shape of what's coming */
+const waiting = (head) => `<div class="page-head"><h1>${esc(head)}</h1></div><div class="waiting" role="status"><span class="unseen">Loading</span>${"<div><i></i><p></p></div>".repeat(6)}</div>`;
 function cityPage() {
-  if (!atlas.list) return `<p class="none">Loading cities</p>`;
+  if (!atlas.list) return waiting(EXTRA[focus] || focus || "Cities");
   if (focus === "rising") return risingPage();
-  return focus ? regionShelf(focus) : `<div class="page-head"><h1>Cities</h1><p>Pick a part of the country to see what each city does best.</p></div><div class="regions">${REGIONS.map(regionCard).join("")}</div>
-    ${topLists()}
-    <h2 class="why-came">Rising scenes</h2><p class="why-say">Where communities are growing fastest, and what to eat there.</p>
-    <div class="stops">${atlas.rising.slice(0, 3).map(risingCard).join("")}</div><a class="more" href="#cities/rising">See all ${atlas.rising.length}</a>`;
+  return focus ? regionShelf(focus) : `<div class="page-head"><h1>Cities</h1></div>${topLists()}
+    <h2 class="why-came">By region</h2><p class="why-say">Pick a part of the country to see what each city does best.</p><div class="regions">${REGIONS.map(regionCard).join("")}</div>
+    <h2 class="why-came">Rising scenes</h2><p class="why-say">Where communities are growing fastest, and what to eat there. Scores are for the whole metro area.</p>
+    <div class="stops">${varied(atlas.rising.slice(0, 3), risingCard)}</div><a class="more" href="#cities/rising">See all ${atlas.rising.length}</a>`;
 }
 
 /* The top 10s: side by side on a wide screen, one at a time on a phone */
@@ -129,16 +131,24 @@ function topLists() {
     <p class="fine">Cuisines: how many of ${atlas.top.of} score 40 or more. Quality: the average of its 25 best scores. Cities have at least 100,000 people and count only what's inside the city limits. Metro areas include the suburbs. Cities 7 to 10 are almost tied, with Austin and Boston right behind.</p>`;
 }
 
+/* When a cuisine comes up twice in one list, the second time shows another of its dishes */
+function varied(l, card) {
+  const used = {};
+  return l.map((x) => {
+    const n = (used[x.c] = (used[x.c] ?? -1) + 1), own = dish(x.c), more = n ? explorer.dishesOf(x.c).map((d) => d.i).filter((i) => i && i !== own) : [];
+    return card(x, more.length ? more[(n - 1) % more.length] : own);
+  }).join("");
+}
 /* Communities that grew fast in ten years, where the food already scores well */
 const about = (n) => { const to = n < 1000 ? 10 : n < 10000 ? 100 : 1000; return (Math.round(n / to) * to).toLocaleString("en-US"); };
-function risingCard(r) {
+function risingCard(r, img) {
   const c = explorer.byId.get(r.c), eat = explorer.dishesOf(r.c).slice(0, 3).map((d) => d.n);
-  return `<article class="book rising">${plate(c.img)}<div><b><a class="cover" href="#${r.c}/${r.at}">${esc(c.short)} in ${esc(r.name)}</a><i>,&nbsp;${r.state}</i></b>
+  return `<article class="book rising">${plate(img)}<div><b><a class="cover" href="#${r.c}/${r.at}">${esc(c.short)} in ${esc(r.name)}</a><i>,&nbsp;${r.state}</i></b>
     <div class="grew"><small>${esc(start(r.who))}</small><span>Ten years ago</span><i style="--w:${Math.max(1, (100 * r.then) / r.now).toFixed(1)}%"></i><span>${about(r.then)}</span><span>Now</span><i style="--w:100%"></i><span>${about(r.now)}</span></div>
     <p>Look for ${esc(list(eat))}.</p></div><em class="score" style="${ink(r.score)}">${r.score}</em></article>`;
 }
-const risingPage = () => `<div class="page-head"><h1>Rising scenes</h1><p>Metro areas where one community has grown fast in ten years, and the food already scores 50 or more. Fastest first.</p></div>
-  <div class="stops">${atlas.rising.map(risingCard).join("")}</div><p class="fine">Census surveys from 2020 to 2024 against 2010 to 2014. Children born in the US aren't counted, so the real communities are bigger.</p>`;
+const risingPage = () => `<div class="page-head"><h1>Rising scenes</h1><p>Metro areas where one community has grown fast in ten years, and the food already scores 50 or more. Fastest first. Scores are for the whole metro area.</p></div>
+  <div class="stops">${varied(atlas.rising, risingCard)}</div><p class="fine">Census surveys from 2020 to 2024 against 2010 to 2014. Children born in the US aren't counted, so the real communities are bigger.</p>`;
 
 /* The cuisines tab: a wall of plates to tap into, each with the place it is best */
 const nested = (c) => all.cuisines.some((k) => k.parent === c.id);
@@ -173,7 +183,7 @@ function usMap(t) {
   return `<span class="dots"><img src="img/usa.svg" alt="">${lines}${l.map(pinned).join("")}</span>`;
 }
 function storyPage() {
-  if (!lib.trails) return `<p class="none">Loading stories</p>`;
+  if (!lib.trails) return waiting(EXTRA[focus] || lib.all.trails.find((x) => x[0] === focus)?.[1] || "How the food got here");
   timeline.use(lib.timeline, explorer.byId, apart);
   if (focus === "born") return bornPage();
   const t = focus && lib.trails.find((x) => x.id === focus);
@@ -184,7 +194,7 @@ function storyPage() {
     <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}"><img class="photo" src="img/cities/${x.cover.photo}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/plates/${dish(x.cover.c)}.webp" alt="" loading="lazy"><div><h3>${esc(x.name)}</h3><small>${esc(x.cover.food)} in ${esc(x.cover.name)}</small></div></a>`).join("")}</div>`;
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
   return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t)}</div>
-    <div class="stops">${t.stops.map((s) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(dish(s.c))}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`).join("")}</div>
+    <div class="stops">${varied(t.stops, (s, img) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`)}</div>
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }
 const FAMOUS = ["california-roll", "general-tsos-chicken", "fortune-cookie", "chimichanga", "garlic-butter-crawfish", "korean-taco"];

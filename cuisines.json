@@ -909,7 +909,7 @@
   },
   {
    "id": "other-south-asian",
-   "name": "Other South Asian",
+   "name": "Pakistani, Bangladeshi and Nepali",
    "region": "South Asia",
    "dishes": [
     "momo",
@@ -1684,7 +1684,7 @@
   },
   {
    "id": "other-african",
-   "name": "Other African",
+   "name": "Nigerian, Ghanaian and Somali",
    "region": "Africa",
    "dishes": [
     "jollof rice",
@@ -3137,7 +3137,7 @@
   },
   {
    "id": "other-south-american",
-   "name": "Other South American",
+   "name": "Colombian, Venezuelan and Ecuadorian",
    "region": "Latin America and the Caribbean",
    "dishes": [
     "empanadas",

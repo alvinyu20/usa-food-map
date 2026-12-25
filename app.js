@@ -1,7 +1,7 @@
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
 import { explorer } from "./explore.js";
 import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, checked, color, ink } from "./cities.js";
-import { how } from "./about.js";
+import { how, tell, tellAll } from "./about.js";
 import { cuisinePage, quick, sides, track, trail } from "./quick.js";
 import { lib } from "./search.js";
 import { world } from "./world.js";
@@ -128,6 +128,12 @@ const ICON = { back: "M14.5 6l-6 6 6 6", next: "M9.5 6l6 6-6 6", pin: "M12 21s6.
 const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 const short = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : num(n));
 
+/* The same food has two scores in most places: one for the whole metro area, one for its best part. Each names the other */
+function sizes(h) {
+  const x = h.metro ? area(h.spots[0]) : data.metros.find((m) => m.id === h.of);
+  return !x || Math.round(x.score) === Math.round(h.score) ? "" : `<p class="other">${h.metro ? `This is the whole metro area. Its best part, <a href="${link(x)}">${esc(x.name)}</a>, scores ${Math.round(x.score)}.` : `The whole <a href="${link(x)}">${esc(x.name)} metro area</a> scores ${Math.round(x.score)}.`}</p>`;
+}
+
 /* An area: a dish, what to go for, two numbers. Everything else waits behind one tap. */
 function detail(h) {
   const list = picked(), at = list.findIndex((x) => x.id === h.id);
@@ -146,7 +152,8 @@ function detail(h) {
   const step = (x, way) => (x ? `<a class="${way}" href="${link(x)}">${way === "prev" ? icon("back") : ""}<span><small>#${x.rank}</small>${esc(x.name)}</span>${way === "next" ? icon("next") : ""}</a>` : "<i></i>");
   $("#detail").innerHTML = `
     <div class="place"><h1 tabindex="-1">${esc(title(h))}</h1><p><a href="${link()}">${esc(about(data.id)?.name || data.name)} food</a>${h.metro || part ? `, ${esc(h.metro ? "whole metro area" : part)}` : ""}</p></div>
-    <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro" : "area in the US"}</span></div>
+    <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro area" : "neighborhood or town"}</span></div>
+    ${sizes(h)}
     ${sumUp(h)}
     ${h.streets.length ? `<p class="pin">${icon("pin")}${esc(h.streets.join(" and "))}</p>` : ""}
     ${shot ? `<div class="shot"><img src="img/dishes/${shot.i}.webp" alt=""><small>${esc(shot.n)}</small></div>` : ""}
@@ -229,16 +236,17 @@ async function route() {
   }
   if (h) lastSpot = h;
   if (h && !h.metro !== (size !== "metro")) setSize(h.metro ? "metro" : "spot");
+  const up = about(about(data.id)?.parent), name = about(data.id)?.short || data.name;
   open = h;
+  document.title = `${name} food in ${h ? title(h) : "the US"}`;
   $("#browse").hidden = !!h;
   $("#detail").hidden = !h;
   if (left && !changed && mapReady) paintHexes();
   $("#panel").classList.toggle("deep", !!h);
   // Inside an area, the way back is the page that led here
-  const up = about(about(data.id)?.parent), name = about(data.id)?.short || data.name;
   const from = track(h ? { url: link(h), label: `${name} in ${h.name}`, group: `${h.metro ? "metros" : "areas"}/${data.id}`, up: { url: `#${data.id}`, label: name } } : cuisinePage(about(data.id), up, `#${data.id}`));
   $("#trail").innerHTML = trail([...(h || up ? [] : [["Cuisines", "#cuisines"]]), ...(up ? [[up.short, `#${up.id}`]] : []), ...(h ? [[name, link()], [h.name]] : [[name]])], "", from);
-  $("#ctabs").innerHTML = sides(about(data.id), h ? "" : "Top cities");
+  $("#ctabs").innerHTML = sides(about(data.id), h ? "" : "Top places");
   startMap();
   if (h) {
     detail(h);
@@ -335,14 +343,16 @@ async function showCity(id) {
   const spot = (r) => (r.place && r.place !== c.name ? `<small>${esc(r.place)}</small>` : "");
   const rank = (r) => (r.rank && r.rank <= 60 ? `<small>${r.place && r.place !== c.name ? `${esc(r.place)}, ` : ""}#${r.rank} ${c.kind === "metro" ? "US metro" : "in the US"}</small>` : spot(r));
   const near = c.near ? [atlas.byId.get(c.near)].filter(Boolean) : atlas.list.filter((t) => t.near === c.id).sort((a, b) => a.top[0].rank - b.top[0].rank);
-  const plates = c.top.map((r, i) => `<a href="${to(r)}" data-pin="${r.id}" ${i > 5 ? "hidden" : ""}><span class="dish"><img src="img/plates/${kind(r).img}.webp" alt=""></span>${r.score ? `<em style="${ink(r.score)}">${r.score}</em>` : ""}<b>${esc(kind(r).name)}</b>${rank(r)}</a>`);
+  const known = c.top.filter((r) => r.score), small = c.top.filter((r) => !r.score);
+  const plates = known.map((r, i) => `<a href="${to(r)}" data-pin="${r.id}" ${i > 5 ? "hidden" : ""}><span class="dish"><img src="img/plates/${kind(r).img}.webp" alt=""></span>${r.score ? `<em style="${ink(r.score)}">${r.score}</em>` : ""}<b>${esc(kind(r).name)}</b>${rank(r)}</a>`);
   $("#city").innerHTML = `
     ${c.photo ? `<div class="shot"><img src="img/cities/${c.photo}.webp" alt=""></div>` : ""}
     <h1 tabindex="-1">${esc(c.title)}</h1>
     ${c.near ? `<p class="soft">${esc(atlas.where(c))}</p>` : ""}${c.with?.length ? `<p class="soft">With ${and(c.with.map(esc))}</p>` : ""}
     <nav class="jump" aria-label="On this page"></nav>
-    <h2 data-jump="Best">Best cuisines</h2><p class="soft">Out of 100. 80 and up is worth the trip</p>
+    ${plates.length ? `<h2 data-jump="Best">Best cuisines</h2><p class="soft">Out of 100. 80 and up is worth the trip</p>` : ""}
     <div class="go-for">${plates.join("")}</div>${plates.length > 6 ? `<button id="more">Show ${plates.length - 6} more</button>` : ""}
+    ${small.length ? `<p class="too-small">${plates.length ? "Also here, but too few to score" : "Too few of any one food here to score. What there is"}: ${and(small.map((r) => esc(kind(r).short)))}.</p>` : ""}
     ${c.local || c.known ? `<h2 data-jump="Known for">Known for</h2>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><ul class="names">${c.known.map(([n, t]) => `<li>${esc(n)} <b>${times(t)}</b></li>`).join("")}</ul>` : ""}` : ""}
     ${c.shops ? `<h2 data-jump="Groceries">Groceries and bakeries</h2><p class="soft">Communities with far more of their own shops than usual</p><div class="chips">${c.shops.map(([k, , , t]) => `<a href="${local(k)}">${k === "jewish-deli" ? "Kosher" : esc(explorer.byId.get(k).short)} <b>${times(t)}</b></a>`).join("")}</div>` : ""}
     ${c.stories ? `<h2 data-jump="Stories">Why they're here</h2><div class="stories">${c.stories.map(([k, ...s]) => `<div><a class="dish" href="${local(k)}" tabindex="-1" aria-hidden="true">${plate(k) ? `<img src="img/plates/${plate(k)}.webp" alt="" loading="lazy">` : ""}</a><p><a href="${local(k)}">${esc(about(k).short)}</a>${told(s)}</p></div>`).join("")}</div>` : ""}
@@ -350,16 +360,15 @@ async function showCity(id) {
     ${c.punch.length ? `<h2 data-jump="Stands out">Punches above its weight</h2><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
     ${c.all.length ? `<h2 data-jump="All">Every cuisine here</h2><p class="soft">${c.all.length} have a score. The rest have too little to go on.</p><div class="every">${c.all.map((r, i) => `<a href="${to(r)}"${i > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${c.all.length > 8 ? `<button id="rest">Show all ${c.all.length}</button>` : ""}` : ""}
     ${near.length ? `<h2 data-jump="Nearby">${c.near ? "Part of a bigger food city" : "Known for one thing"}</h2><div class="near">${near.map((t) => `<a href="#city/${t.id}">${esc(t.name)}${c.near ? "" : `<small>${esc(explorer.byId.get(t.top[0].id).short)}</small>`}</a>`).join("")}</div>` : ""}
-    <button class="how">How it works</button>`;
+    <button class="how" data-how>How it works</button>`;
   if ($("#more")) $("#more").onclick = () => { $("#city").querySelectorAll(".go-for [hidden]").forEach((x) => { x.hidden = false; }); $("#more").remove(); };
   if ($("#rest")) $("#rest").onclick = () => { $("#city").querySelectorAll(".every [hidden]").forEach((x) => { x.hidden = false; }); $("#rest").remove(); };
-  $("#city .how").onclick = explainCity;
   jumps();
   const glow = (e) => { const p = e.type === "pointerover" && e.target.closest("[data-pin]"); document.querySelectorAll(".plates a").forEach((x) => x.classList.toggle("lit", !!p && x.dataset.pin === p.dataset.pin)); };
   $("#city").onpointerover = glow; $("#city").onpointerleave = glow;
   $("#scroll").scrollTop = 0;
   $("#city h1").focus({ preventScroll: true });
-  if (phone() && sheet.at !== 1) sheet.to(1);
+  if (phone()) sheet.to(1);
   startMap();
   if (mapReady) mapCity(c);
 }
@@ -396,17 +405,17 @@ function mapCity(c) {
   pins.forEach((p) => p.remove());
   for (const res of Object.keys(LEVELS)) map.getSource(`hex-${res}`).setData(empty);
   map.getSource("hubs").setData(empty);
-  const rows = [...c.top.slice(0, 6), ...c.punch].filter((r, i, l) => l.findIndex((x) => x.id === r.id) === i);
+  const scored = c.top.filter((r) => r.score), rows = [...(scored.length ? scored : c.top).slice(0, 6), ...(phone() ? [] : c.punch)].filter((r, i, l) => l.findIndex((x) => x.id === r.id) === i);  // a phone's strip of map has room for the best six
   const box = new maplibregl.LngLatBounds();
   rows.forEach((r) => box.extend([r.lon, r.lat]));
   box.extend([c.lon, c.lat]);
-  const p = room(), side = phone() ? 58 : 60, opts = { padding: { top: p.top + 40, left: p.left + side, right: p.right + side, bottom: p.bottom + 56 }, maxZoom: 13 };
+  const p = room(), side = phone() ? 58 : 60, opts = { padding: { top: p.top + (phone() ? 26 : 40), left: p.left + side, right: p.right + side, bottom: p.bottom + (phone() ? 34 : 56) }, maxZoom: 13 };
   // Plates on the same spot share a pin
   const cam = map.cameraForBounds(box, opts), world = 512 * 2 ** (cam?.zoom ?? 9);
   const spot = (lat, lon) => [((lon + 180) / 360) * world, ((1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2) * world];
   const groups = [];
   for (const r of rows) {
-    const g = groups.find((x) => { const [a, b] = [spot(x[0].lat, x[0].lon), spot(r.lat, r.lon)]; return Math.hypot(a[0] - b[0], a[1] - b[1]) < 56; });
+    const g = groups.find((x) => { const [a, b] = [spot(x[0].lat, x[0].lon), spot(r.lat, r.lon)]; return Math.hypot(a[0] - b[0], a[1] - b[1]) < (phone() ? 80 : 56); });
     if (g) g.push(r); else groups.push([r]);
   }
   const els = groups.map((g) => {
@@ -422,7 +431,7 @@ function mapCity(c) {
   const mid = cam ? spot(cam.center.lat, cam.center.lng) : [0, 0], W = innerWidth, H = innerHeight;
   const boxes = groups.map((g, k) => { const [x, y] = spot(g[0].lat, g[0].lon), a = [x - mid[0] + W / 2, y - mid[1] + H / 2]; return { x: a[0], y: a[1], from: a, w: els[k].offsetWidth + 6, h: els[k].offsetHeight + 6 }; });
   tray.remove();
-  const edge = phone() ? { l: 4, r: W - 4, t: 78, b: H * 0.5 } : { l: 404, r: W - 8, t: 68, b: H - 30 };
+  const edge = phone() ? { l: 4, r: W - 4, t: 78, b: H * 0.38 - 4 } : { l: 404, r: W - 8, t: 68, b: H - 30 };
   const zoom = phone() ? { x: W - 66, y: 204 } : { x: W - 68, y: 172 };
   const keep = (b) => { b.x = Math.min(edge.r - b.w / 2, Math.max(edge.l + b.w / 2, b.x)); b.y = Math.min(edge.b - b.h / 2, Math.max(edge.t + b.h / 2, b.y)); };
   for (let turn = 0, moved = true; moved && turn < 400; turn++) {
@@ -454,8 +463,6 @@ async function load(entry) {
   try { next = await cache.get(entry.id); } catch (e) { cache.delete(entry.id); throw e; }
   data = next;
   $("#lead").hidden = true;
-  document.title = `${data.name} food in the US`;
-  
   drawParts();
   $(".sizes").hidden = !data.metros.length;
   size = data.metros.length ? picked_size || "spot" : "spot";
@@ -494,7 +501,7 @@ function setView(v) {
 
 /* ---------- phone: a sheet you can drag to three heights ---------- */
 const sheet = {
-  at: 1, spots: () => [0, innerHeight * 0.38, innerHeight * 0.88 - 176],
+  at: 1, spots: () => [0, innerHeight * (city ? 0.26 : 0.38), innerHeight * 0.88 - 176],
   to(i) { this.at = i; document.body.classList.toggle("sheet-up", phone() && i === 0); $("#panel").style.setProperty("--y", `${this.spots()[i]}px`); },
   init() {
     let from = null, start = 0, moved = false;
@@ -538,7 +545,7 @@ const sheet = {
 
 /* ---------- map ---------- */
 const USA = [[-124.8, 24.4], [-66.8, 49.4]];
-const room = () => (phone() ? { top: 128, left: 16, right: 16, bottom: innerHeight * 0.5 } : { top: 90, left: 436, right: 64, bottom: 40 });
+const room = () => (phone() ? { top: 128, left: 16, right: 16, bottom: innerHeight * (city ? 0.61 : 0.5) } : { top: 90, left: 436, right: 64, bottom: 40 });
 /* The lower 48, stretched when the best area is in Hawaii or Alaska */
 const frame = () => { const h = data && !city && winner(places()); return h && h.lon < -125 ? [[h.lon - (phone() ? 14 : 6), Math.min(h.lat - 1, USA[0][1])], [USA[1][0], Math.max(h.lat + 1, USA[1][1])]] : USA; };
 const home = (now) => map?.fitBounds(frame(), { padding: room(), animate: !now && !calm, duration: 1100 });
@@ -683,14 +690,8 @@ async function drawMap() {
 }
 
 /* ---------- about ---------- */
-function tell(html) {
-  $("#about-body").innerHTML = html;
-  $("#about").showModal();
-  $("#about").scrollTop = 0;
-}
-
 function explain() {
-  if (!data) return explainAll();
+  if (!data) return tellAll();
   const t = data.test, row = (r) => `<tr><th>${esc(r.ranking)}</th><td>${r["strong@20"]}</td><td>${r["places@20"]}</td><td>${r["places@50"]}</td></tr>`;
   const test = t ? `<h3>Does it work?</h3><p>Partly. We compared this map with ${t.places} places named in ${data.sources.length} national write-ups.</p>
     <table><thead><tr><th>Ranking used</th><th>Named twice or more, in top 20</th><th>Any mention, in top 20</th><th>Any mention, in top 50</th></tr></thead><tbody>${t.rows.map(row).join("")}</tbody></table>${verdict(t)}` : "";
@@ -726,13 +727,8 @@ async function startMap() {
   document.body.dataset.map = "1";
 }
 
-async function explainAll() {
-  await lib.load();
-  const show = ["cuban", "bosnian", "kurdish", "singaporean", ...lib.all.cuisines.map((c) => c.id)].map((k) => lib.byId.get(k)).filter((c) => c?.top);
-  tell(how({ items: show.map((c) => ({ name: `${c.short} in ${c.top.replace(/, ..$/, "")}`, score: c.score })) }));
-}
-
 async function start() {
+  $("#key i").style.background = `linear-gradient(90deg,${RAMP.join(",")})`;
   $("#legend").innerHTML = BANDS.map(([v, name], i) => `<li><i style="background:${i < 2 ? color(v) : `linear-gradient(90deg,${color(i === 2 ? 40 : 10)} 50%,${color(i === 2 ? 50 : 30)} 50%)`}"></i><b>${v ? `${v}+` : "Under 40"}</b><span>${name}</span></li>`).join("");
   const box = quick($("#quick"), { here: () => (document.body.classList.contains("exploring") || city || !data ? null : { id: data.id, name: about(data.id)?.short || data.name, find: findSpots }) });
   document.querySelectorAll("[data-size]").forEach((b) => { b.onclick = () => { picked_size = b.dataset.size; setSize(picked_size); }; });
@@ -754,9 +750,7 @@ async function start() {
   // Pressing the tab you're on starts it over
   document.querySelectorAll('#menu [data-menu]').forEach((a) => a.addEventListener("click", () => { if (a.hash !== (location.hash || "#") && !(a.dataset.menu === "map" && !location.hash)) return; if (a.dataset.menu === "map") world.reset(); else $("#home").scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }));
   addEventListener("pageshow", (e) => { if (e.persisted) route(); });
-  $("#about").addEventListener("click", (e) => { if (e.target === $("#about")) $("#about").close(); });
-  document.querySelectorAll(".how").forEach((b) => { b.onclick = () => (document.body.classList.contains("exploring") ? explainAll() : city ? explainCity() : explain()); });
-  $("#about-x").onclick = $("#about-close").onclick = () => $("#about").close();
+  addEventListener("click", (e) => { if (e.target.closest("[data-how]")) (document.body.classList.contains("exploring") ? tellAll() : city ? explainCity() : explain()); });
   addEventListener("keydown", (e) => {
     if (e.target.matches("input") || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") { e.preventDefault(); box.focus(); }

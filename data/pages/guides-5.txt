@@ -351,7 +351,7 @@
 > Try guarana soda or a lime caipirinha.
 ~ Rice and beans 000211|Collard greens 000011|Vinegar tomato salsa 130001|Garlic shrimp 010122|Grilled sausage 100231|Chicken stroganoff 010231|Fried cassava 000010
 
-@other-south-american||Other South American||Grills in the south, corn in the north, potatoes in the Andes. Mostly mild, with sauce on the side.
+@other-south-american||Colombian, Venezuelan and Ecuadorian||Grills in the south, corn in the north, potatoes in the Andes. Mostly mild, with sauce on the side.
 + Empanada|Empanadas|Stuffed pastry, baked or fried. Every country has a style.|000121
 + Arepa|Arepas|Griddled corn cakes, split and filled.|000110
 + Asado|Asado|Slow barbecue over wood or coals.|000221

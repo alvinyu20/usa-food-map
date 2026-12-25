@@ -295,7 +295,7 @@
 * Ful medames|Ful|Fava beans with tomato, chili and yogurt.|220112
 ~ Spicy pasta 210111|Grilled fish 210112|Lentils 200112|Sauteed lamb 110222|Greens 000011
 
-@other-african||Other African||A whole continent of grills, stews and starches. West African food is rich and hot, East African food mild and spiced.
+@other-african||Nigerian, Ghanaian and Somali||A whole continent of grills, stews and starches. West African food is rich and hot, East African food mild and spiced.
 + Jollof rice|Jollof rice|Rice cooked in tomato, onion and chili. Every country says theirs wins.|211211
 + Mafé|Peanut stew|Meat in a thick peanut and tomato sauce.|211232
 + Suya|Suya|Beef skewers in a peanut and chili rub.|300223

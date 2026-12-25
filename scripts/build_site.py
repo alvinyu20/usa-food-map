@@ -186,7 +186,28 @@ MENU = """<nav id="menu" aria-label="Main"><a class="brand" href="../../#">USA W
   <a href="../../#" data-menu="map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 2.600 3.800 5.400 3.800 8.500s-.8 5.900-3.800 8.500c-3-2.600-3.800-5.400-3.800-8.500s.8-5.900 3.800-8.500z"/></svg>Map</a>
   <a href="../../#cuisines" data-menu="cuisines" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 7.5c-1.200-1.200 1.200-2 0-3.5M14 7.5c-1.200-1.200 1.200-2 0-3.5"/></svg>Cuisines</a>
   <a href="../../#cities" data-menu="cities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4h6v16M15 20v-9h5v9M2.5 20h19"/></svg>Cities</a>
-  <a href="../../#stories" data-menu="stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>Stories</a></nav>"""
+  <a href="../../#stories" data-menu="stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>Stories</a>
+  <button data-how>How it works</button></nav>"""
+
+
+SITE = "https://alvinyu20.github.io/usa-food-map/"
+
+
+def shared(title, say, path="", picture="img/share/home.jpg"):
+    """What a link looks like when someone texts it, and the icon for a phone's home screen. scripts/share_images.py makes the pictures."""
+    base = "../" * path.count("/")
+    return f"""<meta property="og:type" content="website">
+<meta property="og:site_name" content="USA World Food Map">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(say)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}{picture}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="{base}img/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{base}img/icon-192.png">
+<link rel="manifest" href="{base}manifest.webmanifest">"""
 
 
 def page(i):
@@ -221,6 +242,7 @@ def page(i):
 <meta name="theme-color" content="#141b2e">
 <title>{e(p["name"])} food guide</title>
 <meta name="description" content="{e(p["intro"])}">
+{shared(f'{p["name"]} food, and where it is best in the US', p["intro"], f"food/{i}/", f"img/share/{i}.jpg")}
 <link rel="stylesheet" href="../../quick.css?v={version("quick.css")}">
 <link rel="stylesheet" href="../guide.css?v={version("food/guide.css")}">
 {import_map("../../")}
@@ -230,9 +252,9 @@ def page(i):
 {MENU}
 <div id="quick" role="search"></div>
 <main id="content" tabindex="-1">
-<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#cuisines">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Top cities</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
+<div class="crumb"><nav class="trail" aria-label="Where you are">{f'<a href="../{up["id"]}/">{e(up["name"])}</a>' if up else '<a href="../../#cuisines">Cuisines</a>'}<b>{e(p["name"])}</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#{i}">Top places</a><a href="./" aria-current="page">Guide</a>{f'<a href="../../#cuisines/{i}">Styles</a>' if up or sub else ""}</nav></div>
 <section class="hero">
-<div>{f'<p class="local"{f' lang="{NAMED[i]}"' if i in NAMED else ""}>{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""}>{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
+<div>{f'<p class="local"{f' lang="{NAMED[i]}"' if i in NAMED else ""}>{e(p["local"])}</p>' if p["local"] and p["local"] != p["name"] else ""}<h1{' class="long"' if len(p["name"]) > 13 else ""} style="--n:{max(len(w) for w in re.split(r"[ ]", p["name"]))}">{e(p["name"])}</h1><p class="intro">{e(p["intro"])}</p></div>
 {photo(h, p["name"] + " food", "plate", "dishes", True) if h else ""}
 </section>
 {f'<section class="points"><h2 class="sr">What sets it apart</h2>{points}</section>' if points else ""}
@@ -241,7 +263,7 @@ def page(i):
 {plates}
 {f'<section class="eat"><h2>How to eat it</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in p["eat"])}</ul></section>' if p["eat"] else ""}
 {story(i)}
-{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">See the top cities</a>'}</section>' if where else ""}
+{f'<section class="where"><h2>Where to find it</h2><ol>{where}</ol>{f'<a class="go" href="../../#{i}">See all top places</a>'}</section>' if where else ""}
 {f'<section><h2>Other {e(up["name"])} styles</h2><div class="plates">' + "".join(f'<a href="../{s["id"]}/">{photo(hero(s["id"]), "", "plate", "plates")}<b>{e(s["name"])}</b></a>' for s in siblings) + "</div></section>" if siblings else ""}
 </main>
 <footer>
@@ -253,6 +275,7 @@ import {{ cuisinePage, quick, track, trail }} from "../../quick.js";
 quick(document.querySelector("#quick"), {{ base: "../../", here: () => ({{ id: "{i}", name: "", find: () => [] }}) }});
 const nav = document.querySelector(".trail"), steps = nav.innerHTML;
 const back = () => {{ nav.innerHTML = trail([], "../../", track(cuisinePage({{ id: "{i}", short: {json.dumps(p["name"], ensure_ascii=False)} }}, {json.dumps({"id": up["id"], "short": up["name"]}, ensure_ascii=False) if up else "null"}, "food/{i}/"))) + steps; }};
+document.addEventListener("click", (e) => {{ if (e.target.closest("[data-how]")) import("../../about.js").then((m) => m.tellAll()); }});
 back(); addEventListener("pageshow", (e) => {{ if (e.persisted) back(); }});
 </script>
 <script>
@@ -391,9 +414,15 @@ def outline():
     (ROOT / "img/usa.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610"><path d="{d}" fill="#26314f" stroke="#141b2e" stroke-width="1.4" stroke-linejoin="round"/></svg>')
 
 
+# What each part of the country does best, on its card. Picked by hand from foods most people know, among those that are both
+# more common there than in the rest of the US and strong there. data/region-food.json has the rarer specialties
+FAMILIAR = {"West": ["mexican", "vietnamese", "thai", "hawaiian"], "Midwest": ["polish", "lebanese", "somali", "hmong"],
+            "South": ["barbecue", "cajun-and-creole", "tex-mex", "cuban"], "Northeast": ["italian", "chinese", "dominican", "jamaican"]}
+
+
 def regions():
     """A map per part of the country for the Cities page: each state's outline and label, the cities as dots, and what stands out."""
-    food, cities, land = read("data/region-food.json"), read("data/cities.json"), {}
+    cities, land = read("data/cities.json"), {}
     for fips, rings in shapes():
         land.setdefault(REGION[FIPS[fips]], {})[FIPS[fips]] = rings
     out = {}
@@ -407,7 +436,7 @@ def regions():
             main = max(([at(*p) for p in r] for r in rings), key=lambda r: abs(area(r)))
             size = abs(area(main))
             states[code] = {"d": draw(rings, at, .3, 1), **({"at": [round(v, 1) for v in middle(main)]} if size > 38 else {})}
-        out[name] = {"box": [round(max((p[i] - o) * k for p in pts), 1) for i, o in ((0, x0), (1, y0))], "food": food[name], "states": states,
+        out[name] = {"box": [round(max((p[i] - o) * k for p in pts), 1) for i, o in ((0, x0), (1, y0))], "food": FAMILIAR[name], "states": states,
                      "dots": {c["id"]: [round(v, 1) for v in at(c["lon"], c["lat"])] for c in cities if c["region"] == name}}
     return out
 
@@ -647,6 +676,7 @@ def stamp_index():
     html = re.sub(r'<script type="importmap">.*?</script>\n', "", path.read_text())
     html = html.replace('<script type="module"', import_map() + '\n<script type="module"', 1)
     html = re.sub(r'(href|src)="((?:quick|style)\.css|app\.js)(?:\?v=\w+)?"', lambda m: f'{m[1]}="{m[2]}?v={version(m[2])}"', html)
+    html = re.sub(r"<!-- shared -->.*?<!-- /shared -->", lambda m: "<!-- shared -->\n" + shared("USA World Food Map", "Where every world cuisine is best in the US. Our picks follow immigrant communities and where cuisines cluster, not reviews.") + "\n<!-- /shared -->", html, flags=re.S)
     path.write_text(html)
 
 

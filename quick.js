@@ -6,7 +6,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 /* Where you are, from the top down: [name, address], and the page itself without an address */
 export const trail = (steps, base = "", from = null) => (from ? `<a class="back" href="${base}${from.url}" aria-label="Back to ${esc(from.label)}">${esc(from.label)}</a>` : "") + steps.map(([name, to], i) => (to === undefined ? `<b>${esc(name)}</b>` : `<a href="${base}${to}"${i === steps.findLastIndex((s) => s[1] !== undefined) ? ' class="up-one"' : ""}>${esc(name)}</a>`)).join("");
 /* The way back names the page you came from, not the page above this one: open Thai in Portland from the globe and it says Map.
-   A page is { url, label, group, up }. Pages in one group sit side by side (a cuisine's Top cities and Guide, the next area over), so moving between them keeps the same way back */
+   A page is { url, label, group, up }. Pages in one group sit side by side (a cuisine's Top places and Guide, the next area over), so moving between them keeps the same way back */
 export function track(page, root = false) {
   let path = [];
   try { path = JSON.parse(sessionStorage.getItem("path")) || []; } catch {}
@@ -24,7 +24,7 @@ export const cuisinePage = (c, up, url) => ({ url, label: c.short, group: up ? `
 /* Every cuisine is one place with up to three sides */
 export const sides = (c, on) => {
   const styles = c.parent || lib.all.cuisines.some((k) => k.parent === c.id);
-  return [["Top cities", `#${c.id}`], ...(c.guide ? [["Guide", `food/${c.id}/`]] : []), ...(styles ? [["Styles", `#cuisines/${c.id}`]] : [])].map(([n, to]) => `<a href="${to}"${n === on ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+  return [["Top places", `#${c.id}`], ...(c.guide ? [["Guide", `food/${c.id}/`]] : []), ...(styles ? [["Styles", `#cuisines/${c.id}`]] : [])].map(([n, to]) => `<a href="${to}"${n === on ? ' aria-current="page"' : ""}>${n}</a>`).join("");
 };
 
 /* With nothing typed: a few of each kind of thing you can look for */
@@ -38,7 +38,7 @@ const TRY = {
 export function quick(root, { base = "", here = () => null } = {}) {
   root.classList.add("quick");
   root.innerHTML = `<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="drop" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><button class="done" type="button">Cancel</button><div class="drop" id="drop" role="dialog" aria-label="Search results" hidden></div><p class="sr" role="status"></p>`;
+    <input type="search" placeholder="Search a cuisine, dish or city" aria-label="Search a cuisine, a dish or a city" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="drop" autocomplete="off" spellcheck="false" enterkeyhint="go"></label><button class="done" type="button">Cancel</button><button class="help" type="button" data-how aria-label="How it works" title="How it works"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 9.200a3.600 3.600 0 1 1 5.300 3.200c-1.200.7-1.800 1.300-1.800 2.600M12 18.600v.2"/></svg></button><div class="drop" id="drop" role="dialog" aria-label="Search results" hidden></div><p class="sr" role="status"></p>`;
   const input = root.querySelector("input"), drop = root.querySelector(".drop"), said = root.querySelector(".sr");
   // Tell a screen reader what turned up, once the typing stops
   let wait;
