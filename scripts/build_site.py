@@ -443,7 +443,7 @@ TRAILS = [  # how people came, in the order the Stories page shows them. Places 
     ("school", "Jobs and classrooms", "It started with a degree, an exchange program or a job offer."),
     ("border", "Here before the border", "The land changed countries. The cooks stayed put."),
     ("towns", "Old World towns", "Some were founded by settlers. Others were remade for visitors."),
-    ("home", "Made in America", "New food from people who moved, met and cooked with what they had."),
+    ("home", "Whole new cuisines", "New food from people who moved, met and cooked with what they had."),
 ]
 
 COVERS = {  # the place whose photo stands for each reason, and what to call its food. It has to be one of the reason's own stops
@@ -474,6 +474,77 @@ def trails():
         return {"c": s["c"], "food": food, "name": s["name"], "photo": photos[s["at"]]}
     by = {i: sorted((v[1] for (t, _), v in found.items() if t == i), key=lambda s: -s["score"]) for i, _, _ in TRAILS}
     return [{"id": i, "name": name, "say": say, "cover": cover(i, by[i]), "stops": by[i]} for i, name, say in TRAILS]
+
+
+def born():
+    """Foods that were invented or reshaped here, for the Stories page."""
+    out = []
+    for line in (ROOT / "data/born.txt").read_text().splitlines():
+        if not line.strip() or line[0] == "#":
+            continue
+        name, photo, at, when, text, claim, source = [x.strip() for x in line.split(" | ")]
+        c, area = at.split("/")
+        d = read(f"data/map/{c}.json")
+        h = next(h for h in d["metros"] + d["hubs"] if h["id"] == area)
+        assert img(photo), f"{name}: no photo called {photo}"
+        out.append({"id": re.sub(r"[^a-z]+", "-", name.lower().replace("'", "")), "name": name, "img": img(photo), "c": c, "at": area, "place": h["name"], "score": round(h["score"]),
+                    "when": when, "text": text, "claim": "" if claim == "-" else claim, "source": source})
+    return out
+
+
+def rising(most=12, twice=2):
+    """Metro areas where one community grew fast in ten years and the food already scores well.
+    Small counts jump around from survey to survey, so growth is measured as if every place started 1,000 people bigger."""
+    found = []
+    for k, c in INDEX.items():
+        d = read(f"data/map/{k}.json")
+        who = d.get("change_of")
+        if not who or c.get("group") or "these countries" in who:
+            continue
+        if c.get("parent") and read(f"data/map/{c['parent']}.json").get("change_of") == who:
+            continue  # a regional style shares its country's count
+        for m in d["metros"]:
+            then, now, way = m.get("change") or (0, 0, 0)
+            if way > 0 and now - then >= 4000 and now >= 1.8 * then and m["score"] >= 50:
+                found.append(((now + 1000) / (then + 1000), k, m, who, then, now))
+    out, seen, used = [], set(), {}
+    for _, k, m, who, then, now in sorted(found, key=lambda f: -f[0]):
+        if m["id"] in seen or used.get(k, 0) >= twice:
+            continue
+        seen.add(m["id"])
+        used[k] = used.get(k, 0) + 1
+        out.append({"c": k, "at": m["id"], "name": m["name"], "state": m["state"], "score": round(m["score"]), "who": who, "then": then, "now": now})
+    return out[:most]
+
+
+def top_places(most=10, best=25, good=40):
+    """The best food cities and metro areas, half for diversity and half for quality.
+    Diversity: how many cuisines score 40 or more, out of the place that has most. Regional styles such as Sichuan count, broad groups don't.
+    Quality: the average of its 25 best scores, one per country or American style so that ten kinds of Chinese food can't fill it. Also out of the best place."""
+    every = [k for k, c in INDEX.items() if not c.get("group") and k != "american"]
+    whole = {k for k in every if not INDEX[k].get("parent") or INDEX[INDEX[k]["parent"]].get("group") or INDEX[k]["parent"] == "american"}
+    towns, names = {(c["name"], c["state"]): c["id"] for c in read("data/cities.json")}, read("data/city-names.json")
+    metros = {}
+    for k in every:
+        for m in read(f"data/map/{k}.json")["metros"]:
+            metros.setdefault(m["id"], {"name": m["name"], "state": m["state"], "scores": {}})["scores"][k] = m["score"]
+    cities = read("data/city-scores.json")
+
+    def rank(places):
+        lead = {k: max(p["scores"].get(k, 0) for p in places) for k in every}
+        for p in places:
+            s = p["scores"]
+            p["n"] = sum(s.get(k, 0) >= good - .5 for k in every)
+            p["q"] = sum(sorted((s.get(k, 0) for k in whole), reverse=True)[:best]) / best
+        n, q = max(p["n"] for p in places), max(p["q"] for p in places)
+        out = []
+        for p in sorted(places, key=lambda p: -(p["n"] / n + p["q"] / q))[:most]:
+            # What to name it for: foods that are strong here and close to the best anywhere
+            eat = sorted((k for k in every if k in whole and p["scores"].get(k, 0) >= 60), key=lambda k: (-round(p["scores"][k] / lead[k], 1), -p["scores"][k]))[:3]
+            out.append({"id": towns.get((p["name"], p["state"])) or names.get(f"{p['name']}, {p['state']}"), "name": p["name"], "state": p["state"], "n": p["n"], "q": round(p["q"]), "eat": eat,
+                        "points": round(50 * (p["n"] / n + p["q"] / q))})
+        return out
+    return {"cities": rank(cities), "metros": rank(list(metros.values())), "of": len(every)}
 
 
 DECADES = [  # what was happening, for the timeline on the Stories page. The first one holds everything before the 1840s
@@ -599,6 +670,9 @@ def main():
     dump("data/regions.json", regions())
     dump("data/trails.json", trails())
     dump("data/timeline.json", timeline())
+    dump("data/born.json", born())
+    dump("data/rising.json", rising())
+    dump("data/top.json", top_places())
     dump("data/world.json", world())
     print(len(PAGES), "guides,", len(x["cuisines"]), "cuisines,", len(x["dishes"]), "dishes")
     print("cuisines without a photo:", [c["id"] for c in x["cuisines"] if not c["img"]])

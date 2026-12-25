@@ -59,6 +59,7 @@ python scripts/fetch_shops.py work                    # groceries, markets, bake
 python scripts/fetch_change.py work                   # communities now and ten years ago
 python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet work/born.parquet
 python scripts/build_stories.py                       # how each scene got started
+python scripts/rank_cities.py work/us_food.parquet work/places/p.zip   # every cuisine in every city of 100,000+, for the top 10s (needs geopandas)
 python scripts/build_site.py                          # guides, search data, credits
 python -m http.server
 ```
@@ -100,6 +101,11 @@ No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`
 - On a phone each tab is a short overview. `#cuisines/chinese` and `#cities/west` open one part of it.
 
 ### Cities
+
+- **Top 10 food cities and metro areas** (`top_places` in `scripts/build_site.py`, written to `data/top.json`): half diversity, half quality, each measured against the best place on the list. Diversity is how many cuisines score 40 or more, regional ones included and broad groups left out. Quality is the average of the 25 best scores, one per country or American style. Metro areas use the scores on the maps. `scripts/rank_cities.py` gives every city of 100,000 people or more the same kind of score inside its real limits (`data/city-scores.json`). The Strip and its neighbors count as Las Vegas.
+- **Rising scenes** (`rising`, `data/rising.json`): metro areas where one community grew by at least 4,000 people and 1.8 times in ten years, and the food scores 50 or more. One per metro, two per cuisine.
+- **Less populated areas** start with the places whose food is most surprising (`hook` and `surprises` in `explore.js`): one with its own story, or a top 15 score for something at least 4 times more common there than usual.
+- **Born in the US** on the Stories page comes from `data/born.txt`. Every food needs a year, a source, and who else claims it if anyone does.
 
 `scripts/build_cities.py` covers 386 metro areas (`data/census/metros.csv`, from the Census Bureau's 2023 list) and about 90 towns that rank near the top of the US for something.
 

@@ -26,7 +26,7 @@ export const lib = {
   loadTrails() {
     // no-cache: always ask if the data changed, so a new page never meets old data
     const get = (f) => fetch(new URL(f, import.meta.url), { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json(); });
-    return Promise.all([get("data/trails.json"), get("data/timeline.json")]).then(([t, l]) => { this.timeline = l; this.trails = t; });
+    return Promise.all([get("data/trails.json"), get("data/timeline.json"), get("data/born.json")]).then(([t, l, b]) => { this.timeline = l; this.born = b; this.trails = t; });
   },
 };
 export const tidy = (typed) => { const q = plain(typed).replace(/\s+/g, " ").trim(); return SAME[q] || q; };

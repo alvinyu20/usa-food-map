@@ -674,3 +674,56 @@ h1[tabindex="-1"]:focus{outline:none}
   #panel{top:66px;bottom:6px}
   .shot,#detail .shot{height:110px}
 }
+
+/* a small city's own story, rising scenes, foods born here and the top 10s */
+#results .shelf .why-say{margin-top:6px}
+.fine{margin:28px 0 0;font-size:14.5px;line-height:1.45;color:var(--soft);max-width:44em}
+.grew{display:grid;grid-template-columns:auto minmax(0,1fr) 58px;gap:3px 10px;align-items:center;margin:8px 0 10px;max-width:400px;font-size:14.5px;line-height:1.3;color:var(--soft);font-variant-numeric:tabular-nums}
+.book .grew small{grid-column:1/-1;margin:0}
+.book .grew i{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--edge),var(--edge)) 0/var(--w) 100% no-repeat;min-width:0}
+.book .grew i:last-of-type{background-image:linear-gradient(90deg,var(--ink),var(--ink))}
+.grew span:last-child{color:var(--ink);font-weight:650}
+.page-head+.stops{margin-top:34px}
+.book.rising:has(.score)>div{padding-right:0}.rising b{padding-right:58px}
+.born-row{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:26px}
+.born-row .dish{max-width:132px;margin-left:auto;margin-right:auto}
+.born .book b i{display:block;margin-top:3px;font-size:15px;line-height:1.3}
+.born .claim strong{color:var(--ink);font-weight:650;margin-right:3px}
+.born .to-map{margin-top:2px}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:22px}
+.tops table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tops caption{text-align:left;font-size:20px;font-weight:750;padding-bottom:6px}
+.tops th{font-size:13.5px;font-weight:500;color:var(--soft);text-align:right;padding:4px 0 6px}
+.tops td{position:relative;border-top:1px solid var(--line);padding:9px 0 6px;vertical-align:middle;text-align:right}
+.tops tr{position:relative}
+.tops td:first-child{width:36px;text-align:left;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--soft)}
+.tops td:nth-child(2){text-align:left;padding-right:10px;position:static}
+.tops td a{display:block;color:var(--ink);text-decoration:none;font-size:18px;font-weight:700;line-height:1.25}
+.tops td a::after{content:"";position:absolute;inset:0}
+.tops td a:focus-visible{outline:none}.tops td a:focus-visible::after{outline:3px solid var(--ink);border-radius:8px}
+.tops td a i{font-style:normal;font-weight:500;color:var(--soft)}
+.tops td small{display:block;font-size:14.5px;line-height:1.35;color:var(--soft)}
+.tops td:nth-child(3){width:66px;font-size:18px;font-weight:650}
+.tops td:nth-child(4){width:66px}
+.tops em{display:inline-block;font-style:normal;font-weight:750;font-size:16px;line-height:1.2;border-radius:8px;padding:6px 8px 2px}
+.pick-top{display:none}
+@media (hover:hover){.tops tr:hover a{text-decoration:underline;text-underline-offset:3px}}
+@media (max-width:760px){
+  #results .page-head~.why-came{margin-top:38px}
+  .fine{margin-top:20px}
+  .page-head+.stops{margin-top:22px}
+  .stops .book:has(.score) b{padding-right:50px}
+  a.more{width:100%}
+  .stops .book .grew{grid-column:1/-1;margin:0;max-width:none}
+  .stops.born .book{align-items:start}
+  .stops.born .book b{align-self:center;padding-right:0}
+  .stops.born .to-map{grid-column:1/-1;margin:-6px 0 0;justify-self:start}
+  .born-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin-top:18px}
+  .tops{display:block;margin-top:12px}
+  .tops caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tops table:not(.on){display:none}
+  .pick-top{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:13px;background:var(--panel)}
+  .pick-top button{min-height:44px;border-radius:10px;font-size:15.5px;font-weight:650;color:var(--soft);padding:3px 8px 0;text-align:center}
+  .pick-top button[aria-pressed=true]{background:var(--hover);color:var(--ink)}
+}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
