@@ -32,7 +32,7 @@
   <button data-how>How it works</button></nav>
 <div id="quick" role="search"></div>
 <main id="content" tabindex="-1">
-<div class="crumb"><nav class="trail" aria-label="Where you are"><a href="../other-south-asian/">Pakistani, Bangladeshi and Nepali</a><b>Sri Lankan</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#sri-lankan">Top places</a><a href="./" aria-current="page">Guide</a><a href="../../#cuisines/sri-lankan">Styles</a></nav></div>
+<div class="crumb"><nav class="trail" aria-label="Where you are"><a href="../other-south-asian/">South Asian</a><b>Sri Lankan</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#sri-lankan">Top places</a><a href="./" aria-current="page">Guide</a><a href="../../#cuisines/sri-lankan">Styles</a></nav></div>
 <section class="hero">
 <div><p class="local" lang="si">ශ්‍රී ලාංකික ආහාර</p><h1 style="--n:6">Sri Lankan</h1><p class="intro">Darker roasted spices, more coconut and more chili than most Indian food.</p></div>
 <img class="plate" src="../../img/dishes/lamprais-2.webp" alt="Sri Lankan food">
@@ -44,7 +44,7 @@
 
 <section class="came"><h2>How it came to the US</h2><p>Numbers grew in the 1990s, during Sri Lanka&#x27;s civil war. New York has the largest community, with a Little Sri Lanka on Staten Island. <a href="https://en.wikipedia.org/wiki/Sri_Lankan_Americans">Source</a></p></section>
 <section class="where"><h2>Where to find it</h2><ol><li><a href="../../#sri-lankan/staten-island-ny"><b>Staten Island</b>, NY<small>New York City</small></a><em>46</em></li><li><a href="../../#sri-lankan/canoga-park-ca"><b>Canoga Park</b>, CA<small>Greater Los Angeles</small></a><em>37</em></li><li><a href="../../#sri-lankan/sunnyvale-ca"><b>Sunnyvale</b>, CA<small>Greater San Jose</small></a><em>32</em></li><li><a href="../../#sri-lankan/iselin-nj"><b>Iselin</b>, NJ<small>Greater New York</small></a><em>31</em></li><li><a href="../../#sri-lankan/rockville-md"><b>Rockville</b>, MD<small>Greater Washington, DC</small></a><em>29</em></li></ol></section>
-<section><h2>Other Pakistani, Bangladeshi and Nepali styles</h2><div class="plates"><a href="../pakistani/"><img class="plate" src="../../img/plates/nalli-nihari-india.webp" alt="" loading=lazy><b>Pakistani</b></a><a href="../bangladeshi/"><img class="plate" src="../../img/plates/kala-bhuna-1.webp" alt="" loading=lazy><b>Bangladeshi</b></a><a href="../nepali/"><img class="plate" src="../../img/plates/nepali-dal-bhat-tarkari.webp" alt="" loading=lazy><b>Nepali</b></a><a href="../bhutanese/"><img class="plate" src="../../img/plates/ema-datshi-dry-red-chilli-version.webp" alt="" loading=lazy><b>Bhutanese</b></a><a href="../tibetan/"><img class="plate" src="../../img/plates/momo-nepal.webp" alt="" loading=lazy><b>Tibetan</b></a></div></section>
+<section><h2>Other South Asian styles</h2><div class="plates"><a href="../pakistani/"><img class="plate" src="../../img/plates/nalli-nihari-india.webp" alt="" loading=lazy><b>Pakistani</b></a><a href="../bangladeshi/"><img class="plate" src="../../img/plates/kala-bhuna-1.webp" alt="" loading=lazy><b>Bangladeshi</b></a><a href="../nepali/"><img class="plate" src="../../img/plates/nepali-dal-bhat-tarkari.webp" alt="" loading=lazy><b>Nepali</b></a><a href="../bhutanese/"><img class="plate" src="../../img/plates/ema-datshi-dry-red-chilli-version.webp" alt="" loading=lazy><b>Bhutanese</b></a><a href="../tibetan/"><img class="plate" src="../../img/plates/momo-nepal.webp" alt="" loading=lazy><b>Tibetan</b></a></div></section>
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third. This page used 11 dishes.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
@@ -54,7 +54,7 @@
 import { cuisinePage, quick, track, trail } from "../../quick.js";
 quick(document.querySelector("#quick"), { base: "../../", here: () => ({ id: "sri-lankan", name: "", find: () => [] }) });
 const nav = document.querySelector(".trail"), steps = nav.innerHTML;
-const back = () => { nav.innerHTML = trail([], "../../", track(cuisinePage({ id: "sri-lankan", short: "Sri Lankan" }, {"id": "other-south-asian", "short": "Pakistani, Bangladeshi and Nepali"}, "food/sri-lankan/"))) + steps; };
+const back = () => { nav.innerHTML = trail([], "../../", track(cuisinePage({ id: "sri-lankan", short: "Sri Lankan" }, {"id": "other-south-asian", "short": "South Asian"}, "food/sri-lankan/"))) + steps; };
 document.addEventListener("click", (e) => { if (e.target.closest("[data-how]")) import("../../about.js").then((m) => m.tellAll()); });
 back(); addEventListener("pageshow", (e) => { if (e.persisted) back(); });
 </script>

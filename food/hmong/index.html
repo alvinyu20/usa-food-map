@@ -32,7 +32,7 @@
   <button data-how>How it works</button></nav>
 <div id="quick" role="search"></div>
 <main id="content" tabindex="-1">
-<div class="crumb"><nav class="trail" aria-label="Where you are"><a href="../burmese-cambodian-and-lao/">Burmese, Cambodian and Lao</a><b>Hmong</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#hmong">Top places</a><a href="./" aria-current="page">Guide</a><a href="../../#cuisines/hmong">Styles</a></nav></div>
+<div class="crumb"><nav class="trail" aria-label="Where you are"><a href="../burmese-cambodian-and-lao/">Burmese, Cambodian, Lao and Hmong</a><b>Hmong</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#hmong">Top places</a><a href="./" aria-current="page">Guide</a><a href="../../#cuisines/hmong">Styles</a></nav></div>
 <section class="hero">
 <div><p class="local" lang="hmn">zaub mov Hmoob</p><h1 style="--n:5">Hmong</h1><p class="intro">Farm-fresh and unfussy: boiled greens, grilled pork, sticky rice and a fierce pepper sauce. Best found at Hmong markets, like the ones in St Paul.</p></div>
 <img class="plate" src="../../img/dishes/larb-b.webp" alt="Hmong food">
@@ -44,7 +44,7 @@
 
 <section class="came"><h2>How it came to the US</h2><p>Hmong soldiers fought beside the US in Laos and had to flee in 1975. More families came after 1980, and a last group in 2004. <a href="https://en.wikipedia.org/wiki/Hmong_Americans">Source</a></p><ul><li><a href="../../#hmong/wausau-wi">Wausau, WI</a>Many Hmong refugees have come to Wisconsin since the late 1970s, because church groups here sponsored them. <a href="https://en.wikipedia.org/wiki/Hmong_Americans">Source</a></li></ul></section>
 <section class="where"><h2>Where to find it</h2><ol><li><a href="../../#hmong/st-paul-mn"><b>St Paul</b>, MN<small>Greater Minneapolis-St. Paul</small></a><em>69</em></li><li><a href="../../#hmong/fresno-ca"><b>Fresno</b>, CA</a><em>61</em></li><li><a href="../../#hmong/wausau-wi"><b>Wausau</b>, WI</a><em>59</em></li><li><a href="../../#hmong/sacramento-ca"><b>Sacramento</b>, CA</a><em>58</em></li><li><a href="../../#hmong/la-crosse-wi"><b>La Crosse</b>, WI</a><em>54</em></li></ol></section>
-<section><h2>Other Burmese, Cambodian and Lao styles</h2><div class="plates"><a href="../burmese/"><img class="plate" src="../../img/plates/green-tea-and-peanut-nibbles-10808703485.webp" alt="" loading=lazy><b>Burmese</b></a><a href="../cambodian/"><img class="plate" src="../../img/plates/fish-amok-with-rice.webp" alt="" loading=lazy><b>Cambodian</b></a><a href="../lao/"><img class="plate" src="../../img/plates/khao-poon.webp" alt="" loading=lazy><b>Lao</b></a></div></section>
+<section><h2>Other Burmese, Cambodian, Lao and Hmong styles</h2><div class="plates"><a href="../burmese/"><img class="plate" src="../../img/plates/green-tea-and-peanut-nibbles-10808703485.webp" alt="" loading=lazy><b>Burmese</b></a><a href="../cambodian/"><img class="plate" src="../../img/plates/fish-amok-with-rice.webp" alt="" loading=lazy><b>Cambodian</b></a><a href="../lao/"><img class="plate" src="../../img/plates/khao-poon.webp" alt="" loading=lazy><b>Lao</b></a></div></section>
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third. This page used 9 dishes.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
@@ -54,7 +54,7 @@
 import { cuisinePage, quick, track, trail } from "../../quick.js";
 quick(document.querySelector("#quick"), { base: "../../", here: () => ({ id: "hmong", name: "", find: () => [] }) });
 const nav = document.querySelector(".trail"), steps = nav.innerHTML;
-const back = () => { nav.innerHTML = trail([], "../../", track(cuisinePage({ id: "hmong", short: "Hmong" }, {"id": "burmese-cambodian-and-lao", "short": "Burmese, Cambodian and Lao"}, "food/hmong/"))) + steps; };
+const back = () => { nav.innerHTML = trail([], "../../", track(cuisinePage({ id: "hmong", short: "Hmong" }, {"id": "burmese-cambodian-and-lao", "short": "Burmese, Cambodian, Lao and Hmong"}, "food/hmong/"))) + steps; };
 document.addEventListener("click", (e) => { if (e.target.closest("[data-how]")) import("../../about.js").then((m) => m.tellAll()); });
 back(); addEventListener("pageshow", (e) => { if (e.persisted) back(); });
 </script>

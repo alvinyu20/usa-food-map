@@ -351,7 +351,7 @@
 > Try guarana soda or a lime caipirinha.
 ~ Rice and beans 000211|Collard greens 000011|Vinegar tomato salsa 130001|Garlic shrimp 010122|Grilled sausage 100231|Chicken stroganoff 010231|Fried cassava 000010
 
-@other-south-american||Colombian, Venezuelan and Ecuadorian||Grills in the south, corn in the north, potatoes in the Andes. Mostly mild, with sauce on the side.
+@other-south-american||South American||South America beyond Peru and Brazil: grills in the south, corn in the north, potatoes in the Andes. Mostly mild, with sauce on the side.
 + Empanada|Empanadas|Stuffed pastry, baked or fried. Every country has a style.|000121
 + Arepa|Arepas|Griddled corn cakes, split and filled.|000110
 + Asado|Asado|Slow barbecue over wood or coals.|000221
@@ -503,7 +503,7 @@
 * Habichuelas con dulce|Habichuelas con dulce|Sweet creamed beans for Easter.|003022
 ~ Stewed chicken 011212|Fried salami 000330|Fried fish 010110|Chimi burger 021221|Goat stew 110213|Tostones 000010
 
-@jamaican-haitian-and-trinidadian||Jamaican, Haitian and Trinidadian||Scotch bonnet heat, thyme, allspice and curry. African, Indian, French and British threads in one region.
+@jamaican-haitian-and-trinidadian||Caribbean||The Caribbean beyond Cuba, Puerto Rico and the Dominican Republic. Scotch bonnet heat, thyme, allspice and curry, with African, Indian, French and British threads.
 + Jerk (cooking)|Jerk chicken|Allspice, chili and smoke.|311213
 + Jamaican patty|Beef patties|Flaky yellow pastry with spicy filling.|200122
 + Curry goat|Curry goat|Tender, on the bone, with rice and peas.|200223

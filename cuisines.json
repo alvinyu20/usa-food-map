@@ -597,7 +597,7 @@
   },
   {
    "id": "burmese-cambodian-and-lao",
-   "name": "Burmese, Cambodian and Lao",
+   "name": "Burmese, Cambodian, Lao and Hmong",
    "region": "Southeast Asia",
    "dishes": [
     "tea leaf salad",
@@ -909,7 +909,7 @@
   },
   {
    "id": "other-south-asian",
-   "name": "Pakistani, Bangladeshi and Nepali",
+   "name": "South Asian",
    "region": "South Asia",
    "dishes": [
     "momo",
@@ -1684,7 +1684,7 @@
   },
   {
    "id": "other-african",
-   "name": "Nigerian, Ghanaian and Somali",
+   "name": "African",
    "region": "Africa",
    "dishes": [
     "jollof rice",
@@ -2196,7 +2196,7 @@
   },
   {
    "id": "british-german-and-nordic",
-   "name": "British, German and Nordic",
+   "name": "Northern European",
    "region": "Europe",
    "dishes": [
     "fish and chips",
@@ -3137,7 +3137,7 @@
   },
   {
    "id": "other-south-american",
-   "name": "Colombian, Venezuelan and Ecuadorian",
+   "name": "South American",
    "region": "Latin America and the Caribbean",
    "dishes": [
     "empanadas",
@@ -3424,7 +3424,7 @@
   },
   {
    "id": "jamaican-haitian-and-trinidadian",
-   "name": "Jamaican, Haitian and Trinidadian",
+   "name": "Caribbean",
    "region": "Latin America and the Caribbean",
    "dishes": [
     "jerk chicken",

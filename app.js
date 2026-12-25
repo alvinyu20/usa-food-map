@@ -186,7 +186,9 @@ function detail(h) {
 }
 
 // Who an area's people are: Cantonese speakers, or Vietnamese residents
-const who = () => data.who || (data.name.length > 18 ? "residents" : `${data.name} residents`);
+// Groups that leave out a neighbor with its own page, such as African without Ethiopian, don't claim everyone from there
+const PARTIAL = ["other-african", "other-south-asian", "other-south-american", "jamaican-haitian-and-trinidadian"];
+const who = () => data.who || (data.name.length > 18 || PARTIAL.includes(data.id) ? "residents from these cultures" : `${data.name} residents`);
 const near = (id) => { const p = about(about(id)?.parent); return p ? p.short : ""; };
 
 function numbers(h, groups, styles) {

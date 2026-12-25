@@ -32,7 +32,7 @@
   <button data-how>How it works</button></nav>
 <div id="quick" role="search"></div>
 <main id="content" tabindex="-1">
-<div class="crumb"><nav class="trail" aria-label="Where you are"><a href="../other-south-asian/">Pakistani, Bangladeshi and Nepali</a><b>Pakistani</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#pakistani">Top places</a><a href="./" aria-current="page">Guide</a><a href="../../#cuisines/pakistani">Styles</a></nav></div>
+<div class="crumb"><nav class="trail" aria-label="Where you are"><a href="../other-south-asian/">South Asian</a><b>Pakistani</b></nav><nav class="ctabs" aria-label="This cuisine"><a href="../../#pakistani">Top places</a><a href="./" aria-current="page">Guide</a><a href="../../#cuisines/pakistani">Styles</a></nav></div>
 <section class="hero">
 <div><p class="local" lang="ur">پاکستانی کھانا</p><h1 style="--n:9">Pakistani</h1><p class="intro">Meat, charcoal and slow heat. Bolder and beefier than most Indian food, and halal.</p></div>
 <img class="plate" src="../../img/dishes/nalli-nihari-india.webp" alt="Pakistani food">
@@ -44,7 +44,7 @@
 
 <section class="came"><h2>How it came to the US</h2><p>The 1965 immigration law favored skills and education, and arrivals from Pakistan jumped. <a href="https://en.wikipedia.org/wiki/Pakistani_Americans">Source</a></p></section>
 <section class="where"><h2>Where to find it</h2><ol><li><a href="../../#pakistani/sugar-land-tx"><b>Sugar Land</b>, TX<small>Greater Houston</small></a><em>90</em></li><li><a href="../../#pakistani/chicago-il"><b>Chicago</b>, IL</a><em>75</em></li><li><a href="../../#pakistani/sterling-va"><b>Sterling</b>, VA<small>Greater Washington, DC</small></a><em>73</em></li><li><a href="../../#pakistani/franklin-park-nj"><b>Franklin Park</b>, NJ<small>Greater New York</small></a><em>70</em></li><li><a href="../../#pakistani/iselin-nj"><b>Iselin</b>, NJ<small>Greater New York</small></a><em>69</em></li></ol></section>
-<section><h2>Other Pakistani, Bangladeshi and Nepali styles</h2><div class="plates"><a href="../bangladeshi/"><img class="plate" src="../../img/plates/kala-bhuna-1.webp" alt="" loading=lazy><b>Bangladeshi</b></a><a href="../nepali/"><img class="plate" src="../../img/plates/nepali-dal-bhat-tarkari.webp" alt="" loading=lazy><b>Nepali</b></a><a href="../sri-lankan/"><img class="plate" src="../../img/plates/lamprais-2.webp" alt="" loading=lazy><b>Sri Lankan</b></a><a href="../bhutanese/"><img class="plate" src="../../img/plates/ema-datshi-dry-red-chilli-version.webp" alt="" loading=lazy><b>Bhutanese</b></a><a href="../tibetan/"><img class="plate" src="../../img/plates/momo-nepal.webp" alt="" loading=lazy><b>Tibetan</b></a></div></section>
+<section><h2>Other South Asian styles</h2><div class="plates"><a href="../bangladeshi/"><img class="plate" src="../../img/plates/kala-bhuna-1.webp" alt="" loading=lazy><b>Bangladeshi</b></a><a href="../nepali/"><img class="plate" src="../../img/plates/nepali-dal-bhat-tarkari.webp" alt="" loading=lazy><b>Nepali</b></a><a href="../sri-lankan/"><img class="plate" src="../../img/plates/lamprais-2.webp" alt="" loading=lazy><b>Sri Lankan</b></a><a href="../bhutanese/"><img class="plate" src="../../img/plates/ema-datshi-dry-red-chilli-version.webp" alt="" loading=lazy><b>Bhutanese</b></a><a href="../tibetan/"><img class="plate" src="../../img/plates/momo-nepal.webp" alt="" loading=lazy><b>Tibetan</b></a></div></section>
 </main>
 <footer>
 <details><summary>How the taste bars were made</summary><p>Each typical dish gets a mark for how spicy, sour, sweet, umami, rich and fragrant it is, based on what goes into it. The bars are the average, leaving desserts out. Umami means the deep savoriness of soy sauce, fish sauce, broth and fermented pastes. The marks are our own judgment. Where a labeled recipe collection exists, the share of its recipes that use chilies, something sour and so on counts for a third. This page used 11 dishes.</p><p>As a check, we compared 134 cuisines with their encyclopedia articles. Those whose articles talk more about heat and sourness do tend to score higher here for both. Sweetness hardly lined up, and richness only loosely matched the recipes, so trust those two bars least. Every cook and every dish is different.</p></details>
@@ -54,7 +54,7 @@
 import { cuisinePage, quick, track, trail } from "../../quick.js";
 quick(document.querySelector("#quick"), { base: "../../", here: () => ({ id: "pakistani", name: "", find: () => [] }) });
 const nav = document.querySelector(".trail"), steps = nav.innerHTML;
-const back = () => { nav.innerHTML = trail([], "../../", track(cuisinePage({ id: "pakistani", short: "Pakistani" }, {"id": "other-south-asian", "short": "Pakistani, Bangladeshi and Nepali"}, "food/pakistani/"))) + steps; };
+const back = () => { nav.innerHTML = trail([], "../../", track(cuisinePage({ id: "pakistani", short: "Pakistani" }, {"id": "other-south-asian", "short": "South Asian"}, "food/pakistani/"))) + steps; };
 document.addEventListener("click", (e) => { if (e.target.closest("[data-how]")) import("../../about.js").then((m) => m.tellAll()); });
 back(); addEventListener("pageshow", (e) => { if (e.persisted) back(); });
 </script>

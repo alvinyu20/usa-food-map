@@ -153,7 +153,7 @@
 * Rawon|Rawon|Black beef soup, nutty from keluak seeds.|100313
 ~ Sambal greens 300210|Bakso 000310|Ayam geprek 300210|Pecel 212221|Grilled fish 212213
 
-@burmese-cambodian-and-lao||Burmese, Cambodian and Lao||Herbs, fermented fish and bright salads from mainland Southeast Asia. Each has its own personality, and none is just like Thai.
+@burmese-cambodian-and-lao||Burmese, Cambodian, Lao and Hmong||Herbs, fermented fish and bright salads from mainland Southeast Asia. Each has its own personality, and none is just like Thai.
 + Lahpet|Tea leaf salad|Fermented tea leaves, crunchy beans and peanuts. Burmese.|120321
 + Larb|Laab|Chopped meat with herbs, lime and toasted rice. Lao.|330313
 + Fish amok|Fish amok|Silky steamed fish curry in banana leaf. Cambodian.|101223
@@ -240,7 +240,7 @@
 > Many restaurants have a regional dish or two hiding on a generic menu. Ask.
 ~ Korma 111033|Dal tadka 110023|Aloo gobi 200013|Sambar 230013|Goan fish curry 220023|Lamb curry 210023|Vegetable biryani 211023
 
-@other-south-asian||Pakistani, Bangladeshi and Nepali||India's neighbors, from the Himalayas to the Indian Ocean: Pakistani grills, Nepali dumplings, Sri Lankan coconut curries.
+@other-south-asian||South Asian||India's neighbors, from the Himalayas to the Indian Ocean: Pakistani grills, Nepali dumplings, Sri Lankan coconut curries.
 + Momo (food)|Momo|Himalayan dumplings with fiery tomato chutney.|210112
 + Nihari|Nihari|Beef shank stewed overnight. Pakistani.|210133
 + Seekh kebab|Seekh kebab|Spiced ground meat on a skewer.|200023

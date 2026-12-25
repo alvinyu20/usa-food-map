@@ -145,7 +145,7 @@
 > Finish with a warm custard tart and an espresso.
 ~ Grilled sardines 010201|Octopus rice 010211|Clams with garlic and cilantro 010203|Seafood stew 110212|Steak with egg 010221
 
-@british-german-and-nordic||British, German and Nordic||Northern comfort: roasts, sausages, potatoes, pies and good bread. Mustard and pickles do the seasoning.
+@british-german-and-nordic||Northern European||Britain, Ireland, Germany, the Alps, the Low Countries and Scandinavia. Roasts, sausages, potatoes, pies and good bread.
 + Fish and chips|Fish and chips|Battered cod, thick fries and malt vinegar.|010120
 + Bratwurst|Bratwurst|Grilled sausage in a roll with mustard.|010231
 + Schnitzel|Schnitzel|Pounded thin, breaded and fried.|010120
