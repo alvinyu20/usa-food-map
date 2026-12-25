@@ -5,9 +5,9 @@ import { lib } from "./search.js";
 import { timeline } from "./timeline.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-/* Neighbors on the home page. In this order they fill rows of seven */
-export const WORLD = [["East Asia", "East Asia"], ["South and Central Asia", "South Asia", "Central Asia"], ["Southeast Asia", "Southeast Asia"], ["Africa", "Africa"], ["Europe", "Europe"],
-  ["Latin America and the Caribbean", "Latin America and the Caribbean"], ["US and Pacific", "United States and Pacific"], ["Middle East", "Middle East"]];
+/* Neighbors on the home page. In this order they fill rows of eight */
+export const WORLD = [["East Asia", "East Asia"], ["South and Central Asia", "South Asia", "Central Asia"], ["Southeast Asia", "Southeast Asia"], ["US and Pacific", "United States and Pacific"],
+  ["Middle East", "Middle East"], ["Africa", "Africa"], ["Europe", "Europe"], ["Latin America and the Caribbean", "Latin America and the Caribbean"]];
 const REGIONS = ["West", "Midwest", "South", "Northeast"];
 const EXTRA = { rising: "Rising scenes", born: "Born in the US" };  // pages that aren't a region or a reason
 const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-12.5A7 7 0 0 0 5 9.5C5 14.9 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;

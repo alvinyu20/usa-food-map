@@ -27,9 +27,8 @@ GAZ = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{y}_Gazetteer/{
 STATES = dict(zip("""al ak az ar ca co ct de dc fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy""".split(),
                   """Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware DistrictOfColumbia Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada NewHampshire NewJersey NewMexico NewYork NorthCarolina NorthDakota Ohio Oklahoma Oregon Pennsylvania RhodeIsland SouthCarolina SouthDakota Tennessee Texas Utah Vermont Virginia Washington WestVirginia Wisconsin Wyoming""".split()))
 SAME = {"Burma": "Burma (Myanmar)", "Macedonia": "North Macedonia (Macedonia)"}  # renamed since
-BY_HAND = {"costa-rican-and-panamanian": ["Costa Rica", "Panama"], "gulf-and-saudi": ["Saudi Arabia", "Kuwait"], "puerto-rican": ["Puerto Rican"], "thai": ["Thailand"],
-           "other-african": ["+Eastern Africa", "+Middle Africa", "+Southern Africa", "+Western Africa", "-Ethiopia", "-Eritrea"]}
-SKIP = {"american", "british-german-and-nordic", "french", "pacific"}  # not scored on a community, or hardly listed
+BY_HAND = {"costa-rican-and-panamanian": ["Costa Rica", "Panama"], "gulf-and-saudi": ["Saudi Arabia", "Kuwait"], "puerto-rican": ["Puerto Rican"], "thai": ["Thailand"]}
+SKIP = {"american", "british-and-irish", "german-and-northern-european", "french", "pacific"}  # not scored on a community, or hardly listed
 
 
 def groups(now, then):

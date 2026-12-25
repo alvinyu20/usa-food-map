@@ -4140,5 +4140,54 @@
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:ClaybankLogChurchOzarkAL.jpg"
+ },
+ "bowie-md": {
+  "img": "bowie-md",
+  "author": "Andrew Bossi",
+  "licence": "CC BY-SA 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:2008_01_02_-_MD564_@_Chapel_Ave_03.JPG"
+ },
+ "escanaba-mi": {
+  "img": "escanaba-mi",
+  "author": "Bobak Ha'Eri",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2009-0619-Escanaba-CH.jpg"
+ },
+ "dublin-oh": {
+  "img": "dublin-oh",
+  "author": "Nheyob",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dublin_City_Hall_(Dublin,_Ohio)_-_new_city_hall_effective_April_15,_2020.jpg"
+ },
+ "hewlett-ny": {
+  "img": "hewlett-ny",
+  "author": "AITFFan1",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Harris_Avenue,_Hewlett,_NY_August_8,_2022.jpg"
+ },
+ "laurel-md": {
+  "img": "laurel-md",
+  "author": "Adavidb",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:LaurelMuseum.jpg"
+ },
+ "ridgewood-ny": {
+  "img": "ridgewood-ny",
+  "author": "EddieSegoura",
+  "licence": "Public domain",
+  "licence_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:MyrtleAvenue.jpg"
+ },
+ "vienna-va": {
+  "img": "vienna-va",
+  "author": "Idawriter",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vienna,_VA_22180,_USA_-_panoramio.jpg"
  }
 }

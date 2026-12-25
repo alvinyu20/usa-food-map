@@ -65,10 +65,9 @@ bhutanese | * | Most are Nepali speakers forced out of Bhutan around 1990. More 
 sri-lankan | * | Numbers grew in the 1990s, during Sri Lanka's civil war. New York has the largest community, with a Little Sri Lanka on Staten Island. | Sri Lankan Americans
 tibetan | * | A 1990 law gave visas to 1,000 Tibetans living in India and Nepal. Their families followed, and most Tibetans here now live in Queens. | Tibetan Americans
 central-asian | * | Afghans came after the Soviet invasion of 1979. Uzbeks and others followed when the Soviet Union fell in 1991. | Afghan Americans | @1979,1991
-kazakh-and-kyrgyz | * | Few people could leave before the Soviet Union fell in 1991. The community here is still small. | Central Asian Americans
 afghan | * | Families fled the Soviet invasion of 1979. Many more came after Kabul fell to the Taliban in 2021. | Afghan Americans | @1979,2021
 afghan, central-asian | metro:san-francisco-ca | Afghan families began settling in the Bay Area in 1980, a year after the Soviet invasion. Fremont became their center. | Afghan Americans | refuge
-uzbek | * | Bukharan Jews left as the Soviet Union fell apart in 1991, mostly for Queens. Other Uzbeks have come since. | Central Asian Americans
+uzbek | * | Bukharan Jews left as the Soviet Union fell apart in 1991, mostly for Queens. Other Uzbeks, Kazakhs and Kyrgyz have come since. | Central Asian Americans
 uzbek, central-asian | Rego Park NY | Bukharan Jews from Uzbekistan settled in Rego Park and Forest Hills, many of them after the Soviet Union fell in 1991. | Central Asian Americans | refuge,little
 uyghur | * | Only about 10,000 Uyghurs live here. Most came after the late 1980s, and more followed China's crackdown in the 2010s. | Uyghur Americans | @1988,2010
 mongolian | * | Most people came after Mongolia's 1990 revolution, when its people were free to leave. | Mongolian Americans | @1990
@@ -87,32 +86,35 @@ palestinian | * | Families left after the war of 1948, and the biggest wave bega
 jordanian | * | The first wave came after World War II. More followed in the 1960s and 1970s, after war with Israel and then a civil war at home. | Jordanian Americans | @1948,1967
 gulf-and-saudi | * | Few people from Saudi Arabia settle here for good. Many are students, about 15,000 of them in 2026. | Saudi Americans
 persian | * | Hundreds of thousands left after the revolution of 1979, most of them for Los Angeles. | Tehrangeles
-persian, middle-eastern | metro:los-angeles-ca | So many Iranians came here after the 1979 revolution that the city got a nickname, Tehrangeles. | Tehrangeles | revolution
+persian | metro:los-angeles-ca | So many Iranians came here after the 1979 revolution that the city got a nickname, Tehrangeles. | Tehrangeles | revolution
 turkish | * | Early arrivals took hard factory jobs. Doctors, engineers and students followed in the 1960s and 1970s. | Turkish Americans
 kurdish | * | Refugees came in the 1970s and again in the 1990s, when they fled Saddam Hussein's attacks in Iraq. | Kurdish Americans | @1970,1990
 kurdish | metro:nashville-tn | Refugees from Iraq started here in the 1970s. Little Kurdistan is now the largest Kurdish community in the US. | Kurdish population of Nashville | refuge
 israeli | * | Israelis have often settled in Jewish neighborhoods. A 1982 study found that pattern in Los Angeles. | Israeli Americans | @1982~34.05,-118.25
+north-african | * | More than 15,000 Egyptians came between 1967 and 1977, many of them Coptic Christians. Moroccans began coming in larger numbers in the late 1970s. | Egyptian Americans | @1967
 egyptian | * | Thousands left after the war of 1967, most of them Coptic Christians. Others came for school and work. | Egyptian Americans
-egyptian | Astoria NY | Ali El-Sayed opened Kabab Cafe on Steinway Street in the late 1980s. So many Egyptian cafes and shops followed that people call it Little Egypt. | https://columbianewsservice.com/2024/03/29/egyptian-chef-promotes-native-culture-at-kabab-cafe-in-new-yorks-little-egypt/ | little
+egyptian, north-african | Astoria NY | Ali El-Sayed opened Kabab Cafe on Steinway Street in the late 1980s. So many Egyptian cafes and shops followed that people call it Little Egypt. | https://columbianewsservice.com/2024/03/29/egyptian-chef-promotes-native-culture-at-kabab-cafe-in-new-yorks-little-egypt/ | little
 moroccan | * | Moroccans started coming in larger numbers in the late 1970s. Many came for college, and some opened shops and restaurants. | Moroccan Americans
 algerian-and-tunisian | * | It's a small community. Most Algerians came in the 1970s and early 1980s, and others won places in the visa lottery in the 1990s. | https://embwashington.mfa.gov.dz/bilateral-relations/algerians-in-the-united-states-of-america | @1970,1990
+georgian-armenian-and-azerbaijani | * | Armenians came first, fleeing massacres in the 1890s and the genocide of 1915. Most Georgians could only leave once the Soviet Union fell in 1991. | Armenian Americans | @1890,1991~42.37,-71.18
 armenian | * | The first waves fled massacres in the 1890s and the genocide of 1915. Later ones left Lebanon, Iran and the Soviet Union. | Armenian Americans | @1890,1915,1975~42.37,-71.18
-armenian, middle-eastern | Glendale CA | Armenians came from Lebanon after war began there in 1975, and from Iran after its 1979 revolution. | Armenian Americans | revolution
+armenian, georgian-armenian-and-azerbaijani | Glendale CA | Armenians came from Lebanon after war began there in 1975, and from Iran after its 1979 revolution. | Armenian Americans | revolution
 armenian | metro:fresno-ca | The first Armenian came in 1874. Farm work made Fresno the first big Armenian community in the West. | Armenian Americans | fields
 armenian | Watertown MA | The Hood Rubber factory opened here in 1896 and hired Armenian workers. | Armenian Americans | mills
 azerbaijani | * | The first big wave left during and after World War II. About 24,000 more people settled here between 2000 and 2023, mostly through the visa lottery. | Azerbaijani Americans | @1945,2000
 georgian | * | Almost no one could leave Soviet Georgia before 1991. Hard times then pushed many Georgians abroad. | Georgian Americans
-ethiopian-and-eritrean, ethiopian | * | Students and diplomats came first. After the emperor fell in 1974, war and military rule sent refugees, and family followed. | Ethiopian Americans
-ethiopian-and-eritrean, ethiopian | metro:washington-dc | Ethiopians have settled in Washington since the 1970s, and it now has the most in the US. Their businesses helped bring Shaw and U Street back to life. | Ethiopian Americans | little
-ethiopian-and-eritrean, ethiopian, eritrean | metro:seattle-wa | Refugees built a community early enough to start their own association here in 1983. | Ethiopian Americans | refuge
+ethiopian-and-east-african | * | A 1980 refugee law opened the door to many families fleeing conflict, in places such as Eritrea and Somalia. | African immigration to the United States | @1980
+ethiopian | * | Students and diplomats came first. After the emperor fell in 1974, war and military rule sent refugees, and family followed. | Ethiopian Americans
+ethiopian-and-east-african, ethiopian | metro:washington-dc | Ethiopians have settled in Washington since the 1970s, and it now has the most in the US. Their businesses helped bring Shaw and U Street back to life. | Ethiopian Americans | little
+ethiopian-and-east-african, ethiopian, eritrean | metro:seattle-wa | Refugees built a community early enough to start their own association here in 1983. | Ethiopian Americans | refuge
 eritrean | * | Many people left during the long war for independence from Ethiopia, which began in the 1960s and ended in 1991. | Eritrean Americans | @1980
-other-african | * | Most African immigrants came after 1965, and especially since 1990, for school, work or safety. | African immigration to the United States | @1965,1990
+west-and-central-african | * | People came in larger numbers after the 1965 immigration law, many of them to study. A visa lottery created in 1990 opened the door wider. | African immigration to the United States | @1965,1990
 somali | * | Civil war broke out in 1991 and sent families abroad. | History of Somalis in Minneapolis–Saint Paul
-somali, other-african | metro:minneapolis-mn, metro:st-cloud-mn | Families fleeing the civil war came from the early 1990s. Charities helped them settle, and meatpacking plants were hiring. | History of Somalis in Minneapolis–Saint Paul | refuge
+somali, ethiopian-and-east-african | metro:minneapolis-mn, metro:st-cloud-mn | Somali families fleeing civil war came from the early 1990s. Charities helped them settle, and meatpacking plants were hiring. | History of Somalis in Minneapolis–Saint Paul | refuge
 sudanese | * | Many came in the 1990s as refugees from Sudan's second civil war. | Sudanese Americans
 kenyan-and-east-african | * | Political trouble and high unemployment in the 1980s pushed many Kenyans to leave. | Kenyan Americans
 nigerian | * | Many came to study and stayed. The community has grown from about 25,000 in 1980 to more than 850,000. | Nigerian Americans
-nigerian, other-african | metro:houston-tx | In the 1970s, Nigeria paid for many of its students to attend US universities. Houston, with its oil industry, now has the largest Nigerian community in the US. | Nigerian Americans | school
+nigerian, west-and-central-african | metro:houston-tx | In the 1970s, Nigeria paid for many of its students to attend US universities. Houston, with its oil industry, now has the largest Nigerian community in the US. | Nigerian Americans | school
 ghanaian | * | Students came first, in the 1960s and 1970s. In the 1980s and 1990s, many came looking for business opportunities. | Ghanaian Americans | @1960,1980
 senegalese-and-gambian | * | Students, workers and street vendors came from Senegal in the 1970s. Many settled in Harlem. | Senegalese Americans
 ivorian-guinean-and-malian | * | Malians began coming in larger numbers in the 1990s to escape poverty and unrest. The biggest community is in the Bronx. | Malian Americans
@@ -137,15 +139,16 @@ basque | metro:boise-id | Silver drew the first Basques around 1890, and many tu
 portuguese | * | Whaling ships picked up crews in the Azores in the 1800s, and families came to work in textile mills. A 1958 law let in more after a volcano erupted there. | Portuguese Americans | @1850,1958~41.64,-70.93
 portuguese | metro:providence-ri | In the 1800s, New Bedford's whaling ships hired crews in the Azores. Textile mills in Fall River and nearby towns then hired their families. | Portuguese Americans | mills,sea | @1850
 portuguese, brazilian, spanish | Newark NJ | The Ironbound, a neighborhood closed in by railroad tracks, became home to Portuguese families from the 1910s and to Brazilians from the 1980s. | https://lsri.rutgers.edu/?p=2290 | little | @1910,1980
-british-german-and-nordic, german | * | About five million Germans came between 1840 and World War I. They brought hamburgers and hot dogs, so a lot of their food is now just American. | German Americans | @1840~40.72,-73.99
-german, british-german-and-nordic | Leavenworth WA | It isn't an old German town. Leavenworth remade itself as a Bavarian village in the 1960s to bring in visitors. | Leavenworth, Washington | towns
-german, british-german-and-nordic, irish | Helen GA | Helen was a fading logging town. In 1969 it rebuilt itself to look like a village in the Bavarian Alps. | Helen, Georgia | towns
-german, british-german-and-nordic | Fredericksburg TX, New Braunfels TX | German settlers founded towns here in the 1840s, brought over by a society of noblemen. | History of Fredericksburg, Texas | towns
+german-and-northern-european, german | * | About five million Germans came between 1840 and World War I. They brought hamburgers and hot dogs, so a lot of their food is now just American. | German Americans | @1840~40.72,-73.99
+german, german-and-northern-european | Leavenworth WA | It isn't an old German town. Leavenworth remade itself as a Bavarian village in the 1960s to bring in visitors. | Leavenworth, Washington | towns
+german, german-and-northern-european, irish | Helen GA | Helen was a fading logging town. In 1969 it rebuilt itself to look like a village in the Bavarian Alps. | Helen, Georgia | towns
+german, german-and-northern-european | Fredericksburg TX, New Braunfels TX | German settlers founded towns here in the 1840s, brought over by a society of noblemen. | History of Fredericksburg, Texas | towns
+british-and-irish | * | English settlers were here from the 1600s. Nearly two million Irish people followed between 1820 and 1860, most of them after the famine began. | Irish Americans | @1840
 british | * | Cornish miners took the pasty around the world in the 1800s. In the US it caught on in Michigan's Upper Peninsula and in Butte, Montana. | Pasty | @1850
 british | Saint Ignace MI, Calumet MI, metro:butte-mt | Miners from Cornwall brought the pasty in the 1800s, and it never left. | Pasty | mines | @1850
 irish | * | Nearly two million Irish people came between 1820 and 1860, most of them after the famine began. Many stayed in the cities where they landed. | Irish Americans | @1840
 scandinavian-and-finnish | * | Swedes, Norwegians and Danes came in the 1800s, many to farm in the Midwest. Many Finns went to the mines of Michigan and Minnesota. | Nordic and Scandinavian Americans | @1880~44.97,-93.27
-scandinavian-and-finnish, british-german-and-nordic | Solvang CA | Danes bought almost 9,000 acres here in 1911 to start a colony of their own. | Benedict Nordentoft | towns
+scandinavian-and-finnish, german-and-northern-european | Solvang CA | Danes bought almost 9,000 acres here in 1911 to start a colony of their own. | Benedict Nordentoft | towns
 austrian-and-swiss | * | Swiss farmers came in the 1800s and picked the rural Midwest, in towns such as New Glarus, Wisconsin. | Swiss Americans | @1850~42.81,-89.63
 austrian-and-swiss | New Glarus WI, metro:madison-wi | Swiss settlers from Glarus founded the town in 1845. | New Glarus, Wisconsin | towns
 dutch-and-belgian | * | High taxes and low wages pushed Dutch farmers out in the 1800s, and others left for religious freedom. Many went to Michigan and Iowa. | Dutch Americans | @1850~41.41,-92.92

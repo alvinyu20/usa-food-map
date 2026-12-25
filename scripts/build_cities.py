@@ -124,7 +124,7 @@ def main():
             return [i, None, round(times[i], 1), n[i], *heart(i, inside), f"{root[i]}:{i}/{hub}" if hub else None]
 
         top = sorted([i for i in broad if i in first.index and n[i] >= 4], key=lambda i: (-first.score[i], first["rank"][i], -times[i]))[:9]
-        # Say Ethiopian, not Ethiopian and Eritrean, when nearly all of it is Ethiopian
+        # Say Ethiopian, not Ethiopian and East African, when nearly all of it is Ethiopian
         for k, i in enumerate(top):
             only = [j for j in ids if root[j] == i and j != i and j in first.index and n[j] >= .85 * n[i]]
             top[k] = min(only, key=lambda j: first["rank"][j]) if only else i

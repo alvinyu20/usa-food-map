@@ -48,6 +48,12 @@ RES = 7
 SOME = 400  # up to this many, a cuisine also gets a share of the restaurants filed under its wider category
 FEW = 60  # below this many named restaurants, lean on the wider cuisine's restaurants too
 BORROWED = {True: 150, False: 40}  # how much they add up to: more if the cuisine's own people are counted
+# Menus overlap between neighbors, so within each of these families a menu only counts for its closest match. Otherwise a category is a family
+FAMILY = {k: name for name, ks in {
+    "middle east": "middle-eastern lebanese syrian palestinian jordanian iraqi yemeni gulf-and-saudi kurdish israeli persian turkish armenian azerbaijani moroccan egyptian algerian-and-tunisian",
+    "east europe": "eastern-european polish ukrainian russian hungarian czech-and-slovak romanian-and-moldovan bulgarian-and-macedonian bosnian serbian-and-croatian albanian-and-kosovar lithuanian-and-latvian georgian",
+    "north europe": "german british irish scandinavian-and-finnish austrian-and-swiss dutch-and-belgian", "horn of africa": "ethiopian eritrean",
+    "africa": "somali sudanese kenyan-and-east-african nigerian ghanaian senegalese-and-gambian ivorian-guinean-and-malian liberian-and-sierra-leonean cameroonian congolese cape-verdean south-african"}.items() for k in ks.split()}
 EVERYWHERE, SPREAD = 50000, 25000  # cells scoring 30+ before the scale is stretched, and after
 
 
@@ -116,17 +122,19 @@ def add_labels(rest, cfg):
             same = [i for i in near if names[i] and mine and (names[i] == mine or names[i][:9] == mine[:9] or min(len(mine), len(names[i])) > 5 and (mine in names[i] or names[i] in mine))]
             if same:
                 yield k, same
-    top = {p["id"]: c["id"] for c in cfg for p in [c, *c.get("parts", [])]}
+    top = {p["id"]: FAMILY.get(p["id"], c["id"]) for c in cfg for p in [c, *c.get("parts", [])]}
+    merged = {"kazakh-and-kyrgyz": "uzbek"}
     if (f := ROOT / "data/labels/places.parquet").exists():
         d = pd.read_parquet(f)
         for k, same in pair(d, .15):
             for i in same:
-                found[i] |= set(d.ids.iloc[k].split("|")) & set(top)
+                found[i] |= {merged.get(x, x) for x in d.ids.iloc[k].split("|")} & set(top)
     if (f := ROOT / "data/labels/menus.parquet").exists():
         d = pd.read_parquet(f)
         for k, same in pair(d, .08):
             best = {}
             for i, (head, body, dishes) in json.loads(d.got.iloc[k]).items():
+                i = merged.get(i, i)
                 # Calling itself Bosnian in its title and cooking one Bosnian dish, or less talk and more dishes
                 if i in top and (head and dishes >= 1 or body >= 2 and dishes >= 2 or body and dishes >= 3 or dishes >= 5):
                     best.setdefault(top[i], []).append((4 * bool(head) + min(body, 4) + dishes, i))
@@ -232,11 +240,20 @@ def main():
     rest["metro"] = tracts.geoid.str[:5].map(CBSA).to_numpy()[near]
     global TRACTS, REST, REACHES
     TRACTS, REST, REACHES = tracts, rest, reach_of(tracts, rest)  # shared with the worker processes
-    jobs = []
+    jobs, by = [], {c["id"]: c for c in cfg}
+    for c in cfg:
+        for p in c.get("parts", []):
+            p["hit"] = matches({**p, "also_in": {}}, rest)
+    # Places tagged only African could belong to several categories. Each gets a share, by which of their communities lives nearby
+    pools = {}
+    for c in cfg:
+        if "shared_tags" in c:
+            kin = [by[i] for i in c["shared_with"]]
+            owned = np.logical_or.reduce([p["hit"] for q in kin for p in q.get("parts", [])] + [matches(q, rest) & bool(q["name_pattern"]) for q in kin])
+            pools[c["id"]] = matches({"id": "", "name_pattern": "", "no_labels": True, "restaurant_tags": c["shared_tags"]}, rest) & ~owned, \
+                sorted({x for q in kin for y in (q, *q.get("parts", [])) for x in columns(y, "group")})
     for c in cfg:
         parts = c.get("parts", [])
-        for p in parts:
-            p["hit"] = matches({**p, "also_in": {}}, rest)
         hit, own = matches(c, rest), c["community"]
         # Styles (ramen, Sichuan) sit inside the category already. Groups (Lao, Pakistani) add to it
         for p in parts:
@@ -244,8 +261,13 @@ def main():
                 hit |= p["hit"]
             if not c.get("supply_only"):
                 c["community"] = c["community"] + p.get("community", [])
+        pool, kin = pools.get(c["id"], (None, None))
+        if not parts and hit.sum() < FEW:  # too few to count on, and nothing wider to lean on
+            c["estimate"], c["hit"] = f"Only {int(hit.sum())} US restaurants we found are {c['name']}, so this is an estimate.", hit
+        if pool is not None:
+            c["hit"], c["pool"], c["kin"], c["pool_kin"] = hit, pool, kin, kin
         # American food is styles, not peoples, so its map compares restaurants only
-        jobs.append((c, hit, [{**p, "community": []} for p in parts] if c.get("supply_only") else parts))
+        jobs.append((c, hit if pool is None else hit | pool, [{**p, "community": []} for p in parts] if c.get("supply_only") else parts))
         for p in parts:
             if "also_in" in p:  # only on its own map, so it doesn't swamp the category's
                 p = {**p, "hit": matches(p, rest)}
@@ -253,11 +275,15 @@ def main():
             if "loose_pattern" in p:  # any seafood boil can be Viet-Cajun, and it likely is in a Vietnamese neighborhood
                 use = p["hit"] | rest.name.fillna("").str.contains(p["loose_pattern"], case=False, regex=True).to_numpy()
                 q["kin"] = ["=people"]
-            elif p["hit"].sum() < (SOME if c.get("group") and columns(q) and not q.get("wider") else FEW):
+            elif p["hit"].sum() < (SOME if c.get("group") and columns(q) and not q.get("wider") and not q.get("supply_only") else FEW):
                 if columns(q) and not q.get("wider"):
                     # Restaurants that already belong to a sister cuisine aren't up for grabs
                     taken = np.logical_or.reduce([x["hit"] for x in parts if x is not p] or [np.zeros(len(rest), bool)])
                     use = p["hit"] | hit & ~taken
+                    if pool is not None:
+                        use, q["pool"], q["pool_kin"] = use | pool, pool, kin
+                    if "borrows" in p:  # most Eritrean places call themselves Ethiopian
+                        use = use | np.logical_or.reduce([x["hit"] for x in parts if x["id"] in p["borrows"]])
                     if (use & ~p["hit"]).sum() < 40:  # nearly everything here already has an owner, so borrow from sisters too
                         use = p["hit"] | hit
                     q["kin"] = sorted({x for y in (c, *parts) for x in columns({"community": y.get("community", [])}, "group")} | {f"L_{p['id']}"} & set(tracts.columns))
@@ -360,8 +386,10 @@ def build(c, tracts, rest, hit, parts=()):
         # so each one counts by how much of the area's Eastern European community comes from this one country
         # A community that is 5% of everyone nearby counts as a neighborhood of its own
         wider = tracts["B01003_001E"] * .05 if c["kin"] == ["=people"] else tracts[c["kin"]].sum(axis=1)
-        here = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[tracts[columns(c, "group")].sum(axis=1), wider], xyz(mine.lat, mine.lon), np.full(len(mine), 6.0))
-        mine["w"] = np.where(mine.named, 1.0, LIKELY * np.clip(here[:, 0] / np.maximum(here[:, 1], 50), 0, 1))
+        pooled = tracts[c.get("pool_kin", [])].sum(axis=1)
+        here = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[tracts[list(dict.fromkeys(columns(c, "group")))].sum(axis=1), wider, pooled], xyz(mine.lat, mine.lon), np.full(len(mine), 6.0))
+        among = np.where(c["pool"][hit], here[:, 2], here[:, 1]) if "pool" in c else here[:, 1]
+        mine["w"] = np.where(mine.named, 1.0, LIKELY * np.clip(here[:, 0] / np.maximum(among, 50), 0, 1))
     for p in parts:
         mine[p["id"]] = p["hit"][hit]
     group, born = columns(c, "group"), columns(c, "born")

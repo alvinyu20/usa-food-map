@@ -34,11 +34,11 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
         "central-asian": "Kabuli palaw", "afghan": "Kabuli palaw", "uzbek": "Samsa (food)", "middle-eastern": "Hummus",
         "lebanese": "Tabbouleh", "syrian": "Muhammara", "palestinian": "Maqluba", "yemeni": "Saltah",
         "persian": "Ghormeh sabzi", "turkish": "Lahmacun", "israeli": "Shakshouka", "egyptian": "Koshary",
-        "moroccan": "Tajine", "armenian": "Khorovats", "ethiopian-and-eritrean": "Injera", "ethiopian": "Doro wat",
-        "other-african": "Jollof rice", "nigerian": "Jollof rice", "senegalese-and-gambian": "Yassa (food)", "ghanaian": "Waakye",
+        "moroccan": "Tajine", "armenian": "Khorovats", "north-african": "Tajine", "georgian-armenian-and-azerbaijani": "Khachapuri", "ethiopian-and-east-african": "Injera", "ethiopian": "Doro wat",
+        "west-and-central-african": "Jollof rice", "nigerian": "Jollof rice", "senegalese-and-gambian": "Yassa (food)", "ghanaian": "Waakye",
         "italian": "Lasagna", "neapolitan": "Neapolitan pizza", "greek": "Greek salad",
         "french": "Steak frites", "spanish": "Paella", "portuguese": "Pastel de nata",
-        "british-german-and-nordic": "Fish and chips", "german": "Bratwurst", "british": "Fish and chips", "irish": "Irish stew",
+        "british-and-irish": "Fish and chips", "german-and-northern-european": "Bratwurst", "german": "Bratwurst", "british": "Fish and chips", "irish": "Irish stew",
         "scandinavian-and-finnish": "Gravlax", "austrian-and-swiss": "Wiener schnitzel", "eastern-european": "Borscht", "polish": "Pierogi",
         "ukrainian": "Borscht", "russian": "Pelmeni", "hungarian": "Goulash", "czech-and-slovak": "Svíčková",
         "georgian": "Khachapuri", "jewish-deli": "Pastrami on rye", "mexican": "Taco", "oaxacan": "Tlayuda",
@@ -50,7 +50,7 @@ HERO = {"chinese": "Mapo tofu", "korean": "Bibimbap", "vietnamese": "Cơm tấm"
         "haitian": "Griot (food)", "trinidadian": "Doubles (food)", "bajan-and-eastern-caribbean": "Cou-cou", "pacific": "Kokoda (dish)",
         "hawaiian": "Poke (dish)", "chinese-american": "General Tso's chicken", "japanese-american": "Teriyaki", "american": "Spare ribs", "soul-food": "Mac and cheese", "cajun-and-creole": "Gumbo",
         "kurdish": "Dolma", "iraqi": "Masgouf", "jordanian": "Mansaf", "gulf-and-saudi": "Kabsa",
-        "uyghur": "Dapanji", "mongolian": "Buuz", "kazakh-and-kyrgyz": "Beshbarmak", "azerbaijani": "Qutab",
+        "uyghur": "Dapanji", "mongolian": "Buuz", "azerbaijani": "Qutab",
         "algerian-and-tunisian": "Chorba", "eritrean": "Zigni", "somali": "Sambusa", "sudanese": "Ful medames",
         "kenyan-and-east-african": "Ugali", "ivorian-guinean-and-malian": "Attiéké", "liberian-and-sierra-leonean": "Groundnut stew", "cameroonian": "Ndolé",
         "congolese": "Saka-saka", "cape-verdean": "Cachupa", "south-african": "Bobotie", "sicilian": "Arancini",
@@ -83,7 +83,7 @@ NAMED = {k: v for v, ks in {
     "vi": "vietnamese hue-and-central-vietnamese northern-vietnamese southern-vietnamese", "tl": "filipino", "ilo": "ilocano", "ceb": "visayan", "hmn": "hmong",
     "id": "indonesian", "ms": "malaysian", "hi": "indian mughlai-and-awadhi", "ne": "nepali", "mr": "mumbai-and-maharashtrian", "kok": "goan-and-konkani", "pa": "punjabi-and-north-indian",
     "bn": "bangladeshi bengali", "gu": "gujarati", "ta": "tamil-and-chettinad", "te": "telugu-andhra-and-hyderabadi", "ml": "kerala", "kn": "karnataka-and-udupi", "si": "sri-lankan",
-    "ur": "pakistani", "bo": "tibetan", "dz": "bhutanese", "fa": "persian afghan", "ckb": "kurdish", "ug": "uyghur", "uz": "uzbek", "kk": "kazakh-and-kyrgyz", "mn": "mongolian",
+    "ur": "pakistani", "bo": "tibetan", "dz": "bhutanese", "fa": "persian afghan", "ckb": "kurdish", "ug": "uyghur", "mn": "mongolian",
     "ar": "algerian-and-tunisian egyptian gulf-and-saudi iraqi jordanian lebanese moroccan palestinian sudanese syrian yemeni", "he": "israeli", "tr": "turkish", "az": "azerbaijani", "hy": "armenian", "ka": "georgian",
     "am": "ethiopian", "ti": "eritrean", "so": "somali", "sw": "kenyan-and-east-african", "af": "south-african", "fr": "french cajun-and-creole cameroonian congolese ivorian-guinean-and-malian senegalese-and-gambian", "ht": "haitian",
     "es": "argentine bolivian chifa-and-nikkei chilean colombian cuban dominican ecuadorian guatemalan guerrero honduran jaliscan mexican mexico-city michoacan nicaraguan northern-and-norteno oaxacan peruvian pueblan puerto-rican salvadoran sinaloan-and-mariscos sonoran spanish venezuelan veracruz yucatecan",
@@ -103,7 +103,8 @@ CRAVINGS = {
     "Fried and crispy": "General Tso's chicken|Orange chicken|Egg roll|Crab rangoon|Cashew chicken|Laziji|Shengjian mantou|Stinky tofu|Chai tow kway|Ngo hiang|Taiwanese fried chicken|Tempura|Tonkatsu|Karaage|Kushikatsu|Agedashi dofu|Korean fried chicken|Yangnyeom chicken|Padak|Pajeon|Kkanpunggi|Tangsuyuk|Chả giò|Bánh xèo|Lumpiang Shanghai|Sisig|Bagnet|Samosa|Panipuri|Sel roti|Sha phaley|Kerala beef fry|Gobi manchurian|Chilli chicken|Kibbeh|Schnitzel|Wiener schnitzel|Patatas bravas|Fish and chips|Milanesa|Empanada|Griot (food)|Fried chicken|Vigorón|Falafel|Samsa (food)|Khuushuur|Brik|Sambusa|Akara|Kelewele|Alloco|Arancini|Pizza fritta|Carciofi alla giudia|Chicken parmesan|Spanakopita|Croquette|Smažený sýr|Lángos|Chicken Kiev|Pirozhki|Potato pancake|Carnitas|Nachos|Pollo con tajadas|Fry jack|Coxinha|Acarajé|Tequeño|Tostones|Alcapurria|Vaca frita|Chicharrón|Pholourie|Conch fritter|French fries|Rösti|Fish taco|Silpancho|Tahdig|Banitsa|Tebasaki|Misokatsu|Takoyaki|Chicken nanban|Gamja-jeon|Bindae-tteok",
     "Sweet": "Fortune cookie|Tanghulu|Bubble tea|Red tortoise cake|Vietnamese iced coffee|Egg coffee|Mango sticky rice|Halo-halo|Cendol|Kaya toast|Masala chai|Pitha|Puran poli|Mysore pak|Rasgulla|Mishti doi|Bebinca|Knafeh|Pastel de nata|Kolach (cake)|Croissant|Baklava|Baursak|Loukoumades|Tiramisu|Cannoli|Crêpe|Churro|Basque cheesecake|Sticky toffee pudding|Cinnamon roll|Apple strudel|Belgian waffle|Pannenkoek|Stroopwafel|Pączki|Kürtőskalács|Papanași|Tufahija|Churchkhela|Mandazi|Melktert|Uchepo|Sopaipilla|Biscochito|Picarones|Brigadeiro|Alfajor|Torta frita|Flan|Tembleque|Habichuelas con dulce|Guava duff|Shave ice|Malasada|Haupia|Pavlova (dessert)|Lamington|Beignet|Sweet potato pie|Candied sweet potatoes|Yatsuhashi|Momiji manjū|Sata andagi|Ssiat hotteok|Omegi-tteok|Suspiro de limeña|Romeu e Julieta|Açaí na tigela|Sfogliatella|Banana pudding",
 }
-MOVED = {"indian-and-south-asian": "indian", "spanish-and-portuguese": "spanish"}
+MOVED = {"indian-and-south-asian": "indian", "spanish-and-portuguese": "spanish", "ethiopian-and-eritrean": "ethiopian-and-east-african", "other-african": "west-and-central-african",
+         "british-german-and-nordic": "german-and-northern-european", "kazakh-and-kyrgyz": "uzbek"}  # app.js has the same list
 INDEX = {c["id"]: c for c in read("data/map/index.json")}
 PHOTOS = read("data/pages/photos.json")
 PAGES = guides.load()

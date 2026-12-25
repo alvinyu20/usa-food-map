@@ -258,22 +258,25 @@
  "quiet": [
   "american",
   "british",
-  "british-german-and-nordic",
+  "british-and-irish",
   "burmese-cambodian-and-lao",
   "central-american",
   "central-asian",
   "cuban-puerto-rican-and-dominican",
   "eastern-european",
-  "ethiopian-and-eritrean",
+  "ethiopian-and-east-african",
+  "georgian-armenian-and-azerbaijani",
+  "german-and-northern-european",
   "irish",
   "italian",
   "jamaican-haitian-and-trinidadian",
   "malaysian-singaporean-and-indonesian",
   "middle-eastern",
-  "other-african",
+  "north-african",
   "other-south-american",
   "other-south-asian",
   "pacific",
-  "scandinavian-and-finnish"
+  "scandinavian-and-finnish",
+  "west-and-central-african"
  ]
 }

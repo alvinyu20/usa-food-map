@@ -56,7 +56,6 @@ tibetan | Tibet | 30, 91
 afghan | Afghanistan | 34.3, 67
 uzbek | Uzbekistan | 40.2, 66.6
 uyghur | Xinjiang | 40.6, 82
-kazakh-and-kyrgyz | Kazakhstan | 46, 72
 mongolian | Mongolia | 47, 104
 lebanese | Lebanon | 33.9, 35.7
 syrian | Syria | 35, 38

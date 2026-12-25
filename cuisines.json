@@ -160,7 +160,8 @@
      "speaks": [
       "Min Nan Chinese"
      ],
-     "who": "Hokkien (Min Nan) speakers"
+     "who": "Hokkien (Min Nan) speakers",
+     "not": "cajun"
     },
     {
      "id": "teochew",
@@ -280,7 +281,8 @@
      "name_pattern": "okinawan|okinawa soba|\\bhabuya|champuru|\\bshisa\\b.*(?:izakaya|soba)",
      "ancestry": [
       "Okinawan"
-     ]
+     ],
+     "not": "karate"
     }
    ]
   },
@@ -685,7 +687,8 @@
      "restaurant_tags": [
       "laotian_restaurant"
      ],
-     "name_pattern": "\\blao\\b|laos|laotian|vientiane"
+     "name_pattern": "\\blao\\b|laos|laotian|vientiane",
+     "not": "\\blao (?:sze|si|hu|ma|peking|wang|beijing|bei|tan|gan|jie|die|li|you|che|zi|cai|shan|fang|dong|xi|chang|cheng|guan|zhang|ba|di|jia|tu|chuan|sheng|shanghai|inc|ocean|zao|pan|da|ban|bai|lao)\\b|hot ?pot|pickleball|sichuan|szechuan|bubble|dumpling|\\blao (?:fu|yu|tie|wen)"
     },
     {
      "id": "hmong",
@@ -1000,7 +1003,8 @@
       "nepalese_restaurant",
       "=himalayan_restaurant"
      ],
-     "name_pattern": "nepal|himalaya|kathmandu|everest|sherpa|\\bmomo\\b"
+     "name_pattern": "nepal|himalaya|kathmandu|everest|sherpa|\\bmomo\\b",
+     "not": "momo'?s\\b(?!.*(?:nepal|tibet|himal|curry|dumpling))|momo.*(?:sushi|ramen|pizza|hibachi|japan|korean|boba|tea\\b|noodle|navy yard|cake|taco|poke|bbq)|(?:sushi|ramen|hibachi|izakaya).*momo|momo no|wine|cattle"
     },
     {
      "id": "sri-lankan",
@@ -1113,13 +1117,13 @@
     },
     {
      "id": "uzbek",
-     "name": "Uzbek",
+     "name": "Uzbek, Kazakh and Kyrgyz",
      "dishes": [
       "plov",
       "samsa",
       "lagman"
      ],
-     "born_in": "Uzbekistan",
+     "born_in": "Uzbekistan or Kazakhstan",
      "community": [
       {
        "column": "B02018_031E",
@@ -1130,12 +1134,24 @@
        "column": "B05006_066E",
        "label_ends_with": "!!Uzbekistan",
        "kind": "born"
+      },
+      {
+       "column": "B02018_030E",
+       "label_ends_with": "!!Kazakh",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_062E",
+       "label_ends_with": "!!Kazakhstan",
+       "kind": "born"
       }
      ],
      "restaurant_tags": [
       "uzbek_restaurant"
      ],
-     "name_pattern": "uzbek|samarkand|tashkent|bukhara|\\bplov"
+     "name_pattern": "uzbek|samarkand|tashkent|bukhara|\\bplov|kazakh|kyrgyz|bishkek|almaty|nomad.*(?:kazakh|kyrgyz)",
+     "short": "Uzbek and Kazakh",
+     "not": "indian|plovdiv"
     },
     {
      "id": "uyghur",
@@ -1150,29 +1166,6 @@
      ],
      "name_pattern": "uyghur|uighur|uygur|xinjiang",
      "supply_only": "The Census doesn't count Uyghurs separately, so this map is scored on restaurants alone."
-    },
-    {
-     "id": "kazakh-and-kyrgyz",
-     "name": "Kazakh and Kyrgyz",
-     "dishes": [
-      "beshbarmak",
-      "kuurdak"
-     ],
-     "born_in": "Kazakhstan",
-     "community": [
-      {
-       "column": "B02018_030E",
-       "label_ends_with": "!!Kazakh",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_062E",
-       "label_ends_with": "!!Kazakhstan",
-       "kind": "born"
-      }
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "kazakh|kyrgyz|bishkek|almaty|nomad.*(?:kazakh|kyrgyz)"
     },
     {
      "id": "mongolian",
@@ -1218,7 +1211,7 @@
     "falafel_restaurant"
    ],
    "name_pattern": "",
-   "note": "Includes North Africa and the southern Caucasus. Places tagged only Mediterranean are not counted.",
+   "note": "Places tagged only Mediterranean are not counted.",
    "parts": [
     {
      "id": "lebanese",
@@ -1288,7 +1281,8 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "palestin|jerusalem|nablus|ramallah|al ?quds"
+     "name_pattern": "palestin|jerusalem|nablus|ramallah|al ?quds",
+     "not": "taqueria|tienda|panaderia"
     },
     {
      "id": "jordanian",
@@ -1401,59 +1395,6 @@
      "name_pattern": "saudi|kabsa|riyadh|kuwait|qatar|arabian"
     },
     {
-     "id": "persian",
-     "name": "Persian (Iranian)",
-     "short": "Persian",
-     "dishes": [
-      "ghormeh sabzi",
-      "tahdig",
-      "kebabs"
-     ],
-     "born_in": "Iran",
-     "community": [
-      {
-       "column": "B02024_041E",
-       "label_ends_with": "!!Iranian",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_061E",
-       "label_ends_with": "!!Iran",
-       "kind": "born"
-      }
-     ],
-     "restaurant_tags": [
-      "persian_restaurant"
-     ],
-     "name_pattern": "persia|\\biran|tehran|shiraz"
-    },
-    {
-     "id": "turkish",
-     "name": "Turkish",
-     "dishes": [
-      "iskender",
-      "lahmacun",
-      "pide"
-     ],
-     "born_in": "Turkey",
-     "community": [
-      {
-       "column": "B02024_033E",
-       "label_ends_with": "!!Turkish",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_090E",
-       "label_ends_with": "!!Turkey",
-       "kind": "born"
-      }
-     ],
-     "restaurant_tags": [
-      "turkish_restaurant"
-     ],
-     "name_pattern": "turkish|istanbul|anatolia|\\bdoner|bosphorus|ankara|antalya"
-    },
-    {
      "id": "kurdish",
      "name": "Kurdish",
      "dishes": [
@@ -1495,76 +1436,108 @@
       "israeli_restaurant"
      ],
      "name_pattern": "israeli\\b|tel aviv|\\btlv\\b|sabich|shakshuka"
+    }
+   ],
+   "group": true
+  },
+  {
+   "id": "persian",
+   "name": "Persian",
+   "dishes": [
+    "chelow kabab",
+    "ghormeh sabzi",
+    "tahdig"
+   ],
+   "born_in": "Iran",
+   "community": [
+    {
+     "column": "B02024_041E",
+     "label_ends_with": "!!Iranian",
+     "kind": "group"
     },
     {
-     "id": "egyptian",
-     "name": "Egyptian",
+     "column": "B05006_061E",
+     "label_ends_with": "!!Iran",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "persian_restaurant"
+   ],
+   "name_pattern": "persia|\\biran|tehran|shiraz",
+   "region": "Middle East"
+  },
+  {
+   "id": "turkish",
+   "name": "Turkish",
+   "dishes": [
+    "lahmacun",
+    "Iskender kebab",
+    "baklava"
+   ],
+   "born_in": "Turkey",
+   "community": [
+    {
+     "column": "B02024_033E",
+     "label_ends_with": "!!Turkish",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_090E",
+     "label_ends_with": "!!Turkey",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "turkish_restaurant"
+   ],
+   "name_pattern": "turkish|istanbul|anatolia|\\bdoner|bosphorus|ankara|antalya",
+   "region": "Middle East"
+  },
+  {
+   "id": "georgian-armenian-and-azerbaijani",
+   "name": "Georgian, Armenian and Azerbaijani",
+   "region": "Middle East",
+   "dishes": [
+    "khachapuri",
+    "khinkali",
+    "khorovats",
+    "dolma"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "shared_tags": [
+    "=middle_eastern_restaurant"
+   ],
+   "shared_with": [
+    "middle-eastern",
+    "persian",
+    "turkish",
+    "north-african",
+    "georgian-armenian-and-azerbaijani"
+   ],
+   "note": "Places tagged only Middle Eastern are shared out by who lives nearby.",
+   "parts": [
+    {
+     "id": "georgian",
+     "name": "Georgian",
      "dishes": [
-      "koshari",
-      "ful",
-      "molokhia"
+      "khachapuri",
+      "khinkali"
      ],
-     "born_in": "Egypt",
      "community": [
       {
-       "column": "B02024_040E",
-       "label_ends_with": "!!Egyptian",
+       "column": "B05006_082E",
+       "label_ends_with": "!!Georgia",
        "kind": "group"
-      },
-      {
-       "column": "B05006_112E",
-       "label_ends_with": "!!Egypt",
-       "kind": "born"
       }
      ],
      "restaurant_tags": [
-      "egyptian_restaurant"
+      "georgian_restaurant"
      ],
-     "name_pattern": "egypt|cairo|koshar|alexandria\\b.*(?:egypt)"
-    },
-    {
-     "id": "moroccan",
-     "name": "Moroccan",
-     "dishes": [
-      "tagine",
-      "couscous",
-      "pastilla"
-     ],
-     "born_in": "Morocco",
-     "community": [
-      {
-       "column": "B02024_046E",
-       "label_ends_with": "!!Moroccan",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_113E",
-       "label_ends_with": "!!Morocco",
-       "kind": "born"
-      }
-     ],
-     "restaurant_tags": [
-      "moroccan_restaurant"
-     ],
-     "name_pattern": "morocc|marrakes|casablanca|\\btagine"
-    },
-    {
-     "id": "algerian-and-tunisian",
-     "name": "Algerian and Tunisian",
-     "dishes": [
-      "couscous",
-      "brik",
-      "chorba"
-     ],
-     "community": [
-      {
-       "column": "B05006_111E",
-       "label_ends_with": "!!Algeria",
-       "kind": "group"
-      }
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "algeria|tunisia|\\btunis\\b|\\balger"
+     "name_pattern": "khachapuri|khinkal|tbilisi|georgian (?:cuisine|restaurant|bakery|house|kitchen)"
     },
     {
      "id": "armenian",
@@ -1616,18 +1589,29 @@
    "group": true
   },
   {
-   "id": "ethiopian-and-eritrean",
-   "name": "Ethiopian and Eritrean",
+   "id": "ethiopian-and-east-african",
+   "name": "Ethiopian and East African",
    "region": "Africa",
    "dishes": [
     "injera",
     "doro wat",
-    "coffee ceremony"
+    "coffee ceremony",
+    "sambusa"
    ],
    "born_in": "one of these countries",
    "community": [],
-   "restaurant_tags": [],
+   "restaurant_tags": [
+    "=east_african_restaurant"
+   ],
    "name_pattern": "",
+   "shared_tags": [
+    "=african_restaurant"
+   ],
+   "shared_with": [
+    "west-and-central-african",
+    "ethiopian-and-east-african"
+   ],
+   "note": "Places tagged only African are shared out by who lives nearby.",
    "parts": [
     {
      "id": "ethiopian",
@@ -1677,30 +1661,11 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "eritrea|asmara|massawa"
-    }
-   ],
-   "group": true
-  },
-  {
-   "id": "other-african",
-   "name": "African",
-   "region": "Africa",
-   "dishes": [
-    "jollof rice",
-    "peanut stew",
-    "suya"
-   ],
-   "born_in": "one of these countries",
-   "community": [],
-   "restaurant_tags": [
-    "=african_restaurant",
-    "=west_african_restaurant",
-    "=east_african_restaurant"
-   ],
-   "name_pattern": "",
-   "note": "Many places are tagged only African, so they count for the category but not for one country.",
-   "parts": [
+     "name_pattern": "eritrea|asmara|massawa",
+     "borrows": [
+      "ethiopian"
+     ]
+    },
     {
      "id": "somali",
      "name": "Somali",
@@ -1751,7 +1716,7 @@
     },
     {
      "id": "kenyan-and-east-african",
-     "name": "Kenyan and East African",
+     "name": "Kenyan, Tanzanian and Ugandan",
      "dishes": [
       "nyama choma",
       "ugali",
@@ -1771,8 +1736,38 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "kenya|nairobi|swahili|east africa|tanzania|uganda|zanzibar"
-    },
+     "name_pattern": "kenya|nairobi|swahili|east africa|tanzania|uganda|zanzibar",
+     "short": "Kenyan and Tanzanian",
+     "not": "soul fusion|coffee|pub\\b|eritrea|ethiopia|kenya's (?:keto|family)|kenyatta|billiard|grits|zoo"
+    }
+   ],
+   "group": true
+  },
+  {
+   "id": "west-and-central-african",
+   "name": "West and Central African",
+   "region": "Africa",
+   "dishes": [
+    "jollof rice",
+    "fufu",
+    "suya",
+    "peanut stew"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [
+    "=west_african_restaurant"
+   ],
+   "name_pattern": "",
+   "shared_tags": [
+    "=african_restaurant"
+   ],
+   "shared_with": [
+    "west-and-central-african",
+    "ethiopian-and-east-african"
+   ],
+   "note": "Places tagged only African are shared out by who lives nearby.",
+   "parts": [
     {
      "id": "nigerian",
      "name": "Nigerian",
@@ -1797,7 +1792,8 @@
      "restaurant_tags": [
       "nigerian_restaurant"
      ],
-     "name_pattern": "nigeria|\\blagos\\b(?! azul)|naija|\\bsuya\\b|jollof|\\bbuka\\b|\\babuja"
+     "name_pattern": "nigeria|\\blagos\\b(?! azul)|naija|\\bsuya\\b|jollof|\\bbuka\\b|\\babuja",
+     "not": "\\b(?:los|de los|tres) lagos|lagos (?:mexican|taqueria|bakery)|taqueria|mexican|\\blagos (?:bar|pizza)|(?:delos|burritos|taco) lagos"
     },
     {
      "id": "ghanaian",
@@ -1890,6 +1886,29 @@
      "name_pattern": "liberia|monrovia|sierra leone|freetown"
     },
     {
+     "id": "cape-verdean",
+     "name": "Cape Verdean",
+     "dishes": [
+      "cachupa",
+      "pastel"
+     ],
+     "born_in": "Cape Verde",
+     "community": [
+      {
+       "column": "B04006_074E",
+       "label_ends_with": "!!Cape Verdean",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_120E",
+       "label_ends_with": "!!Cabo Verde",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "cape verde|cabo verde|cachupa"
+    },
+    {
      "id": "cameroonian",
      "name": "Cameroonian",
      "dishes": [
@@ -1936,58 +1955,138 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "congo\\b|congolese|kinshasa"
-    },
+    }
+   ],
+   "group": true
+  },
+  {
+   "id": "north-african",
+   "name": "North African",
+   "region": "Africa",
+   "dishes": [
+    "tagine",
+    "couscous",
+    "koshari",
+    "harira"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [
+    "=north_african_restaurant"
+   ],
+   "name_pattern": "",
+   "shared_tags": [
+    "=middle_eastern_restaurant"
+   ],
+   "shared_with": [
+    "middle-eastern",
+    "persian",
+    "turkish",
+    "north-african",
+    "georgian-armenian-and-azerbaijani"
+   ],
+   "note": "Places tagged only Middle Eastern are shared out by who lives nearby.",
+   "parts": [
     {
-     "id": "cape-verdean",
-     "name": "Cape Verdean",
+     "id": "moroccan",
+     "name": "Moroccan",
      "dishes": [
-      "cachupa",
-      "pastel"
+      "tagine",
+      "couscous",
+      "pastilla"
      ],
-     "born_in": "Cape Verde",
+     "born_in": "Morocco",
      "community": [
       {
-       "column": "B04006_074E",
-       "label_ends_with": "!!Cape Verdean",
+       "column": "B02024_046E",
+       "label_ends_with": "!!Moroccan",
        "kind": "group"
       },
       {
-       "column": "B05006_120E",
-       "label_ends_with": "!!Cabo Verde",
-       "kind": "born"
-      }
-     ],
-     "restaurant_tags": [],
-     "name_pattern": "cape verde|cabo verde|cachupa"
-    },
-    {
-     "id": "south-african",
-     "name": "South African",
-     "dishes": [
-      "bobotie",
-      "biltong",
-      "bunny chow"
-     ],
-     "born_in": "South Africa",
-     "community": [
-      {
-       "column": "B04006_083E",
-       "label_ends_with": "!!South African",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_117E",
-       "label_ends_with": "!!South Africa",
+       "column": "B05006_113E",
+       "label_ends_with": "!!Morocco",
        "kind": "born"
       }
      ],
      "restaurant_tags": [
-      "south_african_restaurant"
+      "moroccan_restaurant"
      ],
-     "name_pattern": "south africa|\\bbraai|biltong|cape town|peri[ -]?peri"
+     "name_pattern": "morocc|marrakes|casablanca|\\btagine"
+    },
+    {
+     "id": "egyptian",
+     "name": "Egyptian",
+     "dishes": [
+      "koshari",
+      "ful",
+      "molokhia"
+     ],
+     "born_in": "Egypt",
+     "community": [
+      {
+       "column": "B02024_040E",
+       "label_ends_with": "!!Egyptian",
+       "kind": "group"
+      },
+      {
+       "column": "B05006_112E",
+       "label_ends_with": "!!Egypt",
+       "kind": "born"
+      }
+     ],
+     "restaurant_tags": [
+      "egyptian_restaurant"
+     ],
+     "name_pattern": "egypt|cairo|koshar|alexandria\\b.*(?:egypt)"
+    },
+    {
+     "id": "algerian-and-tunisian",
+     "name": "Algerian and Tunisian",
+     "dishes": [
+      "couscous",
+      "brik",
+      "chorba"
+     ],
+     "community": [
+      {
+       "column": "B05006_111E",
+       "label_ends_with": "!!Algeria",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [],
+     "name_pattern": "algeria|tunisia|\\btunis\\b|\\balger"
     }
    ],
    "group": true
+  },
+  {
+   "id": "south-african",
+   "name": "South African",
+   "dishes": [
+    "bobotie",
+    "bunny chow",
+    "biltong"
+   ],
+   "born_in": "South Africa",
+   "community": [
+    {
+     "column": "B04006_083E",
+     "label_ends_with": "!!South African",
+     "kind": "group"
+    },
+    {
+     "column": "B05006_117E",
+     "label_ends_with": "!!South Africa",
+     "kind": "born"
+    }
+   ],
+   "restaurant_tags": [
+    "south_african_restaurant"
+   ],
+   "name_pattern": "south africa|\\bbraai|biltong|cape town|bunny chow|\\bjozi",
+   "region": "Africa",
+   "not": "peri[ -]?peri|nigerian|madina"
   },
   {
    "id": "italian",
@@ -2195,47 +2294,21 @@
    "name_pattern": "portug|lisbo|\\bporto\\b|bacalha"
   },
   {
-   "id": "british-german-and-nordic",
-   "name": "Northern European",
+   "id": "british-and-irish",
+   "name": "British and Irish",
    "region": "Europe",
    "dishes": [
     "fish and chips",
-    "bratwurst",
-    "swedish meatballs"
+    "meat pies",
+    "Irish stew"
    ],
    "born_in": "one of these countries",
    "community": [],
    "restaurant_tags": [],
    "name_pattern": "",
    "note": "Most Irish and British food is in pubs, which are not counted.",
+   "supply_only": "British and Irish ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone.",
    "parts": [
-    {
-     "id": "german",
-     "name": "German",
-     "dishes": [
-      "schnitzel",
-      "sausages",
-      "pretzels"
-     ],
-     "born_in": "Germany",
-     "community": [
-      {
-       "column": "B02024_015E",
-       "label_ends_with": "!!German",
-       "kind": "group"
-      },
-      {
-       "column": "B05006_017E",
-       "label_ends_with": "!!Germany",
-       "kind": "born"
-      }
-     ],
-     "restaurant_tags": [
-      "german_restaurant"
-     ],
-     "name_pattern": "german\\b|bavaria|schnitzel|biergarten|munich",
-     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
-    },
     {
      "id": "british",
      "name": "British",
@@ -2284,41 +2357,51 @@
      ],
      "name_pattern": "\\birish",
      "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
-    },
+    }
+   ],
+   "group": true
+  },
+  {
+   "id": "german-and-northern-european",
+   "name": "German and Northern European",
+   "region": "Europe",
+   "dishes": [
+    "bratwurst",
+    "schnitzel",
+    "swedish meatballs",
+    "waffles"
+   ],
+   "born_in": "one of these countries",
+   "community": [],
+   "restaurant_tags": [],
+   "name_pattern": "",
+   "supply_only": "German and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone.",
+   "parts": [
     {
-     "id": "scandinavian-and-finnish",
-     "name": "Scandinavian and Finnish",
+     "id": "german",
+     "name": "German",
      "dishes": [
-      "smorrebrod",
-      "meatballs",
-      "lefse"
+      "schnitzel",
+      "sausages",
+      "pretzels"
      ],
+     "born_in": "Germany",
      "community": [
       {
-       "column": "B02024_031E",
-       "label_ends_with": "!!Swedish",
+       "column": "B02024_015E",
+       "label_ends_with": "!!German",
        "kind": "group"
       },
       {
-       "column": "B02024_021E",
-       "label_ends_with": "!!Norwegian",
-       "kind": "group"
-      },
-      {
-       "column": "B02024_010E",
-       "label_ends_with": "!!Danish",
-       "kind": "group"
-      },
-      {
-       "column": "B02024_013E",
-       "label_ends_with": "!!Finnish",
-       "kind": "group"
+       "column": "B05006_017E",
+       "label_ends_with": "!!Germany",
+       "kind": "born"
       }
      ],
      "restaurant_tags": [
-      "scandinavian_restaurant"
+      "german_restaurant"
      ],
-     "name_pattern": "scandina|swedish|danish\\b|norwegian|nordic|finnish|smorre|aebleskiver",
+     "name_pattern": "german\\b|bavaria|schnitzel|biergarten|munich",
      "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     },
     {
@@ -2372,9 +2455,44 @@
       "belgian_restaurant"
      ],
      "name_pattern": "belgi(?:um|an)\\b|dutch pancake|pannenkoek|holland house"
+    },
+    {
+     "id": "scandinavian-and-finnish",
+     "name": "Scandinavian and Finnish",
+     "dishes": [
+      "smorrebrod",
+      "meatballs",
+      "lefse"
+     ],
+     "community": [
+      {
+       "column": "B02024_031E",
+       "label_ends_with": "!!Swedish",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_021E",
+       "label_ends_with": "!!Norwegian",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_010E",
+       "label_ends_with": "!!Danish",
+       "kind": "group"
+      },
+      {
+       "column": "B02024_013E",
+       "label_ends_with": "!!Finnish",
+       "kind": "group"
+      }
+     ],
+     "restaurant_tags": [
+      "scandinavian_restaurant"
+     ],
+     "name_pattern": "scandina|swedish|danish\\b|norwegian|nordic|finnish|smorre|aebleskiver",
+     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     }
    ],
-   "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone.",
    "group": true
   },
   {
@@ -2581,7 +2699,8 @@
      "restaurant_tags": [
       "bulgarian_restaurant"
      ],
-     "name_pattern": "bulgaria|macedonia|\\bsofia\\b.*(?:grill|bulg)"
+     "name_pattern": "bulgaria|macedonia|\\bsofia grill|\\bsofia\\b.*bulg",
+     "not": "mexican|remodel|pizza"
     },
     {
      "id": "bosnian",
@@ -2681,25 +2800,6 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "lithuan|latvian|vilnius|\\briga\\b"
-    },
-    {
-     "id": "georgian",
-     "name": "Georgian",
-     "dishes": [
-      "khachapuri",
-      "khinkali"
-     ],
-     "community": [
-      {
-       "column": "B05006_082E",
-       "label_ends_with": "!!Georgia",
-       "kind": "group"
-      }
-     ],
-     "restaurant_tags": [
-      "georgian_restaurant"
-     ],
-     "name_pattern": "khachapuri|khinkal|tbilisi|georgian (?:cuisine|restaurant|bakery|house|kitchen)"
     }
    ],
    "group": true
@@ -2809,7 +2909,7 @@
       "papadzules"
      ],
      "restaurant_tags": [],
-     "name_pattern": "yucat|merida|cochinita|chichen|\\bmayan?\\b"
+     "name_pattern": "yucat|\\bmerida\\b|cochinita|chichen itza|panucho|salbut|papadzul"
     },
     {
      "id": "guerrero",
@@ -3227,7 +3327,8 @@
      "restaurant_tags": [
       "ecuadorian_restaurant"
      ],
-     "name_pattern": "ecuador|\\bquito\\b|guayaquil|encebollado|ambato|cuenca"
+     "name_pattern": "ecuador|\\bquito\\b|guayaquil|encebollado|ambato|cuenca",
+     "not": "quito's|t-quito|barquito"
     },
     {
      "id": "bolivian",
@@ -3279,7 +3380,8 @@
      "restaurant_tags": [
       "argentine_restaurant"
      ],
-     "name_pattern": "argentin|buenos aires|\\bgaucho"
+     "name_pattern": "argentin|buenos aires|\\bgaucho",
+     "not": "brazil|mexican|do sul|fogao"
     },
     {
      "id": "uruguayan-and-paraguayan",
@@ -3303,7 +3405,8 @@
      "restaurant_tags": [
       "uruguayan_restaurant"
      ],
-     "name_pattern": "urugua|\\bparaguay|chivito"
+     "name_pattern": "urugua|\\bparaguay|chivito",
+     "not": "birri|ahogad|taco|torta|mexic|jalisc"
     },
     {
      "id": "chilean",
@@ -3424,7 +3527,7 @@
   },
   {
    "id": "jamaican-haitian-and-trinidadian",
-   "name": "Caribbean",
+   "name": "Jamaican and Caribbean",
    "region": "Latin America and the Caribbean",
    "dishes": [
     "jerk chicken",
@@ -3592,7 +3695,8 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "bahama|\\bconch\\b|nassau.*(?:grill|baham)"
+     "name_pattern": "bahama|conch salad|nassau.*(?:grill|baham)",
+     "not": "tommy|bahama buck|bahama breeze|bahamas breeze|bahama mama|shaved|snow ?cone|snoball|bahama (?:mike|joe|jack|dave|steak)|bahamabreeze|taco bahama|bahama (?:bob|llama|island|club|company|robb)"
     }
    ],
    "group": true
@@ -3632,7 +3736,9 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "samoa|\\btonga|polynesian"
+     "name_pattern": "samoa|\\btonga|polynesian",
+     "not": "chin[ae]|luau|tiki|ramen|sushi|steakhouse|harbor|cantonese|resort|hawaii",
+     "no_labels": true
     },
     {
      "id": "chamorro",
@@ -3949,9 +4055,9 @@
      "restaurant_tags": [
       "jewish_restaurant"
      ],
-     "name_pattern": "jewish|kosher|\\blox\\b.*(?:bagel|deli)|bagels?.*\\blox\\b|knish|matzo|pastrami",
+     "name_pattern": "kosher.*\\bdeli|\\bdeli.*kosher|jewish|\\blox\\b.*(?:bagel|deli)|bagels?.*\\blox\\b|knish|matzo|pastrami",
      "supply_only": "The Census does not ask about religion, so this map is scored on restaurants alone.",
-     "note": "Kosher restaurants of every kind are counted too, because few places are tagged as Jewish delis.",
+     "note": "Kosher places count only when they call themselves a deli.",
      "birthplace": [
       [
        "New York",
@@ -3997,7 +4103,8 @@
       "seafood boil"
      ],
      "restaurant_tags": [],
-     "name_pattern": "(?:viet|asian).*cajun|cajun.*(?:viet|asian)|boiling crab|crawfish.*(?:pho|viet)|(?:pho|viet).*crawfish|\\bla crawfish|crawfish cafe|crawfish (?:&|and|n) noodle|kickin'? crab|hot n juicy", "loose_pattern": "\\bcrawfish\\b|(?:juicy|cajun|red|king|laughing) (?:crab|seafood)|(?:crab|seafood|cajun|shrimp).*\\bboil|\\bboil(?:ing)?\\b.*(?:crab|seafood|cajun|shrimp)",
+     "name_pattern": "(?:viet|asian).*cajun|cajun.*(?:viet|asian)|boiling crab|crawfish.*(?:pho|viet)|(?:pho|viet).*crawfish|\\bla crawfish|crawfish cafe|crawfish (?:&|and|n) noodle|kickin'? crab|hot n juicy",
+     "loose_pattern": "\\bcrawfish\\b|(?:juicy|cajun|red|king|laughing) (?:crab|seafood)|(?:crab|seafood|cajun|shrimp).*\\bboil|\\bboil(?:ing)?\\b.*(?:crab|seafood|cajun|shrimp)",
      "community": [
       {
        "column": "B02018_019E",

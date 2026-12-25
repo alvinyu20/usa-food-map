@@ -503,7 +503,7 @@
 * Habichuelas con dulce|Habichuelas con dulce|Sweet creamed beans for Easter.|003022
 ~ Stewed chicken 011212|Fried salami 000330|Fried fish 010110|Chimi burger 021221|Goat stew 110213|Tostones 000010
 
-@jamaican-haitian-and-trinidadian||Caribbean||The Caribbean beyond Cuba, Puerto Rico and the Dominican Republic. Scotch bonnet heat, thyme, allspice and curry, with African, Indian, French and British threads.
+@jamaican-haitian-and-trinidadian||Jamaican and Caribbean||The Caribbean beyond Cuba, Puerto Rico and the Dominican Republic. Scotch bonnet heat, thyme, allspice and curry, with African, Indian, French and British threads.
 + Jerk (cooking)|Jerk chicken|Allspice, chili and smoke.|311213
 + Jamaican patty|Beef patties|Flaky yellow pastry with spicy filling.|200122
 + Curry goat|Curry goat|Tender, on the bone, with rice and peas.|200223

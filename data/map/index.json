@@ -357,7 +357,7 @@
   ],
   "spot": "monterey-park-ca",
   "in": "Greater Los Angeles",
-  "areas": 111,
+  "areas": 110,
   "est": true,
   "score": 48,
   "metro": "Los Angeles, CA"
@@ -1062,7 +1062,7 @@
   ],
   "spot": "lowell-ma",
   "in": "Greater Boston",
-  "areas": 113,
+  "areas": 108,
   "group": true,
   "score": 83,
   "metro": "Minneapolis, MN"
@@ -1083,7 +1083,7 @@
   ],
   "spot": "indianapolis-in",
   "in": null,
-  "areas": 65,
+  "areas": 62,
   "score": 67,
   "metro": "San Francisco, CA"
  },
@@ -1104,7 +1104,7 @@
   ],
   "spot": "lowell-ma",
   "in": "Greater Boston",
-  "areas": 51,
+  "areas": 47,
   "score": 83,
   "metro": "Boston, MA"
  },
@@ -1125,7 +1125,7 @@
   ],
   "spot": "fresno-ca",
   "in": null,
-  "areas": 96,
+  "areas": 89,
   "score": 55,
   "metro": "Dallas, TX"
  },
@@ -1651,12 +1651,12 @@
   "parent": "other-south-asian",
   "top": [
    "Jackson Heights, NY",
-   "Hamtramck, MI",
+   "Detroit, MI",
    "Buffalo, NY"
   ],
   "spot": "jackson-heights-ny",
   "in": "New York City",
-  "areas": 49,
+  "areas": 48,
   "score": 92,
   "metro": "New York, NY"
  },
@@ -1677,7 +1677,7 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 123,
+  "areas": 113,
   "score": 85,
   "metro": "Dallas, TX"
  },
@@ -1698,7 +1698,7 @@
   ],
   "spot": "staten-island-ny",
   "in": "New York City",
-  "areas": 76,
+  "areas": 72,
   "score": 46,
   "metro": "New York, NY"
  },
@@ -1718,9 +1718,9 @@
   ],
   "spot": "harrisburg-pa",
   "in": null,
-  "areas": 32,
+  "areas": 30,
   "est": true,
-  "score": 41,
+  "score": 40,
   "metro": "Harrisburg, PA"
  },
  {
@@ -1768,8 +1768,8 @@
    },
    {
     "id": "uzbek",
-    "name": "Uzbek",
-    "short": "Uzbek",
+    "name": "Uzbek, Kazakh and Kyrgyz",
+    "short": "Uzbek and Kazakh",
     "dishes": [
      "plov",
      "samsa",
@@ -1785,16 +1785,6 @@
      "hand-pulled laghman",
      "lamb kebabs",
      "big plate chicken"
-    ],
-    "map": true
-   },
-   {
-    "id": "kazakh-and-kyrgyz",
-    "name": "Kazakh and Kyrgyz",
-    "short": "Kazakh and Kyrgyz",
-    "dishes": [
-     "beshbarmak",
-     "kuurdak"
     ],
     "map": true
    },
@@ -1817,9 +1807,9 @@
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 91,
+  "areas": 90,
   "group": true,
-  "score": 81,
+  "score": 82,
   "metro": "New York, NY"
  },
  {
@@ -1845,7 +1835,7 @@
  },
  {
   "id": "uzbek",
-  "name": "Uzbek",
+  "name": "Uzbek, Kazakh and Kyrgyz",
   "region": "Central Asia",
   "dishes": [
    "plov",
@@ -1860,8 +1850,8 @@
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 21,
-  "score": 81,
+  "areas": 26,
+  "score": 82,
   "metro": "New York, NY"
  },
  {
@@ -1886,27 +1876,6 @@
   "metro": "Washington, DC"
  },
  {
-  "id": "kazakh-and-kyrgyz",
-  "name": "Kazakh and Kyrgyz",
-  "region": "Central Asia",
-  "dishes": [
-   "beshbarmak",
-   "kuurdak"
-  ],
-  "parent": "central-asian",
-  "top": [
-   "Brooklyn, NY",
-   "Lake Forest, CA",
-   "Sunny Isles Beach, FL"
-  ],
-  "spot": "brooklyn-ny",
-  "in": "New York City",
-  "areas": 20,
-  "est": true,
-  "score": 35,
-  "metro": "New York, NY"
- },
- {
   "id": "mongolian",
   "name": "Mongolian",
   "region": "Central Asia",
@@ -1917,15 +1886,15 @@
   ],
   "parent": "central-asian",
   "top": [
-   "Buffalo Grove, IL",
    "Arlington, VA",
-   "Harwood Heights, IL"
+   "Buffalo Grove, IL",
+   "Oakland, CA"
   ],
-  "spot": "buffalo-grove-il",
-  "in": "Greater Chicago",
+  "spot": "arlington-va",
+  "in": "Greater Washington, DC",
   "areas": 31,
   "est": true,
-  "score": 35,
+  "score": 36,
   "metro": "San Francisco, CA"
  },
  {
@@ -2015,28 +1984,6 @@
     "map": true
    },
    {
-    "id": "persian",
-    "name": "Persian (Iranian)",
-    "short": "Persian",
-    "dishes": [
-     "ghormeh sabzi",
-     "tahdig",
-     "kebabs"
-    ],
-    "map": true
-   },
-   {
-    "id": "turkish",
-    "name": "Turkish",
-    "short": "Turkish",
-    "dishes": [
-     "iskender",
-     "lahmacun",
-     "pide"
-    ],
-    "map": true
-   },
-   {
     "id": "kurdish",
     "name": "Kurdish",
     "short": "Kurdish",
@@ -2057,73 +2004,18 @@
      "hummus"
     ],
     "map": true
-   },
-   {
-    "id": "egyptian",
-    "name": "Egyptian",
-    "short": "Egyptian",
-    "dishes": [
-     "koshari",
-     "ful",
-     "molokhia"
-    ],
-    "map": true
-   },
-   {
-    "id": "moroccan",
-    "name": "Moroccan",
-    "short": "Moroccan",
-    "dishes": [
-     "tagine",
-     "couscous",
-     "pastilla"
-    ],
-    "map": true
-   },
-   {
-    "id": "algerian-and-tunisian",
-    "name": "Algerian and Tunisian",
-    "short": "Algerian and Tunisian",
-    "dishes": [
-     "couscous",
-     "brik",
-     "chorba"
-    ],
-    "map": true
-   },
-   {
-    "id": "armenian",
-    "name": "Armenian",
-    "short": "Armenian",
-    "dishes": [
-     "khorovats",
-     "lahmajun",
-     "basturma"
-    ],
-    "map": true
-   },
-   {
-    "id": "azerbaijani",
-    "name": "Azerbaijani",
-    "short": "Azerbaijani",
-    "dishes": [
-     "plov",
-     "qutab",
-     "dolma"
-    ],
-    "map": true
    }
   ],
   "top": [
    "Dearborn, MI",
-   "Glendale, CA",
-   "Tarzana, CA"
+   "Sterling Heights, MI",
+   "Bridgeview, IL"
   ],
   "spot": "dearborn-mi",
   "in": "Greater Detroit",
   "areas": 160,
   "group": true,
-  "score": 94,
+  "score": 85,
   "metro": "Detroit, MI"
  },
  {
@@ -2159,13 +2051,13 @@
   "parent": "middle-eastern",
   "top": [
    "Allentown, PA",
-   "Paterson, NJ",
-   "Dearborn, MI"
+   "Brooklyn, NY",
+   "Paterson, NJ"
   ],
   "spot": "allentown-pa",
   "in": null,
-  "areas": 124,
-  "score": 56,
+  "areas": 143,
+  "score": 57,
   "metro": "New York, NY"
  },
  {
@@ -2185,8 +2077,8 @@
   ],
   "spot": "bridgeview-il",
   "in": "Greater Chicago",
-  "areas": 81,
-  "score": 70,
+  "areas": 96,
+  "score": 71,
   "metro": "Chicago, IL"
  },
  {
@@ -2201,13 +2093,13 @@
   "top": [
    "Bridgeview, IL",
    "Paterson, NJ",
-   "Houston, TX"
+   "Dublin, OH"
   ],
   "spot": "bridgeview-il",
   "in": "Greater Chicago",
-  "areas": 85,
+  "areas": 116,
   "est": true,
-  "score": 41,
+  "score": 42,
   "metro": "Chicago, IL"
  },
  {
@@ -2223,12 +2115,12 @@
   "top": [
    "Sterling Heights, MI",
    "El Cajon, CA",
-   "Dearborn, MI"
+   "Chicago, IL"
   ],
   "spot": "sterling-heights-mi",
   "in": "Greater Detroit",
-  "areas": 46,
-  "score": 84,
+  "areas": 61,
+  "score": 85,
   "metro": "Detroit, MI"
  },
  {
@@ -2249,7 +2141,7 @@
   "spot": "dearborn-mi",
   "in": "Greater Detroit",
   "areas": 35,
-  "score": 82,
+  "score": 81,
   "metro": "Detroit, MI"
  },
  {
@@ -2263,56 +2155,14 @@
   "parent": "middle-eastern",
   "top": [
    "Dearborn, MI",
-   "Hoboken, NJ",
-   "Chicago, IL"
+   "Vienna, VA",
+   "Hoboken, NJ"
   ],
   "spot": "dearborn-mi",
   "in": "Greater Detroit",
-  "areas": 100,
+  "areas": 124,
   "score": 47,
   "metro": "Detroit, MI"
- },
- {
-  "id": "persian",
-  "name": "Persian (Iranian)",
-  "region": "Middle East",
-  "dishes": [
-   "ghormeh sabzi",
-   "tahdig",
-   "kebabs"
-  ],
-  "parent": "middle-eastern",
-  "top": [
-   "Tarzana, CA",
-   "Los Angeles, CA",
-   "Glendale, CA"
-  ],
-  "spot": "tarzana-ca",
-  "in": "Greater Los Angeles",
-  "areas": 76,
-  "score": 88,
-  "metro": "Los Angeles, CA"
- },
- {
-  "id": "turkish",
-  "name": "Turkish",
-  "region": "Middle East",
-  "dishes": [
-   "iskender",
-   "lahmacun",
-   "pide"
-  ],
-  "parent": "middle-eastern",
-  "top": [
-   "Paterson, NJ",
-   "Brooklyn, NY",
-   "Cliffside Park, NJ"
-  ],
-  "spot": "paterson-nj",
-  "in": "Greater New York",
-  "areas": 160,
-  "score": 74,
-  "metro": "New York, NY"
  },
  {
   "id": "kurdish",
@@ -2331,9 +2181,9 @@
   ],
   "spot": "nashville-tn",
   "in": null,
-  "areas": 17,
+  "areas": 21,
   "est": true,
-  "score": 41,
+  "score": 43,
   "metro": "Nashville, TN"
  },
  {
@@ -2348,78 +2198,130 @@
   "parent": "middle-eastern",
   "top": [
    "New York, NY",
-   "Miami, FL",
-   "Brooklyn, NY"
+   "Encino, CA",
+   "Miami, FL"
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 60,
-  "score": 72,
+  "areas": 73,
+  "score": 74,
   "metro": "New York, NY"
  },
  {
-  "id": "egyptian",
-  "name": "Egyptian",
+  "id": "persian",
+  "name": "Persian",
   "region": "Middle East",
   "dishes": [
-   "koshari",
-   "ful",
-   "molokhia"
+   "chelow kabab",
+   "ghormeh sabzi",
+   "tahdig"
   ],
-  "parent": "middle-eastern",
   "top": [
-   "Astoria, NY",
-   "Nashville, TN",
-   "Bayonne, NJ"
+   "Tarzana, CA",
+   "Los Angeles, CA",
+   "Glendale, CA"
   ],
-  "spot": "astoria-ny",
-  "in": "New York City",
-  "areas": 125,
-  "score": 67,
+  "spot": "tarzana-ca",
+  "in": "Greater Los Angeles",
+  "areas": 76,
+  "score": 88,
+  "metro": "Los Angeles, CA"
+ },
+ {
+  "id": "turkish",
+  "name": "Turkish",
+  "region": "Middle East",
+  "dishes": [
+   "lahmacun",
+   "Iskender kebab",
+   "baklava"
+  ],
+  "top": [
+   "Paterson, NJ",
+   "Brooklyn, NY",
+   "Cliffside Park, NJ"
+  ],
+  "spot": "paterson-nj",
+  "in": "Greater New York",
+  "areas": 160,
+  "score": 74,
   "metro": "New York, NY"
  },
  {
-  "id": "moroccan",
-  "name": "Moroccan",
+  "id": "georgian-armenian-and-azerbaijani",
+  "name": "Georgian, Armenian and Azerbaijani",
   "region": "Middle East",
   "dishes": [
-   "tagine",
-   "couscous",
-   "pastilla"
+   "khachapuri",
+   "khinkali",
+   "khorovats",
+   "dolma"
   ],
-  "parent": "middle-eastern",
+  "parts": [
+   {
+    "id": "georgian",
+    "name": "Georgian",
+    "short": "Georgian",
+    "dishes": [
+     "khachapuri",
+     "khinkali"
+    ],
+    "map": true
+   },
+   {
+    "id": "armenian",
+    "name": "Armenian",
+    "short": "Armenian",
+    "dishes": [
+     "khorovats",
+     "lahmajun",
+     "basturma"
+    ],
+    "map": true
+   },
+   {
+    "id": "azerbaijani",
+    "name": "Azerbaijani",
+    "short": "Azerbaijani",
+    "dishes": [
+     "plov",
+     "qutab",
+     "dolma"
+    ],
+    "map": true
+   }
+  ],
   "top": [
-   "Revere, MA",
-   "Lake Buena Vista, FL",
-   "Arlington, VA"
+   "Glendale, CA",
+   "Brooklyn, NY",
+   "Encino, CA"
   ],
-  "spot": "revere-ma",
-  "in": "Greater Boston",
-  "areas": 48,
-  "score": 58,
-  "metro": "New York, NY"
+  "spot": "glendale-ca",
+  "in": "Greater Los Angeles",
+  "areas": 44,
+  "group": true,
+  "score": 94,
+  "metro": "Los Angeles, CA"
  },
  {
-  "id": "algerian-and-tunisian",
-  "name": "Algerian and Tunisian",
+  "id": "georgian",
+  "name": "Georgian",
   "region": "Middle East",
   "dishes": [
-   "couscous",
-   "brik",
-   "chorba"
+   "khachapuri",
+   "khinkali"
   ],
-  "parent": "middle-eastern",
+  "parent": "georgian-armenian-and-azerbaijani",
   "top": [
+   "Brooklyn, NY",
    "Philadelphia, PA",
-   "Columbus, OH",
-   "Brooklyn, NY"
+   "New York, NY"
   ],
-  "spot": "philadelphia-pa",
-  "in": null,
-  "areas": 34,
-  "est": true,
-  "score": 34,
-  "metro": "Philadelphia, PA"
+  "spot": "brooklyn-ny",
+  "in": "New York City",
+  "areas": 15,
+  "score": 79,
+  "metro": "New York, NY"
  },
  {
   "id": "armenian",
@@ -2430,7 +2332,7 @@
    "lahmajun",
    "basturma"
   ],
-  "parent": "middle-eastern",
+  "parent": "georgian-armenian-and-azerbaijani",
   "top": [
    "Glendale, CA",
    "Encino, CA",
@@ -2451,7 +2353,7 @@
    "qutab",
    "dolma"
   ],
-  "parent": "middle-eastern",
+  "parent": "georgian-armenian-and-azerbaijani",
   "top": [
    "Brooklyn, NY",
    "Fairfax, VA",
@@ -2459,19 +2361,20 @@
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 10,
+  "areas": 9,
   "est": true,
   "score": 55,
   "metro": "New York, NY"
  },
  {
-  "id": "ethiopian-and-eritrean",
-  "name": "Ethiopian and Eritrean",
+  "id": "ethiopian-and-east-african",
+  "name": "Ethiopian and East African",
   "region": "Africa",
   "dishes": [
    "injera",
    "doro wat",
-   "coffee ceremony"
+   "coffee ceremony",
+   "sambusa"
   ],
   "parts": [
    {
@@ -2495,73 +2398,7 @@
      "seafood"
     ],
     "map": true
-   }
-  ],
-  "top": [
-   "Silver Spring, MD",
-   "Falls Church, VA",
-   "Stone Mountain, GA"
-  ],
-  "spot": "silver-spring-md",
-  "in": "Greater Washington, DC",
-  "areas": 73,
-  "group": true,
-  "score": 89,
-  "metro": "Washington, DC"
- },
- {
-  "id": "ethiopian",
-  "name": "Ethiopian",
-  "region": "Africa",
-  "dishes": [
-   "injera",
-   "doro wat",
-   "kitfo"
-  ],
-  "parent": "ethiopian-and-eritrean",
-  "top": [
-   "Silver Spring, MD",
-   "Falls Church, VA",
-   "Stone Mountain, GA"
-  ],
-  "spot": "silver-spring-md",
-  "in": "Greater Washington, DC",
-  "areas": 69,
-  "score": 89,
-  "metro": "Washington, DC"
- },
- {
-  "id": "eritrean",
-  "name": "Eritrean",
-  "region": "Africa",
-  "dishes": [
-   "zigni",
-   "injera",
-   "seafood"
-  ],
-  "parent": "ethiopian-and-eritrean",
-  "top": [
-   "Oakland, CA",
-   "Seattle, WA",
-   "Dallas, TX"
-  ],
-  "spot": "oakland-ca",
-  "in": "San Francisco Bay Area",
-  "areas": 49,
-  "est": true,
-  "score": 55,
-  "metro": "San Francisco, CA"
- },
- {
-  "id": "other-african",
-  "name": "African",
-  "region": "Africa",
-  "dishes": [
-   "jollof rice",
-   "peanut stew",
-   "suya"
-  ],
-  "parts": [
+   },
    {
     "id": "somali",
     "name": "Somali",
@@ -2586,15 +2423,147 @@
    },
    {
     "id": "kenyan-and-east-african",
-    "name": "Kenyan and East African",
-    "short": "Kenyan and East African",
+    "name": "Kenyan, Tanzanian and Ugandan",
+    "short": "Kenyan and Tanzanian",
     "dishes": [
      "nyama choma",
      "ugali",
      "pilau"
     ],
     "map": true
-   },
+   }
+  ],
+  "top": [
+   "Minneapolis, MN",
+   "Silver Spring, MD",
+   "Falls Church, VA"
+  ],
+  "spot": "minneapolis-mn",
+  "in": null,
+  "areas": 138,
+  "group": true,
+  "score": 89,
+  "metro": "Washington, DC"
+ },
+ {
+  "id": "ethiopian",
+  "name": "Ethiopian",
+  "region": "Africa",
+  "dishes": [
+   "injera",
+   "doro wat",
+   "kitfo"
+  ],
+  "parent": "ethiopian-and-east-african",
+  "top": [
+   "Silver Spring, MD",
+   "Falls Church, VA",
+   "Stone Mountain, GA"
+  ],
+  "spot": "silver-spring-md",
+  "in": "Greater Washington, DC",
+  "areas": 69,
+  "score": 89,
+  "metro": "Washington, DC"
+ },
+ {
+  "id": "eritrean",
+  "name": "Eritrean",
+  "region": "Africa",
+  "dishes": [
+   "zigni",
+   "injera",
+   "seafood"
+  ],
+  "parent": "ethiopian-and-east-african",
+  "top": [
+   "Oakland, CA",
+   "Dallas, TX",
+   "Seattle, WA"
+  ],
+  "spot": "oakland-ca",
+  "in": "San Francisco Bay Area",
+  "areas": 57,
+  "est": true,
+  "score": 55,
+  "metro": "San Francisco, CA"
+ },
+ {
+  "id": "somali",
+  "name": "Somali",
+  "region": "Africa",
+  "dishes": [
+   "bariis",
+   "suqaar",
+   "sambusa"
+  ],
+  "parent": "ethiopian-and-east-african",
+  "top": [
+   "Minneapolis, MN",
+   "Columbus, OH",
+   "Columbus, OH"
+  ],
+  "spot": "minneapolis-mn",
+  "in": null,
+  "areas": 34,
+  "est": true,
+  "score": 79,
+  "metro": "Minneapolis, MN"
+ },
+ {
+  "id": "sudanese",
+  "name": "Sudanese",
+  "region": "Africa",
+  "dishes": [
+   "ful",
+   "mullah",
+   "kisra"
+  ],
+  "parent": "ethiopian-and-east-african",
+  "top": [
+   "Aurora, CO",
+   "Coralville, IA",
+   "Des Moines, IA"
+  ],
+  "spot": "aurora-co",
+  "in": "Greater Denver",
+  "areas": 40,
+  "est": true,
+  "score": 37,
+  "metro": "Iowa City, IA"
+ },
+ {
+  "id": "kenyan-and-east-african",
+  "name": "Kenyan, Tanzanian and Ugandan",
+  "region": "Africa",
+  "dishes": [
+   "nyama choma",
+   "ugali",
+   "pilau"
+  ],
+  "parent": "ethiopian-and-east-african",
+  "top": [
+   "St Paul, MN",
+   "Tukwila, WA",
+   "Brooklyn Park, MN"
+  ],
+  "spot": "st-paul-mn",
+  "in": "Greater Minneapolis-St. Paul",
+  "areas": 73,
+  "score": 39,
+  "metro": "Minneapolis, MN"
+ },
+ {
+  "id": "west-and-central-african",
+  "name": "West and Central African",
+  "region": "Africa",
+  "dishes": [
+   "jollof rice",
+   "fufu",
+   "suya",
+   "peanut stew"
+  ],
+  "parts": [
    {
     "id": "nigerian",
     "name": "Nigerian",
@@ -2650,6 +2619,16 @@
     "map": true
    },
    {
+    "id": "cape-verdean",
+    "name": "Cape Verdean",
+    "short": "Cape Verdean",
+    "dishes": [
+     "cachupa",
+     "pastel"
+    ],
+    "map": true
+   },
+   {
     "id": "cameroonian",
     "name": "Cameroonian",
     "short": "Cameroonian",
@@ -2670,105 +2649,19 @@
      "fufu"
     ],
     "map": true
-   },
-   {
-    "id": "cape-verdean",
-    "name": "Cape Verdean",
-    "short": "Cape Verdean",
-    "dishes": [
-     "cachupa",
-     "pastel"
-    ],
-    "map": true
-   },
-   {
-    "id": "south-african",
-    "name": "South African",
-    "short": "South African",
-    "dishes": [
-     "bobotie",
-     "biltong",
-     "bunny chow"
-    ],
-    "map": true
    }
   ],
   "top": [
    "Houston, TX",
-   "Minneapolis, MN",
-   "Newark, NJ"
+   "Newark, NJ",
+   "Laurel, MD"
   ],
   "spot": "houston-tx",
   "in": null,
-  "areas": 160,
+  "areas": 148,
   "group": true,
-  "score": 90,
-  "metro": "Washington, DC"
- },
- {
-  "id": "somali",
-  "name": "Somali",
-  "region": "Africa",
-  "dishes": [
-   "bariis",
-   "suqaar",
-   "sambusa"
-  ],
-  "parent": "other-african",
-  "top": [
-   "Minneapolis, MN",
-   "Columbus, OH",
-   "Tukwila, WA"
-  ],
-  "spot": "minneapolis-mn",
-  "in": null,
-  "areas": 38,
-  "est": true,
-  "score": 80,
-  "metro": "Minneapolis, MN"
- },
- {
-  "id": "sudanese",
-  "name": "Sudanese",
-  "region": "Africa",
-  "dishes": [
-   "ful",
-   "mullah",
-   "kisra"
-  ],
-  "parent": "other-african",
-  "top": [
-   "Aurora, CO",
-   "Des Moines, IA",
-   "Coralville, IA"
-  ],
-  "spot": "aurora-co",
-  "in": "Greater Denver",
-  "areas": 42,
-  "est": true,
-  "score": 38,
-  "metro": "Des Moines, IA"
- },
- {
-  "id": "kenyan-and-east-african",
-  "name": "Kenyan and East African",
-  "region": "Africa",
-  "dishes": [
-   "nyama choma",
-   "ugali",
-   "pilau"
-  ],
-  "parent": "other-african",
-  "top": [
-   "St Paul, MN",
-   "Tukwila, WA",
-   "Brooklyn Park, MN"
-  ],
-  "spot": "st-paul-mn",
-  "in": "Greater Minneapolis-St. Paul",
-  "areas": 77,
-  "score": 39,
-  "metro": "Minneapolis, MN"
+  "score": 89,
+  "metro": "Houston, TX"
  },
  {
   "id": "nigerian",
@@ -2779,7 +2672,7 @@
    "egusi",
    "suya"
   ],
-  "parent": "other-african",
+  "parent": "west-and-central-african",
   "top": [
    "Houston, TX",
    "Newark, NJ",
@@ -2787,8 +2680,8 @@
   ],
   "spot": "houston-tx",
   "in": null,
-  "areas": 117,
-  "score": 90,
+  "areas": 103,
+  "score": 89,
   "metro": "Houston, TX"
  },
  {
@@ -2800,7 +2693,7 @@
    "banku",
    "kelewele"
   ],
-  "parent": "other-african",
+  "parent": "west-and-central-african",
   "top": [
    "Bronx, NY",
    "Woodbridge, VA",
@@ -2808,7 +2701,7 @@
   ],
   "spot": "bronx-ny",
   "in": "New York City",
-  "areas": 65,
+  "areas": 61,
   "est": true,
   "score": 68,
   "metro": "New York, NY"
@@ -2822,7 +2715,7 @@
    "yassa",
    "mafe"
   ],
-  "parent": "other-african",
+  "parent": "west-and-central-african",
   "top": [
    "New York, NY",
    "Brooklyn, NY",
@@ -2830,7 +2723,7 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 25,
+  "areas": 24,
   "score": 59,
   "metro": "New York, NY"
  },
@@ -2843,7 +2736,7 @@
    "sauce feuille",
    "alloco"
   ],
-  "parent": "other-african",
+  "parent": "west-and-central-african",
   "top": [
    "New York, NY",
    "Philadelphia, PA",
@@ -2851,7 +2744,7 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 32,
+  "areas": 28,
   "est": true,
   "score": 40,
   "metro": "New York, NY"
@@ -2864,7 +2757,7 @@
    "cassava leaf",
    "pepper soup"
   ],
-  "parent": "other-african",
+  "parent": "west-and-central-african",
   "top": [
    "Philadelphia, PA",
    "Brooklyn Park, MN",
@@ -2872,10 +2765,31 @@
   ],
   "spot": "philadelphia-pa",
   "in": null,
-  "areas": 35,
+  "areas": 31,
   "est": true,
   "score": 68,
   "metro": "Philadelphia, PA"
+ },
+ {
+  "id": "cape-verdean",
+  "name": "Cape Verdean",
+  "region": "Africa",
+  "dishes": [
+   "cachupa",
+   "pastel"
+  ],
+  "parent": "west-and-central-african",
+  "top": [
+   "Providence, RI",
+   "Boston, MA",
+   "Bridgeport, CT"
+  ],
+  "spot": "providence-ri",
+  "in": null,
+  "areas": 5,
+  "est": true,
+  "score": 61,
+  "metro": "Providence, RI"
  },
  {
   "id": "cameroonian",
@@ -2886,17 +2800,17 @@
    "achu",
    "poulet DG"
   ],
-  "parent": "other-african",
+  "parent": "west-and-central-african",
   "top": [
    "Silver Spring, MD",
-   "Hyattsville, MD",
+   "Bowie, MD",
    "Houston, TX"
   ],
   "spot": "silver-spring-md",
   "in": "Greater Washington, DC",
   "areas": 45,
   "est": true,
-  "score": 46,
+  "score": 44,
   "metro": "Washington, DC"
  },
  {
@@ -2908,39 +2822,139 @@
    "moambe chicken",
    "fufu"
   ],
-  "parent": "other-african",
+  "parent": "west-and-central-african",
   "top": [
-   "Stone Mountain, GA",
    "Lexington, KY",
-   "Louisville, KY"
+   "Louisville, KY",
+   "Stone Mountain, GA"
   ],
-  "spot": "stone-mountain-ga",
-  "in": "Greater Atlanta",
-  "areas": 55,
+  "spot": "lexington-ky",
+  "in": null,
+  "areas": 49,
   "est": true,
   "score": 42,
   "metro": "Lexington, KY"
  },
  {
-  "id": "cape-verdean",
-  "name": "Cape Verdean",
+  "id": "north-african",
+  "name": "North African",
   "region": "Africa",
   "dishes": [
-   "cachupa",
-   "pastel"
+   "tagine",
+   "couscous",
+   "koshari",
+   "harira"
   ],
-  "parent": "other-african",
+  "parts": [
+   {
+    "id": "moroccan",
+    "name": "Moroccan",
+    "short": "Moroccan",
+    "dishes": [
+     "tagine",
+     "couscous",
+     "pastilla"
+    ],
+    "map": true
+   },
+   {
+    "id": "egyptian",
+    "name": "Egyptian",
+    "short": "Egyptian",
+    "dishes": [
+     "koshari",
+     "ful",
+     "molokhia"
+    ],
+    "map": true
+   },
+   {
+    "id": "algerian-and-tunisian",
+    "name": "Algerian and Tunisian",
+    "short": "Algerian and Tunisian",
+    "dishes": [
+     "couscous",
+     "brik",
+     "chorba"
+    ],
+    "map": true
+   }
+  ],
   "top": [
-   "Boston, MA",
-   "Providence, RI",
-   "Bridgeport, CT"
+   "Astoria, NY",
+   "New York, NY",
+   "Brooklyn, NY"
   ],
-  "spot": "boston-ma",
+  "spot": "astoria-ny",
+  "in": "New York City",
+  "areas": 160,
+  "group": true,
+  "score": 67,
+  "metro": "New York, NY"
+ },
+ {
+  "id": "moroccan",
+  "name": "Moroccan",
+  "region": "Africa",
+  "dishes": [
+   "tagine",
+   "couscous",
+   "pastilla"
+  ],
+  "parent": "north-african",
+  "top": [
+   "Revere, MA",
+   "Lake Buena Vista, FL",
+   "Arlington, VA"
+  ],
+  "spot": "revere-ma",
+  "in": "Greater Boston",
+  "areas": 48,
+  "score": 58,
+  "metro": "New York, NY"
+ },
+ {
+  "id": "egyptian",
+  "name": "Egyptian",
+  "region": "Africa",
+  "dishes": [
+   "koshari",
+   "ful",
+   "molokhia"
+  ],
+  "parent": "north-african",
+  "top": [
+   "Astoria, NY",
+   "Nashville, TN",
+   "Bayonne, NJ"
+  ],
+  "spot": "astoria-ny",
+  "in": "New York City",
+  "areas": 118,
+  "score": 67,
+  "metro": "New York, NY"
+ },
+ {
+  "id": "algerian-and-tunisian",
+  "name": "Algerian and Tunisian",
+  "region": "Africa",
+  "dishes": [
+   "couscous",
+   "brik",
+   "chorba"
+  ],
+  "parent": "north-african",
+  "top": [
+   "Philadelphia, PA",
+   "Columbus, OH",
+   "Brooklyn, NY"
+  ],
+  "spot": "philadelphia-pa",
   "in": null,
-  "areas": 6,
+  "areas": 32,
   "est": true,
-  "score": 61,
-  "metro": "Providence, RI"
+  "score": 34,
+  "metro": "Philadelphia, PA"
  },
  {
   "id": "south-african",
@@ -2948,19 +2962,19 @@
   "region": "Africa",
   "dishes": [
    "bobotie",
-   "biltong",
-   "bunny chow"
+   "bunny chow",
+   "biltong"
   ],
-  "parent": "other-african",
   "top": [
    "New York, NY",
-   "Johns Creek, GA",
-   "Seattle, WA"
+   "Seattle, WA",
+   "Atlanta, GA"
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 90,
-  "score": 37,
+  "areas": 24,
+  "est": true,
+  "score": 35,
   "metro": "New York, NY"
  },
  {
@@ -3198,26 +3212,15 @@
   "metro": "Providence, RI"
  },
  {
-  "id": "british-german-and-nordic",
-  "name": "Northern European",
+  "id": "british-and-irish",
+  "name": "British and Irish",
   "region": "Europe",
   "dishes": [
    "fish and chips",
-   "bratwurst",
-   "swedish meatballs"
+   "meat pies",
+   "Irish stew"
   ],
   "parts": [
-   {
-    "id": "german",
-    "name": "German",
-    "short": "German",
-    "dishes": [
-     "schnitzel",
-     "sausages",
-     "pretzels"
-    ],
-    "map": true
-   },
    {
     "id": "british",
     "name": "British",
@@ -3239,15 +3242,81 @@
      "soda bread"
     ],
     "map": true
-   },
+   }
+  ],
+  "top": [
+   "Saint Ignace, MI",
+   "New York, NY",
+   "Calumet, MI"
+  ],
+  "spot": "saint-ignace-mi",
+  "in": null,
+  "areas": 115,
+  "group": true,
+  "score": 48,
+  "metro": "New York, NY"
+ },
+ {
+  "id": "british",
+  "name": "British",
+  "region": "Europe",
+  "dishes": [
+   "fish and chips",
+   "pies",
+   "Sunday roast"
+  ],
+  "parent": "british-and-irish",
+  "top": [
+   "Saint Ignace, MI",
+   "New York, NY",
+   "Calumet, MI"
+  ],
+  "spot": "saint-ignace-mi",
+  "in": null,
+  "areas": 65,
+  "score": 48,
+  "metro": "New York, NY"
+ },
+ {
+  "id": "irish",
+  "name": "Irish",
+  "region": "Europe",
+  "dishes": [
+   "stew",
+   "boxty",
+   "soda bread"
+  ],
+  "parent": "british-and-irish",
+  "top": [
+   "New York, NY",
+   "South Yarmouth, MA",
+   "Troy, NY"
+  ],
+  "spot": "new-york-ny",
+  "in": null,
+  "areas": 49,
+  "score": 47,
+  "metro": "New York, NY"
+ },
+ {
+  "id": "german-and-northern-european",
+  "name": "German and Northern European",
+  "region": "Europe",
+  "dishes": [
+   "bratwurst",
+   "schnitzel",
+   "swedish meatballs",
+   "waffles"
+  ],
+  "parts": [
    {
-    "id": "scandinavian-and-finnish",
-    "name": "Scandinavian and Finnish",
-    "short": "Scandinavian and Finnish",
+    "id": "german",
+    "name": "German",
+    "short": "German",
     "dishes": [
-     "smorrebrod",
-     "meatballs",
-     "lefse"
+     "schnitzel",
+     "sausages",
+     "pretzels"
     ],
     "map": true
    },
@@ -3272,6 +3341,17 @@
      "waffles"
     ],
     "map": true
+   },
+   {
+    "id": "scandinavian-and-finnish",
+    "name": "Scandinavian and Finnish",
+    "short": "Scandinavian and Finnish",
+    "dishes": [
+     "smorrebrod",
+     "meatballs",
+     "lefse"
+    ],
+    "map": true
    }
   ],
   "top": [
@@ -3283,7 +3363,7 @@
   "in": null,
   "areas": 160,
   "group": true,
-  "score": 69,
+  "score": 70,
   "metro": "New York, NY"
  },
  {
@@ -3295,7 +3375,7 @@
    "sausages",
    "pretzels"
   ],
-  "parent": "british-german-and-nordic",
+  "parent": "german-and-northern-european",
   "top": [
    "Leavenworth, WA",
    "Helen, GA",
@@ -3308,69 +3388,6 @@
   "metro": "Wenatchee, WA"
  },
  {
-  "id": "british",
-  "name": "British",
-  "region": "Europe",
-  "dishes": [
-   "fish and chips",
-   "pies",
-   "Sunday roast"
-  ],
-  "parent": "british-german-and-nordic",
-  "top": [
-   "Saint Ignace, MI",
-   "Overland, MO",
-   "West New York, NJ"
-  ],
-  "spot": "saint-ignace-mi",
-  "in": null,
-  "areas": 160,
-  "score": 48,
-  "metro": "New York, NY"
- },
- {
-  "id": "irish",
-  "name": "Irish",
-  "region": "Europe",
-  "dishes": [
-   "stew",
-   "boxty",
-   "soda bread"
-  ],
-  "parent": "british-german-and-nordic",
-  "top": [
-   "New York, NY",
-   "Helen, GA",
-   "Troy, NY"
-  ],
-  "spot": "new-york-ny",
-  "in": null,
-  "areas": 160,
-  "score": 64,
-  "metro": "New York, NY"
- },
- {
-  "id": "scandinavian-and-finnish",
-  "name": "Scandinavian and Finnish",
-  "region": "Europe",
-  "dishes": [
-   "smorrebrod",
-   "meatballs",
-   "lefse"
-  ],
-  "parent": "british-german-and-nordic",
-  "top": [
-   "Solvang, CA",
-   "New York, NY",
-   "Racine, WI"
-  ],
-  "spot": "solvang-ca",
-  "in": "Greater Santa Maria",
-  "areas": 93,
-  "score": 51,
-  "metro": "Santa Maria, CA"
- },
- {
   "id": "austrian-and-swiss",
   "name": "Austrian and Swiss",
   "region": "Europe",
@@ -3379,7 +3396,7 @@
    "raclette",
    "rosti"
   ],
-  "parent": "british-german-and-nordic",
+  "parent": "german-and-northern-european",
   "top": [
    "New York, NY",
    "Park City, UT",
@@ -3387,8 +3404,8 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 160,
-  "score": 63,
+  "areas": 139,
+  "score": 64,
   "metro": "New York, NY"
  },
  {
@@ -3400,17 +3417,38 @@
    "moules frites",
    "waffles"
   ],
-  "parent": "british-german-and-nordic",
+  "parent": "german-and-northern-european",
   "top": [
    "New York, NY",
    "Cincinnati, OH",
-   "Holland, MI"
+   "Brussels, WI"
   ],
   "spot": "new-york-ny",
   "in": null,
   "areas": 160,
-  "score": 69,
+  "score": 70,
   "metro": "New York, NY"
+ },
+ {
+  "id": "scandinavian-and-finnish",
+  "name": "Scandinavian and Finnish",
+  "region": "Europe",
+  "dishes": [
+   "smorrebrod",
+   "meatballs",
+   "lefse"
+  ],
+  "parent": "german-and-northern-european",
+  "top": [
+   "Solvang, CA",
+   "New York, NY",
+   "Racine, WI"
+  ],
+  "spot": "solvang-ca",
+  "in": "Greater Santa Maria",
+  "areas": 21,
+  "score": 51,
+  "metro": "Santa Maria, CA"
  },
  {
   "id": "eastern-european",
@@ -3538,16 +3576,6 @@
      "cold beet soup"
     ],
     "map": true
-   },
-   {
-    "id": "georgian",
-    "name": "Georgian",
-    "short": "Georgian",
-    "dishes": [
-     "khachapuri",
-     "khinkali"
-    ],
-    "map": true
    }
   ],
   "top": [
@@ -3600,7 +3628,7 @@
   "spot": "brooklyn-ny",
   "in": "New York City",
   "areas": 32,
-  "score": 77,
+  "score": 78,
   "metro": "New York, NY"
  },
  {
@@ -3699,12 +3727,12 @@
   "parent": "eastern-european",
   "top": [
    "Des Plaines, IL",
-   "Hasbrouck Heights, NJ",
-   "Chicago, IL"
+   "Chicago, IL",
+   "Ridgewood, NY"
   ],
   "spot": "des-plaines-il",
   "in": "Greater Chicago",
-  "areas": 12,
+  "areas": 10,
   "est": true,
   "score": 48,
   "metro": "Chicago, IL"
@@ -3792,26 +3820,6 @@
   "est": true,
   "score": 45,
   "metro": "Chicago, IL"
- },
- {
-  "id": "georgian",
-  "name": "Georgian",
-  "region": "Europe",
-  "dishes": [
-   "khachapuri",
-   "khinkali"
-  ],
-  "parent": "eastern-european",
-  "top": [
-   "Brooklyn, NY",
-   "Philadelphia, PA",
-   "Manalapan Twp, NJ"
-  ],
-  "spot": "brooklyn-ny",
-  "in": "New York City",
-  "areas": 13,
-  "score": 79,
-  "metro": "New York, NY"
  },
  {
   "id": "mexican",
@@ -4109,16 +4117,16 @@
   ],
   "parent": "mexican",
   "top": [
-   "Fort Worth, TX",
    "San Francisco, CA",
-   "San Ysidro, CA"
+   "Houston, TX",
+   "Austin, TX"
   ],
-  "spot": "fort-worth-tx",
-  "in": "Greater Dallas-Fort Worth",
-  "areas": 101,
+  "spot": "san-francisco-ca",
+  "in": null,
+  "areas": 9,
   "wider": "Mexican",
   "score": 78,
-  "metro": "Dallas, TX"
+  "metro": "San Francisco, CA"
  },
  {
   "id": "guerrero",
@@ -4740,7 +4748,7 @@
   ],
   "spot": "new-york-ny",
   "in": null,
-  "areas": 37,
+  "areas": 36,
   "score": 93,
   "metro": "New York, NY"
  },
@@ -4783,7 +4791,7 @@
   ],
   "spot": "miami-beach-fl",
   "in": "Greater Miami",
-  "areas": 97,
+  "areas": 93,
   "score": 94,
   "metro": "Miami, FL"
  },
@@ -4803,7 +4811,7 @@
   ],
   "spot": "elizabeth-nj",
   "in": "Greater New York",
-  "areas": 19,
+  "areas": 17,
   "est": true,
   "score": 47,
   "metro": "New York, NY"
@@ -4950,7 +4958,7 @@
  },
  {
   "id": "jamaican-haitian-and-trinidadian",
-  "name": "Caribbean",
+  "name": "Jamaican and Caribbean",
   "region": "Latin America and the Caribbean",
   "dishes": [
    "jerk chicken",
@@ -5151,14 +5159,15 @@
   ],
   "parent": "jamaican-haitian-and-trinidadian",
   "top": [
-   "Miami, FL",
    "Pompano Beach, FL",
+   "Miramar, FL",
    "West Palm Beach, FL"
   ],
-  "spot": "miami-fl",
-  "in": null,
-  "areas": 27,
-  "score": 54,
+  "spot": "pompano-beach-fl",
+  "in": "Greater Miami",
+  "areas": 34,
+  "est": true,
+  "score": 32,
   "metro": "Miami, FL"
  },
  {
@@ -5215,16 +5224,16 @@
    }
   ],
   "top": [
-   "Hayward, CA",
    "Sacramento, CA",
-   "West Valley City, UT"
+   "Hayward, CA",
+   "Anchorage, AK"
   ],
-  "spot": "hayward-ca",
-  "in": "San Francisco Bay Area",
-  "areas": 55,
+  "spot": "sacramento-ca",
+  "in": null,
+  "areas": 34,
   "group": true,
   "score": 53,
-  "metro": "San Francisco, CA"
+  "metro": "Sacramento, CA"
  },
  {
   "id": "samoan-and-tongan",
@@ -5237,14 +5246,15 @@
   ],
   "parent": "pacific",
   "top": [
-   "West Valley City, UT",
    "Anchorage, AK",
+   "West Valley City, UT",
    "Laie, HI"
   ],
-  "spot": "west-valley-city-ut",
-  "in": "Greater Salt Lake City",
-  "areas": 46,
-  "score": 47,
+  "spot": "anchorage-ak",
+  "in": null,
+  "areas": 27,
+  "est": true,
+  "score": 51,
   "metro": "Salt Lake City, UT"
  },
  {
@@ -5259,15 +5269,15 @@
   "parent": "pacific",
   "top": [
    "Modesto, CA",
-   "El Paso, TX",
+   "Socorro, TX",
    "Long Beach, CA"
   ],
   "spot": "modesto-ca",
   "in": null,
-  "areas": 32,
+  "areas": 22,
   "est": true,
   "score": 30,
-  "metro": "Los Angeles, CA"
+  "metro": "Modesto, CA"
  },
  {
   "id": "fijian",
@@ -5281,11 +5291,11 @@
   "top": [
    "Sacramento, CA",
    "Hayward, CA",
-   "Sacramento, CA"
+   "Tukwila, WA"
   ],
   "spot": "sacramento-ca",
   "in": null,
-  "areas": 8,
+  "areas": 6,
   "est": true,
   "score": 53,
   "metro": "Sacramento, CA"
@@ -5614,13 +5624,13 @@
   "parent": "american",
   "top": [
    "Brooklyn, NY",
-   "Flushing, NY",
-   "Lawrence, NY"
+   "Brooklyn, NY",
+   "Hewlett, NY"
   ],
   "spot": "brooklyn-ny",
   "in": "New York City",
-  "areas": 59,
-  "score": 98,
+  "areas": 46,
+  "score": 95,
   "metro": "New York, NY"
  },
  {
@@ -5655,13 +5665,13 @@
   ],
   "parent": "american",
   "top": [
-   "Garden Grove, CA",
    "Houston, TX",
-   "San Jose, CA"
+   "Westminster, CA",
+   "Houston, TX"
   ],
-  "spot": "garden-grove-ca",
-  "in": "Greater Los Angeles",
-  "areas": 160,
+  "spot": "houston-tx",
+  "in": null,
+  "areas": 97,
   "score": 98,
   "metro": "Houston, TX"
  },

@@ -144,8 +144,9 @@ function best(h) {
 function detail(h) {
   const list = picked(), at = list.findIndex((x) => x.id === h.id);
   const { groups, styles } = behind(h);
-  const menu = explorer.dishesOf(data.id);
   const known = [...groups.filter((p) => p.share >= 0.05), ...styles].filter((p) => p.restaurants > 0).slice(0, 3);
+  // In Armenian Glendale, order Armenian food, not khachapuri
+  const menu = explorer.dishesOf(known.length === 1 && !h.metro ? known[0].id : data.id);
   // The photo comes from whatever this area does most of
   const main = [...known].sort((a, b) => b.restaurants - a.restaurants)[0], own = main ? explorer.dishesOf(main.id).filter((d) => d.i !== plate(main.id)) : [];
   const shots = own.length ? own : menu, shot = shots[(h.rank - 1) % Math.max(shots.length, 1)];
@@ -186,8 +187,8 @@ function detail(h) {
 }
 
 // Who an area's people are: Cantonese speakers, or Vietnamese residents
-// Groups that leave out a neighbor with its own page, such as African without Ethiopian, don't claim everyone from there
-const PARTIAL = ["other-african", "other-south-asian", "other-south-american", "jamaican-haitian-and-trinidadian"];
+// Groups that leave out a neighbor with its own page, such as South Asian without Indian, don't claim everyone from there
+const PARTIAL = ["middle-eastern", "other-south-asian", "other-south-american", "jamaican-haitian-and-trinidadian"];
 const who = () => data.who || (data.name.length > 18 || PARTIAL.includes(data.id) ? "residents from these cultures" : `${data.name} residents`);
 const near = (id) => { const p = about(about(id)?.parent); return p ? p.short : ""; };
 
@@ -223,8 +224,11 @@ async function route() {
   const asked = location.hash;
   const [first, hid, sub] = decodeURIComponent(location.hash.slice(1)).split("/"), [cid, sid] = first.split(":");
   if (sid) return location.replace(`#${sid}`);  // older links to a style now go to its own map
-  const moved = { "indian-and-south-asian": "indian", "spanish-and-portuguese": "spanish" }[cid];
-  if (moved) return location.replace(`#${moved}`);
+  // Groups that were split or renamed. scripts/build_site.py has the same list for the guides
+  const moved = { "indian-and-south-asian": "indian", "spanish-and-portuguese": "spanish", "ethiopian-and-eritrean": "ethiopian-and-east-african", "other-african": "west-and-central-african",
+    "british-german-and-nordic": "german-and-northern-european", "kazakh-and-kyrgyz": "uzbek" };
+  if (moved[cid]) return location.replace(`#${moved[cid]}${hid ? `/${hid}` : ""}`);
+  if (cid === "cuisines" && moved[hid]) return location.replace(`#cuisines/${moved[hid]}`);
   if (cid === "city" && hid) { document.body.classList.remove("onmap"); world.hide(); return showCity(hid); }
   const left = city;
   if (city) leaveCity();

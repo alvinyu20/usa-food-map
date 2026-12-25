@@ -145,38 +145,25 @@
 > Finish with a warm custard tart and an espresso.
 ~ Grilled sardines 010201|Octopus rice 010211|Clams with garlic and cilantro 010203|Seafood stew 110212|Steak with egg 010221
 
-@british-german-and-nordic||Northern European||Britain, Ireland, Germany, the Alps, the Low Countries and Scandinavia. Roasts, sausages, potatoes, pies and good bread.
+@british-and-irish||British and Irish||Roasts, pies, stews and fried fish, with plenty of potatoes and butter.
 + Fish and chips|Fish and chips|Battered cod, thick fries and malt vinegar.|010120
-+ Bratwurst|Bratwurst|Grilled sausage in a roll with mustard.|010231
-+ Schnitzel|Schnitzel|Pounded thin, breaded and fried.|010120
-+ Pretzel|Soft pretzels|Dark crust, chewy middle, coarse salt.|000010
-+ Swedish meatballs|Swedish meatballs|With cream sauce and lingonberries.|012131
-* Sauerbraten|Sauerbraten|Beef marinated for days in vinegar.|031212
-* Smørrebrød|Smorrebrod|Danish open sandwiches on dark rye.|020211
-* Irish stew|Irish stew|Lamb, potatoes and onions.|000211
-* Meat pie|Meat pies|Gravy and beef in pastry.|000231
-= Sour: vinegar, sauerkraut, pickled fish, mustard
-= Umami: gravy, sausages, smoked fish, aged cheese
++ Irish stew|Irish stew|Lamb, potatoes and onions.|000211
++ Sunday roast|Sunday roast|Beef, potatoes, gravy and Yorkshire pudding.|000321
++ Full breakfast|Full breakfast|Eggs, bacon, sausage, beans, toast and tomato.|001221
+* Pasty|Cornish pasty|Hand pie with beef and potato. Miners took it to Michigan.|000121
+* Shepherd's pie|Shepherd's pie|Ground lamb under mashed potato.|000221
+* Soda bread|Soda bread|Quick bread with buttermilk.|010010
+* Colcannon|Colcannon|Mashed potato with kale and butter.|000021
+* Sticky toffee pudding|Sticky toffee pudding|Date cake in warm toffee sauce.|003031
+= Sour: malt vinegar, pickled onion, brown sauce
+= Umami: gravy, bacon, aged cheddar
 = Rich: butter, cream, frying
-= Fragrant: caraway, dill, juniper, allspice
-> Pubs and beer halls serve the classics. Bakeries and delis hide the best bits.
-> Mustard, horseradish and pickles are part of the dish.
-> Old German and Nordic towns cook for festivals, so check the calendar.
-~ Roast beef 000221|Sauerkraut 030100|Potato salad 020020|Herring 021110|Shepherd's pie 000221|Smoked salmon 010211
+> The best cooking often hides behind the bar. We don't count pubs, so expect more than the map shows.
+> Shake malt vinegar on the chips.
+> Corned beef and cabbage is Irish American. In Ireland it's more often bacon.
+~ Steak and ale pie 010321|Bangers and mash 000231|Seafood chowder 000121|Smoked salmon 010211|Leek soup 000111
 
-@german|british-german-and-nordic|German|Deutsche Küche|Sausages, roast pork, cabbage and bread, with beer to match.
-! Hundreds of sausages|Every region has its own.
-! Sweet and sour|Red cabbage, sauerbraten and potato salad all balance both.
-! Where to look|Wisconsin, Cincinnati, and Fredericksburg and New Braunfels in Texas.
-+ Bratwurst|Bratwurst|Pork sausage, usually grilled.|010231
-+ Schnitzel|Schnitzel|Pork cutlet, often with mushroom gravy.|010220
-+ Pretzel|Pretzel|With mustard or cheese dip.|000010
-* Sauerbraten|Sauerbraten|Tangy pot roast with red cabbage.|031212
-* Spätzle|Spaetzle|Soft egg noodles with cheese or gravy.|000120
-* Currywurst|Currywurst|Berlin's sausage with curried ketchup.|112122
-~ Roast pork knuckle 000231|Sauerkraut 030100|Potato pancakes 001020|Warm potato salad 020120|Beef rolls 010321
-
-@british|british-german-and-nordic|British|British food|Roasts, pies, fried fish and a proper breakfast. Better than its reputation.
+@british|british-and-irish|British|British food|Roasts, pies, fried fish and a proper breakfast. Better than its reputation.
 ! Pub food|The best cooking often hides behind the bar.
 ! Curry counts|Chicken tikka masala is a British favorite.
 ! Afternoon tea|Scones, clotted cream and small sandwiches.
@@ -188,7 +175,7 @@
 * Sticky toffee pudding|Sticky toffee pudding|Date cake in warm toffee sauce.|003031
 ~ Steak and ale pie 010321|Bangers and mash 000231|Scotch egg 000230|Cheddar and pickle sandwich 021220|Leek soup 000111
 
-@irish|british-german-and-nordic|Irish|Bia na hÉireann|Lamb, potatoes, butter and brown bread. Gentle food for wet weather.
+@irish|british-and-irish|Irish|Bia na hÉireann|Lamb, potatoes, butter and brown bread. Gentle food for wet weather.
 ! Butter and dairy|Some of the best grass in the world.
 ! Not corned beef|That's Irish American, learned from Jewish butchers in New York.
 ! Seafood|Oysters, salmon and chowder on the coast.
@@ -200,7 +187,39 @@
 * Irish breakfast|Irish breakfast|With black and white pudding.|000231
 ~ Seafood chowder 000121|Beef and stout stew 010311|Smoked salmon 010211|Bacon and cabbage 000220|Fish and chips 010120
 
-@scandinavian-and-finnish|british-german-and-nordic|Scandinavian and Finnish||Cured fish, rye bread, dill and berries. Clean, cool and a little sour.
+@german-and-northern-european||German and Northern European||Sausages, schnitzel, rye bread and pickles, from the Alps to Scandinavia.
++ Bratwurst|Bratwurst|Grilled sausage in a roll with mustard.|010231
++ Schnitzel|Schnitzel|Pounded thin, breaded and fried.|010120
++ Pretzel|Soft pretzels|Dark crust, chewy middle, coarse salt.|000010
++ Swedish meatballs|Swedish meatballs|With cream sauce and lingonberries.|012131
++ Belgian waffle|Waffles|Crisp and light, or dense and sugary.|003020
+* Sauerbraten|Sauerbraten|Beef marinated for days in vinegar.|031212
+* Smørrebrød|Smorrebrod|Danish open sandwiches on dark rye.|020211
+* Fondue|Fondue|Swiss cheese and wine, with bread to dip.|010330
+* Moules-frites|Moules-frites|Belgian mussels with fries.|010222
+* Apple strudel|Apple strudel|Thin pastry around spiced apples.|012012
+= Sour: vinegar, sauerkraut, pickled fish, mustard
+= Umami: sausages, smoked fish, aged cheese
+= Rich: butter, cream, cheese, frying
+= Fragrant: caraway, dill, juniper, cardamom
+> Beer halls serve the classics. Bakeries and delis hide the best bits.
+> Mustard, horseradish and pickles are part of the dish.
+> Old German and Nordic towns cook for festivals, so check the calendar.
+~ Roast pork knuckle 000231|Sauerkraut 030100|Potato salad 020020|Herring 021110|Beef rolls 010321|Smoked salmon 010211
+
+@german|german-and-northern-european|German|Deutsche Küche|Sausages, roast pork, cabbage and bread, with beer to match.
+! Hundreds of sausages|Every region has its own.
+! Sweet and sour|Red cabbage, sauerbraten and potato salad all balance both.
+! Where to look|Wisconsin, Cincinnati, and Fredericksburg and New Braunfels in Texas.
++ Bratwurst|Bratwurst|Pork sausage, usually grilled.|010231
++ Schnitzel|Schnitzel|Pork cutlet, often with mushroom gravy.|010220
++ Pretzel|Pretzel|With mustard or cheese dip.|000010
+* Sauerbraten|Sauerbraten|Tangy pot roast with red cabbage.|031212
+* Spätzle|Spaetzle|Soft egg noodles with cheese or gravy.|000120
+* Currywurst|Currywurst|Berlin's sausage with curried ketchup.|112122
+~ Roast pork knuckle 000231|Sauerkraut 030100|Potato pancakes 001020|Warm potato salad 020120|Beef rolls 010321
+
+@scandinavian-and-finnish|german-and-northern-european|Scandinavian and Finnish||Cured fish, rye bread, dill and berries. Clean, cool and a little sour.
 ! Preserving|Long winters mean salting, smoking and pickling.
 ! Open sandwiches|Dark rye, butter and one perfect topping.
 ! Where to look|Minnesota, the Dakotas, Seattle and Michigan's Upper Peninsula.
@@ -212,7 +231,7 @@
 * Cinnamon roll|Cinnamon buns|With cardamom in the dough.|003022
 ~ Salmon soup 000122|Karelian pasties 000010|Split pea soup 000211|Roast pork with crackling 000231|Pickled cucumber 031001|Shrimp toast 010121
 
-@austrian-and-swiss|british-german-and-nordic|Austrian and Swiss|Alpenküche|Alpine cheese, veal, potatoes and serious pastry.
+@austrian-and-swiss|german-and-northern-european|Austrian and Swiss|Alpenküche|Alpine cheese, veal, potatoes and serious pastry.
 ! Melted cheese|Fondue and raclette come from the Swiss mountains.
 ! Imperial kitchen|Vienna cooked for an empire, so goulash and dumplings belong here too.
 ! Coffeehouses|Cake is a meal of its own.
@@ -224,7 +243,7 @@
 * Apple strudel|Apple strudel|Thin pastry around spiced apples.|012012
 ~ Goulash 110222|Spaetzle with cheese 000230|Veal in cream sauce 010231|Bread dumplings 000110|Cucumber salad 021002
 
-@dutch-and-belgian|british-german-and-nordic|Dutch and Belgian||Fries, mussels, waffles and pancakes. Snack food taken seriously.
+@dutch-and-belgian|german-and-northern-european|Dutch and Belgian||Fries, mussels, waffles and pancakes. Snack food taken seriously.
 ! Fries with mayo|Fried twice, served in a cone.
 ! Beer as an ingredient|Belgian stews simmer in dark ale.
 ! Indonesian echo|The Netherlands loves satay and rijsttafel.
@@ -376,18 +395,6 @@
 * Rye bread|Rye bread|Dark, dense and slightly sour.|020001
 * Grey peas|Grey peas and bacon|A Latvian Christmas dish.|000220
 ~ Smoked fish 000310|Herring 021110|Potato pancakes 010020|Sauerkraut soup 030211|Caraway cheese 010121
-
-@georgian|eastern-european|Georgian|ქართული სამზარეულო|Cheese bread, soup dumplings, walnuts and wild herbs. Unlike any of its neighbors.
-! Walnuts|Ground into sauces for eggplant, chicken and greens.
-! The feast|A toastmaster leads the table through many rounds of wine.
-! Ancient wine|People have made it here for about 8,000 years, in buried clay jars.
-+ Khachapuri|Khachapuri|Bread filled with cheese. The boat-shaped one has an egg.|010230
-+ Khinkali|Khinkali|Soup dumplings. Hold the knot, bite, sip.|100221
-* Kharcho|Kharcho|Beef soup with walnuts, rice and sour plum.|220223
-* Badrijani|Eggplant with walnuts|Fried slices rolled around garlicky paste.|020123
-* Mtsvadi|Mtsvadi|Meat grilled over vine cuttings.|010221
-* Churchkhela|Churchkhela|Walnuts dipped in thick grape juice.|002010
-~ Chicken in garlic sauce 010122|Bean stew 010113|Walnut and herb greens 020123|Tomato and cucumber with walnut 020012|Sour plum sauce 230002|Spicy beef stew 310223
 
 @jewish-deli|american|Jewish deli|Jewish deli|Cured beef, sour pickles, rye bread and chicken soup. Eastern European Jewish cooking, reborn in New York.
 + Pastrami on rye|Pastrami on rye|Peppery smoked beef, mustard, rye bread.|110332

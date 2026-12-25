@@ -1,8 +1,8 @@
 # USA food map
 
-Predicting where in the US has the best food per cuisine type. 30 categories cover the world, and 52 of the cuisines inside them have a map of their own.
+Predicting where in the US has the best food per cuisine type. 38 categories cover the world, and the 151 cuisines inside them have maps of their own.
 
-A category is food people already recognize (Chinese, Southeast Asian). The specifics (Fuzhou, Burmese) sit inside it, and each area shows which ones stand behind it.
+A category is food people already recognize (Chinese, Middle Eastern). The specifics (Fuzhou, Yemeni) sit inside it, and each area shows which ones stand behind it.
 
 The map scores areas, not restaurants. A high score means a large community and plenty of that cuisine's restaurants in the same place.
 
@@ -15,11 +15,13 @@ The map scores areas, not restaurants. A high score means a large community and 
 - **One scale for the whole site** (`one_scale`). The best area for a cuisine gets the mark its scene has earned, and the rest of that map shrinks in step. A full 100 takes about 100 restaurants and 20,000 people from that culture in one area, or about 200 restaurants for maps scored on restaurants alone. The best area for an American style gets at least 90, because nowhere does American food better. The score says how deep the scene is, not how the food tastes.
 - **What a restaurant cooks** comes from its name, the data's own tags, cuisine labels (`scripts/fetch_labels.py`), and signature dishes on its own website (`data/dishes.json`, `scripts/read_menus.py`). Ratings and reviews are not used.
 - **Loosely labeled places:** many are only filed as, say, Eastern European. For cuisines with under 400 known restaurants, each of those counts for up to 0.6 of a restaurant, times the share of the local community that comes from that country. That is how St. Louis gets its Bosnian places.
+- **Shared places:** a place tagged only African could belong to West and Central African or to Ethiopian and East African, so each gets a share of it by which community lives nearby (`shared_tags` and `shared_with` in `cuisines.json`). Places tagged only Middle Eastern are shared the same way with North African and with Georgian, Armenian and Azerbaijani.
+- **Names that mislead:** `not` in `cuisines.json` lists words that rule a place out, such as Los Lagos for Nigerian or Momo Sushi for Nepali. Read a sample of the matched names after adding a pattern. In December 2026 this found maps that were mostly wrong, such as peri-peri chicken counted as South African.
 - **Viet-Cajun** also counts seafood-boil places (`loose_pattern`), by how Vietnamese the area around them is.
 - **Estimates:** when fewer than 60 US restaurants are known for a cuisine, its map says it is an estimate and loses 10%.
 - **Regional cuisines** use the closest count of people available: languages spoken at home, ancestry, or speakers born in one place (`speaks`, `ancestry` and `mix` in `cuisines.json`, from `scripts/fetch_languages.py`). Those are for areas of about 100,000 people, shared out by where the wider community lives. With none of these, a map uses the wider community and says so.
 - **Italian** (`balance` in `cuisines.json`): most Italian families came over a century ago, so ancestry and people born in Italy each count for half. Otherwise places with a proud past, such as Scranton, beat places with Italian cooks today. Ordinary pizzerias (71% of the places tagged Italian) don't count here, only on the Italian American map.
-- **Restaurants only:** Thai, French, most American styles, and German, British and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
+- **Restaurants only:** Thai, French, most American styles, and British, Irish, German and Nordic food are scored on restaurants alone, because their restaurants don't follow a community the Census can count well. Set `supply_only` to a reason to do this.
 - **Birthplaces:** American styles have no immigrant community to count, so where a style comes from adds up to 20% (`birthplace`), such as Kansas City, Memphis, Central Texas and the Carolinas for barbecue.
 - **The border:** the Census stops there, so people in Mexican border cities (`data/across-the-border.json`) count at a quarter for Mexican food.
 - **Grouped categories** pool everyone in the group and all of its restaurants. Each area then shows each cuisine's part in it.

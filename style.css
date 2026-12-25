@@ -122,12 +122,13 @@ a{color:#b9c8f5}
 #results section>p{margin:4px 0 0;color:var(--soft)}
 #results h2~div{margin-top:22px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:26px 22px}
-.world{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:40px 22px}
+.world{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:40px 22px}
 #results .world section{grid-column:span var(--n);margin:0;min-width:0}
 #results .world h2{font-size:21px;letter-spacing:-.01em;padding-bottom:9px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 #results .world .tiles{margin-top:0}
 .world .tiles{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .world .tile .dish{max-width:132px;margin-left:auto;margin-right:auto}
+@media (min-width:761px) and (max-width:1080px){.world{grid-template-columns:minmax(0,1fr)}#results .world section{grid-column:1}.world .tiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
 .tile{position:relative;color:var(--ink);text-decoration:none;text-align:center;line-height:1.25;border-radius:12px}
 .tile .dish{margin-bottom:14px;box-shadow:0 0 0 5px var(--night),0 0 0 6px var(--line)}
 @media (hover:hover){.tile:hover .dish{box-shadow:0 0 0 5px var(--night),0 0 0 7px var(--ink)}}
