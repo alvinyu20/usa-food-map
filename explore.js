@@ -121,15 +121,15 @@ function cityPage() {
     <div class="stops">${varied(atlas.rising.slice(0, 3), risingCard)}</div><a class="more" href="#cities/rising">See all ${atlas.rising.length}</a>`;
 }
 
-/* The top 5s: side by side on a wide screen, one at a time on a phone */
-let topped = "cities";
+/* The top 5s, or 10s after a tap: side by side on a wide screen, one at a time on a phone */
+let topped = "cities", ten = false;
 function topLists() {
-  const table = (key, head) => `<table class="${key === topped ? "on" : ""}" id="top-${key}"><caption>${head}</caption><thead><tr><th><span class="unseen">Rank</span></th><th><span class="unseen">Place</span></th><th>Cuisines</th><th>Quality</th></tr></thead><tbody>${atlas.top[key].map((p, i) => `<tr><td>${i + 1}</td><td><a href="#city/${p.id}">${esc(p.name)}<i>, ${p.state}</i></a><small>${esc(start(list(p.eat.map((k) => first(explorer.byId.get(k))))))}</small></td><td>${p.n}</td><td><em style="${ink(p.q)}">${p.q}</em></td></tr>`).join("")}</tbody></table>`;
-  const { cities, metros } = atlas.top.close, tie = cities || metros ? ` ${[cities && `${esc(cities)} just missed the cities list`, metros && `${esc(metros)} just missed the metro list`].filter(Boolean).join(", and ")}.` : "";
-  return `<h2 class="why-came">Top 5 for food</h2><p class="why-say">Half for how many cuisines a place does well, half for how good its best ones are.</p>
-    <div class="pick-top" role="group" aria-label="Which top 5">${[["cities", "Cities"], ["metros", "Metro areas"]].map(([k, n]) => `<button data-top="${k}" aria-pressed="${k === topped}">${n}</button>`).join("")}</div>
+  const table = (key, head) => `<table class="${key === topped ? "on" : ""}" id="top-${key}"><caption>${head}</caption><thead><tr><th><span class="unseen">Rank</span></th><th><span class="unseen">Place</span></th><th>Cuisines</th><th>Quality</th></tr></thead><tbody>${atlas.top[key].map((p, i) => `<tr${i > 4 && !ten ? " hidden" : ""}><td>${i + 1}</td><td><a href="#city/${p.id}">${esc(p.name)}<i>, ${p.state}</i></a><small>${esc(start(list(p.eat.map((k) => first(explorer.byId.get(k))))))}</small></td><td>${p.n}</td><td><em style="${ink(p.q)}">${p.q}</em></td></tr>`).join("")}</tbody></table>`;
+  return `<h2 class="why-came" id="top-head">Top ${ten ? 10 : 5} for food</h2><p class="why-say">Half for how many cuisines a place does well, half for how good its best ones are.</p>
+    <div class="pick-top" role="group" aria-label="Which list">${[["cities", "Cities"], ["metros", "Metro areas"]].map(([k, n]) => `<button data-top="${k}" aria-pressed="${k === topped}">${n}</button>`).join("")}</div>
     <div class="tops">${table("cities", "Cities")}${table("metros", "Metro areas")}</div>
-    <p class="fine">Cities count only what's inside the city limits.${tie}</p>`;
+    <button class="more" data-ten aria-expanded="${ten}">Show top ${ten ? 5 : 10}</button>
+    <p class="fine">Cities count only what's inside the city limits.</p>`;
 }
 
 /* When a cuisine comes up twice in one list, the second time shows another of its dishes */
@@ -266,6 +266,14 @@ export const explorer = {
     all = await lib.load();
     this.byId = lib.byId;
     $("#results").onclick = (e) => {
+      const all = e.target.closest("[data-ten]");
+      if (all) {
+        ten = !ten;
+        document.querySelectorAll(".tops tbody tr").forEach((r) => { r.hidden = !ten && r.sectionRowIndex > 4; });
+        document.querySelector("#top-head").textContent = `Top ${ten ? 10 : 5} for food`;
+        all.textContent = `Show top ${ten ? 5 : 10}`; all.setAttribute("aria-expanded", ten);
+        return;
+      }
       const pick = e.target.closest("[data-top]");
       if (pick) {
         topped = pick.dataset.top;

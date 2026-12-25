@@ -543,7 +543,7 @@ def rising(most=12, twice=2):
     return out[:most]
 
 
-def top_places(most=5, best=25, good=40):
+def top_places(most=10, best=25, good=40):
     """The best food cities and metro areas, half for diversity and half for quality.
     Diversity: how many cuisines score 40 or more, out of the place that has most. Regional styles such as Sichuan count, broad groups don't.
     Quality: the average of its 25 best scores, one per country or American style so that ten kinds of Chinese food can't fill it. Also out of the best place."""
@@ -564,14 +564,13 @@ def top_places(most=5, best=25, good=40):
             p["q"] = sum(sorted((s.get(k, 0) for k in whole), reverse=True)[:best]) / best
         n, q = max(p["n"] for p in places), max(p["q"] for p in places)
         out = []
-        for p in sorted(places, key=lambda p: -(p["n"] / n + p["q"] / q))[:most + 1]:
+        for p in sorted(places, key=lambda p: -(p["n"] / n + p["q"] / q))[:most]:
             # What to name it for: foods that are strong here and close to the best anywhere
             eat = sorted((k for k in every if k in whole and p["scores"].get(k, 0) >= 60), key=lambda k: (-round(p["scores"][k] / lead[k], 1), -p["scores"][k]))[:3]
             out.append({"id": towns.get((p["name"], p["state"])) or names.get(f"{p['name']}, {p['state']}"), "name": p["name"], "state": p["state"], "n": p["n"], "q": round(p["q"]), "eat": eat,
                         "points": round(50 * (p["n"] / n + p["q"] / q))})
-        return out[:most], out[most]["name"] if out[most - 1]["points"] - out[most]["points"] <= 1 else ""
-    (a, near_a), (b, near_b) = rank(cities), rank(list(metros.values()))
-    return {"cities": a, "metros": b, "close": {"cities": near_a, "metros": near_b}}  # close: who just missed the list, by a point or less
+        return out
+    return {"cities": rank(cities), "metros": rank(list(metros.values()))}
 
 
 DECADES = [  # what was happening, for the timeline on the Stories page. The first one holds everything before the 1840s
