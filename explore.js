@@ -168,8 +168,8 @@ const dish = (id) => explorer.byId.get(id)?.img;
 const pinned = (s) => { const at = `left:${(s.x / 9.6).toFixed(2)}%;top:${(s.y / 6.1).toFixed(2)}%`, pic = `<img src="img/plates/${dish(s.c)}.webp" alt="" loading="lazy">`; return `<a href="#${s.c}/${s.at}" style="${at}" data-stop="${s.c}/${s.at}" aria-label="${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}">${pic}</a>`; };
 /* Nudge plates apart until each can be tapped, with a line back to the real spot */
 export function apart(stops, wide) {
-  const w = wide || (phone.matches ? Math.min(innerWidth - 36, 724) : 460), k = w / 960, gap = (phone.matches ? 34 : 44) / k, edge = gap / 2, l = stops.map((s) => ({ ...s, x0: s.x, y0: s.y }));
-  for (let n = 0; n < 300; n++) {
+  const w = wide || (phone.matches ? Math.min(innerWidth - 36, 724) : 460), k = w / 960, gap = (phone.matches ? 36 : 44) / k, edge = gap / 2, l = stops.map((s) => ({ ...s, x0: s.x, y0: s.y }));
+  for (let n = 0; n < 900; n++) {
     let off = 0;
     l.forEach((a, i) => l.slice(i + 1).forEach((b) => {
       const dx = b.x - a.x || 0.1, dy = b.y - a.y || 0.1, d = Math.hypot(dx, dy);

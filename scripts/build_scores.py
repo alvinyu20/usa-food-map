@@ -273,7 +273,8 @@ def main():
                 p = {**p, "hit": matches(p, rest)}
             q, use = alone(p, c, own), p["hit"]
             if "loose_pattern" in p:  # any seafood boil can be Viet-Cajun, and it likely is in a Vietnamese neighborhood
-                use = p["hit"] | rest.name.fillna("").str.contains(p["loose_pattern"], case=False, regex=True).to_numpy()
+                # Hunan Wok is a name found in every town, but near many Chinese families it more likely means it
+                use = p["hit"] | matches({**p, "name_pattern": p["loose_pattern"], "restaurant_tags": [], "also_in": {}, "no_labels": True}, rest)
                 q["kin"] = ["=people"]
             elif p["hit"].sum() < (SOME if c.get("group") and columns(q) and not q.get("wider") and not q.get("supply_only") else FEW):
                 if columns(q) and not q.get("wider"):
@@ -384,12 +385,22 @@ def build(c, tracts, rest, hit, parts=()):
     if "kin" in c:
         # Many places are only filed as Eastern European. Around Bevo Mill in St. Louis, that mostly means Bosnian,
         # so each one counts by how much of the area's Eastern European community comes from this one country
-        # A community that is 5% of everyone nearby counts as a neighborhood of its own
-        wider = tracts["B01003_001E"] * .05 if c["kin"] == ["=people"] else tracts[c["kin"]].sum(axis=1)
+        # A community that is 5% of everyone nearby, or twice its share of the country, counts as a neighborhood of its own
+        ours, all_ = tracts[list(dict.fromkeys(columns(c, "group")))].sum(axis=1), tracts["B01003_001E"]
+        wider = all_ * max(.05, 2 * ours.sum() / all_.sum()) if c["kin"] == ["=people"] else tracts[c["kin"]].sum(axis=1)
         pooled = tracts[c.get("pool_kin", [])].sum(axis=1)
         here = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[tracts[list(dict.fromkeys(columns(c, "group")))].sum(axis=1), wider, pooled], xyz(mine.lat, mine.lon), np.full(len(mine), 6.0))
         among = np.where(c["pool"][hit], here[:, 2], here[:, 1]) if "pool" in c else here[:, 1]
         mine["w"] = np.where(mine.named, 1.0, LIKELY * np.clip(here[:, 0] / np.maximum(among, 50), 0, 1))
+    if "doubt" in c:
+        # A place filed as Spanish may cook the food of its Dominican or Cuban neighbors, so unless its name says Spain
+        # it counts less as they grow, and not at all once they are a fifth of the area
+        here = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[tracts[c["doubt"]["people"]].sum(axis=1), tracts["B01003_001E"]], xyz(mine.lat, mine.lon), np.full(len(mine), 6.0))
+        sure = mine.plain.str.contains(c["name_pattern"] + "|" + c["doubt"]["sure"], regex=True)
+        mine["w"] *= np.where(sure, 1.0, np.clip(1 - here[:, 0] / np.maximum(here[:, 1], 1) / .2, 0, 1))
+        hit = hit.copy()
+        hit[np.flatnonzero(hit)[(mine.w < .2).to_numpy()]] = False
+        mine = mine[mine.w >= .2]
     for p in parts:
         mine[p["id"]] = p["hit"][hit]
     group, born = columns(c, "group"), columns(c, "born")

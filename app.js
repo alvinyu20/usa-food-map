@@ -31,7 +31,8 @@ const family = () => { const e = index.find((c) => c.id === data.id); return ind
 function behind(h) {
   const names = Object.fromEntries((family()?.parts || []).map((p) => [p.id, p]));
   const all = (h.parts || []).map((p) => ({ ...p, ...names[p.id] }));
-  const groups = all.filter((p) => p.share !== undefined).sort((a, b) => b.share - a.share);
+  const peoples = all.filter((p) => p.share !== undefined).sort((a, b) => b.share - a.share);
+  const groups = peoples.length > 1 ? peoples : [];  // one on its own would always be 100%
   const styles = all.filter((p) => p.share === undefined && p.restaurants >= 4 && p.times >= 1.5)
     .sort((a, b) => b.restaurants * Math.log(b.times) - a.restaurants * Math.log(a.times)).slice(0, 4);
   return { groups, styles };
@@ -45,6 +46,7 @@ function headline(h) {
   if (a) return b?.share ? `${a.name} and ${b.name} lead` : `Mostly ${a.name}`;
   return and(styles.slice(0, 2).map((p) => p.short));
 }
+const count = (h) => (h.likely === undefined ? h.restaurants : Math.max(1, Math.round(h.likely), h.named || 0));
 const link = (h) => `#${data.id}${h ? `/${h.id}` : ""}`;
 const about = (id) => explorer.byId.get(id);
 const plate = (id) => about(id)?.img || null;
@@ -93,7 +95,7 @@ function drawList(keep) {
   $("#longer").textContent = left > 20 ? `Show 20 more of ${left}` : `Show ${left} more`;
   $("#list").innerHTML = list.slice(0, shown).map((h, i) => {
     const lead = h.metro ? (m => (m.length > 1 || plain(m[0]).replace(".", "") !== plain(h.name).replace(".", "") ? `Strongest in ${and(m)}` : headline(h)))(parts(h)) : headline(h);
-    const street = lead || (h.streets.length ? h.streets.join(" and ") : `${num(h.restaurants)} restaurant${h.restaurants === 1 ? "" : "s"} nearby`);
+    const street = lead || (h.streets.length ? h.streets.join(" and ") : `${num(count(h))} restaurant${count(h) === 1 ? "" : "s"} nearby`);
     const sub = me ? `${num(Math.round(h.away))} miles away` : view === "talked" ? `Named by ${h.praise.length} of ${data.sources.length}, ranked ${h.rank} here` : street;
     const band = banded && (!i || word(list[i - 1].score) !== word(h.score)) ? `<li class="band" style="--c:${color(h.score)}">${word(h.score)}</li>` : "";
     return `${band}<li><button data-id="${h.id}"><span class="n">${h.rank}</span><span><b>${esc(title(h))}</b><small>${h.in ? `<i>${esc(h.in)}</i>${sub ? ": " : ""}` : ""}${esc(sub)}</small></span>${chip(h.score)}</button></li>`;
@@ -203,7 +205,7 @@ function numbers(h, groups, styles) {
   return `
     ${bar("Score", h.score)}${data.supply_only ? "" : bar("Community", h.community)}${bar("Restaurants", h.supply)}
     <table>
-      ${row("Restaurants", h.likely !== undefined ? `About ${num(Math.max(1, Math.round(h.likely), h.named))} likely${h.named ? `, ${num(h.named)} for sure` : ""}` : num(h.restaurants))}
+      ${row("Restaurants", h.likely !== undefined ? `About ${num(count(h))} likely${h.named ? `, ${num(h.named)} for sure` : ""}` : num(h.restaurants))}
       ${row("Evidence", { high: "Strong", medium: "Decent", low: "Thin" }[h.confidence])}
       ${data.counted ? row(esc(data.who || "Residents"), h.moe ? `${about10(h.residents)} ± ${about10(h.moe)}` : `About ${about10(h.residents)}`) + row("Share of everyone", `1 in ${num(Math.max(1, Math.round(h.population / Math.max(h.residents, 1))))}`) : ""}
       ${h.born == null ? "" : row(`Born in ${esc(data.born_in)}`, about10(h.born))}

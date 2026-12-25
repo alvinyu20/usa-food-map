@@ -31,7 +31,7 @@
    "restaurant_tags": [
     "chinese_restaurant"
    ],
-   "name_pattern": "",
+   "name_pattern": "hunan\\b|s[iz]e?chuan|szechwan|shanghai|beijing|peking|hong kong|\\bhk (?:cafe|bbq)",
    "note": "Many old takeout shops use names like Hunan and Szechuan, so those two are often overcounted.",
    "parts": [
     {
@@ -48,11 +48,12 @@
       "cantonese_restaurant",
       "dim_sum_restaurant"
      ],
-     "name_pattern": "cantonese|canton\\b|dim sum|hong kong|\\bhk\\b|cha chaan|siu mei|congee",
+     "name_pattern": "cantonese|dim sum|hong kong (?:style|bbq|dim sum|bakery|cafe|milk tea|dessert|noodle|seafood|roast)|\\bhk\\b(?! (?:project|express|wing|consult))|cha chaan|siu mei|congee",
      "speaks": [
       "Cantonese"
      ],
-     "who": "Cantonese speakers"
+     "who": "Cantonese speakers",
+     "loose_pattern": "hong kong|\\bcanton\\b"
     },
     {
      "id": "sichuan",
@@ -65,7 +66,8 @@
      "restaurant_tags": [
       "sichuan_restaurant"
      ],
-     "name_pattern": "sichuan|szechuan|szechwan|chengdu|chongqing|sze ?chuan"
+     "name_pattern": "sichuan|chengdu|chongqing|sze ?chuan house|lao sze ?chuan|mapo tofu|\\bma la\\b|malatang|dan dan",
+     "loose_pattern": "s[iz]e?chuan|szechwan|sze ?chuan"
     },
     {
      "id": "hunan",
@@ -77,7 +79,8 @@
      "restaurant_tags": [
       "hunan_restaurant"
      ],
-     "name_pattern": "hunan\\b|changsha|xiang cai"
+     "name_pattern": "changsha|xiang cai|hunan (?:cuisine|impression|taste|mao|bistro)|(?:mao'?s|hometown|authentic).*hunan",
+     "loose_pattern": "hunan\\b"
     },
     {
      "id": "shanghainese-and-jiangnan",
@@ -91,7 +94,8 @@
      "restaurant_tags": [
       "shanghainese_restaurant"
      ],
-     "name_pattern": "shanghai|jiangnan|suzhou|hangzhou|ningbo|xiao ?long ?bao|soup dumpling"
+     "name_pattern": "shanghai (?:dumpling|bun|bao|cuisine|noodle|dim sum|soup)|shanghainese|jiangnan|suzhou|hangzhou|ningbo|xiao ?long ?bao|soup dumpling",
+     "loose_pattern": "shanghai"
     },
     {
      "id": "beijing-and-shandong",
@@ -105,7 +109,8 @@
      "restaurant_tags": [
       "beijing_restaurant"
      ],
-     "name_pattern": "beijing|peking duck|shandong|jianbing|qingdao|tianjin"
+     "name_pattern": "peking duck|shandong|jianbing|qingdao|tianjin",
+     "loose_pattern": "beijing|peking\\b(?! duck)"
     },
     {
      "id": "northeastern",
@@ -119,7 +124,8 @@
      "restaurant_tags": [
       "dongbei_restaurant"
      ],
-     "name_pattern": "dongbei|harbin|manchuria|northeast(?:ern)? chinese"
+     "name_pattern": "dongbei|\\bharbin\\b|manchuria|northeast(?:ern)? chinese",
+     "not": "harbin.*coffee|lake harbin"
     },
     {
      "id": "xian-and-northwestern",
@@ -188,7 +194,7 @@
       "lei cha"
      ],
      "restaurant_tags": [],
-     "name_pattern": "hakka"
+     "name_pattern": "\\bhakka\\b"
     },
     {
      "id": "yunnan",
@@ -345,7 +351,7 @@
    "restaurant_tags": [
     "vietnamese_restaurant"
    ],
-   "name_pattern": "\\bpho\\b|banh mi|\\bviet|bun bo",
+   "name_pattern": "\\bpho\\b|banh mi|\\bviet|bun bo|saigon|sai gon",
    "parts": [
     {
      "id": "hue-and-central-vietnamese",
@@ -380,8 +386,9 @@
       "banh xeo"
      ],
      "restaurant_tags": [],
-     "name_pattern": "saigon|sai gon|\\bcom tam|hu tieu|mien nam|can tho\\b|my tho\\b|vung tau",
-     "short": "Saigon"
+     "name_pattern": "\\bcom tam|hu tieu|mien nam|can tho\\b|my tho\\b|vung tau",
+     "short": "Saigon",
+     "loose_pattern": "saigon|sai gon"
     }
    ]
   },
@@ -641,7 +648,8 @@
      "restaurant_tags": [
       "burmese_restaurant"
      ],
-     "name_pattern": "burmese|\\bburma\\b|myanmar|yangon|mandalay|rangoon"
+     "name_pattern": "burmese|\\bburma\\b|myanmar|yangon|mandalay|rangoon",
+     "not": "steak|ocean|beach|\\bbay\\b"
     },
     {
      "id": "cambodian",
@@ -737,7 +745,7 @@
    "restaurant_tags": [
     "indian_restaurant"
    ],
-   "name_pattern": "\\bindia|tandoor|curry house",
+   "name_pattern": "\\bindia(?!na|n (?:creek|river|lake|head|spring|trail|hill|well|rock|shore|harbo|pueblo|taco|fry|motor|cave|mound|summer|valley|town))|tandoor|curry house|bombay",
    "parts": [
     {
      "id": "punjabi-and-north-indian",
@@ -778,7 +786,7 @@
       "undhiyu"
      ],
      "restaurant_tags": [],
-     "name_pattern": "gujarat|surati|kathiawad|rajwadi|dhokla|swaminarayan|ahmedabad",
+     "name_pattern": "gujarat|surati|kathi[ay]+wad|rajwadi|dhokla|swaminarayan|ahmedabad",
      "speaks": [
       "Gujarati"
      ],
@@ -794,11 +802,12 @@
      ],
      "short": "Mumbai",
      "restaurant_tags": [],
-     "name_pattern": "mumbai|bombay|maratha|marathi|vada ?pav|pune\\b",
+     "name_pattern": "mumbai|maratha|marathi|vada ?pav|pune\\b",
      "speaks": [
       "Marathi"
      ],
-     "who": "Marathi speakers"
+     "who": "Marathi speakers",
+     "loose_pattern": "bombay"
     },
     {
      "id": "tamil-and-chettinad",
@@ -846,7 +855,11 @@
      "speaks": [
       "Malayalam"
      ],
-     "who": "Malayalam speakers"
+     "who": "Malayalam speakers",
+     "not": "coffee|\\bfarm|\\binn\\b|beach|motel|hotel",
+     "not_tags": [
+      "/(?:cuban|spanish)_restaurant/"
+     ]
     },
     {
      "id": "karnataka-and-udupi",
@@ -873,7 +886,7 @@
      ],
      "short": "Bengali",
      "restaurant_tags": [],
-     "name_pattern": "kolkata|calcutta|bengal|kathi|kati roll",
+     "name_pattern": "kolkata|calcutta|bengal|kath?i roll",
      "mix": [
       "Bengali speakers born in India"
      ],
@@ -893,7 +906,8 @@
      "speaks": [
       "Konkani"
      ],
-     "who": "Konkani speakers"
+     "who": "Konkani speakers",
+     "not": "\\btacos?\\b|pizz"
     },
     {
      "id": "indo-chinese",
@@ -1004,7 +1018,10 @@
       "=himalayan_restaurant"
      ],
      "name_pattern": "nepal|himalaya|kathmandu|everest|sherpa|\\bmomo\\b",
-     "not": "momo'?s\\b(?!.*(?:nepal|tibet|himal|curry|dumpling))|momo.*(?:sushi|ramen|pizza|hibachi|japan|korean|boba|tea\\b|noodle|navy yard|cake|taco|poke|bbq)|(?:sushi|ramen|hibachi|izakaya).*momo|momo no|wine|cattle"
+     "not": "momo'?s\\b(?!.*(?:nepal|tibet|himal|curry|dumpling))|momo.*(?:sushi|ramen|pizza|hibachi|japan|korean|boba|tea\\b|noodle|navy yard|cake|taco|poke|bbq)|(?:sushi|ramen|hibachi|izakaya).*momo|momo no|wine|cattle|momo.*(?:izakaya|bento)",
+     "not_tags": [
+      "/(?:japanese|sushi)_restaurant/"
+     ]
     },
     {
      "id": "sri-lankan",
@@ -1151,7 +1168,10 @@
      ],
      "name_pattern": "uzbek|samarkand|tashkent|bukhara|\\bplov|kazakh|kyrgyz|bishkek|almaty|nomad.*(?:kazakh|kyrgyz)",
      "short": "Uzbek and Kazakh",
-     "not": "indian|plovdiv"
+     "not": "indian|plovdiv",
+     "not_tags": [
+      "/(?:indian|north_indian|pakistani)_restaurant/"
+     ]
     },
     {
      "id": "uyghur",
@@ -1263,7 +1283,8 @@
      "restaurant_tags": [
       "syrian_restaurant"
      ],
-     "name_pattern": "syria|damascus|aleppo|halab|\\bsham\\b"
+     "name_pattern": "syria|damascus|aleppo|halab|\\bsham\\b",
+     "not": "honey baked"
     },
     {
      "id": "palestinian",
@@ -1282,7 +1303,7 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "palestin|jerusalem|nablus|ramallah|al ?quds",
-     "not": "taqueria|tienda|panaderia"
+     "not": "taqueria|tienda|panaderia|pizz|glatt|kosher|steak"
     },
     {
      "id": "jordanian",
@@ -1363,7 +1384,8 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "yemen|\\bsana'?a\\b|\\bmandi\\b|haraz|\\baden\\b"
+     "name_pattern": "yemen|\\bsana'?a\\b|(?<!sabzi )(?<!apni )(?<!namak )(?<!subzi )\\bmandi\\b|haraz|\\baden\\b",
+     "not": "\\bmandi'?s\\b|management|mexican"
     },
     {
      "id": "gulf-and-saudi",
@@ -1583,7 +1605,8 @@
      "restaurant_tags": [
       "azerbaijani_restaurant"
      ],
-     "name_pattern": "azerbaijan|\\bbaku\\b"
+     "name_pattern": "azerbaijan|\\bbaku\\b",
+     "not": "sushi|asian"
     }
    ],
    "group": true
@@ -1817,7 +1840,7 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "ghana|accra|kumasi|waakye|banku"
+     "name_pattern": "\\bghana|accra|kumasi|waakye|banku"
     },
     {
      "id": "senegalese-and-gambian",
@@ -1861,7 +1884,8 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "ivoir|ivory coast|abidjan|guinea\\b|conakry|bamako|attieke"
+     "name_pattern": "ivoir|ivory coast|abidjan|guinea\\b|conakry|bamako|attieke",
+     "not": "new guinea|guinea (?:fowl|pig|hen)"
     },
     {
      "id": "liberian-and-sierra-leonean",
@@ -1954,7 +1978,8 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "congo\\b|congolese|kinshasa"
+     "name_pattern": "congo\\b|congolese|kinshasa",
+     "not": "wing|river|room|coffee|\\bbar\\b|square"
     }
    ],
    "group": true
@@ -2011,7 +2036,8 @@
      "restaurant_tags": [
       "moroccan_restaurant"
      ],
-     "name_pattern": "morocc|marrakes|casablanca|\\btagine"
+     "name_pattern": "morocc|marrakes|casablanca|\\btagine",
+     "not": "pizz|steak|italia|gyro|greek"
     },
     {
      "id": "egyptian",
@@ -2055,7 +2081,8 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "algeria|tunisia|\\btunis\\b|\\balger"
+     "name_pattern": "algeri(?:a|enn)|algeroi|tunisia|\\btunis\\b",
+     "not": "seafood|wing|chicken"
     }
    ],
    "group": true
@@ -2114,8 +2141,8 @@
    "restaurant_tags": [
     "italian_restaurant"
    ],
-   "name_pattern": "",
-   "not": "pizz",
+   "name_pattern": "tuscan|toscan|milano\\b|firenze|bologna|emilia[- ]romagna|\\bnapol(?:i|et|itan)|sicil|palermo",
+   "not": "pizz|mexic|taco",
    "not_tags": [
     "/pizza_restaurant/"
    ],
@@ -2131,7 +2158,8 @@
       "sfogliatella"
      ],
      "restaurant_tags": [],
-     "name_pattern": "\\bnapol(?:i|et|itan)|neapolitan|naples.*pizz|vera pizza"
+     "name_pattern": "napolet|napolitan|neapolitan|naples.*pizz|vera pizza",
+     "not": "mexic|taco"
     },
     {
      "id": "sicilian",
@@ -2146,7 +2174,8 @@
      "ancestry": [
       "Sicilian"
      ],
-     "who": "People of Sicilian ancestry"
+     "who": "People of Sicilian ancestry",
+     "not": "^(?!.*sicilian).*pizz|argentin"
     },
     {
      "id": "northern-italian",
@@ -2157,7 +2186,8 @@
       "tortellini"
      ],
      "restaurant_tags": [],
-     "name_pattern": "northern italian|bologna|emilia|tuscan|toscana|firenze|milano|piemont|veneto"
+     "name_pattern": "north(?:ern)? italian|bolognes|emilia[- ]romagna|emiliana|tuscan|toscan[ao]?\\b(?!')|firenze|fiorentin|milanes[ei]|piemont|\\bveneto|\\bgenova\\b|liguria|friul|trieste|lombard(?:ia|y)|tortellin|piadin|risotter",
+     "not": "^(?!.*north(?:ern)? italian).*(?:pizz|mexic|taco|grill|steak|market|coffee|bagel|catering|spaghetti)"
     }
    ]
   },
@@ -2186,7 +2216,8 @@
    "restaurant_tags": [
     "greek_restaurant"
    ],
-   "name_pattern": "greek|\\bgyro|athens|souvlak|opa\\b"
+   "name_pattern": "greek|\\bgyro|athens|souvlak|\\bopa\\b",
+   "not": "halal|shawarma|philly|mexic|taqueria"
   },
   {
    "id": "french",
@@ -2241,7 +2272,7 @@
    "restaurant_tags": [
     "spanish_restaurant"
    ],
-   "name_pattern": "\\btapas|paella|barcelona|madrid|\\bspain\\b|sevilla",
+   "name_pattern": "paella|barcelona|madrid|\\bspain\\b|sevilla|espan(?:a|ol)|asturia|galicia|gallego|\\bmallorca|\\brioja|\\bmeson\\b|\\biberi(?:a|co)|\\bjamon|\\bsegovia|boqueria|montadito|cataluna|catalan\\b|andaluc|pintxo",
    "note": "Many tapas bars are filed as bars, so they are not counted.",
    "parts": [
     {
@@ -2264,6 +2295,27 @@
      ],
      "name_pattern": "\\bbasque\\b|pintxo|euskadi"
     }
+   ],
+   "not": "pizz|mexic|taqueria|taco|india|mariscos|empanada|colombia|ecuator|catrach|dominic|cibae|boricua|lechon|mofongo|delicias|malecon|caridad|antojito|pupus|peru|\\bpollo|sazon|sabor|latin|caribe|cuban|salvador|hondur|ceviche|cebiche|tripleta|quisquey|bonao|\\bgyro|cafeteria|tipico|venezuel|arepa|flamboyan|rice (?:&|and) beans|tropic|patron|bbq|burger|buffet",
+   "doubt": {
+    "people": [
+     "B03001_005E",
+     "B03001_006E",
+     "B03001_007E",
+     "B03001_010E",
+     "B03001_011E",
+     "B03001_012E",
+     "B03001_014E",
+     "B03001_020E",
+     "B03001_021E",
+     "B03001_023E",
+     "B03001_025E"
+    ],
+    "sure": "tapas|taberna|\\bpinchos?\\b|\\btasca\\b|espanol"
+   },
+   "balance": true,
+   "not_tags": [
+    "/(?:dominican|puerto_rican|cuban|ecuadorian|salvadoran|colombian|venezuelan|guatemalan|mexican|peruvian|honduran|nicaraguan|caribbean|taco|empanada)_restaurant"
    ]
   },
   {
@@ -2291,7 +2343,8 @@
    "restaurant_tags": [
     "portuguese_restaurant"
    ],
-   "name_pattern": "portug|lisbo|\\bporto\\b|bacalha"
+   "name_pattern": "portug|lisbo|\\bporto\\b(?! ?(?:fino|bell[oa]|'s|vecchio|alegre|rico|venezia|cervo|azzurro|ercole|rosso|de ))|bacalha",
+   "not": "pizz|italian|cuban|mexic|sushi|trattoria|ristorante"
   },
   {
    "id": "british-and-irish",
@@ -2329,7 +2382,8 @@
       "scottish_restaurant"
      ],
      "name_pattern": "british|english pub|meat pie|\\bpasty|pasties",
-     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
+     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone.",
+     "not": "pizz|broken english|\\btaco|jamaica|india|toffee"
     },
     {
      "id": "irish",
@@ -2402,7 +2456,8 @@
       "german_restaurant"
      ],
      "name_pattern": "german\\b|bavaria|schnitzel|biergarten|munich",
-     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
+     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone.",
+     "not": "wienerschnitzel|mariscos|\\btacos?\\b|taqueria"
     },
     {
      "id": "austrian-and-swiss",
@@ -2490,7 +2545,8 @@
       "scandinavian_restaurant"
      ],
      "name_pattern": "scandina|swedish|danish\\b|norwegian|nordic|finnish|smorre|aebleskiver",
-     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
+     "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone.",
+     "not": "donut|doughnut|hot dog|imaging|hospital|medical"
     }
    ],
    "group": true
@@ -2535,7 +2591,8 @@
      "restaurant_tags": [
       "polish_restaurant"
      ],
-     "name_pattern": "polish|polska|pierog|krakow|warsaw"
+     "name_pattern": "polish|polska|pierog|krakow|warsaw",
+     "not": "\\bnail|eco-polish|water ice"
     },
     {
      "id": "ukrainian",
@@ -2674,7 +2731,7 @@
      "restaurant_tags": [
       "romanian_restaurant"
      ],
-     "name_pattern": "\\bromania|moldova|bucharest|transylvania"
+     "name_pattern": "\\bromania|moldova|\\bbucharest(?! (?:bar|grill))|transylvania"
     },
     {
      "id": "bulgarian-and-macedonian",
@@ -2725,7 +2782,10 @@
      "restaurant_tags": [
       "bosnian_restaurant"
      ],
-     "name_pattern": "bosnia|sarajev|\\bbosna|cevap|\\bburek|pitaria|\\bberix|\\bgrbic|stari grad"
+     "name_pattern": "bosnia|sarajev|\\bbosna|cevap|\\bburek|pitaria|\\bberix|\\bgrbic|stari grad",
+     "not_tags": [
+      "/(?:greek)_restaurant/"
+     ]
     },
     {
      "id": "serbian-and-croatian",
@@ -2799,7 +2859,7 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "lithuan|latvian|vilnius|\\briga\\b"
+     "name_pattern": "lithuan|latvian|vilnius|\\briga\\b(?!.*(?:pizz|italian|bello|tony))"
     }
    ],
    "group": true
@@ -2830,7 +2890,7 @@
     "mexican_restaurant",
     "taco_restaurant"
    ],
-   "name_pattern": "",
+   "name_pattern": "acapulco|monterrey|mexico city|poblano|\\boaxac|veracruz|guadalajara|jalisco",
    "note": "People living just across the border, in cities such as Tijuana and Juarez, count at a quarter. The Census stops at the border, but the food doesn't. The Census also doesn't say which Mexican state people come from, so regional styles rely on restaurant names.",
    "parts": [
     {
@@ -2842,7 +2902,8 @@
       "memelas"
      ],
      "restaurant_tags": [],
-     "name_pattern": "oaxac|tlayuda|\\bmole\\b"
+     "name_pattern": "oaxac|tlayuda|\\bmoles? (?:negro|poblano|oaxa)",
+     "not": "guaca"
     },
     {
      "id": "pueblan",
@@ -2853,7 +2914,8 @@
       "tacos arabes"
      ],
      "restaurant_tags": [],
-     "name_pattern": "puebla|poblan|cemita|chinantla"
+     "name_pattern": "puebla|poblan|cemita|chinantla",
+     "not": "\\bpoblano'?s? (?:mexican|mex|grill|fresh|cantina|cocina)"
     },
     {
      "id": "jaliscan",
@@ -2909,7 +2971,8 @@
       "papadzules"
      ],
      "restaurant_tags": [],
-     "name_pattern": "yucat|\\bmerida\\b|cochinita|chichen itza|panucho|salbut|papadzul"
+     "name_pattern": "yucat|\\bmerida\\b|cochinita|chichen itza|panucho|salbut|papadzul",
+     "not": "japanese|tapas"
     },
     {
      "id": "guerrero",
@@ -2919,7 +2982,8 @@
       "relleno de puerco"
      ],
      "restaurant_tags": [],
-     "name_pattern": "guerrer|acapulco|pozole"
+     "name_pattern": "guerrer|pozole",
+     "loose_pattern": "acapulco"
     },
     {
      "id": "veracruz",
@@ -2941,7 +3005,9 @@
       "huaraches"
      ],
      "restaurant_tags": [],
-     "name_pattern": "\\bcdmx|\\bd\\.?f\\.? |chilang|mexico city|huarache|tlacoyo|al pastor"
+     "name_pattern": "\\bcdmx|(?:tacos?|ta[qk]uer[ií]a|antojitos|tortas|mexico|sabor|estilo|rincon\\w*|mariscos|fuego)\\b.*\\bd\\.?f\\b|\\bel d\\.?f\\b|chilang|huarache|tlacoyo|al pastor",
+     "loose_pattern": "mexico city",
+     "not": "new mexico"
     },
     {
      "id": "northern-and-norteno",
@@ -2953,7 +3019,8 @@
       "burritos"
      ],
      "restaurant_tags": [],
-     "name_pattern": "norteno|monterrey|nuevo leon|chihuahua|durango|regio\\b|cabrito"
+     "name_pattern": "norteno|nuevo leon|chihuahua|\\bdurangos?\\b(?! (?:joe|coffee|steak|diner|bagel|brew|doughnut|donut))|\\bregios?\\b|\\bregiomontan|cabrito",
+     "loose_pattern": "monterrey"
     },
     {
      "id": "baja",
@@ -2964,7 +3031,8 @@
       "Baja Med"
      ],
      "restaurant_tags": [],
-     "name_pattern": "\\bbaja\\b|ensenada|tijuana"
+     "name_pattern": "baja cali|\\bbaja\\b.*(?:fish|mariscos|seafood|ensenada)|ensenada|tijuana",
+     "loose_pattern": "\\bbaja\\b"
     }
    ]
   },
@@ -3007,7 +3075,8 @@
      "restaurant_tags": [
       "salvadoran_restaurant"
      ],
-     "name_pattern": "salvador|pupus|cuscatl"
+     "name_pattern": "salvador(?!e'?s\\b|'s|e\\b)|pupus|cuscatl",
+     "not": "^san salvador bakery$|sicilian"
     },
     {
      "id": "guatemalan",
@@ -3033,7 +3102,8 @@
      "restaurant_tags": [
       "guatemalan_restaurant"
      ],
-     "name_pattern": "guatemal|\\bchapin|quetzal|antigua\\b"
+     "name_pattern": "guatemal|\\bchapin|quetzal|antigua\\b.*(?:guate|bak|panaderia)",
+     "not": "^(?!.*(?:guatem|chapin)).*(?:mexic|taqueria|\\btacos?\\b|carnitas|mariscos|azteca)|quetzalcoatl"
     },
     {
      "id": "honduran",
@@ -3084,7 +3154,8 @@
      "restaurant_tags": [
       "nicaraguan_restaurant"
      ],
-     "name_pattern": "nicarag|fritanga|managua|\\bnica\\b"
+     "name_pattern": "nicarag|fritanga|managua|\\bnica\\b",
+     "not": "^(?!.*(?:nicarag|\\bnica\\b)).*(?:mexic|cantina)"
     },
     {
      "id": "costa-rican-and-panamanian",
@@ -3166,7 +3237,7 @@
    "restaurant_tags": [
     "peruvian_restaurant"
    ],
-   "name_pattern": "\\bperu|\\blima\\b|ceviche|machu|\\binca\\b",
+   "name_pattern": "\\bperu|\\blima\\b|ceviche(?:ria)?\\b.*(?:peru|lomo|pisco)|pollo a la brasa|machu|\\binca\\b",
    "parts": [
     {
      "id": "chifa-and-nikkei",
@@ -3176,9 +3247,10 @@
       "tiradito"
      ],
      "restaurant_tags": [],
-     "name_pattern": "chifa|nikkei"
+     "name_pattern": "\\bchifa|nikkei"
     }
-   ]
+   ],
+   "not": "^(?!.*peru).*(?:mexic|taqueria|\\btacos?\\b|mariscos|ecuator|ecuador|salvador|inca kola|bean)"
   },
   {
    "id": "brazilian",
@@ -3218,7 +3290,10 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "mineir|\\bminas\\b|pao de queijo",
-     "not": "mexic|salvador"
+     "not": "mexic|salvador|minas pizz|guatemal|real de? ?minas",
+     "not_tags": [
+      "/(?:mexican)_restaurant/"
+     ]
     },
     {
      "id": "southern-brazilian",
@@ -3231,7 +3306,10 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "churrasc|gauch|rodizio|brazilian (?:steak|grill|bbq|barb)",
-     "not": "mexic|argentin|puerto|cuba|colomb|uruguay"
+     "not": "mexic|argentin|puerto|cuba|colomb|uruguay|parrilla",
+     "not_tags": [
+      "/(?:mexican|italian|pizza)_restaurant/"
+     ]
     }
    ]
   },
@@ -3275,7 +3353,8 @@
      "restaurant_tags": [
       "colombian_restaurant"
      ],
-     "name_pattern": "colombia|\\bpaisas?\\b|bogota|medellin"
+     "name_pattern": "colombia|bandeja paisa|(?:fonda|delicias|sabor|sazon|rincon|arepas?|panaderia|parrilla|asados?|antojos).*\\bpais[ao]s?\\b|\\bpais[ao]s?\\b.*(?:arepa|bakery|empanada)|bogota|medellin",
+     "not": "mexic|taqueria|\\btacos?\\b|carnitas|mariscos"
     },
     {
      "id": "venezuelan",
@@ -3406,7 +3485,10 @@
       "uruguayan_restaurant"
      ],
      "name_pattern": "urugua|\\bparaguay|chivito",
-     "not": "birri|ahogad|taco|torta|mexic|jalisc"
+     "not": "birri|ahogad|taco|torta|mexic|jalisc",
+     "not_tags": [
+      "/(?:mexican|taco|indian)_restaurant/"
+     ]
     },
     {
      "id": "chilean",
@@ -3546,7 +3628,7 @@
    "restaurant_tags": [
     "=caribbean_restaurant"
    ],
-   "name_pattern": "",
+   "name_pattern": "\\bwest indian",
    "note": "Places tagged only Caribbean are counted here, though some are Cuban or Puerto Rican.",
    "parts": [
     {
@@ -3625,7 +3707,8 @@
      "restaurant_tags": [
       "trinidadian_restaurant"
      ],
-     "name_pattern": "trinidad|\\btrini\\b|\\bdoubles\\b|roti (?:shop|hut)"
+     "name_pattern": "trinidad|\\btrini\\b|doubles\\b.*(?:roti|bake|trini)|(?:roti|bake|trini).*doubles\\b|roti (?:shop|hut)",
+     "not": "mexic|taqueria|\\btacos?\\b|carnitas|mariscos|la trinidad|trinidad (?:bar|beach|bay|coffee|brew|seafood)"
     },
     {
      "id": "guyanese-and-surinamese",
@@ -3672,7 +3755,7 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "barbad|\\bbajan|st\\.? lucia|grenada|dominica\\b|antigua.*carib|virgin island|west indian"
+     "name_pattern": "barbad|\\bbajan|st\\.? lucia|grenada|dominica\\b|antigua.*carib|virgin island"
     },
     {
      "id": "bahamian",
@@ -3737,7 +3820,7 @@
      ],
      "restaurant_tags": [],
      "name_pattern": "samoa|\\btonga|polynesian",
-     "not": "chin[ae]|luau|tiki|ramen|sushi|steakhouse|harbor|cantonese|resort|hawaii",
+     "not": "chin[ae]|luau|tiki|ramen|sushi|steakhouse|harbor|cantonese|resort|hawaii|tonga hut|\\btacos?\\b",
      "no_labels": true
     },
     {
@@ -3762,7 +3845,11 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "\\bguam\\b|chamorr"
+     "name_pattern": "\\bguam\\b|\\bguamanian|chamor",
+     "not": "mexic|taqueria|\\btacos?\\b|carnitas|mariscos",
+     "not_tags": [
+      "/(?:mexican)_restaurant/"
+     ]
     },
     {
      "id": "fijian",
@@ -3785,7 +3872,8 @@
       }
      ],
      "restaurant_tags": [],
-     "name_pattern": "\\bfiji(?:an)?\\b"
+     "name_pattern": "\\bfiji(?:an)?\\b",
+     "not": "sushi|pizz"
     },
     {
      "id": "marshallese-and-micronesian",
@@ -3831,7 +3919,8 @@
    "restaurant_tags": [
     "australian_restaurant"
    ],
-   "name_pattern": "\\baussie|australia|new zealand|\\bkiwi\\b.*(?:pie|cafe)"
+   "name_pattern": "\\baussie|australia|new zealand|\\bkiwi\\b.*(?:pie|cafe)",
+   "not": "smoothie|juice|noodle|bronzed|yogurt|pump co|lamb and meat"
   },
   {
    "id": "american",
@@ -3950,7 +4039,8 @@
      "restaurant_tags": [
       "cajun_and_creole_restaurant"
      ],
-     "name_pattern": "cajun|creole|gumbo|crawfish|etouffee"
+     "name_pattern": "cajun|creole|gumbo|crawfish|etouffee",
+     "not": "haiti|kreyol|jamaic|caribbean"
     },
     {
      "id": "tex-mex",
@@ -4093,7 +4183,8 @@
        21.31,
        -157.86
       ]
-     ]
+     ],
+     "not": "coffee|donut|doughnut|smoothie|realt|studio"
     },
     {
      "id": "viet-cajun",
