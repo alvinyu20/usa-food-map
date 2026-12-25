@@ -115,8 +115,7 @@ a{color:#b9c8f5}
 .exploring #home{visibility:visible}
 .exploring #panel,.exploring #legend,.exploring #map{visibility:hidden}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px 60px}
-.hero{padding:30px 0 26px}#home h1{margin:0;line-height:1.05}
-.hero p{margin:8px 0 0;font-size:18px;line-height:1.4;color:var(--soft)}
+.hero{padding-top:12px}#home h1{margin:0;line-height:1.05}
 #results{padding-top:14px}
 #results section+section{margin-top:52px}
 #results h1,#results h2{margin:0;font-size:28px;line-height:1.1;font-weight:750;letter-spacing:-.015em}
@@ -394,9 +393,8 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
   #detail .shot{height:158px}
   .place{margin-top:0}
   .wrap{padding:0 18px 60px}
-  .hero{padding:14px 0 22px}
+  .hero{padding-top:2px}
   #home h1{font-size:36px}
-  .hero p{font-size:16px;margin-top:4px}
     .pic{border-radius:12px}
   .plates a,.plates i{width:42px;height:42px}.plates>div{max-width:112px}.plates span{max-width:122px}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}

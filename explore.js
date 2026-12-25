@@ -110,13 +110,14 @@ function regionShelf(name) {
     }).join("")}</section>`;
 }
 const byState = (l) => [...new Set(l.map((c) => c.state))].sort((a, b) => (STATES[a] < STATES[b] ? -1 : 1)).map((s) => `<h3>${STATES[s]}</h3><div class="books">${l.filter((c) => c.state === s).map((c) => place(c)).join("")}</div>`).join("");
+/* Cuisines, Cities and Stories open straight on their content. The menu already names them, so that heading is only for screen readers */
+const quiet = (head) => `<h1 class="unseen">${head}</h1>`;
 /* While a page loads: its real heading, and the shape of what's coming */
-const waiting = (head) => `<div class="page-head"><h1>${esc(head)}</h1></div><div class="waiting" role="status"><span class="unseen">Loading</span>${"<div><i></i><p></p></div>".repeat(6)}</div>`;
+const waiting = (head, top = `<div class="page-head"><h1>${esc(head)}</h1></div>`) => `${top}<div class="waiting" role="status"><span class="unseen">Loading</span>${"<div><i></i><p></p></div>".repeat(6)}</div>`;
 function cityPage() {
-  // The overview opens on its list: the menu already says Cities, so its headings are only for screen readers
-  if (!atlas.list) return focus ? waiting(EXTRA[focus] || focus) : waiting("Cities").replace(/<div class="page-head">.*?<\/div>/, `<h1 class="unseen">Cities</h1>${topBar()}`);
+  if (!atlas.list) return focus ? waiting(EXTRA[focus] || focus) : waiting("", quiet("Cities") + topBar());
   if (focus === "rising") return risingPage();
-  return focus ? regionShelf(focus) : `<h1 class="unseen">Cities</h1>${topLists()}
+  return focus ? regionShelf(focus) : `${quiet("Cities")}${topLists()}
     <h2 class="why-came">By region</h2><div class="regions">${REGIONS.map(regionCard).join("")}</div>
     <h2 class="why-came">Rising scenes</h2><p class="why-say">Where communities are growing fastest, and what to eat there. Scores are for the whole metro area.</p>
     <div class="stops">${varied(atlas.rising.slice(0, 3), risingCard)}</div><a class="more" href="#cities/rising">See all ${atlas.rising.length}</a>`;
@@ -185,11 +186,11 @@ function usMap(t) {
   return `<span class="dots"><img src="img/usa.svg" alt="">${lines}${l.map(pinned).join("")}</span>`;
 }
 function storyPage() {
-  if (!lib.trails) return waiting(EXTRA[focus] || lib.all.trails.find((x) => x[0] === focus)?.[1] || "How the food got here");
+  if (!lib.trails) return focus ? waiting(EXTRA[focus] || lib.all.trails.find((x) => x[0] === focus)?.[1] || "Stories") : waiting("", quiet("Stories"));
   timeline.use(lib.timeline, explorer.byId, apart);
   if (focus === "born") return bornPage();
   const t = focus && lib.trails.find((x) => x.id === focus);
-  if (!t) return `<div class="page-head"><h1>How the food got here</h1></div>${timeline.html()}
+  if (!t) return `${quiet("Stories")}${timeline.html()}
     <h2 class="why-came">Born in the US</h2><p class="why-say">Foods that immigrants invented or changed after they got here.</p>
     <div class="tiles born-row">${FAMOUS.map((id) => lib.born.find((b) => b.id === id)).map((b) => tile({ to: `#stories/born/${b.id}`, img: b.img, name: b.name, sub: b.when })).join("")}</div><a class="more" href="#stories/born">See all ${lib.born.length}</a>
     <h2 class="why-came">Why people came</h2>
