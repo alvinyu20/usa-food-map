@@ -50,34 +50,53 @@ Food writing is not part of the score. It is shown beside it and used to test it
 
 It finds the well-known Vietnamese hubs. It does **not** beat simply picking the areas with the most restaurants of any kind at matching national food writing. That writing favors big cities, so the test is weak, and there is no proof yet that a higher score means better food.
 
-## Run it
+## Change something
 
 ```
 pip install -r requirements.txt
-python scripts/fetch_census.py
-python scripts/fetch_languages.py               # a 2 GB download, not kept
-python scripts/fetch_restaurants.py work        # about 8 minutes
-# optional, both already in data/labels: fetch_labels.py, and read_menus.py through the "Read menus" action
-python scripts/build_scores.py work/us_food.parquet
-python scripts/test_scores.py                         # adds its results to the pages it can test
-python scripts/build_cities.py work/us_food.parquet   # what each city is best at
-python scripts/fetch_shops.py work                    # groceries, markets, bakeries and sweet shops
-python scripts/fetch_change.py work                   # communities now and ten years ago
-python scripts/build_extras.py work/us_food.parquet work/us_shops.parquet work/born.parquet
-python scripts/build_stories.py                       # how each scene got started
-python scripts/rank_cities.py work/us_food.parquet work/places/p.zip   # every cuisine in every city of 100,000+, for the top 10s (needs geopandas)
-python scripts/build_site.py                          # guides, search data, credits
+python scripts/update.py look     # after editing a rule: which restaurants it adds and removes. A few seconds, builds nothing
+python scripts/update.py          # rebuild what the change touches, then report what moved. About 4 minutes for a small change
+python scripts/check_site.py      # after changing a page, script or style: errors, accessibility, back arrows (needs Playwright)
+python scripts/matches.py "milano"    # which cuisines a restaurant counts for, and why
 python -m http.server
 ```
 
-No API keys needed. The site is `index.html`, `style.css`, `quick.css`, `app.js`, `world.js`, `timeline.js`, `explore.js`, `cities.js`, `search.js`, `quick.js` and `about.js` (the How it works panel) at the root, reading from `data/map/`.
+Read the report, then commit. It lists the restaurants each cuisine gained and lost, new #1s, top scores that moved, changes to the top 10s, and town pages that appeared or need a photo. It stops with "Don't publish this" when something is broken, such as a map that lost a section because a step was skipped. No API keys needed.
+
+The site is `index.html`, `style.css`, `quick.css`, `app.js`, `world.js`, `timeline.js`, `explore.js`, `cities.js`, `search.js`, `quick.js` and `about.js` (the How it works panel) at the root, reading from `data/map/`.
+
+**How the data flows.** Each step reads files the one before it wrote:
+
+1. `data/source/`: our own copy of the restaurants, shops and people born abroad (about 50 MB). Overture deletes each release after 60 days, so don't lose it.
+2. `matches.py` reads `cuisines.json` and writes `data/matches.parquet`: one line for each restaurant and cuisine, with the reasons (its kind, its name, an outside label or menu, a dish). Everything after this reads that table, so no two parts of the site can disagree about a restaurant.
+3. `build_scores.py` makes the maps in `data/map/`. A map is rebuilt only when its restaurants, people, rules or the formula changed. Any edit to `build_scores.py` itself rebuilds all 189 (about 22 minutes).
+4. `test_scores.py`, `build_cities.py`, `build_extras.py`, `build_stories.py` and `rank_cities.py` add the test, city pages, dishes, stories and top 10s. `build_site.py` makes the guides and search.
+
+`work/` only holds things that can be made again. Delete it any time; the next update takes longer.
+
+**Traps.** `data/traps.txt` lists names that fooled a rule before (Milano's Pizza is not Northern Italian) and names a rule must keep. `matches.py` checks them first and stops if one goes wrong. When you find a new mistake, add it there before fixing the rule.
+
+**New restaurant or Census data**, about once a year. Everything moves a little, so do it on its own, not together with a rule change:
+
+```
+python scripts/fetch_census.py
+python scripts/fetch_languages.py          # a 2 GB download, not kept
+python scripts/fetch_restaurants.py work   # about 8 minutes
+python scripts/fetch_shops.py work
+python scripts/fetch_change.py work        # communities now and ten years ago
+python scripts/trim_source.py work         # replaces our copy in data/source
+python scripts/update.py
+```
+
+`fetch_labels.py` and `read_menus.py` made `data/labels`. Don't run the "Read menus" action again: it is the likely reason GitHub turned Actions off for this account.
 
 ## Add a cuisine
 
 1. Add an entry to `cuisines.json`: region, well-known dishes (people can search by these), the Census columns (`group`, and `born` for people born there), Overture restaurant tags (a leading `=` means that tag only), and a name pattern. Patterns are matched in lowercase without accents.
    A category can list `parts`, and each gets a map of its own.
-2. Optional: add `data/reputation/<id>.json` with national write-ups. Search without naming a city, so no place gets a head start. Without it, the write-up views stay hidden for that cuisine.
-3. Push. The "Rebuild map data" action does the rest.
+2. Run `python scripts/update.py look` and read the names it matched. Add the wrong ones to `data/traps.txt` and fix the pattern.
+3. Optional: add `data/reputation/<id>.json` with national write-ups. Search without naming a city, so no place gets a head start. Without it, the write-up views stay hidden for that cuisine.
+4. Run `python scripts/update.py`.
 
 ## Data and credits
 

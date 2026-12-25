@@ -1,7 +1,7 @@
 """Pull every US grocery, market, bakery and sweet shop from the latest Overture Maps release.
 
 A community that runs its own groceries and bakeries really lives there, so these are a check on the restaurant counts.
-Output: work/us_shops.parquet (not committed; the site only shows how strong an area is, never the shops).
+Output: work/us_shops.parquet. trim_source.py keeps a smaller copy in data/source. The site only shows how strong an area is, never the shops.
 Usage:  python scripts/fetch_shops.py OUTPUT_DIR      (picks up where it left off)
 """
 import re

@@ -1,6 +1,6 @@
 """Pull every US food & drink place from the latest Overture Maps release.
 
-Output: work/us_food.parquet (not committed; the map only uses aggregates).
+Output: work/us_food.parquet. trim_source.py keeps a smaller copy of it in data/source.
 Usage:  python scripts/fetch_restaurants.py OUTPUT_DIR
 """
 import re
