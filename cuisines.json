@@ -413,7 +413,8 @@
     "thai_restaurant"
    ],
    "name_pattern": "\\bthai\\b|bangkok",
-   "supply_only": "Thai restaurants spread far beyond Thai communities, helped by a Thai government program that trained chefs and lent money. So this map is scored on restaurants alone.",
+   "supply_only": "Thai restaurants spread far beyond Thai communities, helped by a Thai government program that trained chefs and lent money. So places here are ranked on restaurants alone.",
+   "ceiling": 0.25,
    "parts": [
     {
      "id": "isan",
@@ -2264,7 +2265,8 @@
     "french_restaurant"
    ],
    "name_pattern": "french (?:bistro|bakery|cafe)|brasserie|creperie|\\bprovence|cafe de paris|bistro paris",
-   "supply_only": "French food in the US is more about chefs than communities, so this map is scored on restaurants alone."
+   "supply_only": "French food in the US is more about chefs than communities, so places here are ranked on restaurants alone.",
+   "ceiling": 0.25
   },
   {
    "id": "spanish",

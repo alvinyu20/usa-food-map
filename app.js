@@ -147,7 +147,7 @@ function halves(h) {
   const half = (label, v) => `<div><span>${label}</span><b>${v === null ? "No count" : Math.round(v)}</b><i><span style="--w:${v || 0}%"></span></i></div>`;
   const places = data.estimate ? "Likely restaurants" : "Restaurants";
   if (data.supply_only) return `<div class="halves">${half("Community", data.counted || data.crowd !== undefined ? (h.community * data.peak) / 100 : null)}${half(places, h.score)}</div>
-    <p class="other">Scored on restaurants alone.</p>`;
+    <p class="other">${data.ceiling ? "Ranked" : "Scored"} on restaurants alone.</p>`;
   // On the same scale as the score, which is their geometric mean. Otherwise a rare cuisine's best area would read 98 and 100 under a score of 66
   const lean = Math.sqrt(Math.max(h.community, 1) / Math.max(h.supply, 1));
   return `<div class="halves">${half("Community", Math.min(100, h.score * lean))}${half(places, Math.min(100, h.score / lean))}</div>`;

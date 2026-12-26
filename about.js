@@ -29,7 +29,7 @@ export function how({ data, name, best, items, city, test = "" }) {
   const alone = data?.supply_only;
   const sum = `<div class="sum">${alone ? "" : `<div>${PEOPLE}<b>People</b><small>from that culture nearby</small></div><span role="img" aria-label="and">+</span>`}
     <div>${BOWL}<b>Restaurants</b><small>cooking the food nearby</small></div><span role="img" aria-label="make">=</span><div><strong style="${ink(best || 100)}">${best || 100}</strong><b>Score</b><small>${data ? `for the best ${esc(name)} area` : "out of 100"}</small></div></div>`;
-  const own = data ? [alone, data.birthplace && `Being where the style comes from adds up to a fifth: ${esc(data.birthplace.join(", "))}.`, data.estimate, data.note,
+  const own = data ? [alone, data.ceiling && `The number of ${esc(name)} people nearby limits how high the scores can go.`, data.birthplace && `Being where the style comes from adds up to a fifth: ${esc(data.birthplace.join(", "))}.`, data.estimate, data.note,
     data.home && "This food was made in America, so its best area gets at least 90.", data.born_in && !alone && `People born in ${esc(data.born_in)} count double.`,
     data.hubs.some((h) => h.parts) && "This map adds several cuisines together."].filter(Boolean) : [];
   const fine = [...own,
@@ -38,7 +38,7 @@ export function how({ data, name, best, items, city, test = "" }) {
     "Neighborhoods are areas of about 300,000 people, small towns included, so big and small places compete evenly. Metro areas favor the biggest cities.",
     "100 takes about 100 restaurants and 20,000 people from that culture in one area. Few cuisines get there.",
     !data && !city && "In the top 5 and top 10, a cuisine counts once it scores 40 or more, and quality is the average of a place's 25 best scores. Cities need at least 100,000 people. Metro areas include the suburbs.",
-    !data && "Thai, French, American, German, British and Nordic food go by restaurants alone.",
+    !data && "American, German, British and Nordic food go by restaurants alone. Thai and French places are ranked that way too, but a small community nearby holds the top score down.",
     !data && "Where the Census has no count, such as for Oaxacan food, the wider community stands in.",
     "The cutoffs are our own call. Scores can't taste the food, and small places are shaky.",
     "Restaurant data misses some places and keeps a few that have closed. National chains are left out.",
