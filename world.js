@@ -110,7 +110,7 @@ const alone = (food) => { const up = about.get(food).parent; return !up || about
 const PICKS = ["thai/portland-or"];  // always worth showing (Alvin asked for more than Leavenworth in the Northwest)
 function rate(s) { return s.score + (PICKS.includes(s.key) ? 40 : 0) + (s.rank === 1 ? Math.max(0, Math.min(70, (s.score - 30) * 1.4)) : 0) - Math.min(s.rank - 1, 12) * 7 - (s.alone ? 0 : 60); }
 function wanted() {
-  const l = mode.food ? spots.filter((s) => s.food === mode.food) : mode.part === undefined ? spots : spots.filter((s) => s.part === mode.part);
+  const l = mode.food ? spots.filter((s) => s.food === mode.food && !s.local) : mode.part === undefined ? spots : spots.filter((s) => s.part === mode.part);
   return chosen && !l.includes(chosen) ? [...l, chosen] : l;
 }
 const wantedHomes = () => (mode.food ? homes.filter((h) => h.food === mode.food) : mode.part === undefined ? homes : homes.filter((h) => h.part === mode.part));
@@ -130,15 +130,29 @@ function plan() {
   const key = `${mode.food || ""}/${mode.part ?? ""}/${phone()}`;
   if (plans.has(key)) return plans.get(key);
   const born = new Map(), w = phone() ? 80 : 98, taken = [], pixels = (z) => (512 * 2 ** z) / 360;
-  const plates = wanted().filter((s) => !mode.food || s.food === mode.food), near = [...plates].sort((a, b) => rate(b) - rate(a));
-  const close = [...plates].sort((a, b) => rate(b) + (b.alone ? 0 : 45) - rate(a) - (a.alone ? 0 : 45));  // styles catch up with their cuisine further in
-  const hits = (a, b, px) => {
+  const list = wanted().filter((s) => !mode.food || s.food === mode.food);
+  // One that is far weaker than the best food within 25 miles stays a dot. Further in, what counts is how strong a food
+  // is right there, not how high it places in the country
+  const strong = (s) => s.score + (s.rank === 1 ? 3 : 0) - (s.alone ? 0 : 10);
+  const best = (s) => Math.max(...list.map((t) => (Math.abs(t.lat - s.lat) < 0.37 && miles(s.lat, s.lon, t.lat, t.lon) < 25 ? t.score : 0)));
+  const plates = mode.food ? list : list.filter((s) => s.score >= best(s) * 0.75);
+  const near = [...plates].sort((a, b) => rate(b) - rate(a)), close = mode.food ? near : [...plates].sort((a, b) => strong(b) - strong(a));
+  const space = (a, b, px) => {  // do they overlap, and are they the same food too close together?
     const cos = Math.cos(a.lat * rad), flat = a.home || b.home, dx = Math.abs(a.lon - b.lon) * px * (flat ? cos : 1), dy = (Math.abs(a.lat - b.lat) * px) / (flat ? 1 : cos), ww = a.home ? 70 : w, w2 = b.home ? 70 : w;
-    return (dx < (ww + w2) / 2 && dy < tall(a.lat > b.lat ? a : b)) || (!mode.food && !flat && a.food === b.food && Math.hypot(dx, dy) < 220);
+    return [dx < (ww + w2) / 2 && dy < tall(a.lat > b.lat ? a : b), !mode.food && !flat && a.food === b.food && (Math.hypot(dx, dy) < 220 || miles(a.lat, a.lon, b.lat, b.lon) < 45)];
   };
+  const overlap = (a, b, px) => space(a, b, px)[0], hits = (a, b, px) => space(a, b, px).some(Boolean);
   // The view of the whole country decides who comes first. Further out, the weakest of those step back one by one
   const start = Math.min(4, usZoom() - (mode.all ? 0.15 : 0.5));
-  const add = (list, z) => { const px = pixels(z); for (const s of list) if (!born.has(s.key) && !(z < 3.6 && mode.all && s.score < 60) && !taken.some((t) => hits(s, t, px))) { taken.push(s); born.set(s.key, z); } };
+  // Further in, one that will have room soon keeps its place, so a weaker neighbor doesn't slip in first
+  const add = (list, z, wait) => {
+    const px = pixels(z), waiting = [];
+    for (const s of list) {
+      if (born.has(s.key) || (z < 3.6 && mode.all && s.score < 60)) continue;
+      if (taken.some((t) => hits(s, t, px))) wait && !taken.some((t) => hits(s, t, px * 1.6)) && waiting.push(s);
+      else if (!waiting.some((t) => overlap(s, t, px))) { taken.push(s); born.set(s.key, z); }
+    }
+  };
   add(near, start);
   for (let z = start, left = [...taken]; left.length > 1 && z > 0; z -= 0.25) {
     const px = pixels(z - 0.25), stay = [];
@@ -146,7 +160,7 @@ function plan() {
     for (const s of left) born.set(s.key, stay.includes(s) ? 0 : z - 0.2);
     left = stay;
   }
-  for (let z = start + 0.25; z <= TOP; z += z < 6 ? 0.25 : 0.5) add(z > 5 ? close : near, z);
+  for (let z = start + 0.25; z <= TOP; z += 0.25) add(close, z, !mode.food);
   // The countries foods come from fill in around them, countries before their regions
   const lands = [...wantedHomes()].sort((a, b) => b.weight - a.weight), set = [];
   for (let z = 0.5; z <= 6; z += 0.25) {
@@ -322,7 +336,7 @@ function stop() { trip++; busy = 0; flights = flights.filter((f) => !f.follow); 
 async function build() {
   const [data, states, countries] = await Promise.all([get("data/world.json"), get("data/map/states-10m.json"), get("data/map/world.json")]);
   foods = Object.fromEntries(Object.entries(data.foods).map(([k, [name, lon, lat, story, source]]) => [k, { name, lon, lat, story, source }]));
-  spots = data.spots.filter(([food]) => about.get(food)?.img).map(([food, id, name, state, lon, lat, score, rank, story, source]) => ({ key: `${food}/${id}`, food, id, name, state, lon, lat, score, rank, story, source, part: partOf(food), alone: alone(food) }));
+  spots = data.spots.filter(([food]) => about.get(food)?.img).map(([food, id, name, state, lon, lat, score, rank, story, source]) => ({ key: `${food}/${id}`, food, id, name, state, lon, lat, score, rank, story, source, local: rank > 14, part: partOf(food), alone: alone(food) }));
   homes = Object.entries(foods).filter(([k, h]) => h.lon != null && about.get(k)?.img).map(([food, h]) => ({ key: `home/${food}`, food, home: true, alone: alone(food), lon: h.lon, lat: h.lat, part: partOf(food), weight: (alone(food) ? 100 : 0) + (about.get(food).score || 0) / 2 + (about.get(food).parent ? 0 : 60), label: h.name.replace(/^the ([A-Z])/, "$1").split(",")[0] }));
   fitSky();
   map = new maplibregl.Map({ container: "globe", attributionControl: false, minZoom: 0, maxZoom: TOP, dragRotate: false, pitchWithRotate: false, touchPitch: false, center: [-58, 30], zoom: wide(),

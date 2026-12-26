@@ -643,7 +643,7 @@ def world(most=14):
             who, name, at = [x.strip() for x in line.split(" | ")]
             homes[who] = [name, *[float(v) for v in at.split(",")][::-1]]
     assert not set(homes) - set(INDEX), set(homes) - set(INDEX)
-    foods, spots = {}, []
+    foods, spots, rest = {}, [], []
     for k, c in INDEX.items():
         if c.get("group") or k == "american":
             continue  # its parts are on the map instead
@@ -654,7 +654,16 @@ def world(most=14):
                 break
             own = h.get("story", [None, None])[:2]
             spots.append([k, h["id"], h["name"], h["state"], round(h["lon"], 3), round(h["lat"], 3), round(h["score"]), h["rank"], *(own if own[0] else [])])
-    return {"foods": foods, "spots": spots}
+        rest += [[k, h["id"], h["name"], h["state"], round(h["lon"], 3), round(h["lat"], 3), round(h["score"]), h["rank"],
+                  *(h["story"][:2] if h.get("story") else [])] for h in d["hubs"][most:] if h["score"] >= 40]
+    # Zoomed in, the map shows what an area does best, even if 14 places elsewhere do it better: its three strongest foods
+    near = lambda a, b: math.hypot((a[5] - b[5]) * 69, (a[4] - b[4]) * 69 * math.cos(math.radians(a[5]))) < 25
+    known, nation = [], {(s[0], s[1]) for s in spots}
+    for s in sorted(spots + rest, key=lambda s: -s[6]):
+        around = [x for x in known if near(s, x)]
+        if len(around) < 3 and s[0] not in {x[0] for x in around}:
+            known.append(s)
+    return {"foods": foods, "spots": spots + [s for s in known if (s[0], s[1]) not in nation]}
 
 
 MODULES = ["about.js", "cities.js", "explore.js", "quick.js", "search.js", "timeline.js", "world.js"]
