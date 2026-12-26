@@ -167,7 +167,8 @@
       "Min Nan Chinese"
      ],
      "who": "Hokkien (Min Nan) speakers",
-     "not": "cajun"
+     "not": "cajun|^xiamen, fujian, china$",
+     "cousins": "taiwanese"
     },
     {
      "id": "teochew",

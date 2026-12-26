@@ -142,6 +142,15 @@ function best(h) {
   return `<h2>Best parts of it</h2><ol class="within">${l.map((x) => `<li><a href="${link(x)}"><span><b>${esc(x.name)}</b>${x.streets.length ? `<small>${esc(x.streets.join(" and "))}</small>` : ""}</span>${chip(x.score)}</a></li>`).join("")}</ol>`;
 }
 
+/* The two halves of the score. Maps scored on restaurants alone have only one, and an estimate knows too little about its restaurants */
+function halves(h) {
+  if (data.supply_only || data.estimate) return "";
+  const half = (label, v) => `<div><span>${label}</span><b>${Math.round(v)}</b><i><span style="--w:${v}%"></span></i></div>`;
+  // On the same scale as the score, which is their geometric mean. Otherwise a rare cuisine's best area would read 98 and 100 under a score of 66
+  const lean = Math.sqrt(Math.max(h.community, 1) / Math.max(h.supply, 1)), on = (v) => Math.min(100, v);
+  return `<div class="halves">${half("Community", on(h.score * lean))}${half("Restaurants", on(h.score / lean))}</div>`;
+}
+
 /* An area: a dish, what to go for, two numbers. Everything else waits behind one tap. */
 function detail(h) {
   const list = picked(), at = list.findIndex((x) => x.id === h.id);
@@ -161,6 +170,7 @@ function detail(h) {
   $("#detail").innerHTML = `
     <div class="place"><h1 tabindex="-1">${esc(title(h))}</h1><p><a href="${link()}">${esc(about(data.id)?.name || data.name)} food</a>${part && !h.metro ? `, ${esc(part)}` : ""}</p></div>
     <div class="verdict" style="${ink(h.score)}"><b>${Math.round(h.score)}</b><span><strong>${word(h.score)}</strong>#${h.rank} ${h.metro ? "US metro area" : "neighborhood or town"}</span></div>
+    ${halves(h)}
     ${h.confidence === "low" ? `<p class="other">Thin evidence, so this score could be off.</p>` : ""}
     ${sizes(h)}
     ${sumUp(h)}
@@ -197,13 +207,11 @@ const near = (id) => { const p = about(about(id)?.parent); return p ? p.short : 
 function numbers(h, groups, styles) {
   const pct = (100 * h.restaurants) / Math.max(h.all_restaurants, 1);
   const row = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
-  const bar = (label, v) => `<div class="bar"><span>${label}</span><i><span style="--w:${v}%"></span></i><b>${Math.round(v)}</b></div>`;
   const praise = data.sources.filter((s) => h.praise.includes(s.id)), n = data.sources.length;
   const why = { high: data.supply_only ? "Plenty of restaurants to count." : "People and restaurants agree, and the counts are solid.",
     medium: data.supply_only ? "Only a few dozen restaurants to go on." : "The counts are a bit noisy here, or people and restaurants disagree.",
     low: data.supply_only ? "Fewer than ten restaurants to go on." : "Few people or restaurants to go on, or the two disagree." }[h.confidence];
   return `
-    ${bar("Score", h.score)}${data.supply_only ? "" : bar("Community", h.community)}${bar("Restaurants", h.supply)}
     <table>
       ${row("Restaurants", h.likely !== undefined ? `About ${num(count(h))} likely${h.named ? `, ${num(h.named)} for sure` : ""}` : num(h.restaurants))}
       ${row("Evidence", { high: "Strong", medium: "Decent", low: "Thin" }[h.confidence])}

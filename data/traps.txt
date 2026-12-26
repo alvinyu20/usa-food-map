@@ -68,3 +68,5 @@ near | guerrero | Acapulco Mexican Restaurant
 near | baja | Baja Grill
 yes | chinese | Hunan Wok ; Hong Kong Express
 yes | vietnamese | Saigon Cafe ; Pho Hoa
+no | hokkien | Xiamen, Fujian, China
+yes | hokkien | Xiamen Noodle House ; Hokkien Kitchen

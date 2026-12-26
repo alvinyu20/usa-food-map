@@ -276,6 +276,11 @@ def main():
                         use, q["pool"], q["pool_kin"] = use | pool, pool, kin
                     if "borrows" in p:  # most Eritrean places call themselves Ethiopian
                         use = use | np.logical_or.reduce([x["hit"] for x in parts if x["id"] in p["borrows"]])
+                    if "cousins" in p:  # much of Taiwanese food is Hokkien, so a Taiwanese place is a better clue than any Chinese one
+                        kin_c = by[p["cousins"]]
+                        q["pool"] = counts(kin_c["id"])
+                        q["pool_kin"] = [f"L_{p['id']}", *columns(kin_c, "group")]
+                        use = use | q["pool"]
                     if (use & ~p["hit"]).sum() < 40:  # nearly everything here already has an owner, so borrow from sisters too
                         use = p["hit"] | hit
                     q["kin"] = sorted({x for y in (c, *parts) for x in columns({"community": y.get("community", [])}, "group")} | {f"L_{p['id']}"} & set(tracts.columns))
@@ -385,7 +390,7 @@ def alone(p, c, own, tracts):
         n = int(p["hit"].sum())
         some = f"Only {n} US restaurant{'' if n == 1 else 's'} say{'s' if n == 1 else ''}" if n else "No US restaurant we found says"
         people = "" if p.get("supply_only") else f"where {p.get('who') or p['name'] + ' people'} live and "
-        p["estimate"] = f"{some} {re.sub(r' [(].*', '', p['name'])} in the name, so this is an estimate. It leans on {people}where {c['name'][0].lower() + c['name'][1:] if c['name'].startswith('Other') else c['name']} restaurants are."
+        p["estimate"] = f"{some} {re.sub(r' [(].*', '', p['name'])} in the name, so this is an estimate. It leans on {people}where {c['name'][0].lower() + c['name'][1:] if c['name'].startswith('Other') else c['name']} {'and ' + p['cousins'].capitalize() + ' ' if 'cousins' in p else ''}restaurants are."
     return p
 
 
@@ -417,6 +422,8 @@ def build(c, tracts, rest, hit, parts=()):
         here = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[tracts[list(dict.fromkeys(columns(c, "group")))].sum(axis=1), wider, pooled], xyz(mine.lat, mine.lon), np.full(len(mine), 6.0))
         among = np.where(c["pool"][hit], here[:, 2], here[:, 1]) if "pool" in c else here[:, 1]
         mine["w"] = np.where(mine.named, 1.0, LIKELY * np.clip(here[:, 0] / np.maximum(among, 50), 0, 1))
+        # Taiwanese places say where Hokkien food likely is, but they aren't proof of more of it, so the count and the top score ignore them
+        plain = np.where(mine.named, 1.0, LIKELY * np.clip(here[:, 0] / np.maximum(here[:, 1], 50), 0, 1)) if "cousins" in c else None
     mine["sure"], mine["base"] = mine.named, mine.w
     if "backed" in c:
         mine["sure"] = mine.named & c["backed"][hit]
@@ -430,6 +437,7 @@ def build(c, tracts, rest, hit, parts=()):
         hit = hit.copy()
         hit[np.flatnonzero(hit)[(mine.w < .2).to_numpy()]] = False
         mine = mine[mine.w >= .2]
+    mine["claim"] = plain if "cousins" in c else mine.w
     for p in parts:
         mine[p["id"]] = p["hit"][hit]
     group, born = columns(c, "group"), columns(c, "born")
@@ -606,7 +614,7 @@ def whole_metros(c, people, mine, rest, tracts, hubs, parts):
                     "community": 100 * comm[i] / max(comm.max(), 1e-9), "supply": 100 * supp[i] / max(supp.max(), 1e-9),
                     "residents": int(q[group].to_numpy().sum()), "born": int(q[born].to_numpy().sum()) if born else None,
                     "moe": int(np.sqrt((q[margins].clip(lower=0).to_numpy() ** 2).sum())), "one_signal": bool(c.get("supply_only")),
-                    "named": int(r.named.sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(r.w.sum()), 1), "sure": int(r.sure.sum()),
+                    "named": int(r.named.sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(r.claim.sum()), 1), "sure": int(r.sure.sum()),
                     **({"parts": makeup(parts, r, q, usual)} if parts else {}),
                     "population": int(pop[i]), "restaurants": len(r), "all_restaurants": int(every[i])})
     return out
@@ -678,7 +686,7 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
         hubs.append({
             "name": name, "state": state, "in": greater(name, county), "metro": CBSA.get(county), "lat": mine.lat[peak], "lon": mine.lon[peak],
             "score": top[i], "community": order.community[i], "supply": order.supply[i],
-            "streets": [x for x, n in streets.items() if n >= 3][:2], "named": int(mine.named.iloc[r].sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(mine.w.iloc[r].sum()), 1), "sure": int(mine.sure.iloc[r].sum()),
+            "streets": [x for x, n in streets.items() if n >= 3][:2], "named": int(mine.named.iloc[r].sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(mine.claim.iloc[r].sum()), 1), "sure": int(mine.sure.iloc[r].sum()),
             "residents": int(t[group].iloc[q].to_numpy().sum()),
             "born": int(t[born].iloc[q].to_numpy().sum()) if born else None, "one_signal": bool(c.get("supply_only")),
             "moe": int(np.sqrt((t[margins].iloc[q].clip(lower=0).to_numpy() ** 2).sum())),

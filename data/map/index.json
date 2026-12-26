@@ -351,15 +351,15 @@
   ],
   "parent": "chinese",
   "top": [
-   "Monterey Park, CA",
+   "San Gabriel, CA",
    "Rowland Heights, CA",
-   "New York, NY"
+   "Flushing, NY"
   ],
-  "spot": "monterey-park-ca",
+  "spot": "san-gabriel-ca",
   "in": "Greater Los Angeles",
-  "areas": 114,
+  "areas": 102,
   "est": true,
-  "score": 49,
+  "score": 54,
   "metro": "Los Angeles, CA"
  },
  {
