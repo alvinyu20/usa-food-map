@@ -142,13 +142,15 @@ function best(h) {
   return `<h2>Best parts of it</h2><ol class="within">${l.map((x) => `<li><a href="${link(x)}"><span><b>${esc(x.name)}</b>${x.streets.length ? `<small>${esc(x.streets.join(" and "))}</small>` : ""}</span>${chip(x.score)}</a></li>`).join("")}</ol>`;
 }
 
-/* The two halves of the score. Maps scored on restaurants alone have only one, and an estimate knows too little about its restaurants */
+/* The two halves of the score. On maps scored on restaurants alone, Community is there to compare but doesn't count */
 function halves(h) {
-  if (data.supply_only || data.estimate) return "";
-  const half = (label, v) => `<div><span>${label}</span><b>${Math.round(v)}</b><i><span style="--w:${v}%"></span></i></div>`;
+  const half = (label, v) => `<div><span>${label}</span><b>${v === null ? "No count" : Math.round(v)}</b><i><span style="--w:${v || 0}%"></span></i></div>`;
+  const places = data.estimate ? "Likely restaurants" : "Restaurants";
+  if (data.supply_only) return `<div class="halves">${half("Community", data.counted || data.crowd !== undefined ? (h.community * data.peak) / 100 : null)}${half(places, h.score)}</div>
+    <p class="other">Scored on restaurants alone.</p>`;
   // On the same scale as the score, which is their geometric mean. Otherwise a rare cuisine's best area would read 98 and 100 under a score of 66
-  const lean = Math.sqrt(Math.max(h.community, 1) / Math.max(h.supply, 1)), on = (v) => Math.min(100, v);
-  return `<div class="halves">${half("Community", on(h.score * lean))}${half("Restaurants", on(h.score / lean))}</div>`;
+  const lean = Math.sqrt(Math.max(h.community, 1) / Math.max(h.supply, 1));
+  return `<div class="halves">${half("Community", Math.min(100, h.score * lean))}${half(places, Math.min(100, h.score / lean))}</div>`;
 }
 
 /* An area: a dish, what to go for, two numbers. Everything else waits behind one tap. */
@@ -216,6 +218,7 @@ function numbers(h, groups, styles) {
       ${row("Restaurants", h.likely !== undefined ? `About ${num(count(h))} likely${h.named ? `, ${num(h.named)} for sure` : ""}` : num(h.restaurants))}
       ${row("Evidence", { high: "Strong", medium: "Decent", low: "Thin" }[h.confidence])}
       ${data.counted ? row(esc(data.who || "Residents"), h.moe ? `${about10(h.residents)} ± ${about10(h.moe)}` : `About ${about10(h.residents)}`) + row("Share of everyone", `1 in ${num(Math.max(1, Math.round(h.population / Math.max(h.residents, 1))))}`) : ""}
+      ${h.crowd === undefined ? "" : row(esc(data.crowd), `About ${about10(h.crowd)}`)}
       ${h.born == null ? "" : row(`Born in ${esc(data.born_in)}`, about10(h.born))}
       ${row("Share of places to eat", `${pct < 1 ? pct.toFixed(1) : Math.round(pct)}%`)}
       ${groups.filter((p) => p.share >= 0.03).slice(0, 6).map((p) => row(esc(p.name), `${Math.round(p.share * 100)}% <small>${about10(p.residents)} people, ${num(p.restaurants)} spots</small>`)).join("")}

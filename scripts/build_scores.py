@@ -180,7 +180,31 @@ def add_people(tracts, cfg):
             wider = [x for q in (c, *c["parts"]) for x in columns(q, "group")]
             base = tracts[list(dict.fromkeys(wider))].sum(axis=1) + .02 * tracts.B01003_001E + .01
             new[f"L_{p['id']}"] = puma.map(d[pick].groupby("puma").people.sum()).fillna(0) * base / base.groupby(puma).transform("sum")
+    for p in (p for c in cfg for p in c.get("parts", []) if {"states", "speaks"} & set(p.get("crowd", {}))):
+        x = p["crowd"]
+        pick = (d.kind == "POBP") & d.name.isin(x.get("states", [])) | (d.kind == "LANP") & d.name.isin(x.get("speaks", []))
+        if missing := {*x.get("states", []), *x.get("speaks", [])} - set(d.name[pick].astype(str)):
+            raise SystemExit(f"{p['id']}: not in the survey: {missing}")
+        base = tracts.B01003_001E + .01
+        new[f"C_{p['id']}"] = puma.map(d[pick].groupby("puma").people.sum()).fillna(0) * base / base.groupby(puma).transform("sum")
     return pd.concat([tracts, pd.DataFrame(new).fillna(0).astype("float32")], axis=1)
+
+
+def crowd(c, by, tracts):
+    """Who to count for the Community rating on a map that is scored on restaurants alone. Only for show: the score ignores it.
+    "like" counts the people of other cuisines, "states" everyone born there, "speaks" a language. Returns their weight and their number in each tract."""
+    if "like" not in c["crowd"]:
+        return (n := tracts[f"C_{c['id']}"].to_numpy(float)), n
+    weight, number = 0, 0
+    for p in (by[i] for i in c["crowd"]["like"]):
+        if "crowd" in p:
+            w, n = crowd(p, by, tracts)
+        else:
+            cols = p.get("community") or [{"column": f"L_{p['id']}", "kind": "group"}]
+            n = tracts[columns({"community": cols}, "group") or columns({"community": cols})].sum(axis=1).to_numpy(float)
+            w = n + tracts[columns({"community": cols}, "born") or columns({"community": cols}, "group")].sum(axis=1).to_numpy(float)
+        weight, number = weight + (w / w.sum() if c["crowd"].get("even") else w), number + n  # even: a small community such as Cajuns counts as much as a big one
+    return weight, number
 
 
 def columns(c, kind=None):
@@ -233,6 +257,10 @@ def main():
     near = cKDTree(xyz(tracts.lat, tracts.lon)).query(xyz(rest.lat, rest.lon))[1]
     rest["metro"] = tracts.geoid.str[:5].map(CBSA).to_numpy()[near]
     jobs, by = [], {c["id"]: c for c in cfg}
+    everyone = {p["id"]: dict(p) for c in cfg for p in (c, *c.get("parts", []))}
+    for p in M.everything(cfg):
+        if "crowd" in p:
+            p["crowd_people"], p["crowd_count"] = crowd(p, everyone, tracts)
     for c in cfg:
         for p in c.get("parts", []):
             p["hit"] = counts(p["id"])
@@ -469,6 +497,9 @@ def build(c, tracts, rest, hit, parts=()):
     comm = signal(T[:, 0], T[:, 0] / np.maximum(T[:, 1], 20000), 100) if people.any() else np.zeros(len(at))
     supp = signal(S, S / np.maximum(A, 40), .3 if "estimate" in c else 1, c.get("size_weight", SIZE_W))
     raw = supp if c.get("supply_only") else np.sqrt(comm * supp)
+    if "crowd" in c:
+        X = nearby_sum(xyz(tracts.lat, tracts.lon), np.c_[c["crowd_people"], tracts.B01003_001E], at, spread)
+        comm = signal(X[:, 0], X[:, 0] / np.maximum(X[:, 1], 20000), X[:, 0].max() / 1000 if c["crowd"].get("even") else 100)
     # American styles have no immigrant community to count. What stands in for it is where the style comes from
     raw = raw * (1 + ROOTS * roots(c, at))
     score = 100 * raw / raw.max()
@@ -591,7 +622,9 @@ def whole_metros(c, people, mine, rest, tracts, hubs, parts):
     folk, pop = total(people[area.notna()], area[area.notna()]), total(tracts.B01003_001E[area.notna()], area[area.notna()])
     places, every = total(mine.w[mine.metro.notna()], mine.metro[mine.metro.notna()]), total(np.ones(rest.metro.notna().sum()), rest.metro[rest.metro.notna()])
     supp = signal(places, places / np.maximum(every, 300), 1.5 if "estimate" in c else 5, METRO_W)
-    comm = signal(folk, folk / np.maximum(pop, 50000), 1000, METRO_W) if people.any() and not c.get("supply_only") else supp
+    seen = total(c["crowd_people"][area.notna()], area[area.notna()]) if "crowd" in c else folk
+    seen = signal(seen, seen / np.maximum(pop, 50000), seen.max() / 1000 if c.get("crowd", {}).get("even") else 1000, METRO_W) if seen.any() else np.zeros(len(names))
+    comm = supp if c.get("supply_only") or not people.any() else seen
     wide = np.sqrt(np.maximum(comm, 0) * np.maximum(supp, 0))
     if c.get("birthplace"):
         home = {CBSA.get(g[:5]) for g in tracts.geoid.iloc[cKDTree(xyz(tracts.lat, tracts.lon)).query(xyz(*np.array([b[1:] for b in c["birthplace"]]).T))[1]]}
@@ -611,7 +644,8 @@ def whole_metros(c, people, mine, rest, tracts, hubs, parts):
         x = METRO_INFO.loc[m]
         out.append({"id": "metro-" + re.sub(r"[^a-z0-9]+", "-", plain(f"{x['name']}-{x.state}")).strip("-"), "name": x["name"], "state": x.state, "metro": True,
                     "lat": near.lat.iloc[0], "lon": near.lon.iloc[0], "score": score[i], "streets": [], "spots": near.index[:12].tolist(),
-                    "community": 100 * comm[i] / max(comm.max(), 1e-9), "supply": 100 * supp[i] / max(supp.max(), 1e-9),
+                    "community": 100 * seen[i] / max(seen.max(), 1e-9), "supply": 100 * supp[i] / max(supp.max(), 1e-9),
+                    **({"crowd": int(c["crowd_count"][(area == m).to_numpy()].sum())} if c.get("crowd", {}).get("who") else {}),
                     "residents": int(q[group].to_numpy().sum()), "born": int(q[born].to_numpy().sum()) if born else None,
                     "moe": int(np.sqrt((q[margins].clip(lower=0).to_numpy() ** 2).sum())), "one_signal": bool(c.get("supply_only")),
                     "named": int(r.named.sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(r.claim.sum()), 1), "sure": int(r.sure.sum()),
@@ -688,6 +722,7 @@ def find_hubs(df, c, mine, tracts, rest, parts=(), limit=160):
             "score": top[i], "community": order.community[i], "supply": order.supply[i],
             "streets": [x for x, n in streets.items() if n >= 3][:2], "named": int(mine.named.iloc[r].sum()) if "estimate" in c or "kin" in c else None, "likely": round(float(mine.claim.iloc[r].sum()), 1), "sure": int(mine.sure.iloc[r].sum()),
             "residents": int(t[group].iloc[q].to_numpy().sum()),
+            **({"crowd": int(c["crowd_count"][q].sum())} if c.get("crowd", {}).get("who") else {}),
             "born": int(t[born].iloc[q].to_numpy().sum()) if born else None, "one_signal": bool(c.get("supply_only")),
             "moe": int(np.sqrt((t[margins].iloc[q].clip(lower=0).to_numpy() ** 2).sum())),
             **({"parts": makeup(parts, mine.iloc[r], t.iloc[q], usual)} if parts else {}),
@@ -761,7 +796,7 @@ def export(c, df, hubs, metros, parts=()):
     src = json.loads((ROOT / "data/census/source.json").read_text())
     rel = RELEASE.read_text().strip()
     data = {"id": c["id"], "name": c["name"], "born_in": c.get("born_in"), "note": c.get("note"),
-            "supply_only": c.get("supply_only"), "counted": bool(columns(c)), **({"birthplace": [b[0] for b in c["birthplace"]]} if c.get("birthplace") else {}), "who": c.get("who"), "estimate": c.get("estimate"),
+            "supply_only": c.get("supply_only"), "counted": bool(columns(c)), **({"birthplace": [b[0] for b in c["birthplace"]]} if c.get("birthplace") else {}), "who": c.get("who"), **({"crowd": c["crowd"].get("who", "")} if "crowd" in c else {}), "estimate": c.get("estimate"),
             "census": src["dataset"], "restaurants": rel,
             "sources": rep["sources"], "collected": rep["collected"], "by_name": "backed" in c, "hubs": out, "metros": metros, "cells": cells}
     print("exported", len(out), "areas,", len(cells), "cells")

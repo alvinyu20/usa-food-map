@@ -424,7 +424,13 @@
       "gai yang"
      ],
      "restaurant_tags": [],
-     "name_pattern": "\\bis[as]+a*r?n\\b|\\bisaan|\\be-?san\\b|som ?tum|som ?tam|larb|\\bzaap|\\bsaap\\b"
+     "name_pattern": "\\bis[as]+a*r?n\\b|\\bisaan|\\be-?san\\b|som ?tum|som ?tam|larb|\\bzaap|\\bsaap\\b",
+     "crowd": {
+      "like": [
+       "thai"
+      ],
+      "who": "Thai residents"
+     }
     },
     {
      "id": "northern-thai",
@@ -435,7 +441,13 @@
       "hang le curry"
      ],
      "restaurant_tags": [],
-     "name_pattern": "khao ?soi|kao ?soi|chiang ?mai|\\blanna\\b|northern thai|chiang ?rai"
+     "name_pattern": "khao ?soi|kao ?soi|chiang ?mai|\\blanna\\b|northern thai|chiang ?rai",
+     "crowd": {
+      "like": [
+       "thai"
+      ],
+      "who": "Thai residents"
+     }
     },
     {
      "id": "southern-thai",
@@ -445,7 +457,13 @@
       "turmeric curry"
      ],
      "restaurant_tags": [],
-     "name_pattern": "southern thai|phuket|hat ?yai|songkhla|krabi"
+     "name_pattern": "southern thai|phuket|hat ?yai|songkhla|krabi",
+     "crowd": {
+      "like": [
+       "thai"
+      ],
+      "who": "Thai residents"
+     }
     }
    ]
   },
@@ -2414,7 +2432,14 @@
      "supply_only": "German, Irish and Nordic ancestry is common almost everywhere and says little about where the food is, so this map is scored on restaurants alone."
     }
    ],
-   "group": true
+   "group": true,
+   "crowd": {
+    "like": [
+     "british",
+     "irish"
+    ],
+    "who": "People born in the UK, and Irish residents"
+   }
   },
   {
    "id": "german-and-northern-european",
@@ -2550,7 +2575,16 @@
      "not": "donut|doughnut|hot dog|imaging|hospital|medical"
     }
    ],
-   "group": true
+   "group": true,
+   "crowd": {
+    "like": [
+     "german",
+     "austrian-and-swiss",
+     "dutch-and-belgian",
+     "scandinavian-and-finnish"
+    ],
+    "who": "Residents from these cultures"
+   }
   },
   {
    "id": "eastern-european",
@@ -3999,7 +4033,18 @@
        35.38,
        -77.99
       ]
-     ]
+     ],
+     "crowd": {
+      "states": [
+       "Texas/TX",
+       "Tennessee/TN",
+       "Missouri/MO",
+       "Kansas/KS",
+       "North Carolina/NC",
+       "South Carolina/SC"
+      ],
+      "who": "People born in Texas, Tennessee, Missouri, Kansas or the Carolinas"
+     }
     },
     {
      "id": "soul-food",
@@ -4063,7 +4108,13 @@
        29.42,
        -98.49
       ]
-     ]
+     ],
+     "crowd": {
+      "states": [
+       "Texas/TX"
+      ],
+      "who": "People born in Texas"
+     }
     },
     {
      "id": "new-mexican",
@@ -4100,7 +4151,13 @@
        32.66,
        -107.15
       ]
-     ]
+     ],
+     "crowd": {
+      "states": [
+       "New Mexico/NM"
+      ],
+      "who": "People born in New Mexico"
+     }
     },
     {
      "id": "italian-american",
@@ -4155,7 +4212,14 @@
        40.72,
        -73.99
       ]
-     ]
+     ],
+     "crowd": {
+      "speaks": [
+       "Hebrew",
+       "Yiddish"
+      ],
+      "who": "Hebrew and Yiddish speakers"
+     }
     },
     {
      "id": "hawaiian",
@@ -4249,7 +4313,13 @@
        40.72,
        -73.99
       ]
-     ]
+     ],
+     "crowd": {
+      "like": [
+       "chinese"
+      ],
+      "who": "Chinese residents"
+     }
     },
     {
      "id": "japanese-american",
@@ -4278,11 +4348,31 @@
        34.05,
        -118.24
       ]
-     ]
+     ],
+     "crowd": {
+      "like": [
+       "japanese"
+      ],
+      "who": "Japanese residents"
+     }
     }
    ],
    "supply_only": "American food isn't tied to one community, so this map counts restaurants for the styles below together. Chinese American and Japanese American have their own maps but aren't added in, because their takeout shops are everywhere and would drown out the rest.",
-   "group": true
+   "group": true,
+   "crowd": {
+    "like": [
+     "barbecue",
+     "soul-food",
+     "cajun-and-creole",
+     "tex-mex",
+     "new-mexican",
+     "italian-american",
+     "jewish-deli",
+     "hawaiian",
+     "viet-cajun"
+    ],
+    "even": true
+   }
   }
  ]
 }
