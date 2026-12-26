@@ -389,7 +389,16 @@ export const world = {
     begun = true;
     headline(); rail();
     $("#parts-of-world").onclick = (e) => { const b = e.target.closest("[data-part]"); if (b && ready) change(b.dataset.part === "all" ? { all: true } : { part: +b.dataset.part }); };
-    $("#luck").onclick = () => { if (!ready) return; const l = spots.filter((s) => s.rank <= 3 && s.score >= 55 && s.food !== chosen?.food && foods[s.food].lon != null && from(s) > 1000); mode = { all: true }; rail(); journey(l[Math.floor(Math.random() * l.length)]); lights(); };
+    // A random cuisine, always to its best place in the US, and none twice until every one has come up
+    const drawn = new Set();
+    $("#luck").onclick = () => {
+      if (!ready) return;
+      const all = spots.filter((s) => s.rank === 1 && s.score >= 60 && s.food !== chosen?.food && foods[s.food].lon != null && from(s) > 1000);
+      let l = all.filter((s) => !drawn.has(s.food));
+      if (!l.length) { drawn.clear(); l = all; }
+      const s = l[Math.floor(Math.random() * l.length)];
+      drawn.add(s.food); mode = { all: true }; rail(); journey(s); lights();
+    };
     $("#spin").onclick = () => { if (!ready) return; stop(); if (!atUSA()) { shut(true); headline(); toUSA(); } else { shut(true); globeLine(); map.easeTo({ zoom: wide(), center: mode.food && foods[mode.food].lon != null ? [foods[mode.food].lon, foods[mode.food].lat] : [38, 24], duration: calm ? 0 : 2200, easing: ease, essential: true }); } };
     addEventListener("keydown", (e) => { if (e.key !== "Escape" || !on || document.querySelector("dialog[open]")) return; if (chosen) { shut(); if (mode.food) headline(); } else if (!mode.all) everything(); });
     let x0 = null;  // swipe the card for the next place
