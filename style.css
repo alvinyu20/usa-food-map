@@ -486,7 +486,7 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
 .pinned button{position:absolute;left:0;top:0;width:96px;margin:-23px 0 0 -48px;text-align:center;line-height:1.1;color:var(--ink);text-shadow:none;transform:scale(0);opacity:0;transform-origin:50% 23px;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .2s}
 .pinned.in button{transform:none;opacity:1}
 .pinned.out button{transform:scale(0);opacity:0;transition:transform .22s ease-in,opacity .22s}
-.pinned img{display:block;width:46px;height:46px;margin:0 auto 9px;border-radius:50%;object-fit:cover;background:var(--hover);box-shadow:0 0 0 1.5px var(--night),0 0 0 5.5px var(--ring,var(--soft)),0 0 0 7px var(--night);transition:transform .25s var(--ease)}
+.pinned img{display:block;width:46px;height:46px;margin:0 auto 7px;border-radius:50%;object-fit:cover;background:var(--hover);box-shadow:0 0 0 1.5px var(--night),0 0 0 3.5px var(--ring,var(--soft)),0 0 0 5px var(--night);transition:transform .25s var(--ease)}
 /* The score, in its color. Gold and orange rings alone are hard to tell apart around orange food */
 .pinned i{position:absolute;z-index:1;left:50%;top:-11px;margin-left:10px;min-width:26px;padding:4px 5px 2px;border-radius:9px;box-shadow:0 0 0 2px var(--night);font:750 13px/1 Overpass,Arial,sans-serif;font-variant-numeric:tabular-nums}
 @media (hover:hover){.pinned button:hover img{transform:scale(1.14)}}
@@ -499,7 +499,7 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
 .pinned.home button{margin-top:-16px;transform-origin:50% 16px}
 .pinned.home b{font-weight:600;font-size:12px;color:var(--soft)}
 .pinned.on{z-index:4!important}
-.pinned.on img{transform:scale(1.22);box-shadow:0 0 0 1.5px var(--night),0 0 0 5.5px var(--ring,var(--soft)),0 0 0 7.5px var(--ink)}
+.pinned.on img{transform:scale(1.22);box-shadow:0 0 0 1.5px var(--night),0 0 0 3.5px var(--ring,var(--soft)),0 0 0 5.5px var(--ink)}
 .pinned.on i{transform:translate(5px,-5px)}
 .pinned.on b{padding-top:5px}
 #parts-of-world{position:absolute;z-index:3;left:0;right:0;bottom:22px;display:flex;justify-content:safe center;gap:8px;overflow-x:auto;padding:2px 24px;scrollbar-width:none}
@@ -565,7 +565,7 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
   #card .told{font-size:15.5px;margin-top:10px}
   #card .acts{gap:6px}#card .acts .main,#card .go a{padding:3px 8px 0;font-size:15.5px}#card .go{gap:6px}
   .pinned button{width:84px;margin-left:-42px;margin-top:-20px;transform-origin:50% 20px}
-  .pinned img{width:40px;height:40px;margin-bottom:9px}
+  .pinned img{width:40px;height:40px;margin-bottom:7px}
   .pinned b{font-size:12.5px}
   .pinned.home img{width:28px;height:28px}.pinned.home button{margin-top:-14px}
   .onmap .carded #tools,.onmap .carded #parts-of-world{visibility:hidden}
