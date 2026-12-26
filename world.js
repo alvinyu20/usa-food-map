@@ -123,7 +123,7 @@ function box() {
 }
 /* Every plate gets one fixed zoom level where it first fits next to the stronger ones. So zooming in only adds plates,
    zooming out only takes them away, and moving around never swaps one for another */
-const TOP = 9, plans = new Map();
+const TOP = 10, plans = new Map();
 /* From the top of a plate's score to the bottom of its name, which can take up to three lines */
 const tall = (s) => (s.home ? 54 : (phone() ? 86 : 94) + 14 * Math.min(2, Math.floor(about.get(s.food).short.length / 15)));
 function plan() {
@@ -137,30 +137,29 @@ function plan() {
   const best = (s) => Math.max(...list.map((t) => (Math.abs(t.lat - s.lat) < 0.37 && miles(s.lat, s.lon, t.lat, t.lon) < 25 ? t.score : 0)));
   const plates = mode.food ? list : list.filter((s) => s.score >= best(s) * 0.75);
   const near = [...plates].sort((a, b) => rate(b) - rate(a)), close = mode.food ? near : [...plates].sort((a, b) => strong(b) - strong(a));
-  const space = (a, b, px) => {  // do they overlap, and are they the same food too close together?
-    const cos = Math.cos(a.lat * rad), flat = a.home || b.home, dx = Math.abs(a.lon - b.lon) * px * (flat ? cos : 1), dy = (Math.abs(a.lat - b.lat) * px) / (flat ? 1 : cos), ww = a.home ? 70 : w, w2 = b.home ? 70 : w;
-    return [dx < (ww + w2) / 2 && dy < tall(a.lat > b.lat ? a : b), !mode.food && !flat && a.food === b.food && (Math.hypot(dx, dy) < 220 || miles(a.lat, a.lon, b.lat, b.lon) < 45)];
+  // How far in (pixels per degree) before two plates have room, and before the same food may show again. Never within 45 miles
+  const room = (a, b) => {
+    const cos = Math.cos(a.lat * rad), flat = a.home || b.home, dx = Math.abs(a.lon - b.lon) * (flat ? cos : 1), dy = Math.abs(a.lat - b.lat) / (flat ? 1 : cos), ww = a.home ? 70 : w, w2 = b.home ? 70 : w;
+    const twice = !mode.food && !flat && a.food === b.food;
+    return twice && miles(a.lat, a.lon, b.lat, b.lon) < 45 ? Infinity : Math.max(Math.min((ww + w2) / 2 / dx, tall(a.lat > b.lat ? a : b) / dy), twice ? 220 / Math.hypot(dx, dy) : 0);
   };
-  const overlap = (a, b, px) => space(a, b, px)[0], hits = (a, b, px) => space(a, b, px).some(Boolean);
+  const hits = (a, b, px) => px < room(a, b);
   // The view of the whole country decides who comes first. Further out, the weakest of those step back one by one
   const start = Math.min(4, usZoom() - (mode.all ? 0.15 : 0.5));
-  // Further in, one that will have room soon keeps its place, so a weaker neighbor doesn't slip in first
-  const add = (list, z, wait) => {
-    const px = pixels(z), waiting = [];
-    for (const s of list) {
-      if (born.has(s.key) || (z < 3.6 && mode.all && s.score < 60)) continue;
-      if (taken.some((t) => hits(s, t, px))) wait && !taken.some((t) => hits(s, t, px * 1.6)) && waiting.push(s);
-      else if (!waiting.some((t) => overlap(s, t, px))) { taken.push(s); born.set(s.key, z); }
-    }
-  };
-  add(near, start);
+  for (const s of near) if (!(start < 3.6 && mode.all && s.score < 60) && !taken.some((t) => hits(s, t, pixels(start)))) { taken.push(s); born.set(s.key, start); }
   for (let z = start, left = [...taken]; left.length > 1 && z > 0; z -= 0.25) {
     const px = pixels(z - 0.25), stay = [];
     for (const s of left) if (!stay.some((t) => hits(s, t, px))) stay.push(s);
     for (const s of left) born.set(s.key, stay.includes(s) ? 0 : z - 0.2);
     left = stay;
   }
-  for (let z = start + 0.25; z <= TOP; z += 0.25) add(close, z, !mode.food);
+  // Further in, strongest first: each one shows from where it has room beside every stronger one, whether or not that one
+  // is showing yet. So a weaker food never takes the spot of a stronger one
+  for (const s of close) {
+    if (born.has(s.key)) continue;
+    const z = Math.max(start + 0.25, mode.all && s.score < 60 ? 3.6 : 0, Math.log2((Math.max(...taken.map((t) => room(s, t))) * 360) / 512));
+    if (z <= TOP) { taken.push(s); born.set(s.key, z); }
+  }
   // The countries foods come from fill in around them, countries before their regions
   const lands = [...wantedHomes()].sort((a, b) => b.weight - a.weight), set = [];
   for (let z = 0.5; z <= 6; z += 0.25) {
