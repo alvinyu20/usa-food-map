@@ -123,7 +123,7 @@ function box() {
 }
 /* Every plate gets one fixed zoom level where it first fits next to the stronger ones. So zooming in only adds plates,
    zooming out only takes them away, and moving around never swaps one for another */
-const TOP = 10, plans = new Map();
+const TOP = 13, plans = new Map();
 /* From the top of a plate's score to the bottom of its name, which can take up to three lines */
 const tall = (s) => (s.home ? 54 : (phone() ? 86 : 94) + 14 * Math.min(2, Math.floor(about.get(s.food).short.length / 15)));
 function plan() {
@@ -133,15 +133,17 @@ function plan() {
   const list = wanted().filter((s) => !mode.food || s.food === mode.food);
   // One that is far weaker than the best food within 25 miles stays a dot. Further in, what counts is how strong a food
   // is right there, not how high it places in the country
-  const strong = (s) => s.score + (s.rank === 1 ? 3 : 0) - (s.alone ? 0 : 10);
+  const gold = (s) => s.score >= 80, strong = (s) => (gold(s) ? 100 : 0) + s.score + (s.rank === 1 ? 3 : 0) - (s.alone ? 0 : 10);
   const best = (s) => Math.max(...list.map((t) => (Math.abs(t.lat - s.lat) < 0.37 && miles(s.lat, s.lon, t.lat, t.lon) < 25 ? t.score : 0)));
   const plates = mode.food ? list : list.filter((s) => s.score >= best(s) * 0.75);
   const near = [...plates].sort((a, b) => rate(b) - rate(a)), close = mode.food ? near : [...plates].sort((a, b) => strong(b) - strong(a));
-  // How far in (pixels per degree) before two plates have room, and before the same food may show again. Never within 45 miles
+  // How far in (pixels per degree) before two plates have room, and before the same food may show again. Within 45 miles
+  // that is only for places worth the trip, up close
   const room = (a, b) => {
     const cos = Math.cos(a.lat * rad), flat = a.home || b.home, dx = Math.abs(a.lon - b.lon) * (flat ? cos : 1), dy = Math.abs(a.lat - b.lat) / (flat ? 1 : cos), ww = a.home ? 70 : w, w2 = b.home ? 70 : w;
     const twice = !mode.food && !flat && a.food === b.food;
-    return twice && miles(a.lat, a.lon, b.lat, b.lon) < 45 ? Infinity : Math.max(Math.min((ww + w2) / 2 / dx, tall(a.lat > b.lat ? a : b) / dy), twice ? 220 / Math.hypot(dx, dy) : 0);
+    const again = twice && miles(a.lat, a.lon, b.lat, b.lon) < 45 ? (gold(a) && gold(b) ? pixels(9.5) : Infinity) : 0;
+    return Math.max(again, Math.min((ww + w2) / 2 / dx, tall(a.lat > b.lat ? a : b) / dy), twice ? 220 / Math.hypot(dx, dy) : 0);
   };
   const hits = (a, b, px) => px < room(a, b);
   // The view of the whole country decides who comes first. Further out, the weakest of those step back one by one
@@ -370,6 +372,21 @@ async function build() {
     }).catch(() => map.on("zoom", closer));
   };
   map.on("zoom", closer);
+  // Close in, streets and real shorelines from OpenFreeMap, like the cuisine maps. Without them the map still works
+  const streets = () => {
+    if (map.getZoom() < 8.5) return;
+    map.off("zoom", streets);
+    map.addSource("osm", { type: "vector", url: "https://tiles.openfreemap.org/planet" });
+    map.addLayer({ id: "water", source: "osm", type: "fill", "source-layer": "water", minzoom: 8.5, paint: { "fill-color": "#1a2442" } }, "states");
+    const road = (id, cls, minzoom, c, w) => map.addLayer({ id, source: "osm", type: "line", "source-layer": "transportation", minzoom, filter: ["in", ["get", "class"], ["literal", cls]], layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": c, "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], minzoom, w * 0.4, 15, w * 5] } }, "states");
+    road("minor", ["minor", "tertiary"], 11.5, "rgba(255,255,255,.07)", 0.7);
+    road("main", ["primary", "secondary"], 9.5, "rgba(255,255,255,.13)", 0.9);
+    road("highway", ["motorway", "trunk"], 8.5, "rgba(255,255,255,.2)", 1);
+    map.addLayer({ id: "hoods", source: "osm", type: "symbol", "source-layer": "place", minzoom: 10.5, filter: ["in", ["get", "class"], ["literal", ["suburb", "neighbourhood"]]],
+      layout: { "text-field": ["get", "name"], "text-font": ["Overpass"], "text-size": 12.5, "text-max-width": 7, "text-padding": 10, "symbol-sort-key": ["coalesce", ["get", "rank"], 99] }, paint: { "text-color": "#adb7ce", "text-halo-color": "#232d4c", "text-halo-width": 1.6 } }, "names");
+  };
+  map.on("zoom", streets);
   ready = true;
   map.on("move", () => { again(); if (!busy) soon(160); $("#spin span").textContent = atUSA() ? "Whole world" : "Whole US"; $("#nearest").hidden = true; });
   map.on("moveend", () => { clearTimeout(settle); settle = 0; arrange(); });

@@ -16,6 +16,8 @@ import shutil
 import unicodedata
 from pathlib import Path
 
+import pandas as pd
+
 import guides
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -634,6 +636,25 @@ def timeline():
     return {"decades": DECADES, "stops": stops}
 
 
+def part(spots, gap=1.2):
+    """Two foods worth the trip can share one spot, such as Chinese and Sichuan in Monterey Park, and zooming in would never
+    separate them. So on the globe the weaker one moves to the closest free spot on land, a mile or two away. An area is
+    miles wide, so its middle is a rough point anyway. Place pages keep the real one."""
+    tracts = pd.read_parquet(ROOT / "data/census/tracts.parquet", columns=["lat", "lon"]).to_numpy(float)
+    far = lambda la, lo, b: math.hypot((la - b[0]) * 69, (lo - b[1]) * 69 * math.cos(math.radians(la)))
+    placed = []
+    for s in sorted((s for s in spots if s[6] >= 80), key=lambda s: -s[6]):
+        la, lo = s[5], s[4]
+        tries = [(la, lo)] + [(la + r * math.sin(a) / 69, lo + r * math.cos(a) / 69 / math.cos(math.radians(la)))
+                              for r in (gap, gap * 1.5, gap * 2, gap * 3) for a in [math.pi * k / 6 for k in range(12)]]
+        here = tracts[(abs(tracts[:, 0] - la) < .15) & (abs(tracts[:, 1] - lo) < .2)]
+        for i, (y, x) in enumerate(tries):
+            if all(far(y, x, p) >= gap * .98 for p in placed) and (i == 0 or min(far(y, x, t) for t in here) < .5):
+                s[5], s[4] = round(y, 4), round(x, 4)
+                break
+        placed.append((s[5], s[4]))
+
+
 def world(most=14):
     """The globe on the Map tab: where each food comes from, how it got here, and the best places in the US for it.
     foods: {cuisine: [name after "from", lon, lat, story, source]}, spots: [cuisine, id, place, state, lon, lat, score, rank, own story, its source]"""
@@ -663,7 +684,9 @@ def world(most=14):
         around = [x for x in known if near(s, x)]
         if len(around) < 3 and s[0] not in {x[0] for x in around}:
             known.append(s)
-    return {"foods": foods, "spots": spots + [s for s in known if (s[0], s[1]) not in nation]}
+    spots += [s for s in known if (s[0], s[1]) not in nation]
+    part(spots)
+    return {"foods": foods, "spots": spots}
 
 
 MODULES = ["about.js", "cities.js", "explore.js", "quick.js", "search.js", "timeline.js", "world.js"]
