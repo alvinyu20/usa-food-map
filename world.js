@@ -124,15 +124,17 @@ function box() {
 /* Every plate gets one fixed zoom level where it first fits next to the stronger ones. So zooming in only adds plates,
    zooming out only takes them away, and moving around never swaps one for another */
 const TOP = 9, plans = new Map();
+/* From the top of a plate's score to the bottom of its name, which can take up to three lines */
+const tall = (s) => (s.home ? 54 : (phone() ? 86 : 94) + 14 * Math.min(2, Math.floor(about.get(s.food).short.length / 15)));
 function plan() {
   const key = `${mode.food || ""}/${mode.part ?? ""}/${phone()}`;
   if (plans.has(key)) return plans.get(key);
-  const born = new Map(), w = phone() ? 80 : 98, h = phone() ? 72 : 82, taken = [], pixels = (z) => (512 * 2 ** z) / 360;
+  const born = new Map(), w = phone() ? 80 : 98, taken = [], pixels = (z) => (512 * 2 ** z) / 360;
   const plates = wanted().filter((s) => !mode.food || s.food === mode.food), near = [...plates].sort((a, b) => rate(b) - rate(a));
   const close = [...plates].sort((a, b) => rate(b) + (b.alone ? 0 : 45) - rate(a) - (a.alone ? 0 : 45));  // styles catch up with their cuisine further in
   const hits = (a, b, px) => {
-    const cos = Math.cos(a.lat * rad), flat = a.home || b.home, dx = Math.abs(a.lon - b.lon) * px * (flat ? cos : 1), dy = (Math.abs(a.lat - b.lat) * px) / (flat ? 1 : cos), ww = a.home ? 70 : w, hh = a.home ? 54 : h, w2 = b.home ? 70 : w, h2 = b.home ? 54 : h;
-    return (dx < (ww + w2) / 2 && dy < (hh + h2) / 2) || (!mode.food && !flat && a.food === b.food && Math.hypot(dx, dy) < 220);
+    const cos = Math.cos(a.lat * rad), flat = a.home || b.home, dx = Math.abs(a.lon - b.lon) * px * (flat ? cos : 1), dy = (Math.abs(a.lat - b.lat) * px) / (flat ? 1 : cos), ww = a.home ? 70 : w, w2 = b.home ? 70 : w;
+    return (dx < (ww + w2) / 2 && dy < tall(a.lat > b.lat ? a : b)) || (!mode.food && !flat && a.food === b.food && Math.hypot(dx, dy) < 220);
   };
   // The view of the whole country decides who comes first. Further out, the weakest of those step back one by one
   const start = Math.min(4, usZoom() - (mode.all ? 0.15 : 0.5));
@@ -159,7 +161,7 @@ function plan() {
 let settle = 0;
 function arrange(slow) {
   if (!ready || !on || busy) return;
-  const born = plan(), z = map.getZoom() + 0.01, globe = globeNow(), keep = new Map(), intro = $("#intro"), w = phone() ? 80 : 98, h = phone() ? 72 : 82;
+  const born = plan(), z = map.getZoom() + 0.01, globe = globeNow(), keep = new Map(), intro = $("#intro"), w = phone() ? 80 : 98;
   const under = !intro.classList.contains("away") && [intro.offsetLeft + intro.offsetWidth + 14, intro.offsetTop + intro.offsetHeight + 24], mine = chosen && map.project([chosen.lon, chosen.lat]);
   const c = map.getCenter(), up = vec([c.lng, c.lat]), whole = mode.all && atUSA();
   let seen = 0;
@@ -171,7 +173,7 @@ function arrange(slow) {
     const p = map.project([s.lon, s.lat]);
     if (p.x < -70 || p.x > W + 70 || p.y < -70 || p.y > H + 70) continue;  // plates wait just off the screen, so they don't pop in at the edge
     if (under && p.x < under[0] && p.y < under[1]) continue;  // the headline
-    if (mine && s !== chosen && Math.abs(p.x - mine.x) < w + 6 && Math.abs(p.y - mine.y) < h + 24) continue;  // room for the one you picked
+    if (mine && s !== chosen && Math.abs(p.x - mine.x) < w + 6 && Math.abs(p.y - mine.y) < tall(p.y < mine.y ? s : chosen) + 14) continue;  // room for the one you picked
     keep.set(s.key, s);
     if (p.x > 0 && p.x < W && p.y > 60 && p.y < H - 60) seen++;
   }
@@ -195,7 +197,7 @@ function add(s, wait) {
   el.className = `pinned${s.home ? " home" : ""}`;
   if (!s.home) el.style.setProperty("--ring", color(s.score));
   el.innerHTML = s.home ? `<button aria-label="${esc(s.label)}, home of ${esc(a.short)} food"><img src="img/plates/${a.img}.webp" alt=""><b>${esc(s.label)}</b></button>`
-    : `<button aria-label="${esc(a.short)} ${esc(s.name)}, ${s.state}, ${s.score} out of 100"><img src="img/plates/${a.img}.webp" alt=""><b>${esc(a.short)}</b> <small>${esc(s.name)}</small></button>`;
+    : `<button aria-label="${esc(a.short)} ${esc(s.name)} ${Math.round(s.score)} out of 100, ${s.state}"><img src="img/plates/${a.img}.webp" alt=""><b>${esc(a.short)}</b> <small>${esc(s.name)}</small> <i style="${ink(s.score)}">${Math.round(s.score)}</i></button>`;
   el.firstChild.onclick = (e) => { e.stopPropagation(); s.home ? pickFood(s.food) : pick(s); };
   const m = new maplibregl.Marker({ element: el, anchor: "center", opacityWhenCovered: "0" }).setLngLat([s.lon, s.lat]).addTo(map);
   const pin = { m, el, s }; pins.set(s.key, pin);
