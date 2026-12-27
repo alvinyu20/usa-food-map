@@ -32,7 +32,7 @@ thai, northern-thai, southern-thai | * | Thai food had help from home. In 2002 T
 isan | * | Many US troops were based in Isan during the Vietnam War, and some came home with Thai wives. About 44,000 Thais moved here in the 1970s. | Thai Americans
 filipino | * | Hawaii's sugar plantations and the US Navy recruited Filipinos early on. Nurses and other professionals followed after 1965. | Demographics of Filipino Americans
 ilocano | * | The first Filipino farm workers left Candon, in Ilocos, and reached Hawaii in December 1906. The sugar plantations kept recruiting until 1946. | Sakada | @1906
-visayan | * | From 1917 to 1934, US law let Filipinos in while shutting out other Asians. Most who came were Ilocano and Visayan workers. | Hoklo Americans | @1917~21.31,-157.86
+visayan | * | When US law shut out most of Asia in 1917, Filipinos could still come. Thousands went to Hawaii's plantations until 1934, and Visayan workers had their own camps there. | https://core.ac.uk/download/483995359.pdf | @1917~21.31,-157.86
 filipino, ilocano | metro:honolulu-hi, Kapaa HI, Kahului HI, Lihue HI, Hilo HI | Sugar plantations recruited workers known as sakadas. By 1932 most plantation workers in Hawaii were Filipino. | Demographics of Filipino Americans | fields | @1906
 filipino | metro:san-diego-ca, metro:vallejo-ca, metro:virginia-beach-va | The Navy recruited Filipinos from 1901, and their families settled around its bases and shipyards. | Demographics of Filipino Americans | sea
 malaysian-singaporean-and-indonesian, malaysian, singaporean | * | There was no big wave. Malaysians have come since the 1970s to study and work, mostly in New York, Chicago and on the West Coast. | Malaysian Americans
@@ -46,7 +46,7 @@ cambodian, burmese-cambodian-and-lao | Lowell MA | This old mill town took in ma
 cambodian, burmese-cambodian-and-lao | Long Beach CA | Cambodian exchange students at the local university came first. Refugees joined them in the years after 1975. | Cambodia Town, Long Beach, California | refuge,school
 lao | * | Families escaped the war in Laos by crossing the Mekong into Thailand, then came here in the late 1970s and 1980s. | Laotian Americans | @1978
 hmong | * | Hmong soldiers fought beside the US in Laos and had to flee in 1975. More families came after 1980, and a last group in 2004. | Hmong Americans | @1975,2004
-hmong | Wausau WI, La Crosse WI, metro:madison-wi, metro:green-bay-wi, metro:milwaukee-wi | Many Hmong refugees have come to Wisconsin since the late 1970s, because church groups here sponsored them. | Hmong Americans | refuge
+hmong | Wausau WI, La Crosse WI, metro:madison-wi, metro:green-bay-wi, metro:milwaukee-wi | Hmong refugees reached the US from 1975, and more came after a 1980 refugee law. Many settled in Wisconsin because church groups here sponsored them. | Hmong Americans | refuge
 indian, mughlai-and-awadhi, mumbai-and-maharashtrian, goan-and-konkani, tamil-and-chettinad, karnataka-and-udupi | * | The 1965 immigration law opened the door, and arrivals climbed quickly from 1995. Most H-1B work visas now go to people from India. | Indian Americans | @1965,1995
 punjabi-and-north-indian | * | Sikh farmers from Punjab were working the land in California by 1906. Far more Punjabis came after the 1965 immigration law. | Punjabi Americans | @1906,1965
 bengali | * | Bengali silk peddlers worked the New Jersey shore in the 1880s. Doctors, engineers and professors followed after the 1965 immigration law. | Bengali Americans | @1880,1965~40.22,-74.01
@@ -141,11 +141,12 @@ portuguese | metro:providence-ri | In the 1800s, New Bedford's whaling ships hir
 portuguese, brazilian, spanish | Newark NJ | The Ironbound, a neighborhood closed in by railroad tracks, became home to Portuguese families from the 1910s and to Brazilians from the 1980s. | https://lsri.rutgers.edu/?p=2290 | little | @1910,1980
 german-and-northern-european, german | * | About five million Germans came between 1840 and World War I. They brought hamburgers and hot dogs, so a lot of their food is now just American. | German Americans | @1840~40.72,-73.99
 german, german-and-northern-european | Leavenworth WA | It isn't an old German town. Leavenworth remade itself as a Bavarian village in the 1960s to bring in visitors. | Leavenworth, Washington | towns
-german, german-and-northern-european, irish | Helen GA | Helen was a fading logging town. In 1969 it rebuilt itself to look like a village in the Bavarian Alps. | Helen, Georgia | towns
+german, german-and-northern-european, irish | Helen GA | Helen was a fading logging town. Since 1969 its zoning rules have made it look like a village in the Bavarian Alps. | Helen, Georgia | towns
 german, german-and-northern-european | Fredericksburg TX, New Braunfels TX | German settlers founded towns here in the 1840s, brought over by a society of noblemen. | History of Fredericksburg, Texas | towns
 british-and-irish | * | English settlers were here from the 1600s. Nearly two million Irish people followed between 1820 and 1860, most of them after the famine began. | Irish Americans | @1840
 british | * | Cornish miners took the pasty around the world in the 1800s. In the US it caught on in Michigan's Upper Peninsula and in Butte, Montana. | Pasty | @1850
-british | Saint Ignace MI, Calumet MI, metro:butte-mt | Miners from Cornwall brought the pasty in the 1800s, and it never left. | Pasty | mines | @1850
+british | Saint Ignace MI, Calumet MI | Miners from Cornwall and Finland came for copper and iron in the 1860s. The pasties they took down the mines never left. | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community | mines
+british | Butte MT | Copper turned Butte into a boomtown from 1882. Miners from Cornwall came for the work and brought the pasty with them. | https://www.distinctlymontana.com/comment/8107 | mines
 irish | * | Nearly two million Irish people came between 1820 and 1860, most of them after the famine began. Many stayed in the cities where they landed. | Irish Americans | @1840
 scandinavian-and-finnish | * | Swedes, Norwegians and Danes came in the 1800s, many to farm in the Midwest. Many Finns went to the mines of Michigan and Minnesota. | Nordic and Scandinavian Americans | @1880~44.97,-93.27
 scandinavian-and-finnish, german-and-northern-european | Solvang CA | Danes bought almost 9,000 acres here in 1911 to start a colony of their own. | Benedict Nordentoft | towns
@@ -155,12 +156,12 @@ dutch-and-belgian | * | High taxes and low wages pushed Dutch farmers out in the
 dutch-and-belgian | Holland MI | Dutch Calvinists who had broken with the state church settled here in 1847, led by Albertus van Raalte. | Holland, Michigan | towns
 eastern-european, polish | * | Poles came from the mid-1800s, mostly to factory cities around the Great Lakes and in the Northeast. | Polish Americans | @1850
 polish, eastern-european | metro:chicago-il | From the late 1800s, Poles built neighborhoods around the stockyards and the South Chicago steel works. | Poles in Chicago | mills | @1890
-polish | Hamtramck MI | Poles moved in when the Dodge brothers opened their auto plant in 1910. | Hamtramck, Michigan | mills
+polish | Hamtramck MI | The Dodge brothers opened a factory here in 1910, and Poles came for the jobs. By 1920 about two in three residents had been born in Poland. | History of Polish Americans in Metro Detroit | mills
 ukrainian | * | Large numbers began coming in the 1880s. The biggest wave followed the fall of the Soviet Union in 1991, and many more came after Russia's 2022 invasion. | Ukrainian Americans | @1880,1991,2022
 russian | * | Jews and other religious minorities fled the Russian Empire. Another wave left the Soviet Union from the 1970s. | Russian Americans | @1890,1970
 russian, ukrainian, eastern-european, georgian | Brooklyn NY | Soviet Jews, many from Odesa, settled in Brighton Beach from the 1970s. People call it Little Odessa. | Brighton Beach | refuge,little
 hungarian | * | Mill and mine workers came first, many to Ohio. Refugees followed after the failed uprising of 1956. | Hungarian Americans | @1900,1956~41.5,-81.7
-hungarian | Brunswick OH, Parma OH | In the early 1900s Cleveland had so many Hungarians that it was called the American Debrecen. | Hungarian Americans | mills
+hungarian | Brunswick OH, Parma OH | Cleveland once had so many Hungarians that it was called the American Debrecen. About 40,000 more reached the US after the failed uprising of 1956. | Hungarian Americans | mills | @-
 czech-and-slovak | * | Most Czechs came in the second half of the 1800s. The majority were farmers who settled in the Midwest, and others chose Texas. | Czech Americans | @1870
 romanian-and-moldovan | * | About 145,000 Romanians came between 1895 and 1920. Communism closed the border, and people came again after it fell in 1989. | Romanian Americans | @1895,1989
 bulgarian-and-macedonian | * | A first wave came between 1903 and 1910. Few followed until communism fell in 1989 and the economy sank. | Bulgarian Americans | @1903,1989
@@ -187,14 +188,14 @@ central-american, salvadoran | * | The civil war of 1980 to 1992 drove hundreds 
 central-american, salvadoran | metro:washington-dc, metro:los-angeles-ca | Salvadorans have lived here since the 1970s. Many more came during the civil war of 1980 to 1992. | Salvadoran Americans | refuge | @1980
 guatemalan | * | Tens of thousands of refugees fled the civil war, most of them through Mexico. Arrivals peaked in the 1990s. | Guatemalan Americans
 honduran | * | Most Hondurans came from the late 1980s on, as poverty and politics got worse at home. New Orleans had one of the largest communities. | Honduran Americans | @1980~29.95,-90.07
-honduran, central-american | metro:new-orleans-la | In the early 1900s, bananas from Honduras came in through New Orleans, and people followed the ships. Hondurans are now Louisiana's largest immigrant group. | Honduran Americans | sea
+honduran, central-american | metro:new-orleans-la | Banana companies such as Standard Fruit brought some of the first Hondurans. Many more came from the late 1980s, and they are now Louisiana's largest immigrant group. | Honduran Americans | sea
 nicaraguan | * | The Sandinista revolution of 1979 and the Contra war brought the first big waves. Many people settled in Miami. | Nicaraguan Americans
 nicaraguan, central-american | metro:miami-fl | Nicaraguans fleeing revolution and war in the 1980s settled in and around Sweetwater, known as Little Managua. | Nicaraguans | revolution
 costa-rican-and-panamanian | * | The canal tied Panama to the US. Many Afro-Caribbean Panamanians moved to New York in the 1940s, and others live near army bases. | Panamanian Americans | @1940~40.72,-73.99
 belizean | * | The community has tripled since 1990, to about 66,000 people in 2019. About one in three Belizeans lives abroad, most of them in the US. | Belizean Americans
 peruvian | * | The largest wave came in the 1980s and 1990s, driven by hyperinflation and violence. | Peruvian Americans
 peruvian | Paterson NJ, Clifton NJ, Kearny NJ, Passaic NJ | Peruvians came to work in Paterson's textile mills in the early 1900s. Its Market Street is now called Little Lima. | Peruvian Americans | mills
-chifa-and-nikkei | * | This food started in Peru. Workers from Guangdong, who came from 1849, created chifa. Japanese immigrants, who came from 1899, created Nikkei cooking. | Chifa | @-
+chifa-and-nikkei | * | This food started in Peru. Chinese workers came from 1849 and created chifa. Japanese immigrants came from 1899 and created Nikkei cooking. | https://www.directoalpaladar.com/cultura-gastronomica/revolucion-nikkei-como-inmigrantes-japoneses-desarrollaron-peru-gastronomia-exitosa-latinoamerica | @-
 brazilian | * | Hyperinflation drove the biggest wave, in the late 1980s and early 1990s. | Brazilian Americans
 southern-brazilian | * | Fogo de Chão, a steakhouse from Porto Alegre, opened its first US restaurant near Dallas in 1997. Others followed with the same endless grilled meat. | Fogo de Chão | @1997~32.95,-96.83
 brazilian, mineiro | metro:boston-ma, metro:worcester-ma | US engineers worked in Governador Valadares, in Minas Gerais, in the 1940s. Some brought Brazilian workers home to Boston, and others followed. | Brazilian Americans | school
@@ -212,7 +213,7 @@ puerto-rican | * | Puerto Ricans have been US citizens since 1917. Hundreds of t
 puerto-rican | metro:hartford-ct, metro:springfield-ma | From the late 1940s, Puerto Ricans came to pick tobacco in the Connecticut River valley, then moved into the cities. | History of the Puerto Ricans in Holyoke, Massachusetts | fields
 puerto-rican | metro:orlando-fl, metro:lakeland-fl | Puerto Ricans began buying land near Orlando in the late 1960s. Disney World brought jobs in the 1970s, and families have kept coming since. | https://www.latinamericanstudies.org/puertorico/Puerto_Ricans_in_Orlando.pdf | little | @1968,1971
 dominican | * | People began to leave in the last years of the dictator Trujillo. Many more came after he was killed in 1961. | Dominican Americans
-dominican, cuban-puerto-rican-and-dominican | New York NY, Bronx NY | Dominicans made Washington Heights, in northern Manhattan, their center from the mid-1960s. They became one of New York's largest immigrant groups. | Dominicans in New York City | little
+dominican, cuban-puerto-rican-and-dominican | New York NY, Bronx NY | Dominicans came in large numbers from the 1960s and made Washington Heights their center. Many have since moved north, and by 2019 nearly half lived in the Bronx. | Dominicans in New York City | little
 jamaican-haitian-and-trinidadian, jamaican | * | Jamaicans came in much larger numbers from the 1960s, mostly to New York and South Florida. | Jamaican Americans
 haitian | * | Many people fled the Duvalier dictatorships in the 1960s and 1970s. Political strife has kept pushing others to leave. | Haitian Americans
 trinidadian | * | More than 56,000 people came between 1966 and 1975. The largest group lives around New York, and many are in Brooklyn. | Trinidadian and Tobagonian Americans
