@@ -41,6 +41,10 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .sizes button{flex:1 1 auto;min-height:44px;text-align:center;padding:4px 7px 0;font-size:15px;border-radius:9px;font-weight:650;color:var(--soft);white-space:nowrap}
 @media (hover:hover){.sizes button:hover{color:var(--ink)}}
 .sizes button[aria-pressed=true]{background:var(--ink);color:var(--night)}
+/* the same switch made of links: three ways to browse the Cuisines tab */
+.sizes a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 7px 0;font-size:15px;border-radius:9px;font-weight:650;color:var(--soft);white-space:nowrap;text-decoration:none;box-sizing:border-box}
+@media (hover:hover){.sizes a:hover{color:var(--ink)}}
+.sizes a[aria-current]{background:var(--ink);color:var(--night)}
 #near{flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 0 9px;font-weight:650;white-space:nowrap;border:1px solid var(--edge);border-radius:12px;color:var(--soft)}
 @media (hover:hover){#near:hover{background:var(--hover);color:var(--ink)}}
 #near svg{width:18px;height:18px;margin-top:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
@@ -329,7 +333,7 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
 .trail-head .dots a img{display:block;width:100%;height:100%;object-fit:cover}
 .trail-head .dots a.lit{transform:scale(1.3);z-index:2}@media (hover:hover){.trail-head .dots a:hover{transform:scale(1.3);z-index:2}}
 .stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:32px 36px}
-.stops p{margin:4px 0 0;color:var(--soft);line-height:1.42}
+.stops p{margin:4px 0 0;text-wrap:pretty;color:var(--soft);line-height:1.42}
 .stops p a{position:relative;z-index:1;color:var(--soft);font-size:14px}
 .why .on-trail{display:inline-flex;align-items:center;min-height:44px;margin:0 14px -8px 0;color:var(--ink);font-weight:650;font-size:15.5px;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
 
@@ -718,7 +722,24 @@ h1[tabindex="-1"]:focus{outline:none}
 #world:not(:has(#intro.away)) #sky{-webkit-mask:linear-gradient(90deg,transparent var(--w,0),#000 calc(var(--w,0px) + 60px)),linear-gradient(transparent var(--h,0),#000 calc(var(--h,0px) + 40px));mask:linear-gradient(90deg,transparent var(--w,0),#000 calc(var(--w,0px) + 60px)),linear-gradient(transparent var(--h,0),#000 calc(var(--h,0px) + 40px))}
 @media (max-width:760px){#world:not(:has(#intro.away)) #sky{-webkit-mask:linear-gradient(transparent var(--h,0),#000 calc(var(--h,0px) + 30px));mask:linear-gradient(transparent var(--h,0),#000 calc(var(--h,0px) + 30px))}}
 .page-head+.why-came{margin-top:22px!important}
-@media (max-width:760px){#results .page-head+.why-came{margin-top:10px!important}}
+@media (max-width:760px){#results .page-head+.why-came{margin-top:20px!important}}
 #results .lead h3{margin:0;line-height:1.1}#results .region small{margin-top:7px}
 @media (max-width:760px){#results .lead h3{font-size:25px}#results .region small{margin-top:3px}}
 @media (max-width:350px){.tops td a{font-size:16px}.tops td:nth-child(2){padding-right:0}.tops td:nth-child(3){width:50px}.tops td:nth-child(4){width:50px}}
+/* Cuisines by dish and by taste */
+.ways.top-bar .sizes{display:flex;max-width:420px}#results .ways{margin-bottom:34px}
+.flavors button{display:flex;align-items:center;gap:7px;min-height:44px;padding:3px 16px 0;border:1px solid var(--edge);border-radius:22px;font-weight:600;color:var(--ink)}
+.flavors button small{font-size:13px;font-weight:500;color:var(--soft)}
+@media (hover:hover){.flavors button:not([aria-pressed=true]):hover{background:var(--hover)}}
+.flavors button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night)}
+#results .flavors{margin:0 0 34px}
+#results .found{margin:0 0 24px}
+.states+.world{margin-top:34px}
+@media (max-width:760px){
+  #results .ways{margin-bottom:20px}.ways.top-bar .sizes{max-width:none}
+  .flavors{flex-wrap:wrap;overflow:visible;gap:8px;padding:0}#results .flavors{margin:0 0 24px}
+  #results .found{margin-bottom:16px}
+  .states+.world{margin-top:22px}
+  .families .tile small i{display:block!important}
+}
+@media (min-width:761px){.kinds{grid-template-columns:repeat(5,minmax(0,150px));gap:34px 40px}}

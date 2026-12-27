@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 AXE = ROOT / "work/axe.min.js"
-PAGES = ["", "#cuisines", "#cuisines/chinese", "#cities", "#cities/west", "#city/seattle-wa", "#stories", "#stories/mills", "#korean", "#chinese", "#chinese/flushing-ny",
+PAGES = ["", "#cuisines", "#cuisines/chinese", "#cities", "#cities/west", "#city/seattle-wa", "#stories", "#stories/mills", "#cuisines/dishes", "#cuisines/dishes/dumplings", "#cuisines/taste", "#cuisines/taste/spicy+sour", "#cities/only", "#cities/uneven", "#thai/metro-portland-or", "#korean", "#chinese", "#chinese/flushing-ny",
          "#spanish", "#american", "food/korean/", "food/thai/", "food/yemeni/", "credits.html"]
 RULES = "axe.run(document,{resultTypes:['violations'],runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']})"
 SEEN = """() => { const on = (e) => e.checkVisibility({visibilityProperty: true});
@@ -27,6 +27,10 @@ WALKS = [
     ("#stories", ["#stories/refuge", ".stops .cover"], ["Refugee cities", "Stories"]),
     ("#cuisines", [".tile[href='#thai']", "#isan"], ["Thai", "Cuisines"]),
     ("food/isan/", [], ["Thai", "Cuisines"]),
+    ("#cuisines/dishes", ["#cuisines/dishes/dumplings", "#cuisines/dishes/rice", ".families .tile"], ["Rice", "Cuisines by dish"]),
+    ("#cuisines/taste", ["[data-taste=spicy]", "[data-taste=sour]", "div#tasted .tile"], ["Cuisines by taste"]),
+    ("#cities", ["#cities/only", ".stops .cover", "div#why [href='#cities/only']"], ["Cities"]),
+    ("#cities/uneven", ["#thai/metro-portland-or"], ["Community vs. restaurants", "Cities"]),
     ("#chinese/flushing-ny", [], ["Chinese", "Cuisines"]),
 ]
 
@@ -77,6 +81,9 @@ def main():
                 page.evaluate(f"location.hash = {s!r}" if s[0] == "#" else f"document.querySelector({s!r}).click()")
                 page.wait_for_timeout(1500)
             for w in want:
+                if not page.evaluate(BACK.replace(".click()", " ? 1 : 0")):
+                    wrong.append(f"{at[0]}: no back arrow on {page.evaluate(SEEN)[0]}")
+                    break
                 page.evaluate(BACK)
                 page.wait_for_timeout(1500)
                 if (got := page.evaluate(SEEN)[0]) != w:

@@ -31,16 +31,26 @@ export const lib = {
 };
 export const tidy = (typed) => { const q = plain(typed).replace(/\s+/g, " ").trim(); return SAME[q] || q; };
 
+/* Pages that gather food or places: kinds of dish, tastes, and the lists on the Cities tab */
+let gathered = null;
+const pages = () => (gathered ||= [
+  ...lib.all.families.map((f) => ({ to: `#cuisines/dishes/${f.id}`, img: f.img, name: f.name, sub: "Every kind, by part of the world", words: f.name.split(/ and | food/).filter(Boolean) })),
+  ...Object.entries({ Spicy: "sichuan", Mild: "cantonese-and-hong-kong", Sour: "greek", Sweet: "thai", Umami: "korean", Rich: "french", Fragrant: "indian" }).map(([t, c]) => ({ img: lib.byId.get(c).img, to: `#cuisines/taste/${t.toLowerCase()}`, name: `${t} cuisines`, sub: "Pick more tastes to narrow it down", words: [t] })),
+  { img: lib.byId.get("bosnian").img, to: "#cities/only", name: "Only here", sub: "Cuisines found in only one or two places", words: ["Only here", "Rare"] },
+  { img: lib.byId.get("venezuelan").img, to: "#cities/rising", name: "Rising scenes", sub: "Where communities are growing fastest", words: ["Rising scenes", "Growing"] },
+  { img: lib.byId.get("thai").img, to: "#cities/uneven", name: "Community vs. restaurants", sub: "Where one is much bigger than the other", words: ["Community vs. restaurants", "Mismatch"] },
+]);
+
 /* Everything whose own name, description or dishes answer the words as typed */
 export function match(q) {
-  const { all } = lib, craving = all.cravings.find((c) => fit(c, q) >= 5);
+  const { all } = lib, browse = q.length > 2 ? pages().filter((p) => p.words.some((w) => fit(w, q) >= (q.length > 3 ? 5 : 7))) : [];
   const cuisines = all.cuisines.map((c) => {
     const name = Math.max(fit(c.name, q), fit(c.short, q)), about = q.length > 2 && [c.say, ...c.also, ...all.dishes.filter((d) => d.c === c.id).map((d) => d.n)].some((x) => fit(x, q) >= 5);
     return { c, s: name ? name + (c.parent ? 0 : 0.5) : about ? 2 : 0 };
   }).filter((x) => x.s >= 1).sort((a, b) => b.s - a.s);
   const dishes = all.dishes.map((d) => ({ d, s: fit(d.n, q) })).filter((x) => x.s).sort((a, b) => b.s - a.s).map((x) => x.d);
   const cities = atlas.find(q);
-  return { craving, cuisines, dishes, cities, any: !!(craving || cuisines.length || dishes.length || cities.length) };
+  return { browse, cuisines, dishes, cities, any: !!(browse.length || cuisines.length || dishes.length || cities.length) };
 }
 
 /* The cuisine behind a word: Thai for "thai", Cantonese for "dim sum" */

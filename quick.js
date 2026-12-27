@@ -65,7 +65,7 @@ export function quick(root, { base = "", here = () => null } = {}) {
     const some = [...new Set([on, ...TRY.cuisines])].map((id) => lib.byId.get(id)).filter(Boolean);
     const dishes = TRY.dishes.map((n) => lib.all.dishes.find((d) => d.n === n)).filter(Boolean);
     return strip("Cuisines", `<button class="link" type="button" data-whole>See all ${list.length}</button>`, some.map((c) => peek(map(c), img(c.img), c.short, c.id === on)))
-      + strip("Dishes", "", dishes.map((d) => peek(map(lib.byId.get(d.c)), img(d.i), d.n)))
+      + strip("Dishes", `<a class="link" href="${base}#cuisines/dishes">See all</a>`, dishes.map((d) => peek(map(lib.byId.get(d.c)), img(d.i), d.n)))
       + strip("Cities", `<a class="link" href="${base}#cities">See all</a>`, TRY.cities.map(([id, name]) => peek(`#city/${id}`, img(id, "cities"), name)), "wide")
       + strip("A food in a place", "", [`<button type="button" data-locate="">Near me</button>`, ...TRY.both.map((t) => `<button type="button" data-ask="${t}">${t}</button>`)], "asks");
   }
@@ -86,7 +86,7 @@ export function quick(root, { base = "", here = () => null } = {}) {
       const cities = hit.cities.slice(0, 5).map(({ c, via }) => row({ to: `#city/${c.id}`, pic: c.photo ? img(c.photo, "cities") : img(lib.byId.get(c.top[0].id).img), name: c.title, sub: via ? `Includes ${via.split(",")[0]}` : "What it does best" }));
       const strong = hit.cuisines.filter((x) => x.s >= 5), cuisines = (strong.length ? strong : hit.cuisines).slice(0, 6).map((x) => cuisine(x.c));
       const dishes = hit.dishes.slice(0, 5).map((d) => { const c = lib.byId.get(d.c); return row({ to: map(c), pic: img(d.i), name: d.n, sub: `${c.short}${c.top ? `, best in ${c.top}` : ""}` }); });
-      const parts = [["Cuisines", cuisines, strong.length ? hit.cuisines[0].s : 2], ["Cities", cities, hit.cities[0]?.s || 0], ["Dishes", dishes, hit.dishes.length ? 5.4 : 0]];
+      const parts = [["Cuisines", cuisines, strong.length ? hit.cuisines[0].s : 2], ["Cities", cities, hit.cities[0]?.s || 0], ["Dishes", dishes, hit.dishes.length ? 5.4 : 0], ["Browse", hit.browse.slice(0, 3).map((p) => row({ ...p, pic: img(p.img) })), 5.6]];
       html += parts.sort((a, b) => b[2] - a[2]).map(([h, r]) => group(h, r)).join("");
     }
     if (hit?.read) html = `<p>Showing results for <b>${esc(hit.read)}</b></p>${html}`;

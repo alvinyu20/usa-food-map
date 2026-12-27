@@ -149,12 +149,15 @@ function plan() {
   // The view of the whole country decides who comes first. Further out, the weakest of those step back one by one
   const start = Math.min(4, usZoom() - (mode.all ? 0.15 : 0.5));
   for (const s of near) if (!(start < 3.6 && mode.all && s.score < 60) && !taken.some((t) => hits(s, t, pixels(start)))) { taken.push(s); born.set(s.key, start); }
-  for (let z = start, left = [...taken]; left.length > 1 && z > 0; z -= 0.25) {
+  let left = [...taken];
+  for (let z = start; left.length > 1 && z > 0; z -= 0.25) {
     const px = pixels(z - 0.25), stay = [];
     for (const s of left) if (!stay.some((t) => hits(s, t, px))) stay.push(s);
     for (const s of left) born.set(s.key, stay.includes(s) ? 0 : z - 0.2);
     left = stay;
   }
+  // The strongest always shows. Colombian food is all on the East Coast, where only one plate fits, and a tall headline on a phone pushes the view further out than expected
+  for (const s of left) born.set(s.key, 0);
   // Further in, strongest first: each one shows from where it has room beside every stronger one, whether or not that one
   // is showing yet. So a weaker food never takes the spot of a stronger one
   for (const s of close) {
@@ -179,6 +182,7 @@ function arrange(slow) {
   const born = plan(), z = map.getZoom() + 0.01, globe = globeNow(), keep = new Map(), intro = $("#intro"), w = phone() ? 80 : 98;
   const under = !intro.classList.contains("away") && [intro.offsetLeft + intro.offsetWidth + 14, intro.offsetTop + intro.offsetHeight + 24], mine = chosen && map.project([chosen.lon, chosen.lat]);
   const c = map.getCenter(), up = vec([c.lng, c.lat]), whole = mode.all && atUSA();
+  const tools = phone() ? $("#tools").getBoundingClientRect().top - $("#globe").getBoundingClientRect().top : H;
   let seen = 0;
   for (const s of [...wanted(), ...wantedHomes()]) {
     if (s !== chosen && !(born.get(s.key) <= z)) continue;
@@ -188,6 +192,7 @@ function arrange(slow) {
     const p = map.project([s.lon, s.lat]);
     if (p.x < -70 || p.x > W + 70 || p.y < -70 || p.y > H + 70) continue;  // plates wait just off the screen, so they don't pop in at the edge
     if (under && p.x < under[0] && p.y < under[1]) continue;  // the headline
+    if (s.home && p.y > tools - 30) continue;  // a country behind the buttons
     if (mine && s !== chosen && Math.abs(p.x - mine.x) < w + 6 && Math.abs(p.y - mine.y) < tall(p.y < mine.y ? s : chosen) + 14) continue;  // room for the one you picked
     keep.set(s.key, s);
     if (p.x > 0 && p.x < W && p.y > 60 && p.y < H - 60) seen++;
@@ -234,9 +239,10 @@ const room = () => {
   const b = box(); return { top: Math.max(100, b.top - 6), bottom: H - b.bottom - 10, left: 14, right: 14 };
 };
 const side = () => !phone() && H < 480;  // a phone on its side: the country goes to the right of the words
-const toUSA = (time = 1500) => side() ? map.easeTo({ center: [-96, 38.5], zoom: Math.log2(Math.min((W * 0.6 - 30) / 82, (H - 90) / 46)), offset: [W * 0.17, -26], duration: calm ? 0 : time, essential: true, easing: ease }) : map.fitBounds(USA, { padding: room(), duration: calm ? 0 : time, essential: true, easing: ease });
+let fitted = 99;  // the zoom that shows the whole country beside what is on screen now
+const toUSA = (time = 1500) => (fitted = map.cameraForBounds(USA, { padding: room() })?.zoom ?? 99, side()) ? map.easeTo({ center: [-96, 38.5], zoom: Math.log2(Math.min((W * 0.6 - 30) / 82, (H - 90) / 46)), offset: [W * 0.17, -26], duration: calm ? 0 : time, essential: true, easing: ease }) : map.fitBounds(USA, { padding: room(), duration: calm ? 0 : time, essential: true, easing: ease });
 const wide = () => Math.log2((Math.min(W, H * (phone() ? 0.62 : 0.84)) * 0.96 * Math.PI) / 512);  // the zoom that shows the whole globe
-const isWide = () => map.getZoom() < wide() + 0.45;
+const isWide = () => map.getZoom() < Math.min(wide() + 0.45, fitted - 0.08);
 /* Are we looking at the whole country? If not, the button takes you back to it */
 const usZoom = () => { const p = phone() ? { x: 28, y: 330 } : { x: Math.min(500, W * 0.37) + 50, y: 160 }; return Math.log2(Math.min((W - p.x) / 57.6, (H - p.y) / 31) * (360 / 512)); };
 const atUSA = () => { const c = map.getCenter(); return !isWide() && map.getZoom() < Math.min(usZoom(), 4.2) + 0.7 && c.lng > -128 && c.lng < -64 && c.lat > 14 && c.lat < 56; };
