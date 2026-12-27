@@ -174,18 +174,28 @@ def photo(wiki, name, cls="", size="dishes", eager=False):
 
 
 def story(i):
-    """How this food got to the US, then the places where it took root for a reason of their own."""
+    """How this food got to the US as a short line of years, then the places where it took root for a reason of their own. Tapping either one opens the whole story."""
     path = ROOT / f"data/map/{i}.json"
     if not path.exists():
         return ""
     d = json.loads(path.read_text())
     link = lambda s: f' <a href="{s[1] if s[1].startswith("http") else "https://en.wikipedia.org/wiki/" + quote(s[1].replace(" ", "_"))}">Source</a>' if len(s) > 1 and s[1] else ""
-    places, seen = "", set()
+    arrow = '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg>'
+    when = lambda w: f"<b>{e(w[0])}</b> " if w[0] else ""
+    waves = "".join(f"<li>{when(w)}<span>{e(w[1])}</span></li>" for w in WAVES[d["story"][0]])
+    cards, seen = "", set()
     for h in d["hubs"]:
         if h.get("story") and h["story"][0] not in seen and len(seen) < 3 and h["score"] >= 30:
             seen.add(h["story"][0])
-            places += f'<li><a href="../../#{i}/{h["id"]}">{e(h["name"])}, {h["state"]}</a>{e(h["story"][0])}{link(h["story"])}</li>'
-    return f'<section class="came" id="came"><h2>{"Where it comes from" if d.get("home") else "How it came to the US"}</h2><p>{e(d["story"][0])}{link(d["story"])}</p>{f"<ul>{places}</ul>" if places else ""}{"".join(f'<a class="follow" href="../../#stories/{j["id"]}">Follow the {e(j["words"][0])} journey</a>' for j in JOURNEYS if i in j["links"])}</section>'
+            photo = CITY_PHOTO.get(h["id"])
+            pic = f"../../img/cities/{photo}.webp" if photo else f"../../img/plates/{img(hero(i))}.webp"
+            cards += (f'<article class="fold">{f"""<img src="{pic}" alt="" loading="lazy">""" if pic else ""}<div><h3><button class="cover" type="button" data-fold="guide/{h["id"]}" aria-expanded="false">{e(h["name"])}, {h["state"]}</button></h3>'
+                      f'<p class="brief">{when(SHORT[h["story"][0]])}{e(SHORT[h["story"][0]][1])}</p>{arrow}'
+                      f'<div class="full" hidden><p>{e(h["story"][0])}{link(h["story"])}</p><a class="visit" href="../../#{i}/{h["id"]}">See {e(h["name"])}</a></div></div></article>')
+    follow = "".join(f'<a class="follow" href="../../#stories/{j["id"]}">Follow the {e(j["words"][0])} journey</a>' for j in JOURNEYS if i in j["links"])
+    return (f'<section class="came" id="came"><h2>{"Where it comes from" if d.get("home") else "How it came to the US"}</h2>'
+            f'<div class="fold us"><ol class="waves">{waves}</ol><button class="open" type="button" data-fold="guide/us" aria-expanded="false">Full story{arrow}</button><div class="full" hidden><p>{e(d["story"][0])}{link(d["story"])}</p></div></div>'
+            f'{f"""<div class="took">{cards}</div>""" if cards else ""}{follow}</section>')
 
 
 MENU = """<nav id="menu" aria-label="Main"><a class="brand" href="../../#">USA World Food Map</a>
@@ -592,6 +602,8 @@ def rising(most=12, twice=2):
 
 STORIES = stories()
 JOURNEYS = journeys()
+WAVES = {s["text"]: s["short"] for s in STORIES}
+CITY_PHOTO = {c["id"]: c["photo"] for c in json.loads((ROOT / "data/cities.json").read_text()) if c.get("photo")}
 SHORT = {s["text"]: s["short"][0] for s in STORIES}  # the first wave, for lists
 
 
