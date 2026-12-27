@@ -350,7 +350,7 @@ def explore():
         d["t"] = [tags[t] for t in d["t"]]
     # Where the lists on the Cities tab have a place, its own page links back to them
     for c in cuisines:
-        for key, rows in (("only", ONLY), ("uneven", [r for half in UNEVEN.values() for r in half])):
+        for key, rows in (("only", ONLY), ("uneven", UNEVEN)):
             if at := [p["at"] for r in rows if r["c"] == c["id"] for p in r.get("spots", [r])]:
                 c[key] = at
         if c["id"] in TASTE:
@@ -574,18 +574,19 @@ def only(good=40):
         d = read(f"data/map/{k}.json")
         spots = [h for h in d["hubs"] if whole(h["score"]) >= good]
         if 1 <= len(spots) <= 2:
-            out.append({"c": k, "est": bool(d.get("estimate")), "spots": [{"at": h["id"], "name": h["name"], "state": h["state"], "score": whole(h["score"]), "story": (h.get("story") or [])[:2]} for h in spots]})
+            out.append({"c": k, "est": bool(d.get("estimate")), "spots": [{"at": h["id"], "name": h["name"], "state": h["state"], "score": whole(h["score"]), "story": (h.get("story") or d["story"])[:2]} for h in spots]})
     return sorted(out, key=lambda r: (-r["spots"][0]["score"], r["c"]))
 
 
 def uneven(most=12):
-    """Metro areas where the community and the restaurants don't match, for "Community vs. restaurants".
+    """Metro areas with far more restaurants than usual for a small community, such as Thai in Portland.
     "usual" compares restaurants per resident with the average for that cuisine. 2 is twice as many as usual.
+    There is no list the other way around (Alvin, 2026-12-26). A restaurant is only counted when its name, label or menu
+    gives it away, so finding many proves something and finding few doesn't.
     Regional styles and American food are left out, because nobody counts who belongs to them. So are estimates.
-    Few restaurants: at least 5,000 residents, a quarter of them born abroad, and half the usual number of restaurants or fewer. Heritage alone, such as Germans in Detroit, doesn't count.
-    Many restaurants: a score of 60 or more, at least 1.4 times the usual, and a community that is at most 1 in 200 people there."""
+    It takes a score of 60 or more, 20 restaurants, at least 1.4 times the usual, and a community of at most 1 in 200 people there."""
     regional = {"chinese", "japanese", "vietnamese", "thai", "filipino", "indian", "italian", "mexican", "brazilian", "american"}
-    few, many = [], []
+    found = []
     for k, c in INDEX.items():
         d = read(f"data/map/{k}.json")
         if c.get("group") or k in ("american", "chifa-and-nikkei") or c.get("parent") in regional or d.get("home") or d.get("estimate") or not d.get("counted"):
@@ -600,24 +601,15 @@ def uneven(most=12):
             if h.get("likely") is not None and (h.get("named") or 0) < .6 * n:
                 continue  # mostly a guess
             usual = (n + 1) / (h["residents"] * food / people + 1)
-            row = {"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": whole(h["score"]), "people": h["residents"], "food": max(1, whole(n)), "usual": round(usual, 2)}
-            if usual <= .5 and h["residents"] >= max(5000, 4 * (h.get("moe") or 0)) and (h.get("born") or 0) >= .25 * h["residents"]:
-                few.append(row)
             if usual >= 1.4 and h["score"] >= 60 and n >= 20 and h["residents"] <= .005 * h["population"]:
-                many.append(row)
-
-    def pick(rows):
-        out, foods, metros = [], {}, {}
-        for r in rows:
-            # One place per cuisine, or two when the second is worth the trip
-            if metros.get(r["at"], 0) < 2 and (not foods.get(r["c"]) or (foods[r["c"]] == 1 and r["score"] >= 80 and rows is many)):
-                foods[r["c"]] = foods.get(r["c"], 0) + 1
-                metros[r["at"]] = metros.get(r["at"], 0) + 1
-                out.append(r)
-        return out[:most]
-    few.sort(key=lambda r: r["usual"])
-    many.sort(key=lambda r: -r["usual"])
-    return {"few": pick(few), "many": pick(many)}
+                found.append({"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": whole(h["score"]), "people": h["residents"], "food": whole(n), "usual": round(usual, 2)})
+    out, foods = [], {}
+    for r in sorted(found, key=lambda r: -r["usual"]):
+        # One place per cuisine, or two when the second is worth the trip
+        if not foods.get(r["c"]) or (foods[r["c"]] == 1 and r["score"] >= 80):
+            foods[r["c"]] = foods.get(r["c"], 0) + 1
+            out.append(r)
+    return out[:most]
 
 
 ONLY, UNEVEN = only(), uneven()  # explore() needs them too

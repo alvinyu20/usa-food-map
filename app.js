@@ -318,7 +318,7 @@ const why = (h) => (h.story || data.story ? `<div class="why" id="why"><h2>${h.s
 const onTrail = (s) => (s || []).slice(2).map((id) => lib.all.trails.find((t) => t[0] === id)).filter(Boolean).map(([id, name]) => `<a class="on-trail" href="#stories/${id}">More: ${esc(name)}</a>`).join("");
 
 /* From a place on one of the Cities tab's lists back to that list */
-const standsOut = (h) => [["only", "Only here"], ["uneven", "Community vs. restaurants"]].filter(([k]) => about(data.id)?.[k]?.includes(h.id)).map(([k, name]) => `<a class="on-trail" href="#cities/${k}">More: ${name}</a>`).join("");
+const standsOut = (h) => [["only", "Only here"], ["uneven", "Small community, big scene"]].filter(([k]) => about(data.id)?.[k]?.includes(h.id)).map(([k, name]) => `<a class="on-trail" href="#cities/${k}">More: ${name}</a>`).join("");
 
 /* What the rest of the page holds, in one line. Each part jumps to its place */
 function sumUp(h) {

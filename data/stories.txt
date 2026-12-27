@@ -11,7 +11,7 @@ northeastern | * | Until the 1990s, most cooks in Chinese restaurants here came 
 xian-and-northwestern | * | Xi'an Famous Foods began in 2005 as a stall in a Flushing basement. Its cumin lamb and hand-ripped noodles made this food famous here. | Xi'an Famous Foods
 hokkien | * | Many Hokkien speakers here have roots in Taiwan, and came in larger numbers after the 1960s. A few came much earlier, to work in Hawaii in the 1800s. | Hoklo Americans | @1960
 teochew | * | Many came as refugees. Ethnic Chinese families, Teochew among them, fled Vietnam and Cambodia in the late 1970s. | https://calisphere.org/exhibitions/55/items/ark:/13030/hb167nb0gn/
-hakka | * | Hakka people came here from many countries. Families from Jamaica moved in the 1960s and 1970s, and others left India from the 1960s on. | Hakka people
+hakka | * | Hakka people came to the US from many countries. Families from Jamaica moved in the 1960s and 1970s, and others left India from the 1960s on. | Hakka people
 yunnan, guizhou-and-guangxi | * | This food is new here. Cooks from mainland China became the majority in Chinese restaurants from the 1990s, and brought more of its regional food with them. | American Chinese cuisine
 chinese, cantonese-and-hong-kong | San Francisco CA | Many Chinese immigrants came here for the Gold Rush of 1849, and this became the first Chinatown in the US. | Chinatowns in the United States | mines
 chinese, cantonese-and-hong-kong, taiwanese, hokkien | Monterey Park CA, San Gabriel CA, Alhambra CA, Rosemead CA, Rowland Heights CA | In the 1970s a realtor named Frederic Hsieh sold Monterey Park to buyers in Taiwan as the Chinese Beverly Hills. The rest of the San Gabriel Valley followed. | Monterey Park, California | little
@@ -84,7 +84,7 @@ syrian | * | The first big wave came in the 1880s. About 50,000 refugees followe
 syrian, palestinian, jordanian, turkish | Paterson NJ, Clifton NJ | Syrian and Lebanese families moved into South Paterson in the late 1800s, and Turkish ones from the 1950s. Palestinians have followed, and it's now called Little Istanbul or Little Palestine. | South Paterson | little | @1880,1950
 palestinian | * | Families left after the war of 1948, and the biggest wave began after the war of 1967. Chicago has the largest community. | Palestinian Americans | @1948,1967
 jordanian | * | The first wave came after World War II. More followed in the 1960s and 1970s, after war with Israel and then a civil war at home. | Jordanian Americans | @1948,1967
-gulf-and-saudi | * | Few people from Saudi Arabia settle here for good. Many are students, about 15,000 of them in 2026. | Saudi Americans
+gulf-and-saudi | * | Few people from Saudi Arabia settle in the US for good. Many are students, about 15,000 of them in 2026. | Saudi Americans
 persian | * | Hundreds of thousands left after the revolution of 1979, most of them for Los Angeles. | Tehrangeles
 persian | metro:los-angeles-ca | So many Iranians came here after the 1979 revolution that the city got a nickname, Tehrangeles. | Tehrangeles | revolution
 turkish | * | Early arrivals took hard factory jobs. Doctors, engineers and students followed in the 1960s and 1970s. | Turkish Americans
@@ -159,7 +159,7 @@ polish, eastern-european | metro:chicago-il | The first Poles came in 1837, afte
 polish | Hamtramck MI | The Dodge brothers opened a factory here in 1910, and Poles came for the jobs. By 1920 about two in three residents had been born in Poland. | History of Polish Americans in Metro Detroit | mills
 ukrainian | * | Large numbers began coming in the 1880s. The biggest wave followed the fall of the Soviet Union in 1991, and many more came after Russia's 2022 invasion. | Ukrainian Americans | @1880,1991,2022
 russian | * | Jews and other religious minorities fled the Russian Empire. Another wave left the Soviet Union from the 1970s. | Russian Americans | @1890,1970
-russian, ukrainian, eastern-european, georgian | Brooklyn NY | Soviet Jews, many from Odesa, settled in Brighton Beach from the 1970s. People call it Little Odessa. | Brighton Beach | refuge,little
+russian, ukrainian, eastern-european | Brooklyn NY | Soviet Jews, many from Odesa, settled in Brighton Beach from the 1970s. People call it Little Odessa. | Brighton Beach | refuge,little
 hungarian | * | Mill and mine workers came first, many to Ohio. Refugees followed after the failed uprising of 1956. | Hungarian Americans | @1900,1956~41.5,-81.7
 hungarian | Brunswick OH, Parma OH | Cleveland once had so many Hungarians that it was called the American Debrecen. About 40,000 more reached the US after the failed uprising of 1956. | Hungarian Americans | mills | @-
 czech-and-slovak | * | Most Czechs came in the second half of the 1800s. The majority were farmers who settled in the Midwest, and others chose Texas. | Czech Americans | @1870
@@ -203,7 +203,7 @@ mineiro | * | Minas Gerais sent more people here than any other part of Brazil. 
 other-south-american, colombian | * | An economic crisis brought many Colombians in the 1960s. Drug cartels and armed conflict drove out many more in the 1980s and 1990s. | Colombian Americans | @1960,1980
 venezuelan | * | People left as politics soured from 1999 and the economy collapsed in the 2010s. They are now among the largest groups asking for asylum. | Venezuelan Americans | @2010
 ecuadorian | * | Political turmoil and a banking crisis in the late 1990s pushed many people to leave. Most went to New York and its suburbs. | Ecuadorian Americans
-bolivian | * | The first wave came after the 1952 revolution. Hyperinflation pushed out more in the 1980s, and over a third of Bolivians here now live around Washington. | Bolivian Americans | @1952,1980
+bolivian | * | The first wave came after the 1952 revolution. Hyperinflation pushed out more in the 1980s, and over a third of Bolivians in the US now live around Washington. | Bolivian Americans | @1952,1980
 argentine | * | People left after the coup of 1976 and again after the economy crashed in 2001. | Argentine Americans | @1976,2001
 uruguayan-and-paraguayan | * | Most Uruguayans here left in the 1960s and 1970s, during money troubles and then military rule. It's still a small community. | Uruguayan Americans
 chilean | * | Some came for work or school from the 1960s. Others fled after the coup of 1973. | Chilean Americans | @1960,1973
@@ -301,3 +301,19 @@ brazilian | Orlando FL | Brazilian tourists have long filled the theme parks, an
 jewish-deli | Brooklyn NY | Many of New York's old neighborhood delis are gone. Mill Basin Deli, open since 1974, is one that's still here. | https://millbasindeli.com/about-us/ | @1974
 korean | Duluth GA | In the 1990s a developer toured the Koreatown in Los Angeles and came home with a plan for Georgia's first. Atlanta's Koreatown has been moving north since. | https://www.ajc.com/news/business/atlantas-koreatown-has-been-shifting-north-heres-why/I3WBZPNLPZEFNN4V3EYPECUQZE | little | @1990
 venezuelan | Orlando FL | Only the Miami area has more Venezuelans than Orlando, which had about 77,500 by 2021. | Venezuelan Americans | @-
+cape-verdean | Providence RI | Fox Point, by the docks, was the Cape Verdean neighborhood. In 1933 its dockworkers organized their own union, Local 1329, and it kept the community going. | https://www.hmdb.org/marker.asp?marker=75995 | sea | @1933
+belizean | Los Angeles CA | When Samuel Bevans came in 1952, Belizeans lived mostly around Western and Jefferson avenues. Nearly half of all Belizeans in the US now live in Los Angeles. | https://intersectionssouthla.org/story/joan-and-sisters-little-belize/ | @1952
+georgian | Brooklyn NY | Most of New York's two dozen or so Georgian restaurants are here. One began as a bakery that a couple from Tbilisi opened near Brighton Beach in 2012. | https://ca.news.yahoo.com/looking-delicious-georgian-food-10-130036721.html | @2012
+bulgarian-and-macedonian | Des Plaines IL | Most of Chicago's Bulgarians came after communism fell in 1989, and many of them settled in and around Des Plaines. | https://www.dailyherald.com/20090909/lifestyle/des-plaines-restaurant-brings-bulgaria-to-the-suburbs/ | revolution | @1989
+fijian | Sacramento CA | No US county has more people born in Fiji than Sacramento, about 11,000 in surveys from 2015 to 2019. | Fijian Americans | @-
+romanian-and-moldovan | Sunnyside NY | Romanians came to Queens mostly in the second half of the 1900s, and settled in Sunnyside, Ridgewood and Astoria. | https://languagemap.nyc/Explore/Neighborhood/Sunnyside | @-
+uruguayan-and-paraguayan | Elizabeth NJ | A 2025 BBC report found no US city with more Uruguayans packed into each square mile. There's even a Pizzería Montevideo, named for home. | https://www.elobservador.com.uy/bbc-news-mundo/elizabeth-la-ciudad-nueva-jersey-que-concentra-la-mayor-cantidad-uruguayos-kilometro-cuadrado-eeuu-n6014227 | @-
+cameroonian | Silver Spring MD | The largest Cameroonian community in the US lives in the two Maryland counties next to Washington, about 14,000 people. | Cameroonian Americans | @-
+congolese | Lexington KY | By 2017, more refugees here came from Congo than from anywhere else. Only three US cities had taken in more Congolese. | https://m.washingtontimes.com/news/2017/jan/29/refugees-introduce-others-to-life-in-lexington/ | refuge | @2017
+jordanian | Bridgeview IL | Palestinians and Jordanians came to Chicago in growing numbers after 1965. A mosque opened in Bridgeview in 1981, and the community grew around it. | https://www.chicagoreporter.com/?p=234 | little | @1965,1981
+chilean | Orem UT | Utah's Chileans had a social club of their own, Club Chile Lindo, which once counted some 300 families. | https://collections.lib.utah.edu/details?id=128709 | @-
+serbian-and-croatian | Barberton OH | Serbian immigrants Mike and Smilka Topalsky opened Belgrade Gardens in 1933 and fried chicken the way it was done at home. The town is now famous for it. | https://www.cityofbarberton.com/?p=519 | @1933
+sicilian | Shelby Township MI | Sicilians around Detroit came mainly from two towns on the coast, Terrasini and Cinisi. Some families still speak the dialect. | https://egrove.olemiss.edu/etd/897 | @-
+bhutanese | Harrisburg PA | Families forced out of Bhutan began settling here in the late 2000s, after years in refugee camps. The area now has one of the largest Bhutanese communities in the US. | https://www.michiganpublic.org/2026-07-21/how-soccer-brings-a-bhutanese-community-together-in-harrisburg-pa | refuge | @2008
+karnataka-and-udupi | Santa Clara CA | People from Karnataka have a Bay Area club of their own, Kannada Koota. In 2016 its members built a float for the India Day parade in Fremont. | https://saada.org/node/6079 | @2016
+azerbaijani | Brooklyn NY | New York is where most Azerbaijanis head, and southern Brooklyn above all. About 4,700 people in the city were born in Azerbaijan, in surveys from 2015 to 2019. | https://languagemap.nyc/Explore/Language/Azeri/60 | @-

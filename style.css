@@ -728,17 +728,27 @@ h1[tabindex="-1"]:focus{outline:none}
 @media (max-width:350px){.tops td a{font-size:16px}.tops td:nth-child(2){padding-right:0}.tops td:nth-child(3){width:50px}.tops td:nth-child(4){width:50px}}
 /* Cuisines by dish and by taste */
 .ways.top-bar .sizes{display:flex;max-width:420px}#results .ways{margin-bottom:34px}
-.flavors button{display:flex;align-items:center;gap:7px;min-height:44px;padding:3px 16px 0;border:1px solid var(--edge);border-radius:22px;font-weight:600;color:var(--ink)}
-.flavors button small{font-size:13px;font-weight:500;color:var(--soft)}
+.flavors{display:grid;grid-template-columns:repeat(6,minmax(0,132px));gap:10px}
+.flavors button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:84px;padding:9px 4px 6px;border:1px solid var(--edge);border-radius:14px;background:var(--panel);font-size:15.5px;font-weight:650;line-height:1.2;color:var(--ink)}
+.flavors svg{width:28px;height:28px;fill:none;stroke:#f0785a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.flavors button:not([aria-pressed=true]):hover{background:var(--hover)}}
 .flavors button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night)}
+.flavors button[aria-pressed=true] svg{stroke:#b8431f}
+.flavors .none-left{background:none;color:var(--soft)}.flavors .none-left svg{stroke:var(--soft)}
 #results .flavors{margin:0 0 34px}
-#results .found{margin:0 0 24px}
+.found{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 24px}#results .found h2{margin:0}
+.mild{flex:none;min-height:44px;padding:3px 16px 0;border:1px solid var(--edge);border-radius:22px;font-weight:600;color:var(--ink)}
+@media (hover:hover){.mild:not([aria-pressed=true]):hover{background:var(--hover)}}
+.mild[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night)}
+#results .tastes h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tastes h2 button{position:relative;font-size:15px;font-weight:600;letter-spacing:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+.tastes h2 button::after{content:"";position:absolute;inset:-13px -10px}
+@media (hover:hover){.tastes h2 button:hover{color:var(--ink)}}
 .states+.world{margin-top:34px}
 @media (max-width:760px){
   #results .ways{margin-bottom:20px}.ways.top-bar .sizes{max-width:none}
-  .flavors{flex-wrap:wrap;overflow:visible;gap:8px;padding:0}#results .flavors{margin:0 0 24px}
-  #results .found{margin-bottom:16px}
+  .flavors{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.flavors button{min-height:78px}#results .flavors{margin:0 0 24px}
+  .found{margin-bottom:16px}
   .states+.world{margin-top:22px}
   .families .tile small i{display:block!important}
 }

@@ -9,7 +9,7 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 export const WORLD = [["East Asia", "East Asia"], ["South and Central Asia", "South Asia", "Central Asia"], ["Southeast Asia", "Southeast Asia"], ["US and Pacific", "United States and Pacific"],
   ["Middle East", "Middle East"], ["Africa", "Africa"], ["Europe", "Europe"], ["Latin America and the Caribbean", "Latin America and the Caribbean"]];
 const REGIONS = ["West", "Midwest", "South", "Northeast"];
-const EXTRA = { only: "Only here", rising: "Rising scenes", uneven: "Community vs. restaurants", born: "Born in the US" };  // pages that aren't a region or a reason
+const EXTRA = { only: "Only here", rising: "Rising scenes", uneven: "Small community, big scene", born: "Born in the US" };  // pages that aren't a region or a reason
 /* Three ways to browse the Cuisines tab: by part of the world, by kind of dish, by taste */
 const WAYS = { "": "By region", dishes: "By dish", taste: "By taste" };
 const TASTES = ["spicy", "sour", "sweet", "umami", "rich", "fragrant"];  // in the order of a cuisine's "taste", which goes from 1 to 5
@@ -165,7 +165,7 @@ function standouts() {
   const top = atlas.rising[0], short = (id) => explorer.byId.get(id).short;
   return { only: { c: "bosnian", city: "st-louis-mo", say: "Bosnian in St. Louis, Basque in Boise" },
     rising: { c: top.c, city: top.at.replace("metro-", ""), say: `${short(top.c)} in ${top.name}` },
-    uneven: { c: "thai", city: "portland-or", say: "Many Thai restaurants in Portland, few Thai residents" } };
+    uneven: { c: "thai", city: "portland-or", say: "Thai in Portland, and in Fairbanks" } };
 }
 /* A list on a page with several: on a phone it starts short */
 function part(head, l, card, some = 3) {
@@ -177,29 +177,28 @@ function onlyPage() {
   const region = (s) => REGIONS.find((r) => atlas.regions[r].states[s]);
   const card = (r, img) => {
     const c = explorer.byId.get(r.c), [s, too] = r.spots, [text, source] = s.story;
-    return `<article class="book" data-stop="${r.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${r.c}/${s.at}">${esc(c.short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${text ? `${esc(text)}${checked(source)}` : esc(c.say)}</p>${too ? `<p>Also in <a href="#${r.c}/${too.at}">${esc(too.name)}, ${too.state}</a></p>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
+    return `<article class="book" data-stop="${r.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${r.c}/${s.at}">${esc(c.short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(text)}${checked(source)}</p>${too ? `<p>Also in <a href="#${r.c}/${too.at}">${esc(too.name)}, ${too.state}</a></p>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
   };
   const est = atlas.only.filter((r) => r.est).length;
   return `<div class="page-head"><h1>Only here</h1><p>${atlas.only.length} cuisines that score 40 or more in only one or two places in the US.</p></div>
     ${REGIONS.map((name) => [name, atlas.only.filter((r) => region(r.spots[0].state) === name)]).filter(([, l]) => l.length).map(([name, l]) => part(name, l, card)).join("")}
     <p class="fine">${est} of these are estimates, because few restaurants say so in their name or menu. More places may be out there.</p>${nextUp("only")}`;
 }
-/* Where a community and its restaurants don't match */
-const usual = (x) => (x < 0.29 ? "A quarter of" : x < 0.42 ? "A third of" : x <= 0.5 ? "Half" : x < 1.75 ? "One and a half times" : x < 2.5 ? "Twice" : `${Math.round(x)} times`);
+/* Far more restaurants than usual for a small community */
+const usual = (x) => (x < 1.75 ? "One and a half times" : x < 2.5 ? "Twice" : `${Math.round(x)} times`);
 function unevenCard(r, img) {
   const c = explorer.byId.get(r.c);
   return `<article class="book">${plate(img)}<div><b><a class="cover" href="#${r.c}/${r.at}">${esc(c.short)} in ${esc(r.name)}</a><i>,&nbsp;${r.state}</i></b>
     <p>${about(r.people)} residents, ${r.food >= 100 ? about(r.food) : r.food} restaurants. ${usual(r.usual)} the usual.</p></div><em class="score" style="${ink(r.score)}">${r.score}</em></article>`;
 }
-const unevenPage = () => `<div class="page-head"><h1>Community vs. restaurants</h1><p>Metro areas where one is much bigger than the other.</p></div>
-  ${part("Big community, few restaurants", atlas.uneven.few, unevenCard, 5)}
-  ${part("Many restaurants, small community", atlas.uneven.many, unevenCard, 5)}
-  <p class="fine">Usual is the average number of restaurants for a community of that size. Numbers are rounded, and our restaurant data misses some places.</p>${nextUp("uneven")}`;
+const unevenPage = () => `<div class="page-head"><h1>Small community, big scene</h1><p>Metro areas with far more restaurants than usual for the number of people from that culture.</p></div>
+  <div class="stops">${varied(atlas.uneven, unevenCard)}</div>
+  <p class="fine">Usual is the average number of restaurants for a community of that size. Numbers are rounded, and we recognize restaurants by name, label and menu, so the counts are rough.</p>${nextUp("uneven")}`;
 
 /* The cuisines tab: a wall of plates to tap into, each with the place it is best */
 const nested = (c) => all.cuisines.some((k) => k.parent === c.id);
 const waysBar = () => `<div class="top-bar ways"><nav class="sizes" aria-label="Browse cuisines">${Object.entries(WAYS).map(([id, n]) => `<a href="#cuisines${id && `/${id}`}"${id === way ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav></div>`;
-const rows = (l, kind = "") => `<div class="world ${kind}">${l.map(([name, tiles]) => `<section style="--n:${Math.min(tiles.length, 8)};"><h2>${name}</h2><div class="tiles">${tiles.join("")}</div></section>`).join("")}</div>`;
+const rows = (l, kind = "") => `<div class="world ${kind}">${l.map(([name, tiles, all]) => `<section style="--n:${Math.min(tiles.length, 8)};"><h2>${name}${all ? `<button data-taste="${all[0]}" aria-label="See all ${all[1]} ${all[0]} cuisines">See all ${all[1]}</button>` : ""}</h2><div class="tiles">${tiles.join("")}</div></section>`).join("")}</div>`;
 const foodTile = (c) => tile({ to: explorer.link(c), img: c.img, name: c.short, sub: c.top ? `Best in ${c.top.split(",")[0]}` : "", near: c.in });
 /* By dish: ten kinds, then every dish of one kind by part of the world */
 const kin = (id) => all.dishes.filter((d) => d.t.includes(id));
@@ -217,19 +216,29 @@ const strength = (c, l) => l.reduce((n, t) => n + (t === "mild" ? 100 - c.level[
 const tasting = (l) => all.cuisines.filter((c) => c.taste && !c.group && l.every((t) => has(c, t))).sort((a, b) => strength(b, l) - strength(a, l));
 const withTaste = (t) => (likes.includes(t) ? likes.filter((x) => x !== t) : [...likes.filter((x) => !(t === "mild" && x === "spicy") && !(t === "spicy" && x === "mild")), t]);
 const FLAVORS = ["spicy", "mild", ...TASTES.slice(1)];
+const TASTE_ICON = {
+  spicy: "M15.500 6.500c3 1.500 3.500 5.500 1 9-2.700 3.700-7.500 5.500-13 4.500 5-1 7.500-3.500 8.500-7.500.6-2.700 1.500-5 3.500-6zM15.500 6.500c-.2-1.800.6-3 2.500-3.500",
+  sour: "M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 12V6.500M12 12l4.800-2.700M12 12l4.800 2.700M12 12v5.500M12 12l-4.800 2.700M12 12L7.200 9.300",
+  sweet: "M8.500 8.500a5 5 0 0 1 7 7 5 5 0 0 1-7-7zM8.500 8.500L4 7.500 7.500 4zM15.500 15.500l4.500 1-3.500 3.500z",
+  umami: "M4 11.500C4 7 7.500 4 12 4s8 3 8 7.500c0 1-3.500 1.500-8 1.500s-8-.5-8-1.500zM9.500 13v4.500a2.500 2.500 0 0 0 5 0V13",
+  rich: "M3.500 13.500L14 5.500a6 6 0 0 1 6.500 6v2zM3.500 13.500v5h17v-5M9 16.200h.1M15 16.200h.1M14.500 10h.1",
+  fragrant: "M12 20.500V11M12 14.500c-4 0-6-2-6-5.500 4 0 6 2 6 5.500zM12 11.500c0-4 2-6.500 6-7 0 4-2 7-6 7z",
+};
 function tasteList() {
   if (!likes.length) return rows(FLAVORS.map((t) => {
     // The strongest eight, one style per country so that Sichuan and Hunan don't crowd out the rest
     const seen = new Set();
-    return [start(t), tasting([t]).filter((c) => { const up = explorer.byId.get(c.parent), k = up && !up.group ? up.id : c.id; return !seen.has(k) && seen.add(k); }).slice(0, 8).map(foodTile)];
-  }));
+    return [start(t), tasting([t]).filter((c) => { const up = explorer.byId.get(c.parent), k = up && !up.group ? up.id : c.id; return !seen.has(k) && seen.add(k); }).slice(0, 8).map(foodTile), [t, tasting([t]).length]];
+  }), "tastes");
   const found = tasting(likes), some = phone.matches ? 12 : 16, open = every || found.length <= some + 3;
   const near = found.length < 6 && likes.length > 1 ? all.cuisines.filter((c) => c.taste && !c.group && !found.includes(c) && likes.every((t) => has(c, t, 1)) && likes.filter((t) => !has(c, t)).length === 1).sort((a, b) => strength(b, likes) - strength(a, likes)).slice(0, 8) : [];
-  return `<h2 class="found">${found.length || "No"} ${esc(list(likes))} cuisine${found.length === 1 ? "" : "s"}</h2>${found.length ? `<div class="tiles">${(open ? found : found.slice(0, some)).map(foodTile).join("")}</div>` : ""}
+  return `<div class="found"><h2>${found.length || "No"} ${esc(list(likes))} cuisine${found.length === 1 ? "" : "s"}</h2>${mildSwitch()}</div>${found.length ? `<div class="tiles">${(open ? found : found.slice(0, some)).map(foodTile).join("")}</div>` : ""}
     ${open ? "" : `<button class="more" data-every>Show all ${found.length}</button>`}${near.length ? `<h2 class="why-came">Close</h2><div class="tiles">${near.map(foodTile).join("")}</div>` : ""}`;
 }
-const flavorBar = () => FLAVORS.map((t) => { const on = likes.includes(t); return `<button data-taste="${t}" aria-pressed="${on}">${start(t)}${on ? "" : ` <small>${tasting(withTaste(t)).length}</small>`}</button>`; }).join("");
-const tastePage = () => `${quiet("Cuisines by taste")}<div class="states flavors" role="group" aria-label="Pick one or more tastes">${flavorBar()}</div><p class="unseen" role="status" id="tally"></p><div id="tasted">${tasteList()}</div>`;
+/* Six tiles. One that would leave nothing fades, but still works, because it shows what comes close */
+const flavorBar = () => TASTES.map((t) => { const on = likes.includes(t), none = !on && likes.length && !tasting(withTaste(t)).length; return `<button data-taste="${t}" aria-pressed="${on}"${none ? ' class="none-left"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TASTE_ICON[t]}"/></svg>${start(t)}</button>`; }).join("");
+const mildSwitch = () => (likes.includes("spicy") ? "" : `<button class="mild" data-taste="mild" aria-pressed="${likes.includes("mild")}">Not spicy</button>`);
+const tastePage = () => `${quiet("Cuisines by taste")}<div class="flavors" role="group" aria-label="Pick one or more tastes">${flavorBar()}</div><p class="unseen" role="status" id="tally"></p><div id="tasted">${tasteList()}</div>`;
 const tasteLink = () => `#cuisines/taste${likes.length ? `/${likes.join("+")}` : ""}`;
 function cuisinePage() {
   if (way === "dishes") return focus ? familyPage() : waysBar() + dishWall();
@@ -362,10 +371,11 @@ export const explorer = {
         // The address keeps the tastes, so coming back from a cuisine finds them still picked
         history.replaceState(null, "", tasteLink());
         track({ url: tasteLink(), label: WAYS.taste }, true);
-        if (flavor) { $(".flavors").innerHTML = flavorBar(); $(`[data-taste="${flavor.dataset.taste}"]`).focus({ preventScroll: true }); }
+        if (flavor) { $(".flavors").innerHTML = flavorBar(); }
         const seen = document.querySelectorAll("#tasted .tile").length;
         $("#tasted").innerHTML = tasteList();
-        $("#tally").textContent = $("#tasted .found")?.textContent || "";
+        $("#tally").textContent = $("#tasted .found h2")?.textContent || "";
+        if (flavor) document.querySelector(`[data-taste="${flavor.dataset.taste}"]`)?.focus({ preventScroll: true });
         if (rest) document.querySelectorAll("#tasted .tile")[seen]?.focus({ preventScroll: true });
         return;
       }

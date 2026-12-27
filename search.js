@@ -38,7 +38,7 @@ const pages = () => (gathered ||= [
   ...Object.entries({ Spicy: "sichuan", Mild: "cantonese-and-hong-kong", Sour: "greek", Sweet: "thai", Umami: "korean", Rich: "french", Fragrant: "indian" }).map(([t, c]) => ({ img: lib.byId.get(c).img, to: `#cuisines/taste/${t.toLowerCase()}`, name: `${t} cuisines`, sub: "Pick more tastes to narrow it down", words: [t] })),
   { img: lib.byId.get("bosnian").img, to: "#cities/only", name: "Only here", sub: "Cuisines found in only one or two places", words: ["Only here", "Rare"] },
   { img: lib.byId.get("venezuelan").img, to: "#cities/rising", name: "Rising scenes", sub: "Where communities are growing fastest", words: ["Rising scenes", "Growing"] },
-  { img: lib.byId.get("thai").img, to: "#cities/uneven", name: "Community vs. restaurants", sub: "Where one is much bigger than the other", words: ["Community vs. restaurants", "Mismatch"] },
+  { img: lib.byId.get("thai").img, to: "#cities/uneven", name: "Small community, big scene", sub: "More restaurants than you'd expect", words: ["Small community, big scene"] },
 ]);
 
 /* Everything whose own name, description or dishes answer the words as typed */
