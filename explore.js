@@ -259,7 +259,7 @@ export function apart(stops, wide) {
   return l;
 }
 function usMap(t) {
-  const l = apart(t.stops);
+  const l = apart(t.stops.slice(0, 18));  // the strongest. More than that and the plates cover the country
   const lines = `<svg viewBox="0 0 960 610" aria-hidden="true">${l.filter((s) => Math.hypot(s.x - s.x0, s.y - s.y0) > 14).map((s) => `<path d="M${s.x0} ${s.y0}L${s.x.toFixed(0)} ${s.y.toFixed(0)}"/><circle cx="${s.x0}" cy="${s.y0}" r="6"/>`).join("")}</svg>`;
   return `<span class="dots"><img src="img/usa.svg" alt="">${lines}${l.map(pinned).join("")}</span>`;
 }
@@ -274,8 +274,9 @@ function storyPage() {
     <h2 class="why-came">Why people came</h2>
     <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}"><img class="photo" src="img/cities/${x.cover.photo}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/plates/${dish(x.cover.c)}.webp" alt="" loading="lazy"><div><h3>${esc(x.name)}</h3><small>${esc(x.cover.food)} in ${esc(x.cover.name)}</small></div></a>`).join("")}</div>`;
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
+  const long = phone.matches && t.stops.length > 12 && !more.has(t.id);  // a long trail starts short on a phone
   return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t)}</div>
-    <div class="stops">${varied(t.stops, (s, img) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`)}</div>
+    <div class="stops">${varied(long ? t.stops.slice(0, 10) : t.stops, (s, img) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`)}</div>${long ? `<button class="more" data-more="${t.id}">Show all ${t.stops.length}</button>` : ""}
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }
 const FAMOUS = ["california-roll", "general-tsos-chicken", "fortune-cookie", "chimichanga", "garlic-butter-crawfish", "korean-taco"];
