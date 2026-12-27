@@ -1,5 +1,5 @@
 /* The timeline on the Stories page: drag through the decades and watch each food arrive */
-import { brief, ink } from "./cities.js";
+import { storyCard } from "./cities.js";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>`, PAUSE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>`;
 const STEP = 3000, MOST = 16;
@@ -12,9 +12,11 @@ const short = (s) => about.get(s.c).short;
 const key = (s) => `${s.c}/${s.at}`;
 const plate = (s) => `<img src="img/plates/${about.get(s.c).img}.webp" alt="">`;
 
-/* A story about the whole US opens the food guide, because the best place's own page may tell a different one */
+/* A story with several waves shows the words for this decade */
 function card(s) {
-  return `<article class="book" data-era="${key(s)}"><span class="dish">${plate(s)}</span><div><b><a class="cover" href="${s.us ? `food/${s.c}/#came` : `#${key(s)}`}">${esc(short(s))}${s.us ? "" : ` in ${esc(s.name)}`}</a>${s.us ? "" : `<i>,&nbsp;${s.state}</i>`}</b>${brief(s.short[data.decades[at][0]])}${s.us ? `<small>Best in ${esc(s.name)}, ${s.state}</small>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
+  const decade = data.decades[at][0], there = `${short(s)} in ${s.name}`;
+  return storyCard({ ...s, id: `era/${decade}/${key(s)}/${s.us}`, pic: `<span class="dish">${plate(s)}</span>`, name: s.us ? short(s) : there, state: s.us ? "" : s.state, short: s.short[decade], to: `#${key(s)}`, visit: there, mark: `data-era="${key(s)}"`,
+    note: s.us ? `<small>Best in ${esc(s.name)}, ${s.state}</small>` : "" });
 }
 
 /* Put the map, the year and the cards on one decade */
@@ -68,7 +70,7 @@ function show(k) {
   document.querySelectorAll("#era-cards .lit,#era-map .lit").forEach((e) => e.classList.remove("lit"));
   c.classList.add("lit"); $(`#era-map [data-era="${k}"]`).classList.add("lit");
   c.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" });
-  c.querySelector("a").focus({ preventScroll: true });
+  c.querySelector("button").focus({ preventScroll: true });
 }
 
 export const timeline = {

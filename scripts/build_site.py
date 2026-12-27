@@ -185,7 +185,7 @@ def story(i):
         if h.get("story") and h["story"][0] not in seen and len(seen) < 3 and h["score"] >= 30:
             seen.add(h["story"][0])
             places += f'<li><a href="../../#{i}/{h["id"]}">{e(h["name"])}, {h["state"]}</a>{e(h["story"][0])}{link(h["story"])}</li>'
-    return f'<section class="came" id="came"><h2>{"Where it comes from" if d.get("home") else "How it came to the US"}</h2><p>{e(d["story"][0])}{link(d["story"])}</p>{f"<ul>{places}</ul>" if places else ""}</section>'
+    return f'<section class="came" id="came"><h2>{"Where it comes from" if d.get("home") else "How it came to the US"}</h2><p>{e(d["story"][0])}{link(d["story"])}</p>{f"<ul>{places}</ul>" if places else ""}{"".join(f'<a class="follow" href="../../#stories/{j["id"]}">Follow the {e(j["words"][0])} journey</a>' for j in JOURNEYS if i in j["links"])}</section>'
 
 
 MENU = """<nav id="menu" aria-label="Main"><a class="brand" href="../../#">USA World Food Map</a>
@@ -357,7 +357,7 @@ def explore():
         if c["id"] in TASTE:
             c["taste"] = [step(dict(zip(guides.TASTES, TASTE[c["id"]]["levels"]))[k]) for k, _ in SHOWN]
             c["level"] = [round(dict(zip(guides.TASTES, TASTE[c["id"]]["levels"]))[k]) for k, _ in SHOWN]
-    return {"families": [{"id": tags[t], "name": t, "say": say, "img": next(d["i"] for d in by_dish.values() if d["n"] == n)} for t, n, say in FAMILIES], "cuisines": cuisines, "dishes": list(by_dish.values()), "trails": [[i, name] for i, name, _ in TRAILS]}
+    return {"families": [{"id": tags[t], "name": t, "say": say, "img": next(d["i"] for d in by_dish.values() if d["n"] == n)} for t, n, say in FAMILIES], "cuisines": cuisines, "dishes": list(by_dish.values()), "trails": [[i, name] for i, name, _ in TRAILS], "journeys": [{k: j[k] for k in ("id", "name", "img", "links", "words")} for j in journeys()]}
 
 
 def credits():
@@ -514,7 +514,7 @@ def trails():
                 rank = (bool(INDEX[k].get("group")), -h["score"])
                 if key not in found or rank < found[key][0]:
                     x, y = spot(h["lon"], h["lat"])
-                    found[key] = (rank, {"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "short": SHORT[h["story"][0]], "x": round(x, 1), "y": round(y, 1)})
+                    found[key] = (rank, {"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "short": SHORT[h["story"][0]], "text": h["story"][0], "source": h["story"][1], "x": round(x, 1), "y": round(y, 1)})
     photos = {c["id"]: c["photo"] for c in read("data/cities.json")}
 
     def cover(i, stops):
@@ -538,6 +538,30 @@ def born():
         assert img(photo), f"{name}: no photo called {photo}"
         out.append({"id": re.sub(r"[^a-z]+", "-", name.lower().replace("'", "")), "name": name, "img": img(photo), "c": c, "at": area, "place": h["name"], "score": round(h["score"]),
                     "when": when, "text": text, "claim": "" if claim == "-" else claim, "source": source})
+    return out
+
+
+def journeys():
+    """One food's trip in a few steps, from data/journeys.txt."""
+    out, names = [], {k: c["name"] for k, c in INDEX.items()}
+    art = set(re.findall(r"^  (\w+): \"M", (ROOT / "journey.js").read_text(), re.M)) | {"photo"}
+    for line in (ROOT / "data/journeys.txt").read_text().splitlines():
+        if not line.strip() or line[0] == "#":
+            continue
+        parts = [x.strip() for x in line.split(" | ")]
+        if line[0] == "=":
+            i, name, photo, city, to, links, words = parts
+            c, area = to.split("/")
+            d = read(f"data/map/{c}.json")
+            h = next(h for h in d["hubs"] + d["metros"] if h["id"] == area)
+            assert img(photo) and (ROOT / f"img/dishes/{img(photo)}.webp").exists() and (ROOT / f"img/cities/{city}.webp").exists(), f"{name}: a photo is missing"
+            for k, _, a in (x.partition("/") for x in links.split(", ")):
+                assert k in INDEX and (a in ("", "*") or any(x["id"] == a for m in [read(f"data/map/{k}.json")] for x in m["hubs"] + m["metros"])), f"{name}: no page {k}/{a}"
+            out.append({"id": i.lstrip("= "), "name": name, "img": img(photo), "photo": city, "to": to, "c": c, "place": h["name"], "links": links.split(", "), "words": words.split(", "), "steps": []})
+        else:
+            when, where, text, drawing, source = parts
+            assert drawing in art, f"no drawing called {drawing}"
+            out[-1]["steps"].append({"when": when, "where": where, "text": text, "art": drawing, "sources": source.split("; ")})
     return out
 
 
@@ -567,6 +591,7 @@ def rising(most=12, twice=2):
 
 
 STORIES = stories()
+JOURNEYS = journeys()
 SHORT = {s["text"]: s["short"][0] for s in STORIES}  # the first wave, for lists
 
 
@@ -579,7 +604,7 @@ def only(good=40):
         d = read(f"data/map/{k}.json")
         spots = [h for h in d["hubs"] if whole(h["score"]) >= good]
         if 1 <= len(spots) <= 2:
-            out.append({"c": k, "est": bool(d.get("estimate")), "spots": [{"at": h["id"], "name": h["name"], "state": h["state"], "score": whole(h["score"]), "short": SHORT[(h.get("story") or d["story"])[0]]} for h in spots]})
+            out.append({"c": k, "est": bool(d.get("estimate")), "spots": [{"at": h["id"], "name": h["name"], "state": h["state"], "score": whole(h["score"]), **dict(zip(("text", "source"), h.get("story") or d["story"])), "short": SHORT[(h.get("story") or d["story"])[0]]} for h in spots]})
     return sorted(out, key=lambda r: (-r["spots"][0]["score"], r["c"]))
 
 
@@ -704,7 +729,7 @@ def timeline():
         era, short = [max((d[0] for d in DECADES if d[0] <= y), default=0) for y in told["years"]], {}
         for d, words in zip(era, told["short"]):  # each decade gets the words for its own wave
             short.setdefault(d, words)
-        stops.append({"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "x": round(x, 1), "y": round(y, 1), "from": side, "when": sorted(short), "short": short, "us": us})
+        stops.append({"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "x": round(x, 1), "y": round(y, 1), "from": side, "when": sorted(short), "short": short, "text": text, "source": told["source"], "us": us})
     return {"decades": DECADES, "stops": stops}
 
 
@@ -761,7 +786,7 @@ def world(most=14):
     return {"foods": foods, "spots": spots}
 
 
-MODULES = ["about.js", "cities.js", "explore.js", "quick.js", "search.js", "timeline.js", "world.js"]
+MODULES = ["about.js", "cities.js", "explore.js", "journey.js", "quick.js", "search.js", "timeline.js", "world.js"]
 
 
 def version(path):
@@ -803,6 +828,7 @@ def main():
     dump("data/trails.json", trails())
     dump("data/timeline.json", timeline())
     dump("data/born.json", born())
+    dump("data/journeys.json", [{k: v for k, v in j.items() if k not in ("links", "words")} for j in journeys()])
     dump("data/rising.json", rising())
     dump("data/scenes.json", {"only": ONLY, "uneven": UNEVEN})
     dump("data/top.json", top_places())

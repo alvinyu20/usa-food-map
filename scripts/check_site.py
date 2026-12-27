@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 AXE = ROOT / "work/axe.min.js"
-PAGES = ["", "#cuisines", "#cuisines/chinese", "#cities", "#cities/west", "#city/seattle-wa", "#stories", "#stories/mills", "#cuisines/dishes", "#cuisines/dishes/dumplings", "#cuisines/taste", "#cuisines/taste/spicy+sour", "#cities/only", "#cities/uneven", "#thai/metro-portland-or", "#korean", "#chinese", "#chinese/flushing-ny",
+PAGES = ["", "#cuisines", "#cuisines/chinese", "#cities", "#cities/west", "#city/seattle-wa", "#stories", "#stories/mills", "#stories/crawfish", "#cuisines/dishes", "#cuisines/dishes/dumplings", "#cuisines/taste", "#cuisines/taste/spicy+sour", "#cities/only", "#cities/uneven", "#thai/metro-portland-or", "#korean", "#chinese", "#chinese/flushing-ny",
          "#spanish", "#american", "food/korean/", "food/thai/", "food/yemeni/", "credits.html"]
 RULES = "axe.run(document,{resultTypes:['violations'],runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']})"
 SEEN = """() => { const on = (e) => e.checkVisibility({visibilityProperty: true});
@@ -24,13 +24,14 @@ BACK = "[...document.querySelectorAll('.back')].find((e) => e.checkVisibility({v
 # Each walk: where to start, where to go (an address, or something to click), then what each press of the back arrow should show
 WALKS = [
     ("#cities", ["#cities/west", "#city/seattle-wa", "#thai/metro-seattle-wa"], ["Seattle, WA", "West", "Cities"]),
-    ("#stories", ["#stories/refuge", ".stops .cover"], ["Refugee cities", "Stories"]),
-    ("#stories", ["div#era-cards a[href^=food]"], ["Stories"]),
+    ("#stories", ["#stories/refuge", ".stops .cover", ".stops .visit"], ["Refugee cities", "Stories"]),
+    ("#stories", ["div#era-cards .cover", "div#era-cards .visit"], ["Stories"]),
+    ("#stories", [".journeys a", "[data-step='1']", "[data-step='1']", "[data-step='1']", "[data-step='1']", ".keys a"], ["How crawfish got its garlic butter", "Stories"]),
     ("#cuisines", [".tile[href='#thai']", "#isan"], ["Thai", "Cuisines"]),
     ("food/isan/", [], ["Thai", "Cuisines"]),
     ("#cuisines/dishes", ["#cuisines/dishes/dumplings", "#cuisines/dishes/rice", ".families .tile"], ["Rice", "Cuisines by dish"]),
     ("#cuisines/taste", ["[data-taste=spicy]", "[data-taste=sour]", "div#tasted .tile"], ["Cuisines by taste"]),
-    ("#cities", ["#cities/only", ".stops .cover", "div#why [href='#cities/only']"], ["Cities"]),
+    ("#cities", ["#cities/only", ".stops .cover", ".stops .visit", "div#why [href='#cities/only']"], ["Cities"]),
     ("#cities/uneven", ["#thai/metro-portland-or"], ["Small community, big scene", "Cities"]),
     ("#chinese/flushing-ny", [], ["Chinese", "Cuisines"]),
 ]

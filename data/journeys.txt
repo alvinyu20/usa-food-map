@@ -1,0 +1,33 @@
+# One food's trip, a few taps long. Shown on the Stories page under "Follow a journey". Code is in journey.js.
+# = id | title | dish photo (a name in data/pages/photos.json) | city photo (in img/cities) | cuisine/area the last step leads to | where to link it from: cuisine/area, cuisine/* for everywhere, or a cuisine alone for its food guide | words for search, starting with the food, as in "Follow the crawfish journey"
+# when | where | what happened, in one or two short sentences | drawing (see ART in journey.js, or "photo" for the dish) | where it was checked, as in data/stories.txt; split several with "; "
+
+= crawfish | How crawfish got its garlic butter | Crayfish as food | houston-tx | viet-cajun/houston-tx | viet-cajun, viet-cajun/*, vietnamese/westminster-ca, vietnamese/houston-tx, vietnamese/metro-houston-tx | crawfish, Saigon, Garlic butter
+1975 | Saigon | The city falls. About 125,000 people leave for the US. | city | Vietnamese Americans
+1975 | Camp Pendleton, California | About 50,000 of them pass through tents and huts on a Marine base. | tents | https://www.kpbs.org/news/military/2010/04/29/camp-pendletons-tent-city-housed-50000-vietnamese
+After 1975 | Westminster, California | Many settle nearby and build Little Saigon. | gate | Little Saigon, Orange County
+Late 1970s | The Gulf Coast | Others come here to fish and shrimp. They meet the Cajun crawfish boil. | pot | https://dallasnews.com/food/2018/05/02/viet-cajun-restaurants-boil-up-as-d-fws-hottest-melting-pot-trend; Cajun cuisine
+Early 2000s | Houston | Vietnamese cooks toss the crawfish in garlic and butter. | photo | https://www.houstoniamag.com/eat-and-drink/dining-out/best-vietnamese-cajun-crawfish-houston/
+
+= general-tsos | How General Tso's got sweet | General Tso's chicken | new-york-ny | chinese-american/metro-new-york-ny | chinese-american, hunan, chinese-american/metro-new-york-ny, chinese-american/bronx-ny, chinese-american/brooklyn-ny, chinese-american/flushing-ny | General Tso's, Takeout
+1950s | Taipei, Taiwan | Peng Chang-kuei, a chef from Hunan, names a new chicken dish after a general from home. It isn't sweet. | wok | https://www.npr.org/2007/02/28/7639868/the-strange-tale-of-general-tsos-chicken; General Tso's chicken
+1971 | Taipei, Taiwan | T.T. Wang is about to open a restaurant in New York. He comes looking for ideas and finds Peng's chicken. | plane | https://www.chinadaily.com.cn/a/201612/08/WS5a2b6d7da310eefe3e9a00b8.html
+1972 | New York | Wang's place opens. He makes the batter crisper and the sauce sweet. | box | https://www.tastingtable.com/1913509/general-tso-popular-chinese-dish-america; https://www.smithsonianmag.com/smart-news/general-tsos-chicken-got-its-start-fine-dining-180956795/
+1973 | New York | Peng opens his own restaurant. He's furious to find the sweet version already in town. | shop | https://www.chinadaily.com.cn/a/201612/08/WS5a2b6d7da310eefe3e9a00b8.html
+1990 | Changsha, Hunan | Peng takes the dish home at last. People there find it too sweet. | home | https://www.npr.org/2007/02/28/7639868/the-strange-tale-of-general-tsos-chicken; https://www.mentalfloss.com/article/28421/who-was-general-tso
+Today | Across the US | The sweet, crisp one is the General Tso's most Americans know. | photo | https://www.smithsonianmag.com/smart-news/general-tsos-chicken-got-its-start-fine-dining-180956795/
+
+= pasty | How the pasty got to Michigan | Pasty | saint-ignace-mi | british/saint-ignace-mi | british, british/saint-ignace-mi, british/calumet-mi | pasty, Pasties, Cornish
+1700s | Cornwall, England | Tin miners carry pasties underground. No plate or fork needed. | lantern | Pasty
+1860s | Upper Michigan | Cornish miners come for copper and iron, and bring lunch with them. | pick | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+Around 1900 | Upper Michigan | More Finns arrive. The pasty looks like a pastry from home, so they take it up too. | pasty | Pasty; https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+1957 | The Mackinac Bridge | It joins the two halves of Michigan. Tourists drive over, and pasty stands multiply. | bridge | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+Today | The Upper Peninsula | It's the taste of the region. Calumet throws a pasty festival every summer. | photo | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+
+= cuban-sandwich | How the Cuban sandwich got its salami | Cuban sandwich | tampa-fl | cuban/tampa-fl | cuban, cuban/tampa-fl, cuban/metro-tampa-fl, cuban/hialeah-fl, cuban/metro-miami-fl | Cuban sandwich, Cubano, Salami
+1860s | Cuba | Some say cigar workers were already eating it for lunch. Nobody has proof. | leaf | Cuban sandwich
+1880s | Ybor City, Tampa | Vicente Martinez Ybor moves his cigar business here. Workers from Cuba and Spain follow. | factory | Cuban sandwich; Ybor City
+Around 1900 | Tampa | Workers' cafes sell a Cuban sandwich. These are the first ones on record. | sandwich | Cuban sandwich
+Early 1900s | Tampa | Italians live in the same streets. That's probably where the salami came from. | salami | Cuban sandwich
+1960s | Miami | Cubans arrive after Castro takes power, and the sandwich lands on menus. No salami here. | palm | Cuban sandwich
+2012 | Tampa | The city makes its own version, salami and all, the official signature sandwich. | photo | Cuban sandwich

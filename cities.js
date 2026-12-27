@@ -7,9 +7,7 @@ const NICK = { nyc: "new york, ny", "new york city": "new york, ny", manhattan: 
 /* One color scale for every score on the site, and what each part of it means */
 export const STOPS = [10, 20, 30, 40, 50, 60, 80];
 export const BANDS = [[80, "Worth the trip"], [60, "Worth a detour"], [40, "Good if you're close"], [0, "Slim pickings"]];
-/* A story in a list: when, and a few words. The whole story is on the page the card opens */
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-export const brief = ([when, what]) => `<p class="brief">${when ? `<strong>${esc(when)}</strong> ` : ""}${esc(what)}</p>`;
 /* Where a story was checked: a Wikipedia article by name, or another page by its address */
 export const checked = (s) => (s ? ` <a href="${s.startsWith("http") ? s : `https://en.wikipedia.org/wiki/${encodeURIComponent(s.replace(/ /g, "_"))}`}" target="_blank" rel="noopener">Source</a>` : "");
 export const word = (v) => BANDS.find(([s]) => Math.round(v) >= s)[1];
@@ -86,3 +84,18 @@ export const atlas = {
     return d < 150 ? c : null;
   },
 };
+
+/* A story in a list: when and a few words. Tapping it opens the whole story right there, with a link to the place */
+const opened = new Set();
+export function storyCard({ id, pic, name, state, short: [when, what], text, source, to, visit, also = "", note = "", score, mark }) {
+  const on = opened.has(id);
+  return `<article class="book fold" ${mark}>${pic}<div><b><button class="cover" type="button" data-fold="${esc(id)}" aria-expanded="${on}">${esc(name)}${state ? `<i>,&nbsp;${state}</i>` : ""}</button></b>
+    <p class="brief">${when ? `<strong>${esc(when)}</strong> ` : ""}${esc(what)}</p>${note}
+    <div class="full"${on ? "" : " hidden"}><p>${esc(text)}${checked(source)}</p><a class="visit" href="${to}">See ${esc(visit)}</a>${also}</div></div><em class="score" style="${ink(score)}">${score}</em><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></article>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fold]"); if (!b) return;
+  const on = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", on); b.closest(".fold").querySelector(".full").hidden = !on;
+  opened[on ? "add" : "delete"](b.dataset.fold);
+});

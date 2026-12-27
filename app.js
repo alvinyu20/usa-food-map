@@ -321,7 +321,10 @@ const REASON = {
   home: "M4.500 10.500h15v6a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4zM2.500 10.500h19M9 7c-1-1.500 1-2 0-3.500M14 7c-1-1.500 1-2 0-3.500",
 };
 const cameFrom = (r, to, kind) => (r ? `<div class="route">${REASON[kind] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${REASON[kind]}"/></svg>` : ""}<b>${esc(r[0])} <svg class="to" viewBox="0 0 26 14" role="img" aria-label="to"><path d="M1 7h23M18 2l6 5-6 5"/></svg> ${esc(to)}</b>${r[1] ? `<strong>${esc(r[1])}</strong>` : ""}</div>` : "");
-const why = (h) => (h.story || data.story ? `<div class="why" id="why"><h2>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h2>${h.story ? cameFrom(h.route, h.name, h.story[2]) : cameFrom(data.route, "US", data.story[2])}<p>${told(h.story || data.story)}</p>${onTrail(h.story)}${standsOut(h)}</div>` : "");
+const why = (h) => (h.story || data.story ? `<div class="why" id="why"><h2>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h2>${h.story ? cameFrom(h.route, h.name, h.story[2]) : cameFrom(data.route, "US", data.story[2])}<p>${told(h.story || data.story)}</p>${followIt(h)}${onTrail(h.story)}${standsOut(h)}</div>` : "");
+
+/* The journey of a food this place is part of */
+const followIt = (h) => lib.all.journeys.filter((j) => j.links.includes(`${data.id}/*`) || j.links.includes(`${data.id}/${h.id}`)).map((j) => `<a class="on-trail" href="#stories/${j.id}" data-journey="${j.id}">Follow the ${esc(j.words[0])} journey</a>`).join("");
 
 /* From a place's story to others like it */
 const onTrail = (s) => (s || []).slice(2).map((id) => lib.all.trails.find((t) => t[0] === id)).filter(Boolean).map(([id, name]) => `<a class="on-trail" href="#stories/${id}">More: ${esc(name)}</a>`).join("");

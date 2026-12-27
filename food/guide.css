@@ -171,3 +171,4 @@ h1.plain{font-size:38px;line-height:1.1;margin-bottom:28px}main:focus{outline:no
   .where li small{font-size:14px}.where li em{font-size:15px;padding:5px 8px 2px;margin-top:0}
   footer{padding-top:44px;padding-bottom:32px}footer details{padding:4px 0}
 }
+.follow{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--ink);font-weight:650;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}

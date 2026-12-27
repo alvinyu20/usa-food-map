@@ -1,7 +1,8 @@
 /* The home page: every cuisine and every city, each with a line on what it is, and one search for both */
-import { brief, atlas, checked, ink, STATES } from "./cities.js";
+import { atlas, checked, ink, STATES, storyCard } from "./cities.js";
 import { cuisinePage as sidePage, sides, track, trail } from "./quick.js";
 import { lib } from "./search.js";
+import { journey } from "./journey.js";
 import { timeline } from "./timeline.js";
 const $ = (s) => document.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -177,7 +178,8 @@ function onlyPage() {
   const region = (s) => REGIONS.find((r) => atlas.regions[r].states[s]);
   const card = (r, img) => {
     const c = explorer.byId.get(r.c), [s, too] = r.spots;
-    return `<article class="book" data-stop="${r.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${r.c}/${s.at}">${esc(c.short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b>${brief(s.short)}${too ? `<p>Also in <a href="#${r.c}/${too.at}">${esc(too.name)}, ${too.state}</a></p>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
+    return storyCard({ ...s, id: `only/${r.c}`, pic: plate(img), name: `${c.short} in ${s.name}`, to: `#${r.c}/${s.at}`, visit: `${c.short} in ${s.name}`, mark: `data-stop="${r.c}/${s.at}"`,
+      also: too ? `<a class="visit" href="#${r.c}/${too.at}">Also in ${esc(too.name)}, ${too.state}</a>` : "" });
   };
   const est = atlas.only.filter((r) => r.est).length;
   return `<div class="page-head"><h1>Only here</h1><p>${atlas.only.length} cuisines that score 40 or more in only one or two places in the US.</p></div>
@@ -272,12 +274,22 @@ function usMap(t) {
   const lines = `<svg viewBox="0 0 960 610" aria-hidden="true">${l.filter((s) => Math.hypot(s.x - s.x0, s.y - s.y0) > 14).map((s) => `<path d="M${s.x0} ${s.y0}L${s.x.toFixed(0)} ${s.y.toFixed(0)}"/><circle cx="${s.x0}" cy="${s.y0}" r="6"/>`).join("")}</svg>`;
   return `<span class="dots"><img src="img/usa.svg" alt="">${lines}${l.map(pinned).join("")}</span>`;
 }
+function stopCard(s, img, trail) {
+  const name = `${explorer.byId.get(s.c).short} in ${s.name}`;
+  return storyCard({ ...s, id: `${trail}/${s.c}/${s.at}`, pic: plate(img), name, to: `#${s.c}/${s.at}`, visit: name, mark: `data-stop="${s.c}/${s.at}"` });
+}
+/* A reason people came, or one food's journey */
+const storyName = (id) => lib.all.trails.find((t) => t[0] === id)?.[1] || lib.all.journeys.find((j) => j.id === id)?.name;
 function storyPage() {
-  if (!lib.trails) return focus ? waiting(EXTRA[focus] || lib.all.trails.find((x) => x[0] === focus)?.[1] || "Stories") : waiting("", quiet("Stories"));
+  if (!lib.trails) return focus ? waiting(EXTRA[focus] || storyName(focus) || "Stories") : waiting("", quiet("Stories"));
   timeline.use(lib.timeline, explorer.byId, apart);
   if (focus === "born") return bornPage();
+  const n = lib.journeys.findIndex((j) => j.id === focus);
+  if (n >= 0) return journey.html({ ...lib.journeys[n], visit: `${explorer.byId.get(lib.journeys[n].c).short} in ${lib.journeys[n].place}` }, lib.journeys[(n + 1) % lib.journeys.length]);
   const t = focus && lib.trails.find((x) => x.id === focus);
   if (!t) return `${quiet("Stories")}${timeline.html()}
+    <h2 class="why-came">Follow a journey</h2>
+    <div class="trails journeys">${lib.journeys.map((j) => `<a href="#stories/${j.id}" data-journey="${j.id}"><img class="photo" src="img/cities/${j.photo}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/dishes/${j.img}.webp" alt="" loading="lazy"><div><h3>${esc(j.name)}</h3></div></a>`).join("")}</div>
     <h2 class="why-came">Born in the US</h2><p class="why-say">Foods that immigrants invented or changed after they got here.</p>
     <div class="tiles born-row">${FAMOUS.map((id) => lib.born.find((b) => b.id === id)).map((b) => tile({ to: `#stories/born/${b.id}`, img: b.img, name: b.name, sub: b.when })).join("")}</div><a class="more" href="#stories/born">See all ${lib.born.length}</a>
     <h2 class="why-came">Why people came</h2>
@@ -285,12 +297,13 @@ function storyPage() {
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
   const long = phone.matches && t.stops.length > 12 && !more.has(t.id);  // a long trail starts short on a phone
   return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t)}</div>
-    <div class="stops">${varied(long ? t.stops.slice(0, 10) : t.stops, (s, img) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b>${brief(s.short)}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`)}</div>${long ? `<button class="more" data-more="${t.id}">Show all ${t.stops.length}</button>` : ""}
+    <div class="stops">${varied(long ? t.stops.slice(0, 10) : t.stops, (s, img) => stopCard(s, img, t.id))}</div>${long ? `<button class="more" data-more="${t.id}">Show all ${t.stops.length}</button>` : ""}
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }
 const FAMOUS = ["california-roll", "general-tsos-chicken", "fortune-cookie", "chimichanga", "garlic-butter-crawfish", "korean-taco"];
+const followed = (j) => (j ? `<a class="follow" href="#stories/${j.id}" data-journey="${j.id}">Follow the ${esc(lib.all.journeys.find((x) => x.id === j.id).words[0])} journey</a>` : "");
 const bornPage = () => `<div class="page-head"><h1>Born in the US</h1><p>Foods that immigrants invented or changed after they got here, oldest first. Some have more than one birthplace, so we say who else claims them.</p></div>
-  <div class="stops born">${lib.born.map((b) => `<article class="book" id="born-${b.id}">${plate(b.img)}<div><b>${esc(b.name)}<i>${esc(b.when)}</i></b><p>${esc(b.text)}${checked(b.source)}</p>${b.claim ? `<p class="claim"><strong>${b.claim.startsWith("Myth: ") ? "Myth" : "Disputed"}</strong> ${esc(b.claim.replace("Myth: ", ""))}</p>` : ""}<a class="to-map" href="#${b.c}/${b.at}">${PIN}<span>${esc(explorer.byId.get(b.c).short)} food in ${esc(b.place)}</span><em style="${ink(b.score)}">${b.score}</em></a></div></article>`).join("")}</div>`;
+  <div class="stops born">${lib.born.map((b) => `<article class="book" id="born-${b.id}">${plate(b.img)}<div><b>${esc(b.name)}<i>${esc(b.when)}</i></b><p>${esc(b.text)}${checked(b.source)}</p>${b.claim ? `<p class="claim"><strong>${b.claim.startsWith("Myth: ") ? "Myth" : "Disputed"}</strong> ${esc(b.claim.replace("Myth: ", ""))}</p>` : ""}${followed(lib.journeys.find((j) => j.img === b.img))}<a class="to-map" href="#${b.c}/${b.at}">${PIN}<span>${esc(explorer.byId.get(b.c).short)} food in ${esc(b.place)}</span><em style="${ink(b.score)}">${b.score}</em></a></div></article>`).join("")}</div>`;
 const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `<h2>${esc(head)}</h2>` : ""}${more}<div class="${kind}">${tiles.join("")}</div></section>`;
 
 /* The trail and, for a cuisine, its other sides */
@@ -300,10 +313,10 @@ function where() {
     return `<div class="crumb"><nav class="trail" aria-label="Where you are">${trail([["Cuisines", "#cuisines"], [up.label, up.url], [f.name]], "", track({ url: `#cuisines/dishes/${f.id}`, label: f.name, group: "dishes", up }))}</nav></div>`;
   }
   const c = tab === "cuisines" && explorer.byId.get(asked || focus), up = c && explorer.byId.get(c.parent), t = tab === "stories" && lib.trails?.find((x) => x.id === focus);
-  const steps = c ? [up ? [up.short, `#${up.id}`] : ["Cuisines", "#cuisines"], [c.short]] : tab === "cities" ? [["Cities", "#cities"], ...(state ? [[focus, `#cities/${focus.toLowerCase()}`], [STATES[state]]] : [[EXTRA[focus] || focus]])] : [["Stories", "#stories"], [EXTRA[focus] || t?.name || ""]];
+  const steps = c ? [up ? [up.short, `#${up.id}`] : ["Cuisines", "#cuisines"], [c.short]] : tab === "cities" ? [["Cities", "#cities"], ...(state ? [[focus, `#cities/${focus.toLowerCase()}`], [STATES[state]]] : [[EXTRA[focus] || focus]])] : [["Stories", "#stories"], [EXTRA[focus] || storyName(focus) || ""]];
   const region = focus && focus.toLowerCase(), page = c ? sidePage(c, up, `#cuisines/${c.id}`)
     : tab === "cities" ? (state ? { url: `#cities/${region}/${state.toLowerCase()}`, label: STATES[state], group: `states/${region}`, up: { url: `#cities/${region}`, label: focus } } : { url: `#cities/${region}`, label: EXTRA[focus] || focus, group: "regions", up: { url: "#cities", label: "Cities" } })
-    : { url: `#stories/${focus}`, label: EXTRA[focus] || t?.name || "Stories", group: "trails", up: { url: "#stories", label: "Stories" } };
+    : { url: `#stories/${focus}`, label: EXTRA[focus] || storyName(focus) || "Stories", group: "trails", up: { url: "#stories", label: "Stories" } };
   return `<div class="crumb"><nav class="trail" aria-label="Where you are">${trail(steps, "", track(page))}</nav>${c ? `<nav class="ctabs" aria-label="This cuisine">${sides(c, "Styles")}</nav>` : ""}</div>`;
 }
 
@@ -312,7 +325,7 @@ function draw() {
   // Every page here brings its own heading
   $("#home").classList.add("focused");
   box.innerHTML = (focus ? where() : "") + (tab === "cities" ? cityPage() : tab === "stories" ? storyPage() : cuisinePage());
-  timeline.start();
+  timeline.start(); journey.start();
   document.querySelector(".states [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });  // the picked state may be far along the row
 }
 
@@ -335,7 +348,7 @@ export const explorer = {
   },
   show(next, id, sub) {
     const home = $("#home"), turned = next !== tab, before = focus;
-    const c = next === "cuisines" && this.byId.get(id), top = c && (c.parent || c.id), part = (next === "cities" && ["only", "rising", "uneven"].includes(id)) || (next === "stories" && id === "born") ? id : next === "cities" ? REGIONS.find((r) => r.toLowerCase() === id) : next === "stories" ? lib.all.trails.find((t) => t[0] === id)?.[0] : null;
+    const c = next === "cuisines" && this.byId.get(id), top = c && (c.parent || c.id), part = (next === "cities" && ["only", "rising", "uneven"].includes(id)) || (next === "stories" && id === "born") ? id : next === "cities" ? REGIONS.find((r) => r.toLowerCase() === id) : next === "stories" && storyName(id) ? id : null;
     const turnedTo = asked !== (c ? id : null); asked = c ? id : null;
     if (!before && !turned) was = home.scrollTop;
     const by = next === "cuisines" && WAYS[id] ? id : "", sorted = by !== way || (by === "taste" && (sub || "") !== likes.join("+"));
@@ -346,7 +359,7 @@ export const explorer = {
     if (turned) tab = next;
     const wanted = part ? (part === "born" ? sub : EXTRA[part] ? null : sub?.toUpperCase()) || null : null, moved = wanted !== state;
     state = wanted;
-    document.title = EXTRA[part] ? `${EXTRA[part]}, USA World Food Map` : part && next === "stories" ? `${lib.all.trails.find((t) => t[0] === part)[1]}, USA World Food Map` : next === "cities" ? "Food in US cities" : next === "stories" ? "How the food got here" : `${kind ? all.families.find((f) => f.id === kind).name : by ? `Cuisines ${WAYS[by].toLowerCase()}` : "Cuisines"}, USA World Food Map`;
+    document.title = EXTRA[part] ? `${EXTRA[part]}, USA World Food Map` : part && next === "stories" ? `${storyName(part)}, USA World Food Map` : next === "cities" ? "Food in US cities" : next === "stories" ? "How the food got here" : `${kind ? all.families.find((f) => f.id === kind).name : by ? `Cuisines ${WAYS[by].toLowerCase()}` : "Cuisines"}, USA World Food Map`;
     if (turned || focus !== before || part || moved || turnedTo || sorted) {
       draw();
       if (sorted && !focus) home.scrollTop = 0;
