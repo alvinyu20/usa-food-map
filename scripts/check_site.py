@@ -32,6 +32,7 @@ WALKS = [
     ("#cuisines/dishes", ["#cuisines/dishes/dumplings", "#cuisines/dishes/rice", ".families .tile"], ["Rice", "Cuisines by dish"]),
     ("#cuisines/taste", ["[data-taste=spicy]", "[data-taste=sour]", "div#tasted .tile"], ["Cuisines by taste"]),
     ("#cities", ["#cities/only", ".stops .cover", ".stops .visit", "div#why [href='#cities/only']"], ["Cities"]),
+    ("#city/new-york-ny", ["[id=city] .stops .cover", "[id=city] .stops .visit", "[id=why] .cover"], ["New York, NY"]),
     ("#cities/uneven", ["#thai/metro-portland-or"], ["Small community, big scene", "Cities"]),
     ("#chinese/flushing-ny", [], ["Chinese", "Cuisines"]),
 ]

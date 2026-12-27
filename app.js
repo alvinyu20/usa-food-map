@@ -1,6 +1,6 @@
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
 import { explorer } from "./explore.js";
-import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, checked, color, ink } from "./cities.js";
+import { atlas, miles, STATES, STOPS, RAMP, BANDS, word, checked, color, ink, storyCard, opened, CHEVRON } from "./cities.js";
 import { how, tell, tellAll } from "./about.js";
 import { cuisinePage, quick, sides, track, trail } from "./quick.js";
 import { lib } from "./search.js";
@@ -320,8 +320,15 @@ const REASON = {
   school: "M2.500 9.500L12 5l9.500 4.500L12 14zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500", border: "M3.500 6.500l5.500-2 6 2 5.500-2v13l-5.500 2-6-2-5.500 2zM9 4.500v13M15 6.500v13", towns: "M4 20.500V12l4-4 4 4v8.500zM12 20.500V9l4-5 4 5v11.500zM16 12h.1M8 14h.1",
   home: "M4.500 10.500h15v6a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4zM2.500 10.500h19M9 7c-1-1.500 1-2 0-3.500M14 7c-1-1.500 1-2 0-3.500",
 };
-const cameFrom = (r, to, kind) => (r ? `<div class="route">${REASON[kind] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${REASON[kind]}"/></svg>` : ""}<b>${esc(r[0])} <svg class="to" viewBox="0 0 26 14" role="img" aria-label="to"><path d="M1 7h23M18 2l6 5-6 5"/></svg> ${esc(to)}</b>${r[1] ? `<strong>${esc(r[1])}</strong>` : ""}</div>` : "");
-const why = (h) => (h.story || data.story ? `<div class="why" id="why"><h2>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h2>${h.story ? cameFrom(h.route, h.name, h.story[2]) : cameFrom(data.route, "US", data.story[2])}<p>${told(h.story || data.story)}</p>${followIt(h)}${onTrail(h.story)}${standsOut(h)}</div>` : "");
+const cameFrom = (home, to, kind) => (home ? `<div class="route">${REASON[kind] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${REASON[kind]}"/></svg>` : ""}<b>${esc(home)} <svg class="to" viewBox="0 0 26 14" role="img" aria-label="to"><path d="M1 7h23M18 2l6 5-6 5"/></svg> ${esc(to)}</b></div>` : "");
+const why = (h) => {
+  const own = !!h.story, s = own ? h : data;
+  if (!s.story) return "";
+  const id = own ? `why/${data.id}/${h.id}` : `why/${data.id}`, on = opened.has(id);
+  return `<div class="why fold" id="why"><h2><button class="cover" type="button" data-fold="${id}" aria-expanded="${on}">${own ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</button></h2>
+    ${cameFrom(s.route, own ? h.name : "US", s.story[2])}${s.brief.map(([when, what]) => `<p class="brief">${when ? `<strong>${esc(when)}</strong> ` : ""}${esc(what)}</p>`).join("")}
+    <div class="full"${on ? "" : " hidden"}><p>${told(s.story)}</p></div>${followIt(h)}${onTrail(h.story)}${standsOut(h)}${CHEVRON}</div>`;
+};
 
 /* The journey of a food this place is part of */
 const followIt = (h) => lib.all.journeys.filter((j) => j.links.includes(`${data.id}/*`) || j.links.includes(`${data.id}/${h.id}`)).map((j) => `<a class="on-trail" href="#stories/${j.id}" data-journey="${j.id}">Follow the ${esc(j.words[0])} journey</a>`).join("");
@@ -399,7 +406,7 @@ async function showCity(id) {
     <div class="go-for">${plates.join("")}</div>
     ${small.length ? `<p class="too-small">${plates.length ? "Also here, but too few to score" : "Too few of any one food here to score. What there is"}: ${and(small.map((r) => esc(kind(r).short)))}.</p>` : ""}
     ${c.local || c.known ? `<h2 data-jump="Known for">Known for</h2>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><ul class="names">${c.known.map(([n, t]) => `<li>${esc(n)} <b>${times(t)}</b></li>`).join("")}</ul>` : ""}` : ""}
-    ${c.stories ? `<h2 data-jump="Stories">Why they're here</h2><div class="stories">${c.stories.map(([k, ...s]) => `<div><a class="dish" href="${local(k)}" tabindex="-1" aria-hidden="true">${plate(k) ? `<img src="img/plates/${plate(k)}.webp" alt="" loading="lazy">` : ""}</a><p><a href="${local(k)}">${esc(about(k).short)}</a>${told(s)}</p></div>`).join("")}</div>` : ""}
+    ${c.stories ? `<h2 data-jump="Stories">Why they're here</h2><div class="stops">${c.stories.map(([k, brief, text, source]) => storyCard({ id: `city/${c.id}/${k}`, pic: `<span class="dish"><img src="img/plates/${plate(k)}.webp" alt="" loading="lazy"></span>`, name: about(k).short, short: brief, text, source, to: local(k), visit: `${about(k).short} in ${c.name}`, score: c.all.find((r) => r.id === k)?.score, mark: "" })).join("")}</div>` : ""}
     ${c.change ? moves(c.change) : ""}
     ${c.punch.length ? `<h2 data-jump="Stands out">Punches above its weight</h2><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}
     ${rest.length ? `<h2 data-jump="More">More cuisines</h2><div class="every">${rest.map((r, i) => `<a href="${to(r)}"${i > 4 && rest.length > 7 ? " hidden" : ""}><img src="img/plates/${kind(r).img}.webp" alt="" loading="lazy"><span><b>${esc(kind(r).short)}</b><small>#${r.rank}</small></span>${chip(r.score)}</a>`).join("")}</div>${rest.length > 7 ? `<button id="rest">Show all ${rest.length}</button>` : ""}` : ""}

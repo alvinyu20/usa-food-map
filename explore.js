@@ -31,7 +31,7 @@ const tile = ({ to, img, name, sub, near, badge }) => `<a class="tile" href="${t
 const plate = (img) => `<span class="dish"><img src="img/plates/${img}.webp" alt="" loading="lazy" width="280" height="280"></span>`;
 function book(c, lead) {
   const name = `<a class="cover" href="${explorer.link(c)}">${esc(lead ? c.name : c.short)}</a>`, map = c.top ? `#${c.id}/${c.spot}` : "";
-  return `<article class="${lead ? "lead" : "book"}" id="at-${c.id}">${plate(c.img)}<div>${lead ? `<h1>${name}</h1>` : `<b>${name}</b>`}<small>${esc(c.say)}</small>${map ? `<a class="to-map" href="${map}">${PIN}<span>Best in ${esc(c.top)}${c.in ? `<i>${esc(c.in)}</i>` : ""}</span><em style="${ink(c.score)}">${c.score}</em></a>` : ""}</div></article>`;
+  return `<article class="${lead ? "lead" : "book"}" id="at-${c.id}">${plate(c.img)}<div>${lead ? `<h1>${name}</h1>` : `<b>${name}</b>`}<small>${esc(c.brief)}</small>${map ? `<a class="to-map" href="${map}">${PIN}<span>Best in ${esc(c.top)}${c.in ? `<i>${esc(c.in)}</i>` : ""}</span><em style="${ink(c.score)}">${c.score}</em></a>` : ""}</div></article>`;
 }
 function shelf(top) {
   const kids = all.cuisines.filter((c) => c.parent === top.id && c.guide);
@@ -54,12 +54,12 @@ function known(c, most = 3) {
 const least = (n, low, high) => Math.min(Math.max(n, low), high);
 function hook(c) {
   if (c.hook !== undefined) return c.hook;
-  const told = new Map((c.stories || []).map((s) => [s[0], s[1]])), rows = [...new Map([...c.punch, ...c.top].map((x) => [x.id, x])).values()];
+  const told = new Map((c.stories || []).map((s) => [s[0], s.slice(1)])), rows = [...new Map([...c.punch, ...c.top].map((x) => [x.id, x])).values()];
   const found = rows.filter((x) => !grouped(x.id) && x.id !== "american" && (told.has(x.id) ? x.score >= 30 : x.score >= 40 && x.rank <= 15 && x.times >= 4))
-    .map((x) => ({ ...x, text: told.get(x.id), pull: Math.log2(least(x.times, 1, 64)) / 2 + (16 - least(x.rank || 16, 1, 16)) / 5 + x.score / 25 + (told.has(x.id) ? 2 : 0) }))
+    .map((x) => ({ ...x, text: told.get(x.id)?.[1], brief: told.get(x.id)?.[0], pull: Math.log2(least(x.times, 1, 64)) / 2 + (16 - least(x.rank || 16, 1, 16)) / 5 + x.score / 25 + (told.has(x.id) ? 2 : 0) }))
     .sort((a, b) => !!b.text - !!a.text || b.pull - a.pull);
-  const [id, text] = told.entries().next().value || [];
-  return (c.hook = found[0] || (id ? { id, text, pull: 4 } : null));
+  const [id, [brief, text] = []] = told.entries().next().value || [];
+  return (c.hook = found[0] || (id ? { id, brief, text, pull: 4 } : null));
 }
 /* The most surprising first, without the same food over and over */
 function surprises(l) {
@@ -74,12 +74,13 @@ function surprises(l) {
   }
   return [...out, ...l.filter((c) => !hook(c))];
 }
-const why = (h) => (!h.again && h.text) || (h.n >= 5 ? `${h.times > 20 ? "More than 20" : `About ${Math.round(h.times)}`} times as common here as in the rest of the US` : "");
+const brief = ([when, what]) => `${when ? `<strong>${esc(when)}</strong> ` : ""}${esc(what)}`;
+const why = (h) => (!h.again && h.text && brief(h.brief)) || (h.n >= 5 ? `${h.times > 20 ? "20×+" : `${Math.round(h.times)}×`} as common as elsewhere` : "");
 const inside = (c) => atlas.list.filter((t) => t.near === c.id).sort((a, b) => a.top[0].rank - b.top[0].rank);
 function place(c, note) {
   const food = known(c), towns = note === undefined && big(c) && !state ? inside(c) : [], rest = towns.length - 2;
   const own = note === undefined && !big(c) && hook(c), h = own && (own.text || !c.near) ? own : null;
-  return `<article class="book city" data-city="${c.id}"><span class="pic">${c.photo ? `<img src="img/cities/${c.photo}.webp" alt="" loading="lazy" width="656" height="284">` : `<img src="img/plates/${food[0].img}.webp" alt="" loading="lazy">`}</span><div><b><a class="cover" href="#city/${c.id}">${esc(c.name)}</a><i>, ${c.state}</i></b><small class="eats">${esc(h ? `${start(first(explorer.byId.get(h.id)))}${h.rank <= 15 ? `, #${h.rank} ${c.kind === "metro" ? "US metro" : "in the US"}` : ""}` : start(list(food.map(first))))}</small><small>${esc(note || (h && why(h)) || atlas.where(c))}</small>${towns.length ? `<small>Includes ${list([...towns.slice(0, rest === 1 ? 3 : 2).map((t) => `<a href="#city/${t.id}">${esc(t.name)}</a>`), ...(rest > 1 ? [`${rest} more`] : [])])}</small>` : ""}</div></article>`;
+  return `<article class="book city" data-city="${c.id}"><span class="pic">${c.photo ? `<img src="img/cities/${c.photo}.webp" alt="" loading="lazy" width="656" height="284">` : `<img src="img/plates/${food[0].img}.webp" alt="" loading="lazy">`}</span><div><b><a class="cover" href="#city/${c.id}">${esc(c.name)}</a><i>, ${c.state}</i></b><small class="eats">${esc(h ? `${start(first(explorer.byId.get(h.id)))}${h.rank <= 15 ? `, #${h.rank} ${c.kind === "metro" ? "US metro" : "in the US"}` : ""}` : start(list(food.map(first))))}</small><small>${note ? esc(note) : (h && why(h)) || esc(atlas.where(c))}</small>${towns.length ? `<small>Includes ${list([...towns.slice(0, rest === 1 ? 3 : 2).map((t) => `<a href="#city/${t.id}">${esc(t.name)}</a>`), ...(rest > 1 ? [`${rest} more`] : [])])}</small>` : ""}</div></article>`;
 }
 
 /* Cities by part of the country, then by size. Towns inside a big metro area are listed under it */
@@ -187,15 +188,15 @@ function onlyPage() {
     <p class="fine">${est} of these are estimates, because few restaurants say so in their name or menu. More places may be out there.</p>${nextUp("only")}`;
 }
 /* Far more restaurants than usual for a small community */
-const usual = (x) => (x < 1.75 ? "One and a half times" : x < 2.5 ? "Twice" : `${Math.round(x)} times`);
+const usual = (x) => (x < 1.75 ? "1.5×" : `${Math.round(x)}×`);
 function unevenCard(r, img) {
   const c = explorer.byId.get(r.c);
   return `<article class="book">${plate(img)}<div><b><a class="cover" href="#${r.c}/${r.at}">${esc(c.short)} in ${esc(r.name)}</a><i>,&nbsp;${r.state}</i></b>
-    <p>${about(r.people)} residents, ${r.food >= 100 ? about(r.food) : r.food} restaurants. ${usual(r.usual)} the usual.</p></div><em class="score" style="${ink(r.score)}">${r.score}</em></article>`;
+    <p class="far"><strong>${usual(r.usual)}</strong><span><b>${r.food >= 100 ? about(r.food) : r.food}</b> restaurants</span><span><b>${about(r.people)}</b> residents</span></p></div><em class="score" style="${ink(r.score)}">${r.score}</em></article>`;
 }
-const unevenPage = () => `<div class="page-head"><h1>Small community, big scene</h1><p>Metro areas with far more restaurants than usual for the number of people from that culture.</p></div>
+const unevenPage = () => `<div class="page-head"><h1>Small community, big scene</h1><p>How many times the usual number of restaurants for a community that size.</p></div>
   <div class="stops">${varied(atlas.uneven, unevenCard)}</div>
-  <p class="fine">Usual is the average number of restaurants for a community of that size. Numbers are rounded, and we recognize restaurants by name, label and menu, so the counts are rough.</p>${nextUp("uneven")}`;
+  <details class="fine"><summary>How we count</summary><p>These are metro areas, and residents are people from that culture. The usual number is the average. Numbers are rounded, and we recognize restaurants by name, label and menu, so the counts are rough.</p></details>${nextUp("uneven")}`;
 
 /* The cuisines tab: a wall of plates to tap into, each with the place it is best */
 const nested = (c) => all.cuisines.some((k) => k.parent === c.id);

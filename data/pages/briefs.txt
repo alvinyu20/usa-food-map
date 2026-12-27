@@ -1,0 +1,190 @@
+# One line per cuisine for the Styles tab: 36 characters or fewer, so it fits one line on a phone. The guides keep the full intro.
+chinese | Not one cuisine but many
+cantonese-and-hong-kong | Fresh, light and exact
+sichuan | Hot, numbing and fragrant
+hunan | Straight, fresh chili heat
+shanghainese-and-jiangnan | Gentle, glossy and a little sweet
+beijing-and-shandong | Wheat, bean sauce and roast meats
+northeastern | Big plates, stews and pickles
+xian-and-northwestern | Wide noodles, lamb and cumin
+fuzhou | Soups and seafood, lightly sweet-sour
+hokkien | Home cooking that traveled
+teochew | Clean, light and seafood-loving
+hakka | Salty, savory and filling
+yunnan | Mushrooms, wild herbs and ham
+guizhou-and-guangxi | Hot and sour, with rice noodles
+taiwanese | Night-market snacks and slow braises
+japanese | Clear flavors on dashi, soy and miso
+okinawan | Pork, bitter melon and tofu
+korean | Fermented, fiery and generous
+vietnamese | Fresh herbs, lime and fish sauce
+hue-and-central-vietnamese | Spicy and intricate, from a royal city
+northern-vietnamese | Subtle, and where pho began
+southern-vietnamese | Sweeter, brighter and full of herbs
+thai | Sour, salty, sweet and hot at once
+isan | Loud, sour and hot
+northern-thai | Earthy, herbal and milder
+southern-thai | Hot, turmeric-yellow, full of seafood
+filipino | Sour and salty, garlic and vinegar
+ilocano | Vegetables, fermented fish, crisp pork
+visayan | Grilled, raw or in clear soup
+malaysian-singaporean-and-indonesian | Chili paste, coconut and lemongrass
+malaysian | Malay, Chinese and Indian on one plate
+singaporean | One small island, hundreds of stalls
+indonesian | Sambal, peanuts and sweet soy
+burmese-cambodian-and-lao | Herbs, fermented fish, bright salads
+burmese | Crunchy salads and slow curries
+cambodian | Fragrant more than fiery
+lao | Sticky rice, wild herbs and chilies
+hmong | Greens, grilled pork, pepper sauce
+indian | Toasted spices, slow gravies, breads
+punjabi-and-north-indian | Tandoors, cream, butter and big breads
+mughlai-and-awadhi | Slow, perfumed and rich
+gujarati | Mostly vegetarian, a little sweet
+mumbai-and-maharashtrian | India's best-known street snacks
+tamil-and-chettinad | Rice, tamarind and peppery curries
+telugu-andhra-and-hyderabadi | Very hot, and famous for biryani
+kerala | Coconut, curry leaves and seafood
+karnataka-and-udupi | Temple-town food, and masala dosa
+bengali | Fish, mustard and much-loved sweets
+goan-and-konkani | Vinegar, chilies and coconut
+other-south-asian | India's neighbors, Himalayas to ocean
+pakistani | Meat, charcoal and slow heat
+bangladeshi | River fish, mustard and rice
+nepali | Dumplings, lentils and smoky meats
+sri-lankan | Dark roasted spices and coconut
+bhutanese | Chilies as a vegetable, with cheese
+tibetan | Noodles, dumplings, barley and beef
+central-asian | Silk Road lamb, noodles and rice
+afghan | Fragrant rice, lamb and cool yogurt
+uzbek | Plov, clay-oven bread and lamb
+uyghur | Cumin lamb and hand-pulled noodles
+mongolian | Mutton, dumplings and milk tea
+middle-eastern | Bread, dips, grilled meat and herbs
+lebanese | Bright, lemony and full of herbs
+syrian | Like Lebanese, richer and hotter
+palestinian | Olive oil, sumac and shared trays
+jordanian | Lamb and tangy dried yogurt
+iraqi | Grilled fish and stews with dried lime
+yemeni | Bubbling stews and pit-cooked meat
+gulf-and-saudi | A great platter of spiced rice
+kurdish | Herbs, bulgur and stuffed vegetables
+israeli | A young mix of many kitchens
+persian | Perfumed rice, herb stews, tart fruit
+turkish | Grills, breads, yogurt and pastry
+georgian-armenian-and-azerbaijani | Cheese bread, dumplings and charcoal
+georgian | Cheese bread, walnuts and wild herbs
+armenian | Big grills, thin bread and herbs
+azerbaijani | Saffron rice, lamb and tart fruit
+ethiopian-and-east-african | Spiced stews on sour flatbread
+ethiopian | Butter, berbere, beef and vegan stews
+eritrean | Like Ethiopian, with more tomato
+somali | Fragrant rice, goat and a banana
+sudanese | Beans, sorghum bread, earthy stews
+kenyan-and-east-african | Charcoal meat, cornmeal and coconut
+west-and-central-african | Big, savory stews to scoop up
+nigerian | Bold, red and hot
+ghanaian | Fermented corn and smoky pepper
+senegalese-and-gambian | Lemon, mustard, onions and fish
+ivorian-guinean-and-malian | Grilled fish, cassava and plantain
+liberian-and-sierra-leonean | Rice, greens and serious pepper
+cape-verdean | Island stew and fried tuna pastries
+cameroonian | Bitter greens, peanuts, grilled fish
+congolese | Cassava three ways, and palm oil
+north-african | Couscous, slow stews and warm spice
+moroccan | Sweet and savory in one pot
+egyptian | Beans, greens, bread and rice
+algerian-and-tunisian | Couscous, with hotter harissa
+south-african | Fire-grilled meat and Cape spice
+italian | A few good ingredients, left alone
+neapolitan | Tomato, mozzarella and the pizza
+sicilian | Sweet, sour and salty together
+northern-italian | Butter, rice, corn and egg pasta
+greek | Lemon, oregano and olive oil
+french | Butter, wine, stock and patience
+spanish | Great ingredients, little fuss
+basque | Pintxos and boardinghouse feasts
+portuguese | Salt cod, grilled fish and garlic
+british-and-irish | Roasts, pies, stews and fried fish
+british | Roasts, pies and a proper breakfast
+irish | Lamb, potatoes and brown bread
+german-and-northern-european | Sausages, rye bread and pickles
+german | Sausages, roast pork and beer
+austrian-and-swiss | Alpine cheese, veal and pastry
+dutch-and-belgian | Fries, mussels, waffles and pancakes
+scandinavian-and-finnish | Cured fish, rye bread and dill
+eastern-european | Dumplings, cabbage and sour cream
+polish | Pierogi, sausage and sour soups
+ukrainian | Borscht, dumplings and dill
+russian | Dumplings, smoked fish and hot soup
+hungarian | Paprika, onions and pork fat
+czech-and-slovak | Roast pork, dumplings and gravy
+romanian-and-moldovan | Cornmeal, garlic and sour soups
+bulgarian-and-macedonian | Yogurt, white cheese and peppers
+bosnian | Charcoal sausages and flaky pies
+serbian-and-croatian | Grills inland, seafood on the coast
+albanian-and-kosovar | Baked lamb, yogurt and thin pies
+lithuanian-and-latvian | Potatoes, dark rye and smoked fish
+mexican | Corn, chilies and beans in every state
+oaxacan | Dark moles, big tortillas and mezcal
+pueblan | Mole poblano and a very tall sandwich
+jaliscan | Birria, drowned sandwiches, tequila
+michoacan | The capital of carnitas
+sinaloan-and-mariscos | Raw shrimp and seafood towers
+sonoran | Beef, mesquite and thin tortillas
+yucatecan | Sour orange, achiote and habanero
+guerrero | Pozole verde and slow-roasted pork
+veracruz | Seafood, olives, capers and tomatoes
+mexico-city | The country's best street food
+northern-and-norteno | Ranch food: fire, beef and flour
+baja | Fish tacos and fresh clams
+central-american | Corn, beans, plantains, tortillas
+salvadoran | The home of the pupusa
+guatemalan | Maya stews with toasted seeds
+honduran | Flour tortillas, coconut, fried fish
+nicaraguan | Grill smoke, sour orange and corn
+costa-rican-and-panamanian | Gentle plates of rice and beans
+belizean | Rice and beans, tamales, fish stew
+peruvian | Lime, chilies, potatoes and soy
+chifa-and-nikkei | Peru's Chinese and Japanese kitchens
+brazilian | Black beans, grilled beef and coconut
+mineiro | Slow-cooked beans, pork and cheese
+southern-brazilian | Cowboy country: beef over coals
+other-south-american | Grills, corn and Andean potatoes
+colombian | Arepas, hearty soups, big platters
+venezuelan | Stuffed arepas and shredded beef
+ecuadorian | Roast pork, potatoes and tuna soup
+bolivian | Potatoes and juicy pastries
+argentine | Beef, fire and salt
+uruguayan-and-paraguayan | Grills, sandwiches and corn bread
+chilean | Corn pies, seafood and avocado
+cuban-puerto-rican-and-dominican | Garlic, sour orange and plantains
+cuban | Mojo, black beans, pressed sandwiches
+puerto-rican | Sofrito, pork and crisp fritters
+dominican | Stewed meats and weekend soups
+jamaican-haitian-and-trinidadian | Scotch bonnet, thyme and curry
+jamaican | Smoke, allspice and Scotch bonnet
+haitian | Fried pork, black rice, spicy slaw
+trinidadian | Indian and African roots
+guyanese-and-surinamese | South America, Caribbean by plate
+bajan-and-eastern-caribbean | Fish, breadfruit, salt cod and rum
+bahamian | Conch every way, with peas and rice
+pacific | Coconut, taro, pork and fresh fish
+samoan-and-tongan | Coconut cream and earth-oven meat
+chamorro | Red rice, barbecue, lemony meat
+fijian | Earth-oven food beside curry
+marshallese-and-micronesian | Coconut, breadfruit and fish
+australian-and-new-zealand | Meat pies, coffee and brunch
+american | Food invented here
+barbecue | Tough cuts, wood smoke and patience
+soul-food | Greens, crisp chicken and cornbread
+cajun-and-creole | Roux, peppers, sausage and seafood
+tex-mex | Cumin, chili gravy and yellow cheese
+new-mexican | Red or green chili?
+italian-american | Long-cooked sauce and melted cheese
+jewish-deli | Cured beef, pickles and rye bread
+hawaiian | A mix of six cuisines on one plate
+chinese-american | The takeout menu everyone knows
+japanese-american | Teriyaki, hibachi and avocado rolls
+viet-cajun | Crawfish boils in garlic butter
+indo-chinese | Soy sauce, green chili and garlic

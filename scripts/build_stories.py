@@ -19,10 +19,10 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", B.plain(s)).strip("-")
 
 
 def read():
-    """What to say about each cuisine and each place, as [text, source, trail] and as [home, when] for the line above it."""
+    """What to say about each cuisine and each place, as [text, source, trail], where people came from, and the short version as [[when, what], ...]."""
     us, local = {}, {}
     for s in stories():
-        entry = [s["text"], None if s["source"] == "-" else s["source"], *s["trails"]], [s["home"], s["short"][0][0]] if s["home"] else None
+        entry = [s["text"], None if s["source"] == "-" else s["source"], *s["trails"]], s["home"] or None, s["short"]
         for k in s["who"]:
             for p in s["places"]:
                 if p == "*":
@@ -34,7 +34,7 @@ def read():
 
 def tell(at, entry):
     """Give a map or a place its story, and drop an old one."""
-    for key, value in zip(("story", "route"), entry or (None, None)):
+    for key, value in zip(("story", "route", "brief"), entry or (None, None, None)):
         at.pop(key, None)
         if value:
             at[key] = value
@@ -106,11 +106,11 @@ def main():
         for h in d["metros"]:
             here = h["id"][6:]
             best = next((x for x in d["hubs"] if x["_"] == here and x.get("story")), None)
-            tell(h, local.get((k, here, True)) or (best and (best["story"], best.get("route"))))
+            tell(h, local.get((k, here, True)) or (best and (best["story"], best.get("route"), best["brief"])))
         for h in d["hubs"]:
             if h.get("story"):
-                by_city.setdefault(h["_"], {}).setdefault(h["story"][0], []).append((-h["score"], k, h["story"]))
-                by_city.setdefault(slug(f"{h['name']} {h['state']}"), {}).setdefault(h["story"][0], []).append((-h["score"], k, h["story"]))
+                by_city.setdefault(h["_"], {}).setdefault(h["story"][0], []).append((-h["score"], k, h["story"], h["brief"][0]))
+                by_city.setdefault(slug(f"{h['name']} {h['state']}"), {}).setdefault(h["story"][0], []).append((-h["score"], k, h["story"], h["brief"][0]))
             del h["_"]
         path.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     for c in cities:
@@ -120,7 +120,7 @@ def main():
         own = [min(v, key=lambda r: (rank(r[1]), r[0])) for v in by_city.get(c["id"], {}).values()]
         own = sorted(r for r in own if -r[0] >= 40)[:6]
         if own:
-            c["stories"] = [[k, *s] for _, k, s in own]
+            c["stories"] = [[k, brief, *s[:2]] for _, k, s, brief in own]
     (ROOT / "data/cities.json").write_text(json.dumps(cities, ensure_ascii=False, separators=(",", ":")))
     print(len(us), "US stories,", len(local), "local;", sum("stories" in c for c in cities), "cities; never matched:", sorted(set(local) - used))
 

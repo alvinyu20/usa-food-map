@@ -86,12 +86,13 @@ export const atlas = {
 };
 
 /* A story in a list: when and a few words. Tapping it opens the whole story right there, with a link to the place */
-const opened = new Set();
+export const opened = new Set();
+export const CHEVRON = `<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg>`;
 export function storyCard({ id, pic, name, state, short: [when, what], text, source, to, visit, also = "", note = "", score, mark }) {
   const on = opened.has(id);
   return `<article class="book fold" ${mark}>${pic}<div><b><button class="cover" type="button" data-fold="${esc(id)}" aria-expanded="${on}">${esc(name)}${state ? `<i>,&nbsp;${state}</i>` : ""}</button></b>
     <p class="brief">${when ? `<strong>${esc(when)}</strong> ` : ""}${esc(what)}</p>${note}
-    <div class="full"${on ? "" : " hidden"}><p>${esc(text)}${checked(source)}</p><a class="visit" href="${to}">See ${esc(visit)}</a>${also}</div></div><em class="score" style="${ink(score)}">${score}</em><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></article>`;
+    <div class="full"${on ? "" : " hidden"}><p>${esc(text)}${checked(source)}</p><a class="visit" href="${to}">See ${esc(visit)}</a>${also}</div></div>${score ? `<em class="score" style="${ink(score)}">${score}</em>` : ""}${CHEVRON}</article>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-fold]"); if (!b) return;

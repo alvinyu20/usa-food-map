@@ -339,7 +339,7 @@ def explore():
         h = hero(i)
         cuisines.append({"id": i, "name": name, "short": PAGES[i]["name"] if i in PAGES else name, "region": region or everything[parent][1], "parent": parent, 
                          "img": img(h) if h else None, "dish": next((d["name"] for d in dishes(i) if d["wiki"] == h), None),
-                         "guide": i in PAGES, "say": PAGES[i]["intro"] if i in PAGES else "", **lead(i), **{k: True for k in ("est", "group") if INDEX[i].get(k)}, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
+                         "guide": i in PAGES, "say": PAGES[i]["intro"] if i in PAGES else "", "brief": BRIEFS[i] if i in PAGES else "", **lead(i), **{k: True for k in ("est", "group") if INDEX[i].get(k)}, "also": sorted({x for q in (INDEX.get(i), *(z for z in INDEX.values() for z in z.get("parts", []) if z["id"] == i)) if q for x in q.get("dishes", [])})})
     tags = {}
     for t, names in CRAVINGS.items():
         for w in names.split("|"):
@@ -604,6 +604,8 @@ STORIES = stories()
 JOURNEYS = journeys()
 WAVES = {s["text"]: s["short"] for s in STORIES}
 CITY_PHOTO = {c["id"]: c["photo"] for c in json.loads((ROOT / "data/cities.json").read_text()) if c.get("photo")}
+BRIEFS = dict(x.strip().split(" | ") for x in (ROOT / "data/pages/briefs.txt").read_text().splitlines() if x.strip() and x[0] != "#")  # one line for the Styles tab
+assert not (long := {i: len(b) for i, b in BRIEFS.items() if len(b) > 38}), f"too long for one line on a phone: {long}"
 SHORT = {s["text"]: s["short"][0] for s in STORIES}  # the first wave, for lists
 
 
