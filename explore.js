@@ -1,5 +1,5 @@
 /* The home page: every cuisine and every city, each with a line on what it is, and one search for both */
-import { atlas, checked, ink, STATES } from "./cities.js";
+import { brief, atlas, checked, ink, STATES } from "./cities.js";
 import { cuisinePage as sidePage, sides, track, trail } from "./quick.js";
 import { lib } from "./search.js";
 import { timeline } from "./timeline.js";
@@ -176,8 +176,8 @@ function part(head, l, card, some = 3) {
 function onlyPage() {
   const region = (s) => REGIONS.find((r) => atlas.regions[r].states[s]);
   const card = (r, img) => {
-    const c = explorer.byId.get(r.c), [s, too] = r.spots, [text, source] = s.story;
-    return `<article class="book" data-stop="${r.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${r.c}/${s.at}">${esc(c.short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(text)}${checked(source)}</p>${too ? `<p>Also in <a href="#${r.c}/${too.at}">${esc(too.name)}, ${too.state}</a></p>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
+    const c = explorer.byId.get(r.c), [s, too] = r.spots;
+    return `<article class="book" data-stop="${r.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${r.c}/${s.at}">${esc(c.short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b>${brief(s.short)}${too ? `<p>Also in <a href="#${r.c}/${too.at}">${esc(too.name)}, ${too.state}</a></p>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
   };
   const est = atlas.only.filter((r) => r.est).length;
   return `<div class="page-head"><h1>Only here</h1><p>${atlas.only.length} cuisines that score 40 or more in only one or two places in the US.</p></div>
@@ -285,7 +285,7 @@ function storyPage() {
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
   const long = phone.matches && t.stops.length > 12 && !more.has(t.id);  // a long trail starts short on a phone
   return `<div class="trail-head"><div><h1>${esc(t.name)}</h1><p>${esc(t.say)}</p></div>${usMap(t)}</div>
-    <div class="stops">${varied(long ? t.stops.slice(0, 10) : t.stops, (s, img) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b><p>${esc(s.text)}${checked(s.source)}</p></div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`)}</div>${long ? `<button class="more" data-more="${t.id}">Show all ${t.stops.length}</button>` : ""}
+    <div class="stops">${varied(long ? t.stops.slice(0, 10) : t.stops, (s, img) => `<article class="book" data-stop="${s.c}/${s.at}">${plate(img)}<div><b><a class="cover" href="#${s.c}/${s.at}">${esc(explorer.byId.get(s.c).short)} in ${esc(s.name)}</a><i>,&nbsp;${s.state}</i></b>${brief(s.short)}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`)}</div>${long ? `<button class="more" data-more="${t.id}">Show all ${t.stops.length}</button>` : ""}
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }
 const FAMOUS = ["california-roll", "general-tsos-chicken", "fortune-cookie", "chimichanga", "garlic-butter-crawfish", "korean-taco"];

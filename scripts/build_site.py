@@ -8,6 +8,7 @@ Run after build_scores.py and build_cities.py. Needs only numpy.
 """
 import hashlib
 from urllib.parse import quote
+from stories import stories
 import html
 import json
 import math
@@ -184,7 +185,7 @@ def story(i):
         if h.get("story") and h["story"][0] not in seen and len(seen) < 3 and h["score"] >= 30:
             seen.add(h["story"][0])
             places += f'<li><a href="../../#{i}/{h["id"]}">{e(h["name"])}, {h["state"]}</a>{e(h["story"][0])}{link(h["story"])}</li>'
-    return f'<section class="came"><h2>{"Where it comes from" if d.get("home") else "How it came to the US"}</h2><p>{e(d["story"][0])}{link(d["story"])}</p>{f"<ul>{places}</ul>" if places else ""}</section>'
+    return f'<section class="came" id="came"><h2>{"Where it comes from" if d.get("home") else "How it came to the US"}</h2><p>{e(d["story"][0])}{link(d["story"])}</p>{f"<ul>{places}</ul>" if places else ""}</section>'
 
 
 MENU = """<nav id="menu" aria-label="Main"><a class="brand" href="../../#">USA World Food Map</a>
@@ -513,7 +514,7 @@ def trails():
                 rank = (bool(INDEX[k].get("group")), -h["score"])
                 if key not in found or rank < found[key][0]:
                     x, y = spot(h["lon"], h["lat"])
-                    found[key] = (rank, {"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "text": h["story"][0], "source": h["story"][1], "x": round(x, 1), "y": round(y, 1)})
+                    found[key] = (rank, {"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "short": SHORT[h["story"][0]], "x": round(x, 1), "y": round(y, 1)})
     photos = {c["id"]: c["photo"] for c in read("data/cities.json")}
 
     def cover(i, stops):
@@ -565,6 +566,10 @@ def rising(most=12, twice=2):
     return out[:most]
 
 
+STORIES = stories()
+SHORT = {s["text"]: s["short"][0] for s in STORIES}  # the first wave, for lists
+
+
 def only(good=40):
     """Cuisines with one or two neighborhoods or towns that score 40 or more, for the "Only here" page. Best first within each part of the country."""
     out = []
@@ -574,7 +579,7 @@ def only(good=40):
         d = read(f"data/map/{k}.json")
         spots = [h for h in d["hubs"] if whole(h["score"]) >= good]
         if 1 <= len(spots) <= 2:
-            out.append({"c": k, "est": bool(d.get("estimate")), "spots": [{"at": h["id"], "name": h["name"], "state": h["state"], "score": whole(h["score"]), "story": (h.get("story") or d["story"])[:2]} for h in spots]})
+            out.append({"c": k, "est": bool(d.get("estimate")), "spots": [{"at": h["id"], "name": h["name"], "state": h["state"], "score": whole(h["score"]), "short": SHORT[(h.get("story") or d["story"])[0]]} for h in spots]})
     return sorted(out, key=lambda r: (-r["spots"][0]["score"], r["c"]))
 
 
@@ -677,31 +682,29 @@ def timeline():
             who, _, at = [x.strip() for x in line.split(" | ")]
             homes[who] = [float(v) for v in at.split(",")]
     maps, stops = {}, []
-    for line in (ROOT / "data/stories.txt").read_text().splitlines():
-        if not line.strip() or line[0] == "#":
+    for told in STORIES:
+        who, text, us = told["who"], told["text"], told["places"] == ["*"]
+        if not told["years"]:
             continue
-        who, places, text, source, *more = [x.strip() for x in line.split(" | ")]
-        when = next((x[1:] for x in more if x[0] == "@"), None) or (re.findall(r"\b(?:1[5-9]|20)\d\d", text) or ["-"])[0]
-        when, _, where = when.partition("~")
-        if when == "-":
-            continue
-        foods = [k for k in who.split(", ") if not INDEX[k].get("group")] or [k for k in who.split(", ") if k == "american"]
+        foods = [k for k in who if not INDEX[k].get("group")] or [k for k in who if k == "american"]
         found = []
         for k in foods:
             maps[k] = maps.get(k) or read(f"data/map/{k}.json")
             hubs = maps[k]["hubs"]
-            found += [(-h["score"], k, h) for h in (hubs[:1] if places == "*" else hubs) if places == "*" or h.get("story", [None])[0] == text]
-            if places == "*" and found:
+            found += [(-h["score"], k, h) for h in (hubs[:1] if us else hubs) if us or h.get("story", [None])[0] == text]
+            if us and found:
                 break  # the first food named is the one the story is about
         if not found:
             continue
         _, k, h = min(found, key=lambda f: f[0])
-        x, y = spot(*[float(v) for v in where.split(",")][::-1]) if where else spot(h["lon"], h["lat"])
+        x, y = spot(*[float(v) for v in told["where"].split(",")][::-1]) if told["where"] else spot(h["lon"], h["lat"])
         lat, lon = homes.get(k, (None, None))
         # which side of the map the dish comes in from
         side = [0, 0] if lat is None else [-1, .1] if lon > 60 or lon < -140 else [1, -.5 if lat > 35 else .35] if lon > -30 else [.25 if lon > -85 else -.2, 1]
-        decades = sorted({max((d[0] for d in DECADES if d[0] <= int(y)), default=0) for y in when.split(",")})
-        stops.append({"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "text": text, "source": source, "x": round(x, 1), "y": round(y, 1), "from": side, "when": decades, "us": places == "*"})
+        era, short = [max((d[0] for d in DECADES if d[0] <= y), default=0) for y in told["years"]], {}
+        for d, words in zip(era, told["short"]):  # each decade gets the words for its own wave
+            short.setdefault(d, words)
+        stops.append({"c": k, "at": h["id"], "name": h["name"], "state": h["state"], "score": round(h["score"]), "x": round(x, 1), "y": round(y, 1), "from": side, "when": sorted(short), "short": short, "us": us})
     return {"decades": DECADES, "stops": stops}
 
 

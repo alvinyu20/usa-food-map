@@ -312,7 +312,16 @@ const times = (x) => (x >= 20 ? "20×+" : x >= 3 ? `${Math.round(x)}×` : `${x.t
 
 /* How the scene got started: this place's own story where the reason is known, otherwise how the food came to the US */
 const told = ([text, source]) => `${esc(text)}${checked(source)}`;
-const why = (h) => (h.story || data.story ? `<div class="why" id="why"><h2>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h2><p>${told(h.story || data.story)}</p>${onTrail(h.story)}${standsOut(h)}</div>` : "");
+/* Where people came from, where they went and when, above the story. The picture is the kind of story it is */
+const REASON = {
+  mills: "M3.500 20V10l5 3.500V10l5 3.500V10l7 4v6zM7.500 17h.1M12 17h.1M16.500 17h.1", refuge: "M12 3c1 4 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2.500 1.300-3.800 2.300-5 .5 1.500 1.200 2 2 2.500C11.500 9 10.500 6 12 3z",
+  fields: "M12 20.500V9M12 13c-4 0-6-2-6-5.500 4 0 6 2 6 5.500zM12 10c0-4 2-6.500 6-7 0 4-2 7-6 7zM5 20.500h14", sea: "M12 7.500v13M12 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8.500 11h7M4 13.500c.5 4.500 3.500 7 8 7s7.500-2.500 8-7",
+  mines: "M4 20L15 9M8.500 5C13 3.500 19 7.500 20 15M13 7l4 4", revolution: "M6 21V4M6 4.500c4-2 7 2 12 0v9c-5 2-8-2-12 0", little: "M4 20.500V10.500l8-6.500 8 6.500v10zM10 20.500v-6h4v6",
+  school: "M2.500 9.500L12 5l9.500 4.500L12 14zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500", border: "M3.500 6.500l5.500-2 6 2 5.500-2v13l-5.500 2-6-2-5.500 2zM9 4.500v13M15 6.500v13", towns: "M4 20.500V12l4-4 4 4v8.500zM12 20.500V9l4-5 4 5v11.500zM16 12h.1M8 14h.1",
+  home: "M4.500 10.500h15v6a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4zM2.500 10.500h19M9 7c-1-1.500 1-2 0-3.500M14 7c-1-1.500 1-2 0-3.500",
+};
+const cameFrom = (r, to, kind) => (r ? `<div class="route">${REASON[kind] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${REASON[kind]}"/></svg>` : ""}<b>${esc(r[0])} <svg class="to" viewBox="0 0 26 14" role="img" aria-label="to"><path d="M1 7h23M18 2l6 5-6 5"/></svg> ${esc(to)}</b>${r[1] ? `<strong>${esc(r[1])}</strong>` : ""}</div>` : "");
+const why = (h) => (h.story || data.story ? `<div class="why" id="why"><h2>${h.story ? "Why it's here" : data.home ? "Where it comes from" : "How it came to the US"}</h2>${h.story ? cameFrom(h.route, h.name, h.story[2]) : cameFrom(data.route, "US", data.story[2])}<p>${told(h.story || data.story)}</p>${onTrail(h.story)}${standsOut(h)}</div>` : "");
 
 /* From a place's story to others like it */
 const onTrail = (s) => (s || []).slice(2).map((id) => lib.all.trails.find((t) => t[0] === id)).filter(Boolean).map(([id, name]) => `<a class="on-trail" href="#stories/${id}">More: ${esc(name)}</a>`).join("");

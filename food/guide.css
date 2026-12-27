@@ -70,6 +70,7 @@ main>section>ul li,footer li{padding:9px 0}main>section>ul a,footer li a{padding
 .crumb{max-width:1120px;margin:0 auto;padding:12px 24px 0}
 main>.hero{padding-top:30px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.came{scroll-margin-top:90px}
 .came>p{font-size:21px;line-height:1.45;max-width:36em}
 .came ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 40px;font-size:18px;line-height:1.45;color:var(--soft)}
 .came li>a:first-child{display:flex;align-items:center;min-height:44px;margin-bottom:-6px;font-weight:700;color:var(--ink)}
@@ -83,7 +84,7 @@ h1.plain{font-size:38px;line-height:1.1;margin-bottom:28px}main:focus{outline:no
 @media (max-width:760px){
   body:has(#menu){padding:72px 0 calc(58px + env(safe-area-inset-bottom))}
   body{font-size:16px;line-height:1.4}
-  main>.crumb{padding:4px 18px 0}
+  main>.crumb{position:sticky;top:64px;z-index:5;padding:6px 18px 4px;background:var(--night)}.came{scroll-margin-top:100px}
   .top,main>section,.band>div,footer{padding-left:18px;padding-right:18px}
   main>section{padding-top:38px}
   h2{font-size:22px;margin-bottom:14px}

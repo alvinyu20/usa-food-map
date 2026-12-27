@@ -25,6 +25,7 @@ BACK = "[...document.querySelectorAll('.back')].find((e) => e.checkVisibility({v
 WALKS = [
     ("#cities", ["#cities/west", "#city/seattle-wa", "#thai/metro-seattle-wa"], ["Seattle, WA", "West", "Cities"]),
     ("#stories", ["#stories/refuge", ".stops .cover"], ["Refugee cities", "Stories"]),
+    ("#stories", ["div#era-cards a[href^=food]"], ["Stories"]),
     ("#cuisines", [".tile[href='#thai']", "#isan"], ["Thai", "Cuisines"]),
     ("food/isan/", [], ["Thai", "Cuisines"]),
     ("#cuisines/dishes", ["#cuisines/dishes/dumplings", "#cuisines/dishes/rice", ".families .tile"], ["Rice", "Cuisines by dish"]),

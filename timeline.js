@@ -1,5 +1,5 @@
 /* The timeline on the Stories page: drag through the decades and watch each food arrive */
-import { checked, ink } from "./cities.js";
+import { brief, ink } from "./cities.js";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>`, PAUSE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>`;
 const STEP = 3000, MOST = 16;
@@ -12,8 +12,9 @@ const short = (s) => about.get(s.c).short;
 const key = (s) => `${s.c}/${s.at}`;
 const plate = (s) => `<img src="img/plates/${about.get(s.c).img}.webp" alt="">`;
 
+/* A story about the whole US opens the food guide, because the best place's own page may tell a different one */
 function card(s) {
-  return `<article class="book" data-era="${key(s)}"><span class="dish">${plate(s)}</span><div><b><a class="cover" href="#${key(s)}">${esc(short(s))}${s.us ? "" : ` in ${esc(s.name)}`}</a>${s.us ? "" : `<i>,&nbsp;${s.state}</i>`}</b><p>${esc(s.text)}${checked(s.source)}</p>${s.us ? `<small>Best in ${esc(s.name)}, ${s.state}</small>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
+  return `<article class="book" data-era="${key(s)}"><span class="dish">${plate(s)}</span><div><b><a class="cover" href="${s.us ? `food/${s.c}/#came` : `#${key(s)}`}">${esc(short(s))}${s.us ? "" : ` in ${esc(s.name)}`}</a>${s.us ? "" : `<i>,&nbsp;${s.state}</i>`}</b>${brief(s.short[data.decades[at][0]])}${s.us ? `<small>Best in ${esc(s.name)}, ${s.state}</small>` : ""}</div><em class="score" style="${ink(s.score)}">${s.score}</em></article>`;
 }
 
 /* Put the map, the year and the cards on one decade */

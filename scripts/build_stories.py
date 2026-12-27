@@ -11,6 +11,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 import build_scores as B
+from stories import stories
 
 ROOT = B.ROOT
 REGIONAL = {"chinese", "japanese", "vietnamese", "thai", "filipino", "indian", "italian", "mexican", "brazilian"}  # regions of one country are kin
@@ -18,20 +19,25 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", B.plain(s)).strip("-")
 
 
 def read():
+    """What to say about each cuisine and each place, as [text, source, trail] and as [home, when] for the line above it."""
     us, local = {}, {}
-    for line in (ROOT / "data/stories.txt").read_text().splitlines():
-        if not line.strip() or line.startswith("#"):
-            continue
-        who, places, text, source, *trail = [x.strip() for x in line.split(" | ")]
-        trail = [x for x in trail if x[0] != "@"]  # the year is for the timeline, see build_site.py
-        entry = [text, None if source == "-" else source, *(trail[0].split(",") if trail else [])]
-        for k in who.split(", "):
-            for p in places.split(", "):
+    for s in stories():
+        entry = [s["text"], None if s["source"] == "-" else s["source"], *s["trails"]], [s["home"], s["short"][0][0]] if s["home"] else None
+        for k in s["who"]:
+            for p in s["places"]:
                 if p == "*":
                     us[k] = entry
                 else:
                     local[k, p[6:] if p.startswith("metro:") else slug(p), p.startswith("metro:")] = entry
     return us, local
+
+
+def tell(at, entry):
+    """Give a map or a place its story, and drop an old one."""
+    for key, value in zip(("story", "route"), entry or (None, None)):
+        at.pop(key, None)
+        if value:
+            at[key] = value
 
 
 def neighbors(maps, config, cities):
@@ -92,19 +98,15 @@ def main():
     for k in index:
         path = ROOT / f"data/map/{k}.json"
         d = maps[k]
-        d["story"] = us.get(k)  # never borrowed: Guangdong's story says nothing about Beijing
-        assert d["story"], f"{k} has no story of its own in data/stories.txt"
+        assert k in us, f"{k} has no story of its own in data/stories.txt"  # never borrowed: Guangdong's story says nothing about Beijing
+        tell(d, us[k])
         for h in d["hubs"]:
-            h.pop("story", None)
             h["_"] = at(h)
-            if s := story(k, slug(f"{h['name']} {h['state']}"), h["_"]):
-                h["story"] = s
+            tell(h, story(k, slug(f"{h['name']} {h['state']}"), h["_"]))
         for h in d["metros"]:
-            h.pop("story", None)
             here = h["id"][6:]
             best = next((x for x in d["hubs"] if x["_"] == here and x.get("story")), None)
-            if s := (local.get((k, here, True)) or (best and best["story"])):
-                h["story"] = s
+            tell(h, local.get((k, here, True)) or (best and (best["story"], best.get("route"))))
         for h in d["hubs"]:
             if h.get("story"):
                 by_city.setdefault(h["_"], {}).setdefault(h["story"][0], []).append((-h["score"], k, h["story"]))

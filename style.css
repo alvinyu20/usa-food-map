@@ -277,6 +277,9 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
 
 .why{margin:20px 0 4px;padding:15px 17px 13px;border-radius:14px;background:var(--hover)}
 #detail .why h2{margin:0 0 5px}
+.route{display:flex;align-items:center;gap:10px;margin:9px 0 8px;font-size:18px;line-height:1.2}
+.route svg{flex:none;width:28px;height:28px;fill:none;stroke:#f0785a;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.route .to{display:inline-block;width:23px;height:13px;margin:0 3px;stroke-width:2;vertical-align:0}
+.route b{font-weight:700}.route strong{margin-left:auto;padding-left:6px;font-size:21px;font-weight:750;white-space:nowrap}
 .why p{margin:0;font-size:17px;line-height:1.42}
 .why p a,.stories p a:last-child:not(:first-child){color:var(--soft);font-size:14px;white-space:nowrap}
 .stories>div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
@@ -334,6 +337,7 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
 .trail-head .dots a.lit{transform:scale(1.3);z-index:2}@media (hover:hover){.trail-head .dots a:hover{transform:scale(1.3);z-index:2}}
 .stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:32px 36px}
 .stops p{margin:4px 0 0;text-wrap:pretty;color:var(--soft);line-height:1.42}
+.stops .brief strong{margin-right:5px;font-weight:650;color:var(--ink)}
 .stops p a{position:relative;z-index:1;color:var(--soft);font-size:14px}
 .why .on-trail{display:inline-flex;align-items:center;min-height:44px;margin:0 14px -8px 0;color:var(--ink);font-weight:650;font-size:15.5px;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
 
@@ -373,6 +377,7 @@ a.more{display:flex;align-items:center;justify-content:center;width:max-content;
   .stops .book>div{display:contents}
   .stops .book b{padding-top:3px}.stops .book .score{grid-row:1;grid-column:3}
   .stops .book p,.stops .book>div>small{grid-column:1/-1;margin:0!important}
+  .stops .book:has(.brief){align-items:start}.stops .book:has(.brief)>div{display:block;grid-column:2/-1;grid-row:1;padding-right:54px}.stops .book .brief{margin-top:2px!important}.stops .book:has(.brief) b{padding-right:0!important}
   #home{inset:0 0 calc(58px + env(safe-area-inset-bottom))}
   .sheet-up #legend{visibility:hidden}
   #panel{top:auto;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));width:auto;height:calc(88dvh - 58px - env(safe-area-inset-bottom));border-radius:18px 18px 0 0;transform:translateY(var(--y,40dvh));transition:transform .35s var(--ease)}

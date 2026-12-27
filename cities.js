@@ -7,6 +7,9 @@ const NICK = { nyc: "new york, ny", "new york city": "new york, ny", manhattan: 
 /* One color scale for every score on the site, and what each part of it means */
 export const STOPS = [10, 20, 30, 40, 50, 60, 80];
 export const BANDS = [[80, "Worth the trip"], [60, "Worth a detour"], [40, "Good if you're close"], [0, "Slim pickings"]];
+/* A story in a list: when, and a few words. The whole story is on the page the card opens */
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+export const brief = ([when, what]) => `<p class="brief">${when ? `<strong>${esc(when)}</strong> ` : ""}${esc(what)}</p>`;
 /* Where a story was checked: a Wikipedia article by name, or another page by its address */
 export const checked = (s) => (s ? ` <a href="${s.startsWith("http") ? s : `https://en.wikipedia.org/wiki/${encodeURIComponent(s.replace(/ /g, "_"))}`}" target="_blank" rel="noopener">Source</a>` : "");
 export const word = (v) => BANDS.find(([s]) => Math.round(v) >= s)[1];
