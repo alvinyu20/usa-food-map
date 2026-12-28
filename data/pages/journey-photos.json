@@ -766,5 +766,853 @@
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Doe's_Place.JPG"
+ },
+ "market-square": {
+  "name": "Market square",
+  "img": "market-square",
+  "author": "Larry D. Moore",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Market_square_sa_2015.jpg"
+ },
+ "worlds-fair-1893": {
+  "name": "Worlds fair 1893",
+  "img": "worlds-fair-1893",
+  "author": "Internet Archive Book Images",
+  "licence": "no known copyright restrictions",
+  "licence_url": "https://www.flickr.com/commons/usage/",
+  "source": "https://commons.wikimedia.org/wiki/File:The_World's_Columbian_exposition,_Chicago,_1893_(1893)_(14593379917).jpg"
+ },
+ "military-plaza": {
+  "name": "Military plaza",
+  "img": "military-plaza",
+  "author": "Alex Garrido",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Military_Plaza,_San_Antonio,_Texas_-_panoramio.jpg"
+ },
+ "texas-capitol": {
+  "name": "Texas capitol",
+  "img": "texas-capitol",
+  "author": "LoneStarMike",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:TexasStateCapitol-2010-01.JPG"
+ },
+ "meiggs-wharf-1866": {
+  "name": "Meiggs wharf 1866",
+  "img": "meiggs-wharf-1866",
+  "author": "Lawrence & Houseworth, publisher",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:North_Beach_and_Meiggs'_Wharf,_from_Russian_Hill,_San_Francisco_LCCN2002722231.jpg"
+ },
+ "italian-fishermen": {
+  "name": "Italian fishermen",
+  "img": "italian-fishermen",
+  "author": "an unknown photographer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Photograph_of_Italian_Fishermen_on_a_Wharf_in_San_Francisco,_California,_ca._1891_-_ca._1891_-_NARA_-_513107.jpg"
+ },
+ "italy-harbor-1860": {
+  "name": "Italy harbor 1860",
+  "img": "italy-harbor-1860",
+  "author": "Duveneck, Frank, 1848-1919, etcher",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Harbor_and_docks_with_fishing_smacks,_Italy_LCCN96509126.jpg"
+ },
+ "wharf-1901": {
+  "name": "Wharf 1901",
+  "img": "wharf-1901",
+  "author": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Fishermen's_Wharf,_San_Francisco_LCCN2002699161.jpg"
+ },
+ "dungeness-crab": {
+  "name": "Dungeness crab",
+  "img": "dungeness-crab",
+  "author": "Jon Sullivan",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Dungeness_crab_at_fishermans_wharf.jpg"
+ },
+ "phoenix": {
+  "name": "Phoenix",
+  "img": "phoenix",
+  "author": "DPPed",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_banner.jpg"
+ },
+ "el-charro": {
+  "name": "El charro",
+  "img": "el-charro",
+  "author": "https://www.flickr.com/photos/daquellamanera/",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:El_Charro_Restaurant_2.jpg"
+ },
+ "el-charro-sign": {
+  "name": "El charro sign",
+  "img": "el-charro-sign",
+  "author": "Scott Leslie",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:El_Charro_Restaurant.jpg"
+ },
+ "tucson-postcard": {
+  "name": "Tucson postcard",
+  "img": "tucson-postcard",
+  "author": "Steve Shook from Moscow, Idaho, USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Greetings_from_Tucson,_Arizona_-_Large_Letter_Postcard_(7853749220).jpg"
+ },
+ "chimichangas": {
+  "name": "Chimichangas",
+  "img": "chimichangas",
+  "author": "jeffreyw",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chimichangas.jpg"
+ },
+ "crab-rangoon-plate": {
+  "name": "Crab rangoon plate",
+  "img": "crab-rangoon-plate",
+  "author": "TheHungryDudes",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crab_Rangoon_IMG_4105.jpg"
+ },
+ "oakland": {
+  "name": "Oakland",
+  "img": "oakland",
+  "author": "Basil D Soufi",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Oakland_Skyline.jpg"
+ },
+ "trader-vics-1959": {
+  "name": "Trader vics 1959",
+  "img": "trader-vics-1959",
+  "author": "an unknown photographer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Havana_-_Trader_Vic's,_Habana_Hilton.jpg"
+ },
+ "beverly-hilton": {
+  "name": "Beverly hilton",
+  "img": "beverly-hilton",
+  "author": "Minnaert",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:BeverlyHilton03.jpg"
+ },
+ "chinese-neon": {
+  "name": "Chinese neon",
+  "img": "chinese-neon",
+  "author": "Rwickham",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Chinese-restaurant-neon.jpg"
+ },
+ "mission-burrito": {
+  "name": "Mission burrito",
+  "img": "mission-burrito",
+  "author": "BaduFerreira",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Mission_burrito_and_totopos_at_El_Farolito.jpg"
+ },
+ "lettuce-field-1972": {
+  "name": "Lettuce field 1972",
+  "img": "lettuce-field-1972",
+  "author": "Charles O'Rear",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:IN_LETTUCE_FIELDS_ALONG_THE_COLORADO_RIVER,_MEXICAN_FARM_WORKER_CARRIES_BOXES_TO_FIELD_PICKERS_-_NARA_-_549084.jpg"
+ },
+ "taqueria-cancun": {
+  "name": "Taqueria cancun",
+  "img": "taqueria-cancun",
+  "author": "Frank Schulenburg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tacqueria_Cancun,_Mission,_San_Francisco.jpg"
+ },
+ "la-cumbre": {
+  "name": "La cumbre",
+  "img": "la-cumbre",
+  "author": "mliu92",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taqueria_la_Cumbre,_San_Mateo,_California.jpg"
+ },
+ "burrito-inside": {
+  "name": "Burrito inside",
+  "img": "burrito-inside",
+  "author": "Nathan Borror",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mission_Burrito.jpg"
+ },
+ "chipotle": {
+  "name": "Chipotle",
+  "img": "chipotle",
+  "author": "Phillip Pessar",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chipotle_Mexican_Grill_Brickell,_Miami_Florida_Sept_2022.jpg"
+ },
+ "omaha-beach-1944": {
+  "name": "Omaha beach 1944",
+  "img": "omaha-beach-1944",
+  "author": "U.S. Army Signal Corps",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Omaha_Beach_Landing_Craft.jpg"
+ },
+ "springfield-building": {
+  "name": "Springfield building",
+  "img": "springfield-building",
+  "author": "PioneerOutdoor",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Woodruff_Building_Springfield_MO_2025.jpg"
+ },
+ "springfield": {
+  "name": "Springfield",
+  "img": "springfield",
+  "author": "Diedrichb",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Commercial_Street_Historic_District,_Springfield,_Missouri_(cropped).jpg"
+ },
+ "fried-chicken": {
+  "name": "Fried chicken",
+  "img": "fried-chicken",
+  "author": "ZhengZhou",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fried_Chicken_and_Donut.jpg"
+ },
+ "springfield-drone": {
+  "name": "Springfield drone",
+  "img": "springfield-drone",
+  "author": "Raschmidt87",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Downtown_Springfield,_MO_and_Hammons_Field.jpg"
+ },
+ "koreatown": {
+  "name": "Koreatown",
+  "img": "koreatown",
+  "author": "Downtowngal",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Embassy_Apartments_roof_sign,_Koreatown_Los_Angeles.jpg"
+ },
+ "kogi-truck": {
+  "name": "Kogi truck",
+  "img": "kogi-truck",
+  "author": "Sherry Main from USA",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kogitruck.jpg"
+ },
+ "kogi-line": {
+  "name": "Kogi line",
+  "img": "kogi-line",
+  "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nike+_Fuelband_LA_Launch_Event_-_free_Kogi_tacos!_(6805217794).jpg"
+ },
+ "roy-choi": {
+  "name": "Roy choi",
+  "img": "roy-choi",
+  "author": "Ann Larie Valentine aka sanfranannie",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Roy_Choi_from_Koji_BBQ.jpg"
+ },
+ "korean-tacos": {
+  "name": "Korean tacos",
+  "img": "korean-tacos",
+  "author": "brx0",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Korean_tacos_3.jpg"
+ },
+ "new-york-slice": {
+  "name": "New york slice",
+  "img": "new-york-slice",
+  "author": "Wil540 art",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Joes_Pizza_2021.jpg"
+ },
+ "neapolitan-pizza": {
+  "name": "Neapolitan pizza",
+  "img": "neapolitan-pizza",
+  "author": "Bex Walton from London, England",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg"
+ },
+ "lombardis": {
+  "name": "Lombardis",
+  "img": "lombardis",
+  "author": "City Foodsters",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Outside_Lombardi's_Pizza.jpg"
+ },
+ "slices-to-go": {
+  "name": "Slices to go",
+  "img": "slices-to-go",
+  "author": "Lizard10979",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:NewYorkSlices.jpg"
+ },
+ "detroit-pizza": {
+  "name": "Detroit pizza",
+  "img": "detroit-pizza",
+  "author": "Renewableandalternativeenergy",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Detroit-style_pizza_corner.jpg"
+ },
+ "buddys": {
+  "name": "Buddys",
+  "img": "buddys",
+  "author": "Filmgod",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:BuddysPizzeria.jpg"
+ },
+ "sfincione": {
+  "name": "Sfincione",
+  "img": "sfincione",
+  "author": "Rino Porrovecchio",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sfincione_palermitano.jpg"
+ },
+ "detroit-pan": {
+  "name": "Detroit pan",
+  "img": "detroit-pan",
+  "author": "Supreme Chungus",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Home_made_Detroit_style_pizza.jpg"
+ },
+ "buddys-box": {
+  "name": "Buddys box",
+  "img": "buddys-box",
+  "author": "Filmgod",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Buddyssmallpizza.jpg"
+ },
+ "greek-pizza": {
+  "name": "Greek pizza",
+  "img": "greek-pizza",
+  "author": "Davidwbaker",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Greek_Style_Pizza.jpg"
+ },
+ "new-london-1984": {
+  "name": "New london 1984",
+  "img": "new-london-1984",
+  "author": "The Library of Congress from Washington, DC, United States",
+  "licence": "no known copyright restrictions",
+  "licence_url": "https://www.flickr.com/commons/usage/",
+  "source": "https://commons.wikimedia.org/wiki/File:Star_Chevron_gas_station,_Bank_Street,_New_London,_Connecticut_LOC_37782236162.jpg"
+ },
+ "pizza-in-pan": {
+  "name": "Pizza in pan",
+  "img": "pizza-in-pan",
+  "author": "Hayan Alhasan",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Homemade_thick-crust_pizza_in_Umm_Haratayn_al-Gharbiyah.jpg"
+ },
+ "pan-pizza": {
+  "name": "Pan pizza",
+  "img": "pan-pizza",
+  "author": "Avelludo",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pizza_Hut_Brasil_-_pepperoni.png"
+ },
+ "house-of-pizza": {
+  "name": "House of pizza",
+  "img": "house-of-pizza",
+  "author": "John Phelan",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lexington_House_of_Pizza,_Lexington_MA.jpg"
+ },
+ "indian-pizza": {
+  "name": "Indian pizza",
+  "img": "indian-pizza",
+  "author": "TAPAS KUMAR HALDER",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Indian-style_pizza_(1).jpg"
+ },
+ "queens-1980s": {
+  "name": "Queens 1980s",
+  "img": "queens-1980s",
+  "author": "RickDikeman",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Roosevelt-avenue-queens-nyc_cars_driving-under-elevated-railway-line_1980s.jpg"
+ },
+ "san-francisco": {
+  "name": "San francisco",
+  "img": "san-francisco",
+  "author": "Brocken Inaglory",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_and_San_Francisco_banner.jpg"
+ },
+ "tandoori-chicken": {
+  "name": "Tandoori chicken",
+  "img": "tandoori-chicken",
+  "author": "pelican",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tandoori_chicken_Indian.jpg"
+ },
+ "indian-pizza-slice": {
+  "name": "Indian pizza slice",
+  "img": "indian-pizza-slice",
+  "author": "TAPAS KUMAR HALDER",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Indian-style_pizza_(2).jpg"
+ },
+ "cheesesteak": {
+  "name": "Cheesesteak",
+  "img": "cheesesteak",
+  "author": "jeffreyw",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cheesesteak_(19386149993).jpg"
+ },
+ "italian-market": {
+  "name": "Italian market",
+  "img": "italian-market",
+  "author": "Massimo Catarinella",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ItalianMarketPhiladelphia.jpg"
+ },
+ "pats-steaks": {
+  "name": "Pats steaks",
+  "img": "pats-steaks",
+  "author": "Jim.henderson",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pats_King_of_Steaks_2023_jeh.jpg"
+ },
+ "cheesesteaks": {
+  "name": "Cheesesteaks",
+  "img": "cheesesteaks",
+  "author": "JoshBerglund19",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Philly_Cheesesteak_-_5449870218.jpg"
+ },
+ "cheesesteak-whiz": {
+  "name": "Cheesesteak whiz",
+  "img": "cheesesteak-whiz",
+  "author": "DoMination",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cheesesteakwhiz.png"
+ },
+ "hard-taco": {
+  "name": "Hard taco",
+  "img": "hard-taco",
+  "author": "TheCulinaryGeek from Chicago, USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taco_(5076902674)_(2).jpg"
+ },
+ "tacos-dorados": {
+  "name": "Tacos dorados",
+  "img": "tacos-dorados",
+  "author": "Aspensmonster",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tacos_Dorados_at_Jardin_Corona.jpg"
+ },
+ "taco-plate": {
+  "name": "Taco plate",
+  "img": "taco-plate",
+  "author": "Khaled",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taco_taco_by_khaled.jpg"
+ },
+ "san-bernardino": {
+  "name": "San bernardino",
+  "img": "san-bernardino",
+  "author": "Don",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Along_Old_Rt._66,_San_Bernardino,_Rendezvous_2005.jpg"
+ },
+ "taco-bell": {
+  "name": "Taco bell",
+  "img": "taco-bell",
+  "author": "Candeadly",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taco_Bell_restaurant_in_Clemmons,_NC,_at_night.jpg"
+ },
+ "tokyo-train-1951": {
+  "name": "Tokyo train 1951",
+  "img": "tokyo-train-1951",
+  "author": "伊藤昭 / Akira Ito",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ginza_Line_1249_1951_Scan10021.JPG"
+ },
+ "harlem-1969": {
+  "name": "Harlem 1969",
+  "img": "harlem-1969",
+  "author": "Hartmut Schmidt Heidelberg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sidewalk_in_East_Harlem,_New_York,_1969.jpg"
+ },
+ "benihana-dinner": {
+  "name": "Benihana dinner",
+  "img": "benihana-dinner",
+  "author": "Larry D. Moore",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Benihana_dinner.jpg"
+ },
+ "benihana-new-york": {
+  "name": "Benihana new york",
+  "img": "benihana-new-york",
+  "author": "Leonard J. DeFrancisci",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Benihana_restaurant_(Manhattan,_New_York).jpg"
+ },
+ "hibachi-chef": {
+  "name": "Hibachi chef",
+  "img": "hibachi-chef",
+  "author": "Dustin M. Ramsey",
+  "licence": "Attribution",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Teppanyaki_chef_cooking_at_a_hibachi_in_a_Japanese_Steakhouse.jpg"
+ },
+ "sriracha-bottle": {
+  "name": "Sriracha bottle",
+  "img": "sriracha-bottle",
+  "author": "Paul Narvaez",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Huy_Fong_Foods_Sriracha_anniversary_edition.jpg"
+ },
+ "huy-fong-banner": {
+  "name": "Huy fong banner",
+  "img": "huy-fong-banner",
+  "author": "Paul Narvaez from Los Angeles, USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:At_the_birthplace_of_the_famous_rooster_sauce._(15013825482).jpg"
+ },
+ "refugee-boat-1979": {
+  "name": "Refugee boat 1979",
+  "img": "refugee-boat-1979",
+  "author": "U.S. Navy",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Vietnamese_refugee_boat_alongside_USS_White_Plains_(AFS-4)_c1979.jpg"
+ },
+ "red-jalapenos": {
+  "name": "Red jalapenos",
+  "img": "red-jalapenos",
+  "author": "jeffreyw",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ripe_jalapeno_pepper.jpg"
+ },
+ "sriracha-factory": {
+  "name": "Sriracha factory",
+  "img": "sriracha-factory",
+  "author": "Paul Narvaez from Los Angeles, USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Out_comes_lovely_rooster_sauce_(15011040401).jpg"
+ },
+ "huy-fong": {
+  "name": "Huy fong",
+  "img": "huy-fong",
+  "author": "AliveFreeHappy",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Huy_Fong_Foods.jpg"
+ },
+ "tangerine-peel": {
+  "name": "Tangerine peel",
+  "img": "tangerine-peel",
+  "author": "Dboxes",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PRC_Xinhui_Mandarin_orange_peels_a.jpg"
+ },
+ "panda-ala-moana": {
+  "name": "Panda ala moana",
+  "img": "panda-ala-moana",
+  "author": "Coolcaesar at English Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panda_Express_Ala_Moana_Center.jpg"
+ },
+ "panda-counter": {
+  "name": "Panda counter",
+  "img": "panda-counter",
+  "author": "mliu92",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panda_Express,_San_Mateo.jpg"
+ },
+ "panda-express": {
+  "name": "Panda express",
+  "img": "panda-express",
+  "author": "Harrison Keely",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_a_modern_Panda_Express_fast-food_restaurant_in_Capitol_Heights,_Maryland_06.jpg"
+ },
+ "muffuletta": {
+  "name": "Muffuletta",
+  "img": "muffuletta",
+  "author": "Jj saezdeo",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Muffuletta_sandwich_in_New_Orleans.jpg"
+ },
+ "french-quarter-1900s": {
+  "name": "French quarter 1900s",
+  "img": "french-quarter-1900s",
+  "author": "Uncredited photographer for Detroit Photographic Co.",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Haunted_House,_New_Orleans,_La_-_LaLaurie_House,_1900s_crop.jpg"
+ },
+ "french-market-1936": {
+  "name": "French market 1936",
+  "img": "french-market-1936",
+  "author": "Carl Mydans",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:French_Market_1936_Pineapples_Bananas.jpg"
+ },
+ "olive-salad": {
+  "name": "Olive salad",
+  "img": "olive-salad",
+  "author": "Spatms",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Boscoli_Family_Italian_Olive_Salad.jpg"
+ },
+ "central-grocery": {
+  "name": "Central grocery",
+  "img": "central-grocery",
+  "author": "Nolabob",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sign_at_the_Central_Grocery_in_New_Orleans,_Louisiana.jpg"
+ },
+ "jibarito": {
+  "name": "Jibarito",
+  "img": "jibarito",
+  "author": "Minah / Flickr user: rosidae ( https://www.flickr.com/photos/rosminah/ )",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jibarito.jpg"
+ },
+ "humboldt-park": {
+  "name": "Humboldt park",
+  "img": "humboldt-park",
+  "author": "Richie Diesterheft",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Puerto_Rican_metal_flag_at_Division_Street,_Humboldt_Park,_Chicago,_US.jpg"
+ },
+ "aguada": {
+  "name": "Aguada",
+  "img": "aguada",
+  "author": "cavenaghi9",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:La_Cruz_de_Colón_en_Aguada,_Puerto_Rico.jpg"
+ },
+ "frying-plantains": {
+  "name": "Frying plantains",
+  "img": "frying-plantains",
+  "author": "No machine-readable author provided. Dozenist assumed (based on copyright claims).",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Fryingplantains10-28-06b.jpg"
+ },
+ "paseo-boricua": {
+  "name": "Paseo boricua",
+  "img": "paseo-boricua",
+  "author": "erikccooper",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chicago_(22825505077).jpg"
+ },
+ "rice-with-pasta": {
+  "name": "Rice with pasta",
+  "img": "rice-with-pasta",
+  "author": "El Mono Español",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arabic_rice.jpg"
+ },
+ "armenian-refugees-1915": {
+  "name": "Armenian refugees 1915",
+  "img": "armenian-refugees-1915",
+  "author": "Художник А. Петров.",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Armenian_refugees_1915.jpg"
+ },
+ "montgomery-street": {
+  "name": "Montgomery street",
+  "img": "montgomery-street",
+  "author": "Zan",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Zan_431_-_Montgomery_Street,_San_Francisco,_California.jpg"
+ },
+ "armenian-pilaf": {
+  "name": "Armenian pilaf",
+  "img": "armenian-pilaf",
+  "author": "Chaojoker",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Չորուկով_փլաւ.JPG"
+ },
+ "cable-car-postcard": {
+  "name": "Cable car postcard",
+  "img": "cable-car-postcard",
+  "author": "an unknown photographer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Powell_and_Market_turntable_1960s_postcard.jpg"
+ },
+ "goliad": {
+  "name": "Goliad",
+  "img": "goliad",
+  "author": "Ken Lund from Reno, Nevada, USA",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mission_Nuestra_Señora_del_Espíritu_Santo_de_Zúñiga,_Goliad,_Texas_(15640010644).jpg"
+ },
+ "grilled-steak": {
+  "name": "Grilled steak",
+  "img": "grilled-steak",
+  "author": "Gatorfan252525",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Homemade_Grilled_Skirt_Steak_05-24-2021.jpg"
+ },
+ "kyle": {
+  "name": "Kyle",
+  "img": "kyle",
+  "author": "Liveon001 ©Travis Witt",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kyle_Texas.JPG"
+ },
+ "ninfas": {
+  "name": "Ninfas",
+  "img": "ninfas",
+  "author": "WhisperToMe",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Ninfa's_Houston.jpg"
+ },
+ "plantation-monument": {
+  "name": "Plantation monument",
+  "img": "plantation-monument",
+  "author": "Joel Bradshaw",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Koloa-old-sugar-mill-monument-sculpture.JPG"
+ },
+ "bento": {
+  "name": "Bento",
+  "img": "bento",
+  "author": "Novoklimov",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Handmade_bento_03.jpg"
+ },
+ "curry-plate": {
+  "name": "Curry plate",
+  "img": "curry-plate",
+  "author": "BrokenSphere",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:L&L_Hawaiian_BBQ_beef_curry_meal_2.JPG"
+ },
+ "ll-barbecue": {
+  "name": "Ll barbecue",
+  "img": "ll-barbecue",
+  "author": "Yoshi Canopus",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:L&L_Hawaiian_Barbecue_in_Fujisawa,_Japan.jpg"
+ },
+ "yakamein": {
+  "name": "Yakamein",
+  "img": "yakamein",
+  "author": "Gary Stevens",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yakamein_bowl_(cropped).jpg"
+ },
+ "picayune-1912": {
+  "name": "Picayune 1912",
+  "img": "picayune-1912",
+  "author": "K. K. Blackmar of the Daily Picayune, New Orleans",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Chinese_Children_in_New_Orleans_1912_Daily_Picayune.jpg"
+ },
+ "korea-1950": {
+  "name": "Korea 1950",
+  "img": "korea-1950",
+  "author": "Jackson",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:1st_Cavalry_Division_soldiers_eat_lunch_in_front_of_their_Christmas_tree.jpg"
+ },
+ "second-line": {
+  "name": "Second line",
+  "img": "second-line",
+  "author": "VeryBusyPeople",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:New_Orleans-_YMO_Jr._131st_annual_second_line_parade.jpg"
  }
 }

@@ -535,31 +535,17 @@ def trails():
     return [{"id": i, "name": name, "say": say, "cover": cover(i, by[i]), "stops": by[i]} for i, name, say in TRAILS]
 
 
-def born():
-    """Foods that were invented or reshaped here, for the Stories page."""
-    out = []
-    for line in (ROOT / "data/born.txt").read_text().splitlines():
-        if not line.strip() or line[0] == "#":
-            continue
-        name, photo, at, when, text, claim, source = [x.strip() for x in line.split(" | ")]
-        c, area = at.split("/")
-        d = read(f"data/map/{c}.json")
-        h = next(h for h in d["metros"] + d["hubs"] if h["id"] == area)
-        assert img(photo), f"{name}: no photo called {photo}"
-        out.append({"id": re.sub(r"[^a-z]+", "-", name.lower().replace("'", "")), "name": name, "img": img(photo), "c": c, "at": area, "place": h["name"], "score": round(h["score"]),
-                    "when": when, "text": text, "claim": "" if claim == "-" else claim, "source": source})
-    return out
-
-
 def journeys():
     """One food's trip in a few steps, from data/journeys.txt."""
     out, names = [], {k: c["name"] for k, c in INDEX.items()}
-    photos = read("data/pages/journey-photos.json")
+    photos, groups = read("data/pages/journey-photos.json"), {}
     for line in (ROOT / "data/journeys.txt").read_text().splitlines():
         if not line.strip() or line[0] == "#":
             continue
         parts = [x.strip() for x in line.split(" | ")]
-        if line[0] == "=":
+        if line[0] == "+":
+            groups[parts[0].lstrip("+ ")] = parts[1].split(", ")
+        elif line[0] == "=":
             i, name, photo, cover, to, links, words = parts
             c, area = to.split("/")
             d = {"hubs": read("data/cities.json"), "metros": []} if c == "city" else read(f"data/map/{c}.json")
@@ -568,7 +554,7 @@ def journeys():
             assert (ROOT / f"img/{dish}.webp").exists() and cover in photos, f"{name}: a photo is missing"
             for k, _, a in (x.partition("/") for x in links.split(", ")):
                 assert k == "city" and any(x["id"] == a for x in read("data/cities.json")) or k in INDEX and (a in ("", "*") or any(x["id"] == a for m in [read(f"data/map/{k}.json")] for x in m["hubs"] + m["metros"])), f"{name}: no page {k}/{a}"
-            out.append({"id": i.lstrip("= "), "name": name, "dish": dish, "plate": next((x for x in ("plates/" + dish.split("/")[1], dish) if (ROOT / f"img/{x}.webp").exists())), "cover": cover, "to": to, "c": c, "place": h["name"], "links": links.split(", "), "food": words.split(", ")[0][0].upper() + words.split(", ")[0][1:], "words": words.split(", "), "steps": []})
+            out.append({"id": i.lstrip("= "), "name": name, "dish": dish, "plate": next((x for x in (f"journeys/tile-{i.lstrip('= ')}", "plates/" + dish.split("/")[1], dish) if (ROOT / f"img/{x}.webp").exists())), "cover": cover, "to": to, "c": c, "place": h["name"], "links": links.split(", "), "food": words.split(", ")[0][0].upper() + words.split(", ")[0][1:], "words": words.split(", "), "steps": []})
         else:
             when, where, title, text, photo, shows, source = ("" if x == "-" else x for x in parts)
             photo, _, focus = photo.partition("@")
@@ -576,6 +562,10 @@ def journeys():
             photo = out[-1]["dish"] if photo == "dish" else f"journeys/{photo}"
             assert (ROOT / f"img/{photo}.webp").exists() and photo.split("/")[1] in {*photos, *(p.get("img") for p in PHOTOS.values())}, f"no journey photo called {photo}"
             out[-1]["steps"].append({"when": ", ".join(x for x in (when, where) if x), "title": title, "text": text, "pic": photo, "shows": shows, **({"focus": focus} if focus else {}), "sources": source.split("; ")})
+    where = {i: (n, g) for n, (g, ids) in enumerate(groups.items()) for i in ids}
+    assert sorted(where) == sorted(j["id"] for j in out) and len(where) == sum(map(len, groups.values())), "every journey needs one group"
+    for j in out:
+        j["group"], j["began"] = where[j["id"]]
     return out
 
 
@@ -845,7 +835,6 @@ def main():
     dump("data/regions.json", regions())
     dump("data/trails.json", trails())
     dump("data/timeline.json", timeline())
-    dump("data/born.json", born())
     dump("data/journeys.json", [{k: v for k, v in j.items() if k not in ("links", "words")} for j in journeys()])
     dump("data/rising.json", rising())
     dump("data/scenes.json", {"only": ONLY, "uneven": UNEVEN})

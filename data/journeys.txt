@@ -3,6 +3,15 @@
 # when | where | what happened, as a headline | one or two short sentences | photo: a journey photo (data/pages/journey-photos.json), or "dish"; add @20% to choose which part stays in view | what the photo shows | where it was checked, as in data/stories.txt; split several with "; "
 # The first step has dashes for when, where and headline: it shows the title and says why the story is worth hearing.
 # How to write one: the headlines alone should tell the story. Each step picks up from the one before (then, but, so). Introduce a person in the step where they first do something.
+# The groups on the See all page, by where each story began. Every story has to be in one.
++ Mexico | chili, hard-taco, fajitas, chimichanga, mission-burrito, delta-tamales
++ Italy | new-york-pizza, detroit-pizza, spaghetti-meatballs, cheesesteak, muffuletta, cioppino
++ China | general-tsos, orange-chicken, chop-suey, crab-rangoon, cashew-chicken, yakamein
++ Japan, Korea and Hawaii | fortune-cookie, california-roll, teriyaki, hibachi, korean-taco, spam-musubi, plate-lunch
++ Greece and the Middle East | gyro, halal-cart, coney-dog, cincinnati-chili, greek-pizza, rice-a-roni
++ Vietnam, Cambodia and India | crawfish, sriracha, pink-donuts, indian-pizza
++ Britain and Eastern Europe | pastrami, bagel, kolache, pasty
++ The Caribbean and Africa | cuban-sandwich, jibarito, gumbo
 
 = fortune-cookie | How the fortune cookie became Chinese | Fortune cookie | tea-garden-1900 | chinese-american/metro-san-francisco-ca | chinese-american, chinese-american/metro-san-francisco-ca | fortune cookie, Fortune cookies, Benkyodo
 - | - | - | It comes with the check at Chinese restaurants all over the country. But it isn't from China. | fortune-cookie | One from Panda Express | Fortune cookie
@@ -146,3 +155,164 @@ Early 1900s | The Mississippi Delta | It probably began with cotton | Mexican wo
 Early 1900s | The Mississippi Delta | Black cooks made them their own | They picked cotton in the same fields. They used cornmeal and cooked the tamales in spice. | airport-grocery | hot tamales, left, at Airport Grocery, 2008 | Tamale; https://www.npr.org/2006/04/22/5357500/tamales-another-treat-from-the-delta
 1936 | San Antonio, Texas | Then they got their own song | Delta bluesman Robert Johnson recorded "They're Red Hot", about a woman selling tamales. | tamale-marker | a marker for the song on Mississippi's Blues Trail | https://www.axios.com/tamales-blues-latino-links-american-black-south-909c661f-ffdc-40f1-8feb-6eff74a1d3f4.html; https://msbluestrail.org/?p=370
 Today | The Mississippi Delta | Now you can follow the trail | The Southern Foodways Alliance has mapped the places that sell them, as the Hot Tamale Trail. | does-eat-place | Doe's Eat Place in Greenville | https://en.wikipedia.org/wiki/Hot_tamale_(food)
+
+= chili | How Texas got its chili | Chili con carne | market-square | tex-mex/metro-san-antonio-tx | tex-mex, tex-mex/metro-san-antonio-tx, tex-mex/san-antonio-tx, city/san-antonio-tx | chili, Chili con carne, Chili queens
+- | - | - | It's the official state dish. But the women who made it famous got shut down. | dish | a bowl of chili | Chili con carne
+By the 1880s | San Antonio | It was sold in the plazas at night | Mexican American women set up tables after dark and sold it by the bowl. People called them the chili queens. | market-square | San Antonio's Market Square, 2015 | Chili con carne; https://texashighways.com/culture/history/hot-dish-san-antonio-chili-queens/
+1893 | Chicago | Then it went to the World's Fair | A San Antonio chili stand gave many Americans their first taste. | worlds-fair-1893 | workers at the fair, in a book from 1893 | Chili con carne
+By the early 1940s | San Antonio | But the city shut them down | Health officials didn't like open-air kitchens. The last stands closed. | military-plaza | Military Plaza, one of the old chili spots, 2013 | https://www.atlasobscura.com/articles/where-did-carne-con-chili-come-from
+1977 | Texas | Then Texas made it official | About 35 years later, lawmakers named chili the state dish. | texas-capitol | the Texas Capitol in Austin | Chili con carne
+
+= cioppino | How cioppino got its name | Cioppino | wharf-1901 | italian-american/metro-san-francisco-ca | italian-american, italian-american/metro-san-francisco-ca, city/san-francisco-ca | cioppino, Fishermen's stew
+- | - | - | This San Francisco stew was made up by Italian fishermen. There are two stories about the name. | dish | cioppino | Cioppino
+Late 1800s | San Francisco | Fishermen came from Genoa | They worked the waters off Meiggs Wharf, next to North Beach. | meiggs-wharf-1866 | North Beach and Meiggs Wharf, 1866 | Cioppino
+Late 1800s | San Francisco | One story is about sharing | If a man came back with no fish, the others each chipped in some of theirs. That was his cioppino. | italian-fishermen | Italian fishermen in San Francisco, 1890s | Cioppino
+Before that | Genoa | The other starts back home | Ciuppin is a fish soup from their part of Italy, with less tomato. | italy-harbor-1860 | a harbor in Italy, 1860 | Cioppino
+1906 | San Francisco | An earthquake cookbook spelled it out | After the big quake, a cookbook sold to raise money was the first to print the name cioppino. | wharf-1901 | Fisherman's Wharf, 1901 | Cioppino
+Today | San Francisco | Now crab is the star | It comes with Dungeness crab still in the shell, so you'll need a cracker. | dungeness-crab | Dungeness crab at Fisherman's Wharf | Cioppino
+
+= chimichanga | How a burrito ended up in the fryer | Chimichanga | el-charro | sonoran/metro-tucson-az | sonoran, sonoran/metro-tucson-az, sonoran/metro-phoenix-az | chimichanga, El Charro, Macayo's
+- | - | - | It's from Arizona. Two restaurants there say they invented it. | dish | a chimichanga at El Charro in Tucson | Chimichanga
+1946 | Phoenix | One says it was an experiment | Woody Johnson said he tried frying a burrito at his restaurant. It later became Macayo's. | phoenix | Phoenix today | Chimichanga
+Early 1950s | Tucson | The other says it was an accident | At El Charro, the story goes, Monica Flin dropped a burrito into the fryer. | el-charro | El Charro in Tucson, 2007 | Chimichanga
+That moment | Tucson | And that's how it got its name | She started to swear, then caught herself. What came out was "chimichanga". | el-charro-sign | El Charro at night, 2008 | Chimichanga
+Mid-1950s | Tucson | But other people had them too | Jim Griffith remembered seeing them in a Yaqui village in the city. | tucson-postcard | a Tucson postcard from around 1940 | Chimichanga
+Today | Arizona | So nobody knows who was first | Most researchers do agree on this much: it was an accident, and it happened in Arizona. | chimichangas | chimichangas | Chimichanga
+
+= crab-rangoon | How cream cheese got into a wonton | Crab rangoon | trader-vics-1959 | chinese-american/metro-san-francisco-ca | chinese-american, chinese-american/metro-san-francisco-ca | crab rangoon, Trader Vic's
+- | - | - | It's on Chinese menus and named after a city in Burma. It came from a tiki restaurant in California. | crab-rangoon-plate | crab rangoon | Crab rangoon
+1934 | Oakland | It started with a small bar | Victor Bergeron borrowed $500 and opened a place called Hinky Dink's. | oakland | Oakland today | Trader Vic's
+A few years later | Oakland | Then he went tropical | He visited Cuba and a tiki bar in Hollywood. He came home, redecorated, and renamed it Trader Vic's. | trader-vics-1959 | a Trader Vic's postcard from Havana, around 1959 | Trader Vic's
+1955 | Beverly Hills | A new snack made the menu | It was crab and cream cheese in a fried wonton. Joe Young, a Chinese American chef there, probably came up with it. | beverly-hilton | the Beverly Hilton, home of the Beverly Hills Trader Vic's | Crab rangoon
+1950s | California | Only the name was Burmese | Cooks in Burma and China didn't use cream cheese. Americans put it in everything. | dish | crab rangoon in Springfield, Missouri | Crab rangoon
+Today | Across the US | Now it lives on Chinese menus | You'll mostly find it at Chinese American restaurants. | chinese-neon | a Chinese restaurant sign, 2011 | Crab rangoon
+
+= mission-burrito | How the burrito got so big | mission-burrito | taqueria-cancun | mexican/metro-san-francisco-ca | mexican, mexican/metro-san-francisco-ca, city/san-francisco-ca | Mission burrito, Burrito, La Cumbre, El Faro
+- | - | - | The giant burrito in foil came from one neighborhood in San Francisco. | mission-burrito | a Mission burrito at El Farolito, 2026 | San Francisco burrito
+Before the 1960s | California's Central Valley | It may have been a farm lunch | Some say farmworkers took burritos into the fields, and the city copied them later. | lettuce-field-1972 | a farmworker carrying boxes for lettuce, 1972 | San Francisco burrito
+1961 | The Mission District | Then El Faro sold a big one | Its owner says he made it for firefighters. He had to use two tortillas. | taqueria-cancun | a taqueria in the Mission, 2016 | San Francisco burrito
+1969 | The Mission District | La Cumbre says it was first | Raul and Micaela Duran sold theirs at a meat market. The market later became La Cumbre. | la-cumbre | La Cumbre's branch in San Mateo, 2019 | San Francisco burrito
+Since then | The Mission District | Either way, it became a full meal | Rice went inside, the tortilla was steamed, and foil held it all together. | burrito-inside | what's inside | San Francisco burrito
+1990s | Across the US | Then a chain took it everywhere | Chipotle's founder has said the Mission's taquerias inspired him. | chipotle | a Chipotle in Miami, 2022 | San Francisco burrito
+
+= cashew-chicken | Why Springfield fries its cashew chicken | Cashew chicken | omaha-beach-1944 | chinese-american/metro-springfield-mo | chinese-american, chinese-american/metro-springfield-mo, city/springfield-mo | cashew chicken, Springfield-style cashew chicken, David Leong
+- | - | - | In Springfield, Missouri, it's fried and covered in gravy. One cook had a town to win over. | dish | Springfield-style cashew chicken | Cashew chicken
+1940s | China to Normandy | David Leong took the long way there | He left China in 1940 and joined the US Army. He was a cook, and he landed at Omaha Beach on D-Day. | omaha-beach-1944 | US troops landing at Omaha Beach, June 6, 1944 | https://sbj.net/stories/breaking-news-david-leong-dies,69893
+1950s | Springfield, Missouri | A doctor talked him into Missouri | The doctor tried Leong's cooking on vacation in Florida. He wanted a Chinese restaurant back home. | springfield-building | the Woodruff Building in Springfield, 2025 | https://www.kcur.org/arts-life/2021-08-25/springfield-cashew-chicken-missouri-chinese-food-david-leong; https://www.ky3.com/2020/07/21/david-leong-inventor-of-springfields-cashew-chicken-dies/
+1963 | Springfield, Missouri | Someone tried to stop him | Just before Leong's Tea House opened, somebody set off dynamite there. The family fixed it and opened anyway. | springfield | Springfield today | https://www.kcur.org/arts-life/2021-08-25/springfield-cashew-chicken-missouri-chinese-food-david-leong
+1963 | Springfield, Missouri | So he cooked what the town loved | That was fried chicken. He fried the chicken, then added brown gravy and cashews. | fried-chicken | fried chicken | Cashew chicken; https://www.kcur.org/arts-life/2021-08-25/springfield-cashew-chicken-missouri-chinese-food-david-leong
+By the 1970s | Southwest Missouri | Then he gave the recipe away | Leong didn't mind being copied. Chinese restaurants all over the area started selling it. | springfield-drone | downtown Springfield, 2021 | https://www.kcur.org/arts-life/2021-08-25/springfield-cashew-chicken-missouri-chinese-food-david-leong
+
+= korean-taco | How Korean barbecue got into a taco | Korean taco | kogi-truck | korean/metro-los-angeles-ca | korean, korean/metro-los-angeles-ca, korean/los-angeles-ca, city/los-angeles-ca | Korean taco, Kogi, Roy Choi
+- | - | - | It started with a man looking for a taco in the wrong neighborhood. | dish | tacos from Kogi, 2008 | Korean taco
+2008 | Koreatown, Los Angeles | Mark Manguera wanted carne asada | He couldn't find a carne asada taco in Koreatown. So he thought: why not Korean meat in a taco? | koreatown | an apartment building in Koreatown, 2019 | Korean taco
+November 2008 | Los Angeles | So he started a truck | He and Caroline Shin called it Kogi. Roy Choi was the chef, and bulgogi went into corn tortillas. | kogi-truck | the Kogi truck, 2009 | Kogi Korean BBQ; Korean taco
+2009 | Los Angeles | You had to chase it | The truck kept moving and posted its stops on Twitter. By summer, 36,000 people were following. | kogi-line | a crowd at the Kogi truck, 2012 | Kogi Korean BBQ
+2010 | Los Angeles | Then the food world noticed | Choi was the first food truck chef to be named a Best New Chef by Food & Wine. | roy-choi | Roy Choi, left, at the Aspen Food & Wine festival, 2010 | Kogi Korean BBQ
+Soon after | Across the US | And other cities wanted it | Korean tacos turned up in Portland, Austin, Seattle and San Francisco. | korean-tacos | Korean tacos | Korean taco
+
+= new-york-pizza | How pizza came by the slice | new-york-slice | lombardis | italian/new-york-ny | italian, italian/new-york-ny, neapolitan, neapolitan/* | New York pizza, Pizza, Lombardi's
+- | - | - | The New York slice began because a whole pie cost too much. | new-york-slice | a slice from Joe's Pizza, 2021 | New York-style pizza
+Before 1900 | Naples, Italy | It was already Naples' street food | People from Naples knew pizza long before they left for America. | neapolitan-pizza | a Neapolitan pizza | New York-style pizza
+1897 | Little Italy, New York | Then Gennaro Lombardi came over | He was a pizza maker from Naples. In New York, he opened a grocery store first. | mulberry-street-1900 | Mulberry Street in Little Italy, around 1900 | New York-style pizza
+1905 | Little Italy, New York | Soon he was selling pizza | Lombardi's is often called the first pizzeria in the US. One historian doubts it. | lombardis | Lombardi's, 2013 | New York-style pizza
+Early 1900s | New York | But a whole pie cost too much | So people bought the piece they could afford. It came wrapped in paper and tied with string. | slices-to-go | slices on paper plates, 2013 | New York-style pizza
+
+= detroit-pizza | Why Detroit pizza is square | detroit-pizza | buddys | city/detroit-mi | sicilian, sicilian/metro-detroit-mi, city/detroit-mi | Detroit pizza, Detroit-style pizza, Buddy's
+- | - | - | It has Sicily to thank for the crust, and car factories for the shape. | detroit-pizza | a corner piece | Detroit-style pizza
+1946 | Detroit | A bar started selling pizza | Buddy's was a former speakeasy run by Gus and Anna Guerra. | buddys | the original Buddy's, 2007 | Detroit-style pizza
+1946 | Detroit | The dough came from Sicily | It was thick and airy. The recipe came from Anna's mother, or from a Sicilian woman who worked there. | sfincione | sfincione, Sicily's thick pizza | Detroit-style pizza
+1946 | Detroit | But they needed a better pan | Regular pans didn't suit the crust. So they used blue steel trays made for auto factories, which held small parts and scraps. | detroit-pan | a homemade one in its pan | Detroit-style pizza
+Today | Detroit | And that's why it's square | The trays were rectangles, so the pizza was too. The edges come out dark and crisp. | buddys-box | a pizza from the original Buddy's, 2007 | Detroit-style pizza
+
+= greek-pizza | Why New England pizza is often Greek | greek-pizza | new-london-1984 | greek/metro-boston-ma | greek, greek/metro-boston-ma, city/hartford-ct | Greek pizza, Pizza house
+- | - | - | The name isn't about olives or feta. It's about who made it. | greek-pizza | a Greek-style pizza | Greek pizza
+Before 1955 | Albania to Connecticut | A Greek cook came to New London | Costas Kitsatis was a Greek from Albania. People called him Charlie. | new-london-1984 | New London, Connecticut, 1984 | Greek pizza
+1955 | New London, Connecticut | He wanted to save time | Stretching dough for every order was slow. So he pressed a day's worth into small pans each morning. | pizza-in-pan | a homemade pizza baked in a pan | Greek pizza
+1955 | New London, Connecticut | The pan changed the crust | It baked up soft and light, and crisp on the bottom from the oil. | pan-pizza | a pan pizza | Greek pizza
+Today | New England | Now it's all over New England | Look for a place called a "pizza house". That's often the giveaway. | house-of-pizza | Lexington House of Pizza in Massachusetts, 2010 | Greek pizza
+
+= indian-pizza | How curry got onto pizza | indian-pizza | queens-1980s | indian/metro-san-francisco-ca | indian, indian/metro-san-francisco-ca, city/san-francisco-ca | Indian pizza, Zante
+- | - | - | It took an Indian cook, a New York slice shop and an Italian restaurant with a Greek name. | indian-pizza | an Indian-style pizza | https://www.vice.com/en/article/meet-the-godfather-of-indian-pizza/
+Early 1980s | Queens, New York | He learned pizza first | Dalvinder Multani came from India and made dough at a slice shop. Everyone calls him Tony. | queens-1980s | Jackson Heights, Queens, 1980s | https://racketmn.com/south-asian-pizza-finds-its-utopian-vision-in-the-twin-cities-suburbs; https://munchies.vice.com/articles/meet-the-godfather-of-indian-pizza
+1986 | San Francisco | Then he bought his own place | It was an Italian restaurant called Zante, after a Greek island. Tony kept the name. | san-francisco | San Francisco today | https://munchies.vice.com/articles/meet-the-godfather-of-indian-pizza
+Soon after | San Francisco | He was only feeding his staff | He started putting Indian food on pizza for the people who worked there. | tandoori-chicken | tandoori chicken | https://munchies.vice.com/articles/meet-the-godfather-of-indian-pizza
+Today | Across the US | Now other cities have it too | Curry took the place of tomato sauce, with tandoori chicken or spinach on top. | indian-pizza-slice | a slice of Indian-style pizza | https://tastecooking.com/?p=129023; https://racketmn.com/south-asian-pizza-finds-its-utopian-vision-in-the-twin-cities-suburbs
+
+= cheesesteak | How the cheesesteak got its cheese | cheesesteak | pats-steaks | italian-american/philadelphia-pa | italian-american, italian-american/philadelphia-pa, italian-american/metro-philadelphia-pa, city/philadelphia-pa | cheesesteak, Philly cheesesteak, Pat's
+- | - | - | For about 20 years, it didn't have any. | cheesesteak | a cheesesteak | Cheesesteak
+Early 1930s | South Philadelphia | Two brothers sold hot dogs | Pat and Harry Olivieri had a stand by the Italian Market. | italian-market | the Italian Market, 2009 | Cheesesteak
+One day | South Philadelphia | Then they tried steak | They chopped it up with onions and put it on an Italian roll. People wanted that instead. | pats-steaks | Pat's, the brothers' shop, 2023 | Cheesesteak
+1951 | Philadelphia | A manager added the cheese | His name was Joe Lorenza, and he used American. Some people say it was provolone. | cheesesteaks | cheesesteaks with cheese | Cheesesteak
+Late 1950s | South Philadelphia | Then came the Whiz | Many customers kept kosher, so cheese couldn't touch the grill. Cheez Whiz went on at the end. | cheesesteak-whiz | one with Cheez Whiz, 2022 | Cheesesteak
+
+= hard-taco | How the taco got a hard shell | hard-taco | san-bernardino | mexican/metro-los-angeles-ca | mexican, mexican/metro-los-angeles-ca, tex-mex | hard taco, Hard-shell taco, Taco Bell, Crispy taco
+- | - | - | Taco Bell made it famous. Mexican cooks were frying them long before. | hard-taco | a hard-shell taco | Hard taco
+By the early 1900s | The Southwest | Mexican American families had them | They folded tortillas and fried them until they were crisp. | tacos-dorados | tacos dorados, the Mexican way | Hard taco
+1947 | New York | Then someone built a machine for it | Juvencio Maldonado, a restaurant owner from Oaxaca, applied for a patent on a way to fry the shells. | taco-plate | fried taco shells, filled | Hard taco
+1950s | San Bernardino, California | Across the street, a man took notes | Lucia and Salvador Rodriguez sold crispy tacos. Glen Bell started selling a simpler version nearby. | san-bernardino | old Route 66 in San Bernardino | Hard taco
+1962 | California | He named the next place after himself | It was called Taco Bell. That's how the hard shell spread across the country. | taco-bell | a Taco Bell in North Carolina | Hard taco
+
+= hibachi | How hibachi became a show | Teppanyaki | benihana-dinner | japanese-american/seattle-wa | japanese-american, japanese-american/*, japanese | hibachi, Benihana, Teppanyaki, Rocky Aoki
+- | - | - | The knife tricks and the jokes weren't an old Japanese custom. A wrestler thought they'd sell steak to Americans. | dish | a grill at Benihana | Benihana
+1940s | Tokyo | It started with a coffee shop | Rocky Aoki's father ran it, and he called it Benihana. Later he opened a steak grill across the street. | tokyo-train-1951 | a Tokyo subway train, 1951 | Benihana
+Early 1960s | New York | Rocky sold ice cream in Harlem | He was a champion wrestler in his twenties. He saved $10,000 driving the truck. | harlem-1969 | East Harlem, 1969 | Benihana
+1964 | New York | Then he opened his own Benihana | The chef cooked in front of you, told jokes and showed off with his knives. | benihana-dinner | dinner at a Benihana in Austin, Texas | Benihana
+1965 | New York | At first, hardly anyone came | Then a newspaper gave it a rave review. Soon the Beatles and Muhammad Ali were eating there. | benihana-new-york | Benihana in Manhattan | Benihana
+Today | Across the US | Now every city has one | Benihana grew into a chain, and plenty of others copied the show. | hibachi-chef | a chef at the grill, 2005 | Benihana
+
+= sriracha | Why the hot sauce has a rooster on it | sriracha-bottle | huy-fong-banner | vietnamese/metro-los-angeles-ca | vietnamese, vietnamese/metro-los-angeles-ca, vietnamese/westminster-ca | sriracha, Huy Fong, David Tran, Rooster sauce
+- | - | - | The man who made it was born in the Year of the Rooster. The company is named after a ship. | huy-fong-banner | the rooster logo, 2014 | Huy Fong Foods
+1979 | From Vietnam | David Tran left on a freighter | He was ethnic Chinese and had made hot sauce with his family. The ship was called the Huey Fong, and he reached Boston as a refugee. | refugee-boat-1979 | Vietnamese refugees at sea, around 1979 | Huy Fong Foods
+1980 | Los Angeles | Then he moved for the peppers | A relative told him LA had fresh red ones. Within a month, he'd started a company named after the ship. | red-jalapenos | ripe red jalapeños | Huy Fong Foods
+1980 | Los Angeles | He sold it out of a van | Asian restaurants were his first customers. He made $2,300 the first month. | sriracha-factory | the factory, 2014 | Huy Fong Foods
+Today | Across the US | And he never bought an ad | People just told each other. By 2022 it was bringing in more than $150 million a year. | huy-fong | the company's home in Irwindale, California, 2014 | Huy Fong Foods
+
+= orange-chicken | How orange chicken came from Hawaii | Orange chicken | panda-ala-moana | chinese-american/metro-los-angeles-ca | chinese-american, chinese-american/metro-los-angeles-ca, city/honolulu-hi | orange chicken, Panda Express, Andy Kao
+- | - | - | It wasn't invented in China, or even in California. It started at a mall in Honolulu. | dish | orange chicken | Orange chicken
+Long before | Hunan, China | There was a dish a bit like it | Cooks in Hunan make chicken with dried orange peel. It isn't very sweet. | tangerine-peel | dried peel from mandarin oranges | Orange chicken
+1987 | Honolulu | Then Panda Express came to Hawaii | It opened in the Ala Moana mall. It was the chain's first place outside California. | panda-ala-moana | Panda Express at Ala Moana | Orange chicken
+1987 | Honolulu | Its chef wanted something new | Andy Kao fried the chicken and made the sauce sweet for American tastes. Hawaii's own fried chicken may have given him ideas. | panda-counter | the counter at a Panda Express in San Mateo | Orange chicken
+Today | Across the US | And it took over the menu | Panda Express now sells more than 100 million pounds of it a year. | panda-express | a Panda Express, 2024 | Orange chicken
+
+= muffuletta | How the muffuletta became a sandwich | muffuletta | central-grocery | city/new-orleans-la | sicilian, italian-american, city/new-orleans-la | muffuletta, Central Grocery
+- | - | - | Its name was the bread's name first. The filling used to come on the side. | muffuletta | a muffuletta in New Orleans, 2018 | Muffuletta
+Around 1900 | New Orleans | Sicilians filled the French Quarter | So many lived there that people called it Little Palermo. | french-quarter-1900s | a French Quarter corner, early 1900s | https://64parishes.org/?p=37186
+Early 1900s | The French Market | Farmers came in for lunch | They sold produce at the market, then bought meat, cheese, olive salad and bread at a grocery nearby. | french-market-1936 | the French Market, 1936 | https://64parishes.org/?p=37186
+Early 1900s | New Orleans | But it was hard to eat | They ate it all separately, standing up or with it balanced on their laps. | olive-salad | olive salad | https://neworleanshistorical.org/items/show/505
+Around 1906 | Central Grocery | So the grocer put it together | Salvatore Lupo, from Sicily, cut the round loaf and piled everything inside. Another grocery says it did this first. | central-grocery | Central Grocery, 2017 | Muffuletta; https://barrypopik.com/blog/muffuletta_muffaletta_mufalatta_muff_sandwich
+
+= jibarito | Why this Chicago sandwich has no bread | jibarito | humboldt-park | puerto-rican/metro-chicago-il | puerto-rican, puerto-rican/metro-chicago-il, city/chicago-il | jibarito, Borinquen
+- | - | - | It uses two flat, fried plantains. The idea came from a newspaper. | jibarito | a jibarito | Jibarito
+1990s | Humboldt Park, Chicago | A restaurant owner was reading | Juan Figueroa ran Borinquen, a Puerto Rican restaurant. In a paper from the island, he saw a sandwich made with plantains. | humboldt-park | the Puerto Rican flag over Division Street, 2010 | https://www.wttw.com/node/31540
+1991 | Aguada, Puerto Rico | It came from a small town | A place there called Plátano Loco had been selling them. | aguada | a monument in Aguada | Jibarito; https://tastingtable.com/stories/the-jibarito-sandwich-oddly-has-origins-in-chicago
+1996 | Humboldt Park, Chicago | So he made his own | His had steak, cheese, lettuce, tomato and garlic mayo. He named it jibarito, or little country guy. | frying-plantains | plantains in the pan | https://www.wttw.com/node/31540
+Today | Chicago | Now it's a Chicago classic | You'll find it at Puerto Rican restaurants all over the city. | paseo-boricua | Humboldt Park, 2015 | https://thetakeout.com/recipe-jibarito-chicago-puerto-rican-sandwich-1830588605
+
+= rice-a-roni | Who really made the San Francisco treat | rice-with-pasta | cable-car-postcard | city/san-francisco-ca | armenian, armenian/*, italian-american, city/san-francisco-ca | Rice-A-Roni, Armenian pilaf, Captanian
+- | - | - | It came from a rented room, where an Armenian widow taught a young bride to cook. | rice-with-pasta | rice cooked with bits of pasta | https://www.npr.org/2008/07/31/93067862/birth-of-rice-a-roni-the-armenian-italian-treat
+1915 | Turkey to Syria | Pailadzo Captanian survived a genocide | Her husband was killed. She was forced to march through the desert while pregnant, and later made it to America. | armenian-refugees-1915 | a drawing of Armenian refugees, 1915 | https://en.wikipedia.org/wiki/Pailadzou_Captanian
+1946 | San Francisco | Years later, she rented out a room | Lois DeDomenico moved in with her husband Tom. She was 18, pregnant and not much of a cook. | montgomery-street | San Francisco, 1930s or 40s | https://www.wusf.org/2008-07-31/birth-of-rice-a-roni-the-armenian-italian-treat
+1946 | San Francisco | So they cooked together | Mrs. Captanian taught her Armenian pilaf: rice with tiny bits of pasta. Tom's Italian family owned a pasta factory. | armenian-pilaf | Armenian pilaf with a crisp crust | https://www.kqed.org/news/11816328/birth-of-rice-a-roni-the-armenian-italian-treat
+1958 | San Francisco | Then the family put it in a box | Tom's brother looked at the pilaf on his plate and said it would be great in a box. They added soup mix and named it Rice-A-Roni. | cable-car-postcard | an old San Francisco postcard | Rice-A-Roni; https://kitchensisters.org/?p=9876
+
+= fajitas | How ranch scraps became fajitas | Fajita | goliad | tex-mex/metro-austin-tx | tex-mex, tex-mex/* | fajitas, Fajita, Skirt steak
+- | - | - | That sizzling platter started with a cut of beef nobody else wanted. | dish | a fajita platter | Fajita
+1930s | South and West Texas | Cowboys got the leftover cuts | On cattle roundups, Mexican ranch hands were given scraps such as skirt steak. | goliad | an old mission in Goliad, Texas | Fajita
+1930s | South and West Texas | They made it taste good | They grilled it and ate it in tortillas. The name comes from faja, a strip or belt. | grilled-steak | grilled skirt steak | Fajita
+1969 | Kyle, Texas | Then a butcher sold it at a fair | Sonny Falcón ran what may be the first fajita stand, at a Mexican Independence Day party. | kyle | downtown Kyle, Texas | Fajita
+After 1969 | Texas | Restaurants made it sizzle | Otilia Garza served fajitas on a hot iron plate in Pharr. Then places like Ninfa's in Houston made them famous. | ninfas | Ninfa's in Houston | Fajita
+
+= plate-lunch | How Hawaii's plate lunch came together | Plate lunch | plantation-monument | hawaiian/honolulu-hi | hawaiian, hawaiian/*, japanese/honolulu-hi | plate lunch, L&L, Mixed plate
+- | - | - | Two scoops of rice, macaroni salad and a main. Several countries are on that plate. | dish | a mixed plate at Rainbow Drive-In | Plate lunch
+1880s | Hawaii | Plantations needed workers | People came from China, Japan, Portugal and the Philippines to cut sugarcane and pick fruit. | plantation-monument | a monument to plantation workers on Kauai | Plate lunch
+1880s | Hawaii | They brought lunch to the fields | It was mostly leftover rice with whatever meat they had. It may have grown out of the Japanese bento. | bento | a bento | Plate lunch
+Later | Hawaii | Then lunch came on wheels | As plantations closed, wagons sold the same kind of meal to construction crews. Macaroni salad joined the plate. | curry-plate | rice, macaroni salad and curry | Plate lunch
+1999 | California | And it crossed the ocean | Hawaii's L&L Drive-Inn opened in California. It took the name L&L Hawaiian Barbecue, so mainlanders would know what it was. | ll-barbecue | an L&L Hawaiian Barbecue | Plate lunch
+
+= yakamein | How a Chinese noodle soup became Old Sober | yakamein | second-line | city/new-orleans-la | chinese-american, soul-food, cajun-and-creole, city/new-orleans-la | yakamein, Yaka mein, Old Sober, Linda Green
+- | - | - | It's beef noodle soup with a boiled egg. In New Orleans, it's what you eat after a long night. | yakamein | a bowl of yakamein, 2012 | Yaka mein
+Early 1900s | Across the US | It was on Chinese menus first | Chinese restaurants all over the country sold a noodle soup called yaka mein. | chop-suey-chicago | a Chinese restaurant sign in Chicago | https://www.americastestkitchen.com/articles/5053-visiting-new-orleans-seek-out-yakamein-the-soul-food-chinese-noodle-soup-mash-up
+By 1945 | New Orleans | The city had its own Chinatown | Black customers ate there too. One historian thinks that's how the soup got to Black kitchens. | picayune-1912 | a 1912 newspaper page about Chinese children in New Orleans | https://www.americastestkitchen.com/articles/5053-visiting-new-orleans-seek-out-yakamein-the-soul-food-chinese-noodle-soup-mash-up; Yaka mein
+1950s | New Orleans | Others tell it differently | They say Black soldiers brought it home from Korea. But it was already on a menu here in 1945. | korea-1950 | US soldiers eating lunch in Korea, 1950 | https://www.southernfoodways.org/?p=25350; Yaka mein
+Since 2005 | New Orleans | Then Miss Linda took it to the streets | Linda Green learned it from her mother. After Hurricane Katrina, she sold it at parades and became the Yakamein Lady. | second-line | food at a New Orleans parade, 2015 | https://tastecooking.com/?p=122840; https://edibleneworleans.ediblecommunities.com/eat/ya-ka-mein-old-sober

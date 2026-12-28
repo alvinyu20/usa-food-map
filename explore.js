@@ -290,7 +290,7 @@ function storyPage() {
   const t = focus && lib.trails.find((x) => x.id === focus);
   if (!t) return `${quiet("Stories")}${timeline.html()}
     <h2 class="why-came">Born in the US</h2><p class="why-say">Foods that immigrants invented or changed after they got here.</p>
-    <div class="trails journeys">${lib.journeys.slice(0, phone.matches ? 4 : 10).map((j) => `<a href="#stories/${j.id}" data-journey="${j.id}"><img class="photo" src="img/journeys/${j.cover}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/${j.plate}.webp" alt="" loading="lazy"><div><h3>${esc(j.name)}</h3></div></a>`).join("")}</div><a class="more" href="#stories/born">See all ${lib.journeys.length + lib.born.length}</a>
+    <div class="trails journeys">${lib.journeys.slice(0, phone.matches ? 4 : 10).map((j) => `<a href="#stories/${j.id}" data-journey="${j.id}"><img class="photo" src="img/journeys/${j.cover}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/${j.plate}.webp" alt="" loading="lazy"><div><h3>${esc(j.name)}</h3></div></a>`).join("")}</div><a class="more" href="#stories/born">See all ${lib.journeys.length}</a>
     <h2 class="why-came">Why people came</h2>
     <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}"><img class="photo" src="img/cities/${x.cover.photo}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/plates/${dish(x.cover.c)}.webp" alt="" loading="lazy"><div><h3>${esc(x.name)}</h3><small>${esc(x.cover.food)} in ${esc(x.cover.name)}</small></div></a>`).join("")}</div>`;
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
@@ -299,10 +299,12 @@ function storyPage() {
     <div class="stops">${varied(long ? t.stops.slice(0, 10) : t.stops, (s, img) => stopCard(s, img, t.id))}</div>${long ? `<button class="more" data-more="${t.id}">Show all ${t.stops.length}</button>` : ""}
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }
-const bornPage = () => `<div class="page-head"><h1>Born in the US</h1></div>
-  <div class="tiles born-all">${lib.journeys.map((j) => `<a class="tile" href="#stories/${j.id}" data-journey="${j.id}"><span class="dish"><img src="img/${j.plate}.webp" alt="" loading="lazy"></span><b>${esc(j.food)}</b></a>`).join("")}</div>
-  <h2 class="why-came">More foods</h2>
-  <div class="stops born">${lib.born.map((b) => `<article class="book" id="born-${b.id}">${plate(b.img)}<div><b>${esc(b.name)}<i>${esc(b.when)}</i></b><p>${esc(b.text)}${checked(b.source)}</p>${b.claim ? `<p class="claim"><strong>${b.claim.startsWith("Myth: ") ? "Myth" : "Disputed"}</strong> ${esc(b.claim.replace("Myth: ", ""))}</p>` : ""}<a class="to-map" href="#${b.c}/${b.at}">${PIN}<span>${esc(explorer.byId.get(b.c).short)} food in ${esc(b.place)}</span><em style="${ink(b.score)}">${b.score}</em></a></div></article>`).join("")}</div>`;
+const bornPage = () => {
+  const groups = [];
+  for (const j of lib.journeys) (groups[j.group] ||= []).push(j);
+  return `<div class="page-head"><h1>Born in the US</h1><p>Grouped by where each story began.</p></div>${groups.map((g) => `
+  <h2 class="why-came">${esc(g[0].began)}</h2><div class="tiles born-all">${g.map((j) => `<a class="tile" href="#stories/${j.id}" data-journey="${j.id}"><span class="dish"><img src="img/${j.plate}.webp" alt="" loading="lazy"></span><b>${esc(j.food)}</b></a>`).join("")}</div>`).join("")}`;
+};
 const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `<h2>${esc(head)}</h2>` : ""}${more}<div class="${kind}">${tiles.join("")}</div></section>`;
 
 /* The trail and, for a cuisine, its other sides */
@@ -328,12 +330,6 @@ function draw() {
   document.querySelector(".states [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });  // the picked state may be far along the row
 }
 
-/* A food tapped on the Stories page opens the full list at that food */
-function land() {
-  const at = focus === "born" && state && document.getElementById(`born-${state}`);
-  if (at) { at.scrollIntoView({ block: "center" }); at.classList.add("here"); setTimeout(() => at.classList.remove("here"), 1800); }
-}
-
 const wantCities = () => (atlas.list ? Promise.resolve() : atlas.load().then(draw)).catch(() => { if (tab === "cities") $("#results").innerHTML = `<p class="none">The cities couldn't load. Refresh the page to try again.</p>`; });
 
 export const explorer = {
@@ -356,7 +352,7 @@ export const explorer = {
     const kind = by === "dishes" && all.families.find((f) => f.id === sub)?.id;
     focus = part || kind || (top && nested(this.byId.get(top)) ? top : null) || null;
     if (turned) tab = next;
-    const wanted = part ? (part === "born" ? sub : EXTRA[part] ? null : sub?.toUpperCase()) || null : null, moved = wanted !== state;
+    const wanted = part ? (EXTRA[part] ? null : sub?.toUpperCase()) || null : null, moved = wanted !== state;
     state = wanted;
     document.title = EXTRA[part] ? `${EXTRA[part]}, USA World Food Map` : part && next === "stories" ? `${storyName(part)}, USA World Food Map` : next === "cities" ? "Food in US cities" : next === "stories" ? "How the food got here" : `${kind ? all.families.find((f) => f.id === kind).name : by ? `Cuisines ${WAYS[by].toLowerCase()}` : "Cuisines"}, USA World Food Map`;
     if (turned || focus !== before || part || moved || turnedTo || sorted) {
@@ -367,8 +363,7 @@ export const explorer = {
     }
     if (!focus) track({ url: way === "taste" ? tasteLink() : `#${tab}${way && `/${way}`}`, label: way ? WAYS[way] : { cuisines: "Cuisines", cities: "Cities", stories: "Stories" }[tab] }, true);
     if (tab === "cities") wantCities();
-    if (tab === "stories" && !lib.trails) lib.loadTrails().then(() => { draw(); land(); }, () => { $("#results").innerHTML = `<p class="none">The stories couldn't load. Refresh the page to try again.</p>`; });
-    land();
+    if (tab === "stories" && !lib.trails) lib.loadTrails().then(draw, () => { $("#results").innerHTML = `<p class="none">The stories couldn't load. Refresh the page to try again.</p>`; });
     // Coming back from a guide lands on that cuisine, not at the top
     const at = c && document.getElementById(`at-${id}`);
     if (at && id !== focus) { at.scrollIntoView({ block: "center" }); at.classList.add("here"); setTimeout(() => at.classList.remove("here"), 1800); }
