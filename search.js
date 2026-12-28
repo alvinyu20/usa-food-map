@@ -36,7 +36,7 @@ let gathered = null;
 const pages = () => (gathered ||= [
   ...lib.all.families.map((f) => ({ to: `#cuisines/dishes/${f.id}`, img: f.img, name: f.name, sub: "Every kind, by part of the world", words: f.name.split(/ and | food/).filter(Boolean) })),
   ...Object.entries({ Spicy: "sichuan", Mild: "cantonese-and-hong-kong", Sour: "greek", Sweet: "thai", Umami: "korean", Rich: "french", Fragrant: "indian" }).map(([t, c]) => ({ img: lib.byId.get(c).img, to: `#cuisines/taste/${t.toLowerCase()}`, name: `${t} cuisines`, sub: "Pick more tastes to narrow it down", words: [t] })),
-  ...lib.all.journeys.map((j) => ({ img: lib.byId.get(j.links[0]).img, to: `#stories/${j.id}`, name: j.name, sub: "Follow the journey", words: j.words })),
+  ...lib.all.journeys.map((j) => ({ img: lib.byId.get(j.links[0]).img, to: `#stories/${j.id}`, name: j.name, sub: "The story, step by step", words: j.words })),
   { img: lib.byId.get("bosnian").img, to: "#cities/only", name: "Only here", sub: "Cuisines found in only one or two places", words: ["Only here", "Rare"] },
   { img: lib.byId.get("venezuelan").img, to: "#cities/rising", name: "Rising scenes", sub: "Where communities are growing fastest", words: ["Rising scenes", "Growing"] },
   { img: lib.byId.get("thai").img, to: "#cities/uneven", name: "Small community, big scene", sub: "More restaurants than you'd expect", words: ["Small community, big scene"] },

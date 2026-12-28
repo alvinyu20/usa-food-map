@@ -570,11 +570,12 @@ def journeys():
                 assert k == "city" and any(x["id"] == a for x in read("data/cities.json")) or k in INDEX and (a in ("", "*") or any(x["id"] == a for m in [read(f"data/map/{k}.json")] for x in m["hubs"] + m["metros"])), f"{name}: no page {k}/{a}"
             out.append({"id": i.lstrip("= "), "name": name, "dish": dish, "cover": cover, "to": to, "c": c, "place": h["name"], "links": links.split(", "), "words": words.split(", "), "steps": []})
         else:
-            when, where, text, photo, shows, source = parts
+            when, where, title, text, photo, shows, source = ("" if x == "-" else x for x in parts)
             photo, _, focus = photo.partition("@")
+            where = re.sub(r"^(The|Across|Around|From)\b", lambda m: m[0].lower(), where)  # it follows the year
             photo = out[-1]["dish"] if photo == "dish" else f"journeys/{photo}"
             assert (ROOT / f"img/{photo}.webp").exists() and photo.split("/")[1] in {*photos, *(p.get("img") for p in PHOTOS.values())}, f"no journey photo called {photo}"
-            out[-1]["steps"].append({"when": when, "where": where, "text": text, "pic": photo, "shows": shows, **({"focus": focus} if focus else {}), "sources": source.split("; ")})
+            out[-1]["steps"].append({"when": ", ".join(x for x in (when, where) if x), "title": title, "text": text, "pic": photo, "shows": shows, **({"focus": focus} if focus else {}), "sources": source.split("; ")})
     return out
 
 

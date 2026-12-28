@@ -1,108 +1,148 @@
-# One food's trip, a few taps long: foods that were invented or changed in the US. Shown on the Stories page under "Follow a journey". Code is in journey.js.
+# One food's story, a few taps long: foods that were invented or changed in the US. Shown on the Stories page under "Born in the US". Code is in journey.js.
 # = id | title | dish photo (a name in data/pages/photos.json, or a journey photo) | cover photo | where the last step leads: cuisine/area or city/id | where to link it from: cuisine/area, cuisine/* for everywhere, city/id, or a cuisine alone for its food guide | words people search for, the first one names the journey
-# when | where | what happened, in one or two short sentences | photo: a journey photo (data/pages/journey-photos.json), or "dish"; add @left or @top and so on to choose which part stays in view | what the photo shows | where it was checked, as in data/stories.txt; split several with "; "
+# when | where | what happened, as a headline | one or two short sentences | photo: a journey photo (data/pages/journey-photos.json), or "dish"; add @20% to choose which part stays in view | what the photo shows | where it was checked, as in data/stories.txt; split several with "; "
+# The first step has dashes for when, where and headline: it shows the title and says why the story is worth hearing.
+# How to write one: the headlines alone should tell the story. Each step picks up from the one before (then, but, so). Introduce a person in the step where they first do something.
 
 = fortune-cookie | How the fortune cookie became Chinese | Fortune cookie | tea-garden-1900 | chinese-american/metro-san-francisco-ca | chinese-american, chinese-american/metro-san-francisco-ca | fortune cookie, Fortune cookies, Benkyodo
-1878 | Japan | A print shows a man grilling crackers with fortunes tucked inside. Bakers by a shrine in Kyoto still make them. | fortune-1878 | The 1878 print | https://www.smithsonianmag.com/legacy_blog/cracking-open-the-history-of-fortune-cookies/
-Early 1900s | San Francisco | Makoto Hagiwara serves them with tea in the garden he runs in Golden Gate Park. | tea-garden-1900 | The Japanese Tea Garden, 1900 | https://kqed.org/news/11742748/unwrapping-the-california-origins-of-the-fortune-cookie
-Before 1942 | San Francisco | He can't make enough by hand, so a Japantown bakery called Benkyodo takes over. | japantown-sf-1942 | A home in Japantown, 1942 | https://kqed.org/news/11742748/unwrapping-the-california-origins-of-the-fortune-cookie; https://apa.si.edu/now/?p=2104
-1942 | California | The US forces Japanese Americans into camps. Their bakeries shut. | boarding-up-1942 | Boarding up a store in San Francisco, 1942 | https://www.history.com/articles/fortune-cookies-invented-chinese-japanese
-1940s | Chinatown | Chinese American bakers fill the gap just as Chinese food takes off. | chinatown-sf-1954 | San Francisco's Chinatown, 1954 | https://www.history.com/articles/fortune-cookies-invented-chinese-japanese; https://www.smithsonianmag.com/legacy_blog/cracking-open-the-history-of-fortune-cookies/
-Today | Across the US | It comes with the check at Chinese restaurants all over the country. | fortune-cookie | One from Panda Express | Fortune cookie
+- | - | - | It comes with the check at Chinese restaurants all over the country. But it isn't from China. | fortune-cookie | One from Panda Express | Fortune cookie
+1878 | Japan | Japan had them first | This print shows a man grilling crackers with fortunes tucked inside, decades before America had any. | fortune-1878 | the 1878 print | https://www.smithsonianmag.com/legacy_blog/cracking-open-the-history-of-fortune-cookies/
+Early 1900s | San Francisco | A Japanese garden served them here | Makoto Hagiwara ran the tea garden in Golden Gate Park. His guests got the cookies with their tea. Bakers in Los Angeles claim them too. | tea-garden-1900 | the tea garden, 1900 | https://kqed.org/news/11742748/unwrapping-the-california-origins-of-the-fortune-cookie
+Before 1942 | San Francisco | Soon he couldn't keep up | He was making them by hand. So a Japanese bakery across town, Benkyodo, took over the job. | japantown-sf-1942 | a home in Japantown, 1942 | https://kqed.org/news/11742748/unwrapping-the-california-origins-of-the-fortune-cookie; https://apa.si.edu/now/?p=2104
+1942 | California | Then the bakers were taken away | The US forced Japanese Americans into camps during the war. Their bakeries shut. | boarding-up-1942 | boarding up a store in San Francisco, 1942 | https://www.history.com/articles/fortune-cookies-invented-chinese-japanese
+1940s | Chinatown | Chinese bakers filled the gap | Chinese food was taking off, and Chinese American bakers started making the cookies. That's why we think they're Chinese. | chinatown-sf-1954 | San Francisco's Chinatown, 1954 | https://www.history.com/articles/fortune-cookies-invented-chinese-japanese; https://www.smithsonianmag.com/legacy_blog/cracking-open-the-history-of-fortune-cookies/
 
 = crawfish | How crawfish got its garlic butter | Crayfish as food | refugee-boats-1975 | viet-cajun/houston-tx | viet-cajun, viet-cajun/*, vietnamese/westminster-ca, vietnamese/houston-tx, vietnamese/metro-houston-tx | crawfish, Saigon, Viet-Cajun, Little Saigon, Vietnamese refugees
-1975 | Saigon | The city falls. About 125,000 people leave for the US. | refugee-boat-1975 | Refugees leaving by boat, April 1975 | Vietnamese Americans
-1975 | Camp Pendleton, California | About 50,000 of them pass through tents and huts on a Marine base. | refugee-boats-1975 | Boats reaching the US fleet, April 1975 | https://www.kpbs.org/news/military/2010/04/29/camp-pendletons-tent-city-housed-50000-vietnamese
-After 1975 | Westminster, California | Many settle nearby and build Little Saigon. | bolsa-avenue | A shopping center on Bolsa Avenue, 2015 | Little Saigon, Orange County
-Late 1970s | The Gulf Coast | Others come here to fish and shrimp. They meet the Cajun crawfish boil. | biloxi-fisherman | A Vietnamese fisherman, left, in Biloxi, 2006 | https://dallasnews.com/food/2018/05/02/viet-cajun-restaurants-boil-up-as-d-fws-hottest-melting-pot-trend; Cajun cuisine
-Early 2000s | Houston | Vietnamese cooks toss the crawfish in garlic and butter. | dish | Crawfish | https://www.houstoniamag.com/eat-and-drink/dining-out/best-vietnamese-cajun-crawfish-houston/
+- | - | - | A crawfish boil is Cajun. The garlic butter came from Vietnamese refugees. | dish | boiled crawfish | https://www.houstoniamag.com/eat-and-drink/dining-out/best-vietnamese-cajun-crawfish-houston/
+1975 | Saigon | It starts with the end of a war | Saigon fell, and about 125,000 Vietnamese people left for the US. | refugee-boat-1975 | refugees leaving by boat, April 1975 | Vietnamese Americans
+1975 | Camp Pendleton, California | Many landed in a tent city | About 50,000 of them passed through this Marine base. Lots of them stayed in California. | camp-pendleton-1975 | the camp for refugees, 1975 | https://www.kpbs.org/news/military/2010/04/29/camp-pendletons-tent-city-housed-50000-vietnamese; Little Saigon, Orange County
+Late 1970s | The Gulf Coast | Others went south to fish | They worked the Gulf's shrimp and fishing boats. That's where they met the Cajun crawfish boil. | biloxi-fisherman | a Vietnamese fisherman, left, in Biloxi, 2006 | https://dallasnews.com/food/2018/05/02/viet-cajun-restaurants-boil-up-as-d-fws-hottest-melting-pot-trend; Cajun cuisine
+Early 2000s | Houston | Then they gave it their own twist | Vietnamese cooks in Houston tossed the boiled crawfish in garlic and butter. Now it has a name: Viet-Cajun. | bolsa-avenue | Little Saigon in California, which has it too | https://www.houstoniamag.com/eat-and-drink/dining-out/best-vietnamese-cajun-crawfish-houston/
 
 = general-tsos | How General Tso's got sweet | General Tso's chicken | new-york-taxis-1973 | chinese-american/metro-new-york-ny | chinese-american, hunan, chinese-american/metro-new-york-ny, chinese-american/bronx-ny, chinese-american/brooklyn-ny, chinese-american/flushing-ny | General Tso's, Takeout
-1950s | Taipei, Taiwan | Peng Chang-kuei, a chef from Hunan, names a new chicken dish after a general from home. It isn't sweet. | old-taipei | A street corner in old Taipei | https://www.npr.org/2007/02/28/7639868/the-strange-tale-of-general-tsos-chicken; General Tso's chicken
-1972 | New York | T.T. Wang found the dish on a trip to Taipei. He puts it on his new menu, crisper and sweet. | new-york-taxis-1973 | New York, 1973 | https://www.chinadaily.com.cn/a/201612/08/WS5a2b6d7da310eefe3e9a00b8.html; https://www.tastingtable.com/1913509/general-tso-popular-chinese-dish-america
-1973 | New York | Peng opens his own restaurant. He's furious to find the sweet version already in town. | sixth-avenue-1973 | Sixth Avenue, 1973 | https://www.chinadaily.com.cn/a/201612/08/WS5a2b6d7da310eefe3e9a00b8.html
-1990 | Changsha, Hunan | Peng takes the dish home at last. People there find it too sweet. | changsha | Taiping Street in Changsha, 2022 | https://www.npr.org/2007/02/28/7639868/the-strange-tale-of-general-tsos-chicken; https://www.mentalfloss.com/article/28421/who-was-general-tso-and-why-are-we-eating-his-chicken
-Today | Across the US | The sweet, crisp one is the General Tso's most Americans know. | dish | General Tso's chicken | https://www.smithsonianmag.com/smart-news/general-tsos-chicken-got-its-start-fine-dining-180956795/
+- | - | - | General Tso was a real general from Hunan, in China. He died long before anyone cooked this. | dish | General Tso's chicken | https://www.mentalfloss.com/article/28421/who-was-general-tso-and-why-are-we-eating-his-chicken
+1950s | Taipei, Taiwan | A chef named a dish after him | Peng Chang-kuei was from Hunan too. His new chicken dish honored the general, and it wasn't sweet. | old-taipei | a street corner in old Taipei | https://www.npr.org/2007/02/28/7639868/the-strange-tale-of-general-tsos-chicken; General Tso's chicken
+1972 | New York | Another chef made it sweet | T.T. Wang tried Peng's chicken on a trip to Taipei. Back in New York he sold his own, crispier and sweeter. | new-york-taxis-1973 | New York, 1973 | https://www.chinadaily.com.cn/a/201612/08/WS5a2b6d7da310eefe3e9a00b8.html; https://www.tastingtable.com/1913509/general-tso-popular-chinese-dish-america
+1973 | New York | Peng arrived too late | He opened his own restaurant in New York, only to find the sweet version already there. He was furious. | sixth-avenue-1973 | Sixth Avenue, 1973 | https://www.chinadaily.com.cn/a/201612/08/WS5a2b6d7da310eefe3e9a00b8.html
+1990 | Changsha, Hunan | So he took it home | Peng finally served it in the general's own province. People there found it too sweet. The sweet, crisp one is still the General Tso's Americans know. | changsha | Changsha, 2022 | https://www.npr.org/2007/02/28/7639868/the-strange-tale-of-general-tsos-chicken; https://www.smithsonianmag.com/smart-news/general-tsos-chicken-got-its-start-fine-dining-180956795/
 
 = pink-donuts | Why donut boxes are pink | pink-box | donut-king | cambodian/long-beach-ca | cambodian, cambodian/long-beach-ca, cambodian/metro-los-angeles-ca | donut, Donuts, Doughnut, Ted Ngoy, Pink box
-1975 | Phnom Penh, Cambodia | The Khmer Rouge take over. Ted Ngoy gets out with his wife and three children. | phnom-penh-1975 | US officers back from Phnom Penh, April 1975 | Ted Ngoy
-1975 to 1977 | Southern California | They land in a refugee camp. Ted has never eaten a donut. Two years later he owns a donut shop. | winchells | A Winchell's in West Hollywood | https://laist.com/news/food/donut-king-ted-ngoy-life-documentary; https://www.sporkful.com/?p=14221; Ted Ngoy
-1980s | California | He leases shops to other Cambodian refugees and shows them how to run one. | donut-king | Donut King II in Gardena | Ted Ngoy; https://pbssocal.org/shows/lost-la/the-cambodian-american-reign-of-doughnut-shops-began-in-this-la-habra-shop
-1980s | California | White boxes cost more, so he asks for pink. The other shops follow. | pink-box | It spread. This one is from Minneapolis | https://www.kqed.org/news/11871915/why-donuts-chinese-food-a-very-californian-combination
-Today | Southern California | Cambodian families own about 8 in 10 of the donut shops. | donut-counter | A California donut shop | https://www.cbsnews.com/news/how-doughnut-shops-became-a-sweet-american-dream
+- | - | - | It goes back to one refugee in California who had never eaten a donut. | pink-box | a pink box in Minneapolis | https://www.kqed.org/news/11871915/why-donuts-chinese-food-a-very-californian-combination; https://www.sporkful.com/?p=14221
+1975 | Phnom Penh, Cambodia | Ted Ngoy had to get out | The Khmer Rouge took over Cambodia. Ted escaped with his wife and three children. | phnom-penh-1975 | US officers back from Phnom Penh, April 1975 | Ted Ngoy
+1975 to 1977 | Southern California | In California, he found donuts | The family landed in a refugee camp. Two years later, Ted owned a donut shop. | winchells | a donut shop in West Hollywood | https://laist.com/news/food/donut-king-ted-ngoy-life-documentary; Ted Ngoy
+1980s | California | Then he brought in others | Ted leased shops to other Cambodian refugees and showed them how to run one. | donut-king | a donut shop in Gardena | Ted Ngoy; https://pbssocal.org/shows/lost-la/the-cambodian-american-reign-of-doughnut-shops-began-in-this-la-habra-shop
+1980s | California | Pink was the cheaper box | White boxes cost more, so Ted asked for pink. The other shops copied him. | donut-counter | a California donut shop | https://www.kqed.org/news/11871915/why-donuts-chinese-food-a-very-californian-combination
+Today | Southern California | And the pink box stuck | Cambodian families now own about 8 in 10 of the donut shops here. | randys-donuts | Randy's Donuts in Los Angeles | https://www.cbsnews.com/news/how-doughnut-shops-became-a-sweet-american-dream
 
 = spam-musubi | How Spam ended up on rice | Spam musubi | pearl-harbor-1941 | hawaiian/honolulu-hi | hawaiian, hawaiian/* | Spam musubi, Musubi, Hormel
-1937 | Austin, Minnesota | Hormel cans pork shoulder that nobody wants to buy and names it Spam. | spam-can-1936 | A 1936 can, from just before it was called Spam | https://www.nbcnews.com/news/asian-america/power-spam-canned-meat-went-wartime-necessity-hawaiian-delicacy-rcna661
-1941 | Hawaii | War comes. New limits keep Japanese American fishermen off the water, and Spam fills in. | pearl-harbor-1941 | Pearl Harbor, December 7, 1941 | https://unseen-japan.com/spam-onigiri-japan/; https://www.nationalgeographic.com/culture/food/the-plate/2015/04/13/how-spam-helped-shape-hawaii/
-Early 1980s | Honolulu | Mitsuko Kaneshiro puts a slice on rice and sells it at a pharmacy. | spam-musubi-plate | Spam musubi | Spam musubi
-1983 | Kauai | Barbara Funamura sells one at her shop too. Nobody can prove who was first. | lihue | Lihue, Kauai | https://www.pbs.org/video/hawaiis-iconic-snack-spam-musubi-aeqxtb; Spam musubi
-Today | Hawaii | It sits by the register at convenience stores and mom-and-pop shops all over. | spam-musubi-wrapped | Wrapped and ready to go | Spam musubi
+- | - | - | In Hawaii, Spam musubi sits by the register in shops all over. The story starts far away, in Minnesota. | spam-musubi-wrapped | wrapped and ready to go | Spam musubi
+1937 | Austin, Minnesota | Spam began as meat nobody wanted | Hormel couldn't sell its pork shoulder. So it put the meat in a can and named it Spam. | spam-can-1936 | a 1936 can, just before it was called Spam | https://www.nbcnews.com/news/asian-america/power-spam-canned-meat-went-wartime-necessity-hawaiian-delicacy-rcna661
+1941 | Hawaii | War put it on the table | After the attack on Pearl Harbor, Japanese American fishermen were kept off the water. Spam took the place of fish. | pearl-harbor-1941 | Pearl Harbor, December 7, 1941 | https://unseen-japan.com/spam-onigiri-japan/; https://www.nationalgeographic.com/culture/food/the-plate/2015/04/13/how-spam-helped-shape-hawaii/
+Early 1980s | Honolulu | Then someone put it on rice | Musubi is a Japanese rice ball. Mitsuko Kaneshiro made hers with Spam and sold it at a pharmacy. | spam-musubi-plate | Spam musubi | Spam musubi
+1983 | Kauai | Or was someone else first? | Barbara Funamura was selling one at her shop on Kauai too. Nobody can prove which came first. | lihue | Lihue, Kauai | https://www.pbs.org/video/hawaiis-iconic-snack-spam-musubi-aeqxtb; Spam musubi
 
-= coney-dog | Why Detroit's hot dog is called a Coney | coney-dog | coney-neighbors | city/detroit-mi | greek, city/detroit-mi | Coney dog, Coney Island, Lafayette, American Coney Island
-1912 to 1913 | The Balkans | War pushes many Greeks and Macedonians to leave for America. | balkan-refugees-1913 | Refugee children from Macedonia, 1913 | Coney Island hot dog
-1914 | Jackson, Michigan | George Todoroff, from Macedonia, opens a restaurant. He names it Coney Island, after New York's famous beach. | flint-coney | A coney from Flint, Michigan | Coney Island hot dog
-1917 | Detroit | Gust Keros, from Greece, opens American Coney Island. | american-coney | A coney at American Coney Island, 2022 | Coney Island hot dog
-1924 | Detroit | His brother opens Lafayette right next door. They've been rivals ever since. | coney-neighbors | Lafayette and American, side by side | Coney Island hot dog
-Today | Michigan | A "Coney Island" here is a diner. You can get a Greek salad with your hot dog. | coney-and-salad | A coney and a Greek salad at National Coney Island | Coney Island (restaurant)
+= coney-dog | Why Detroit's hot dog is called a Coney | american-coney | coney-neighbors | city/detroit-mi | greek, city/detroit-mi | Coney dog, Coney Island, Lafayette, American Coney Island
+- | - | - | Coney Island is a beach in New York. This hot dog came from Greek and Macedonian immigrants in Michigan. | american-coney | a coney in Detroit, 2022 | Coney Island hot dog
+1912 to 1913 | The Balkans | War sent them to America | Fighting at home pushed many Greeks and Macedonians to leave. | balkan-refugees-1913 | refugee children from Macedonia, 1913 | Coney Island hot dog
+1914 | Jackson, Michigan | One of them borrowed a famous name | George Todoroff opened a hot dog place and called it Coney Island, after the New York beach. | flint-coney | a coney from Flint, Michigan | Coney Island hot dog
+1917 | Detroit | Detroit got its own | Gust Keros, from Greece, opened American Coney Island downtown. | american-coney-corner | American Coney Island, on the corner, 2011 | Coney Island hot dog
+1924 | Detroit | Then his brother opened next door | He called it Lafayette Coney Island. The two have been rivals ever since. | coney-neighbors | Lafayette and American, side by side | Coney Island hot dog
+Today | Michigan | Now it's a whole kind of diner | People in Michigan call these diners Coney Islands. Most have Greek salad on the menu too. | coney-and-salad | lunch at National Coney Island | Coney Island (restaurant)
 
 = cuban-sandwich | How the Cuban sandwich got its salami | Cuban sandwich | ybor-1920 | cuban/tampa-fl | cuban, cuban/tampa-fl, cuban/metro-tampa-fl, cuban/hialeah-fl, cuban/metro-miami-fl | Cuban sandwich, Cubano, Salami
-1860s | Cuba | Some say cigar workers were already eating it for lunch. Nobody has proof. | cuba-1914 | Cuba, 1914 | Cuban sandwich
-1880s | Ybor City, Tampa | Vicente Martinez Ybor moves his cigar business here. Workers from Cuba and Spain follow. | ybor-factory | Ybor City's first cigar factory | Cuban sandwich; Ybor City
-Around 1900 | Tampa | Workers' cafes sell a Cuban sandwich. These are the first ones on record. | ybor-1920 | Cigar workers in Ybor City, around 1920 | Cuban sandwich
-Early 1900s | Tampa | Italians live in the same streets. That's probably where the salami came from. | tampa-cigars-1909 | A Tampa cigar factory, 1909 | Cuban sandwich
-1960s | Miami | Cubans arrive after Castro takes power, and the sandwich lands on menus. No salami here. | freedom-flight | Cubans landing in Miami on a Freedom Flight | Cuban sandwich
-2012 | Tampa | The city makes its own version, salami and all, the official signature sandwich. | dish | A Tampa Cuban | Cuban sandwich
+- | - | - | In Tampa, the official Cuban sandwich has salami. In Miami, it doesn't. The reason is Tampa's neighbors. | dish | a Tampa Cuban | Cuban sandwich
+1880s | Ybor City, Tampa | Cigars brought Cubans to Tampa | Vicente Martinez Ybor moved his cigar business here, and workers followed from Cuba and Spain. | ybor-factory | Ybor City's first cigar factory | Cuban sandwich; Ybor City
+Around 1900 | Tampa | The workers wanted lunch | Their cafes sold a Cuban sandwich. Some say Cuba had it earlier, but these are the first on record. | ybor-1920 | cigar workers in Ybor City, around 1920 | Cuban sandwich
+Early 1900s | Tampa | Their neighbors were Italian | Italians lived on the same streets. That's probably where the salami came from. | tampa-cigars-1909 | a Tampa cigar factory, 1909 | Cuban sandwich
+1960s | Miami | Miami's Cubans came later | They left Cuba after Castro took power, and they made the sandwich without salami. So now there are two. | freedom-flight | Cubans landing in Miami | Cuban sandwich
 
 = pastrami | How pastrami went from goose to beef | Pastrami on rye | hester-street-1898 | jewish-deli/metro-new-york-ny | jewish-deli, jewish-deli/metro-new-york-ny, jewish-deli/brooklyn-ny | pastrami, Pastrami on rye, Katz's
-1870s | New York | Jews from Romania bring pastrama, cured goose. | hester-street-1898 | Hester Street, around 1898 | Pastrami
-Late 1800s | New York | Goose is expensive here and beef isn't, so they cure beef. | pastrami-sandwich | Beef pastrami on rye | Pastrami
-1887 | New York | Sussman Volk's family says he sold the first pastrami sandwich. There's only their word for it. | katzs-sign | Another old New York deli, Katz's | Pastrami
-Today | New York | It comes piled on rye, with mustard. | katzs-pastrami | Pastrami at Katz's, 2022 | Pastrami
+- | - | - | New York's famous sandwich started out as a cured bird. | katzs-pastrami | pastrami at Katz's, 2022 | Pastrami
+1870s | New York | Romanian Jews brought it over | They called it pastrama, and theirs was made of goose. | hester-street-1898 | Hester Street, around 1898 | Pastrami
+Late 1800s | New York | But goose cost too much here | Beef was cheap in New York, so they cured that the same way. | pastrami-sandwich | beef pastrami on rye | Pastrami
+1887 | New York | Then someone made it a sandwich | Sussman Volk's family says it was him. There's only their word for it. | katzs-sign | the sign at Katz's, another old deli | Pastrami
+Today | New York | It's still a New York classic | It comes piled on rye, with mustard. | katzs-line | the crowd at Katz's, 2013 | Pastrami
 
 = california-roll | How sushi got an avocado | California roll | vancouver-rolls | japanese-american/metro-los-angeles-ca | japanese-american, japanese-american/metro-los-angeles-ca, japanese | California roll, Tokyo Kaikan, Tojo, Sushi
-Around 1970 | Los Angeles | Fatty tuna is out of season. Ichiro Mashita, a chef at Tokyo Kaikan, tries avocado. | avocado-rolls | Avocado in two kinds of roll | California roll
-1970s | Los Angeles | Diners keep peeling off the seaweed, so the rice goes on the outside. | inside-out-roll | Rice out, seaweed in | California roll
-Late 1970s | Vancouver | Hidekazu Tojo says he invented it here. So does a third chef, Ken Seusa in Los Angeles. | vancouver-rolls | Rolls at a Vancouver restaurant | California roll
-1980s | Across the US | It gets people who'd never touch raw fish to try sushi. Later, Japan starts selling it too. | dish | California rolls | California roll
+- | - | - | The California roll didn't come from Japan. A chef on the West Coast made it up. | dish | California rolls | California roll
+Around 1970 | Los Angeles | A chef couldn't get fatty tuna | It was out of season. So Ichiro Mashita, at Tokyo Kaikan, tried something else soft and rich: avocado. | avocado-rolls | avocado in two kinds of roll | California roll
+1970s | Los Angeles | Then diners peeled off the seaweed | They didn't like it on the outside. So the rice went out and the seaweed went in. | inside-out-roll | rice out, seaweed in | California roll
+Late 1970s | Vancouver | Two other chefs want the credit | Hidekazu Tojo says he invented it in Canada. Ken Seusa, in Los Angeles, was once given the credit too. | vancouver-rolls | rolls at a Vancouver restaurant | California roll
+1980s | Across the US | Either way, it won America over | It gave people an easy way into sushi. Later it even caught on in Japan. | nikkei-roll | one made with potato, in Washington, DC | California roll
 
 = teriyaki | How teriyaki took over Seattle | Teriyaki | japantown-seattle-1909 | japanese-american/seattle-wa | japanese-american, japanese-american/* | teriyaki, Toshi's, Seattle teriyaki
-1600s | Japan | Cooks brush grilled food with soy sauce, mirin and sugar until it shines. Teri means shine. | grilled-skewers | Skewers on the grill | Teriyaki
-By the mid-1920s | Seattle | Japantown fills the blocks around Main Street. In 1942 the US sends most of its people to a camp in Idaho. | japantown-seattle-1909 | Seattle's Japantown, 1909 | Japantown, Seattle
-1976 | Seattle | Toshi's Teriyaki opens in Lower Queen Anne with cheap chicken and beef skewers. | seattle-1976 | Third Avenue South, 1976 | Teriyaki
-1990s | Seattle | Copycats add garlic and sesame, and the sauce gets sweeter. | teriyaki-sign-1987 | A Seattle teriyaki shop, 1987 | Teriyaki
-By 2010 | Seattle | More than 80 places have teriyaki in the name. | dish | Chicken teriyaki at Toshi's | Teriyaki
+- | - | - | In Seattle, teriyaki means a box of grilled chicken and rice. In Japan, it's a way of cooking. | dish | chicken teriyaki at Toshi's | Teriyaki
+1600s | Japan | It began as a shiny glaze | Cooks brushed grilled food with soy sauce, mirin and sugar until it shone. Teri means shine. | grilled-skewers | skewers on the grill | Teriyaki
+By the mid-1920s | Seattle | Seattle had a big Japantown | It filled the blocks around Main Street. Then in 1942, the US sent most of its people to a camp in Idaho. | japantown-seattle-1909 | Japantown, 1909 | Japantown, Seattle
+1976 | Seattle | Years later, one shop started a trend | It was Toshi's Teriyaki, and it sold cheap chicken and beef skewers. | seattle-1976 | Third Avenue South, 1976 | Teriyaki
+1990s | Seattle | Then everyone copied it | New shops added garlic and sesame and made the sauce sweeter. By 2010, more than 80 had teriyaki in the name. | teriyaki-sign-1987 | a Seattle teriyaki shop, 1987 | Teriyaki
 
 = kolache | How the kolache got a sausage | sausage-kolache | czech-stop | czech-and-slovak/west-tx | czech-and-slovak, czech-and-slovak/* | kolache, Kolaches, Klobasnek, Czech Stop
-Before 1853 | Moravia | Families bake kolaches, sweet dough with fruit, cheese or poppy seeds. | moravian-kolache | A frgal, a big Moravian kolache | Klobasnek
-1853 | Galveston, Texas | A boatload of Czechs lands and heads inland to farm. | galveston-strand | Galveston's old downtown | Czech Texan
-After 1881 | West, Texas | The railroad arrives, and Czechs buy land and open shops. | czech-stop | The Czech Stop in West, 2018 | West, Texas
-Later | Texas | They wrap sausage in the same dough. It's a klobasnek, though most people call it a kolache too. | sausage-kolache@20% | Sausage, cheese and jalapeño | Klobasnek
-1997 | West, Texas | Texas names West the home of its official kolache. | czech-stop-front | The Czech Stop's sign | West, Texas
+- | - | - | In Texas, a kolache can have sausage inside. The Czech families who brought it over made it sweet. | sausage-kolache@20% | sausage, cheese and jalapeño | Klobasnek
+Before 1853 | Moravia | It started out sweet | Families there baked it with fruit, cheese or poppy seeds. | moravian-kolache | a big Moravian kolache | Klobasnek
+1853 | Galveston, Texas | Then they sailed to Texas | A boatload of Czechs landed at Galveston and headed inland to farm. | galveston-strand | Galveston's old downtown | Czech Texan
+After 1881 | West, Texas | They built a town | The railroad reached a place called West. Czechs bought land there and opened shops. | czech-stop | the Czech Stop in West, 2018 | West, Texas
+Later | Texas | And they added sausage | They wrapped it in the same dough. It's really called a klobasnek, but most Texans just say kolache. | czech-stop-front | the Czech Stop's sign | Klobasnek
 
 = cincinnati-chili | Why Cincinnati puts chili on spaghetti | cincinnati-chili | skyline-chili | city/cincinnati-oh | greek, city/cincinnati-oh | Cincinnati chili, Skyline Chili, Three-way
-1921 | Hrupishta, Greece | Tom and John Kiradjieff leave after years of war and ethnic fighting. | kastoria | Kastoria, a city near their hometown | Cincinnati chili
-1922 | Cincinnati | They open a hot dog stand by the Empress, a burlesque theater, and top the dogs with spiced meat sauce. | cheese-coney | A Cincinnati cheese coney | Cincinnati chili
-Soon after | Cincinnati | Tom tries the sauce with spaghetti. It has cinnamon and clove, much like some dishes in Greece. | chili-and-onions | Spaghetti, chili and onions | Cincinnati chili
-1949 | Cincinnati | Nicholas Lambrinides, who used to work for them, starts Skyline Chili. | skyline-chili | A Skyline Chili in Cincinnati | Cincinnati chili
-Today | Cincinnati | It comes under a pile of cheese. | cincinnati-chili | The full stack | Cincinnati chili
+- | - | - | It's spiced with cinnamon and clove, and it isn't from Texas. The cooks were Greek. | cincinnati-chili | spaghetti, chili, onions and cheese | Cincinnati chili
+1921 | Hrupishta, Greece | Two brothers left home | Tom and John Kiradjieff got away from years of war and ethnic fighting. | kastoria | Kastoria, a city near their hometown | Cincinnati chili
+1922 | Cincinnati | They opened a hot dog stand | It was next to a theater called the Empress. They topped the dogs with a meat sauce spiced like the food back home. | cheese-coney | a Cincinnati cheese coney | Cincinnati chili
+Soon after | Cincinnati | Then Tom poured it on spaghetti | It may have come naturally. Greece has its own baked pasta with spiced meat. | chili-and-onions | before the cheese goes on | Cincinnati chili
+1949 | Cincinnati | An old employee spread it | Nicholas Lambrinides, also from Greece, had worked for the brothers. He left to start Skyline Chili. | skyline-chili | a Skyline Chili in Cincinnati | Cincinnati chili
 
 = chop-suey | How odds and ends became a national craze | Chop suey | chop-suey-chicago | chinese-american/metro-new-york-ny | chinese-american, chinese-american/metro-new-york-ny, chinese-american/metro-chicago-il | chop suey, Li Hongzhang, Wong Chin Foo
-Before 1884 | Taishan, China | Cooks stir-fry odds and ends and call it tsap seui. Many of the first Chinese immigrants come from here. | taishan-village | A village in Taishan, 2025 | Chop suey
-1884 | Brooklyn | Journalist Wong Chin Foo writes about it in a local paper. | new-york-1915 | New York, around 1915 | Chop suey
-1896 | New York | Li Hongzhang, a Chinese statesman, visits. People still say chop suey was invented for him, but no record backs it up. | li-hongzhang-1896 | Li, right, in an 1896 magazine | Chop suey
-Early 1900s | Across the US | It's the exotic food to try, the way sushi was later. | chop-stick-1945 | San Francisco's Chinatown, 1945 | Chop suey
-Today | The Midwest | The craze faded in the middle of the century, but chop suey stayed popular here. | chop-suey-chicago | A sign in Chicago | Chop suey
+- | - | - | Long before General Tso's, this was the Chinese dish Americans went crazy for. | chop-suey-chicago | a sign in Chicago | Chop suey
+Before 1884 | Taishan, China | It was a way to use things up | Cooks stir-fried odds and ends and called it tsap seui. Many of the first Chinese immigrants came from here. | taishan-village | a village in Taishan, 2025 | Chop suey
+1884 | Brooklyn | Then it made the papers | Journalist Wong Chin Foo told New Yorkers about it. | new-york-1915 | New York, around 1915 | Chop suey
+1896 | New York | A famous visitor got the credit | People still say it was invented for Li Hongzhang, a Chinese statesman. But it had been in the paper 12 years before he came. | li-hongzhang-1896 | Li, right, in an 1896 magazine | Chop suey
+Early 1900s | Across the US | Suddenly everyone wanted it | It was the exotic food to try, the way sushi was later. The craze faded, but it stayed popular in the Midwest. | chop-stick-1945 | San Francisco's Chinatown, 1945 | Chop suey
 
 = gyro | How the gyro got its cone | Gyros | smyrna-1922 | greek/metro-chicago-il | greek, greek/metro-chicago-il | gyro, Gyros, Souvlaki
-1922 | Smyrna, now Izmir | Greeks are driven out of Turkey. They bring the upright spit to Greece. | smyrna-1922 | Greek refugees waiting for boats, 1922 | Gyros
-After 1945 | Athens | The spit is all over the city, and "döner" becomes "gyros". | dish | Gyros in pita | Gyros
-By 1970 | Chicago and New York | Greek shops sell them wrapped in pita. | greektown-chicago | Chicago's Greektown on marathon day, 2005 | Gyros
-Early 1970s | Chicago | Factories press beef and lamb into ready-made cones. Several say they were first. | gyro-meat | Meat shaved off a cone | Gyros
-Today | Across the US | Any diner with a spit can sell one. | gyro-plate | A gyro, ready to fold | Gyros
+- | - | - | The sandwich is Greek. The ready-made cone of meat came from factories in Chicago. | gyro-plate | a gyro, ready to fold | Gyros
+1922 | Smyrna, now Izmir | Refugees took the spit to Greece | Greeks were driven out of Turkey. They brought its upright spit of roasting meat with them. | smyrna-1922 | Greek refugees waiting for boats, 1922 | Gyros
+After 1945 | Athens | Athens gave it a Greek name | The Turkish name, döner, comes from the word for turn. So does gyros. | dish | gyros in pita | Gyros
+By 1970 | Chicago and New York | Greek shops sold it here | They shaved the meat off the spit and wrapped it in pita. | greektown-chicago | Chicago's Greektown on marathon day, 2005 | Gyros
+Early 1970s | Chicago | Then factories made the cone | They pressed beef and lamb into cones, so any shop with a spit could sell gyros. Several say they were first. | gyro-meat | meat shaved off a cone | Gyros
 
 = pasty | How the pasty got to Michigan | Pasty | calumet-miners | british/saint-ignace-mi | british, british/saint-ignace-mi, british/calumet-mi | pasty, Pasties, Cornish
-1700s | Cornwall, England | Tin miners carry pasties underground. No plate or fork needed. | cornish-mine-1893 | A Cornish mine, 1893 | Pasty
-1860s | Upper Michigan | Cornish miners come for copper and iron, and bring lunch with them. | calumet-miners | Copper miners in Calumet | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
-Around 1900 | Upper Michigan | More Finns arrive. The pasty looks like a pastry from home, so they take it up too. | quincy-mine | The Quincy Mine in Hancock | Pasty; https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
-1957 | The Mackinac Bridge | It joins the two halves of Michigan. Tourists drive over, and pasty stands multiply. | mackinac-bridge | The Mackinac Bridge | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
-Today | The Upper Peninsula | It's the taste of the region. Calumet throws a pasty festival every summer. | dish | A pasty | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+- | - | - | This meat pie is from England. It's also the taste of Upper Michigan, with its own festival in Calumet. | dish | a pasty | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+1700s | Cornwall, England | It was lunch for miners | Tin miners took pasties underground. They didn't need a plate or a fork. | cornish-mine-1893 | a Cornish mine, 1893 | Pasty
+1860s | Upper Michigan | The miners moved, and so did lunch | Cornish miners came to Michigan for copper and iron, and kept making pasties. | calumet-miners | copper miners in Calumet | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+Around 1900 | Upper Michigan | Then the Finns took it up | They were the next big group to arrive, and it looked like a pastry from home. | quincy-mine | the Quincy Mine in Hancock | Pasty; https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+1957 | The Mackinac Bridge | A bridge let everyone else in | It joined the two halves of Michigan. Tourists drove over, and pasty stands multiplied. | mackinac-bridge | the Mackinac Bridge | https://www.canr.msu.edu/news/the_pasty_has_a_long-standing_tradition_of_nourishing_people_and_community
+
+= bagel | How the bagel left New York | bagel-and-lox | lenders | jewish-deli/brooklyn-ny | jewish-deli, jewish-deli/metro-new-york-ny, jewish-deli/brooklyn-ny, polish | bagel, Bagel with lox, Lender's
+- | - | - | For decades, one union in New York controlled who made them. Then someone built a machine. | bagel-and-lox | a bagel with lox | Bagel
+1610 | Krakow, Poland | The oldest record is from Poland | The Jewish community in Krakow mentioned bagels in its rules. | krakow | Krakow's old Jewish quarter, 2025 | Bagel
+Later | New York | Polish Jews brought them here | They made bagels a big business in New York. | hester-street-1938 | Hester Street, 1938 | Bagel
+For decades | New York | One union rolled them by hand | Local 338 controlled the city's bagel trade. Machines couldn't do the job yet. | hand-rolling | still done by hand in Montreal, 2013 | Bagel
+1960s | Across the US | Then a machine let them travel | Daniel Thompson built one that worked. Lender's leased it, froze the bagels and shipped them everywhere. | lenders | from the Lender's archives | Bagel
+
+= gumbo | How three continents made gumbo | Gumbo | french-market | cajun-and-creole/lafayette-la | cajun-and-creole, cajun-and-creole/* | gumbo, Gumbo, Filé
+- | - | - | It's the official cuisine of Louisiana. Native, African and French cooks each put something in the pot. | gumbo-pot | gumbo in New Iberia, Louisiana | Gumbo
+First | Louisiana | The Choctaw had a thickener | They dried and ground sassafras leaves to thicken stews. Today it's called filé. | sassafras | sassafras leaves | Gumbo
+By 1800 | From West Africa | The slave trade brought okra | It thickens a stew too. It likely gave gumbo its name: in one West African language, okra is gombo. | dried-okra | dried okra at a market | Gumbo
+1803 | New Orleans | Soon it was party food | The French governor held a gathering with 24 different gumbos. | french-market | the French Market on an old postcard | Gumbo
+Over time | New Orleans | French roux made it dark | Roux is flour browned in fat. New Orleans cooks like theirs dark. | roux | a roux, browned and ready | Gumbo
+
+= spaghetti-meatballs | How meatballs landed on spaghetti | Spaghetti and meatballs | mulberry-street-1900 | italian-american/metro-new-york-ny | italian-american, italian-american/metro-new-york-ny | Spaghetti and meatballs, Meatballs
+- | - | - | Southern Italy had dishes like this one. New York turned it into what you know. | dish | spaghetti and meatballs | Spaghetti with meatballs
+1800s | Southern Italy | Back home, meat was scarce | It was food for poor families, so there wasn't much meat in it. | naples-macaroni-1880 | eating macaroni in Naples, around 1880 | Spaghetti with meatballs
+1888 | The US | Then it crossed the ocean | By 1888, Juliet Corson had published a recipe here with pasta, meatballs and tomato sauce. | italian-vendor | a street vendor selling Italian goods | Spaghetti with meatballs
+Around 1900 | New York | In New York, families could add meat | Food was cheaper and people earned more. So a poor family's dish got richer. | mulberry-street-1900 | Mulberry Street, around 1900 | Spaghetti with meatballs
+1931 | New Jersey | Soon it came in a can | A New Jersey company, Venice Maid, sold it ready to heat. | supermarket-spaghetti | a supermarket version | Spaghetti with meatballs
+
+= halal-cart | How chicken over rice took over New York | halal-cart-2013 | halal-counter | egyptian/astoria-ny | egyptian, egyptian/astoria-ny, egyptian/metro-new-york-ny | Halal Guys, Chicken over rice, Halal cart
+- | - | - | It started with three Egyptian Americans who were selling hot dogs. | halal-counter | a food cart in Midtown, 2024 | The Halal Guys
+1990 | Manhattan | First, it was hot dogs | Mohamed Abouelenein and two partners set up a cart at 53rd Street and Sixth Avenue. | hot-dog-cart | a New York hot dog cart, 2008 | The Halal Guys
+1992 | Manhattan | But a hot dog wasn't a meal | Abouelenein didn't think it filled anyone up. So they switched to chicken or gyro over rice. | halal-cart-2013 | the Halal Guys cart, 2013 | The Halal Guys
+1990s | Manhattan | Cab drivers found it first | Many were Muslim, and here was a halal meal that was quick and cheap. | greene-street-1990s | Greene Street in the 1990s | The Halal Guys
+Since 2014 | Around the world | Then the cart became a chain | The Halal Guys started franchising. Now there are more than 100. | halal-guys-dc | a branch in Washington, DC, 2024 | The Halal Guys
+
+= delta-tamales | How tamales got to Mississippi | hot-tamales | cotton-1939 | soul-food/jackson-ms | soul-food, mexican | hot tamales, Delta tamales, Tamales
+- | - | - | Greenville, Mississippi calls itself the Hot Tamale Capital of the World. It's a long way from Mexico. | hot-tamales | tamales from Hicks' | https://en.wikipedia.org/wiki/Hot_tamale_(food)
+Early 1900s | The Mississippi Delta | It probably began with cotton | Mexican workers came for the harvest, and likely brought tamales. Nobody knows for sure. | cotton-1939 | picking cotton near Clarksdale, 1939 | https://southernfoodways.org/interview/hot-tamales-the-mississippi-delta/; https://www.npr.org/2006/04/22/5357500/tamales-another-treat-from-the-delta
+Early 1900s | The Mississippi Delta | Black cooks made them their own | They picked cotton in the same fields. They used cornmeal and cooked the tamales in spice. | airport-grocery | hot tamales, left, at Airport Grocery, 2008 | Tamale; https://www.npr.org/2006/04/22/5357500/tamales-another-treat-from-the-delta
+1936 | San Antonio, Texas | Then they got their own song | Delta bluesman Robert Johnson recorded "They're Red Hot", about a woman selling tamales. | tamale-marker | a marker for the song on Mississippi's Blues Trail | https://www.axios.com/tamales-blues-latino-links-american-black-south-909c661f-ffdc-40f1-8feb-6eff74a1d3f4.html; https://msbluestrail.org/?p=370
+Today | The Mississippi Delta | Now you can follow the trail | The Southern Foodways Alliance has mapped the places that sell them, as the Hot Tamale Trail. | does-eat-place | Doe's Eat Place in Greenville | https://en.wikipedia.org/wiki/Hot_tamale_(food)

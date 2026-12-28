@@ -11,8 +11,8 @@ const pic = (s) => `img/${s.pic}.webp`;
 function stage(j) {
   const s = j.steps[at[j.id]], next = j.steps[at[j.id] + 1];
   if (next) new Image().src = pic(next);  // so the next photo is already there
-  return `<figure class="scene"><img src="${pic(s)}" alt=""${s.focus ? ` style="object-position:${s.focus}"` : ""}><figcaption><b>${esc(s.when)}</b>${esc(s.shows)}</figcaption></figure>
-    <div class="told"><h2>${esc(s.where)}</h2><p>${esc(s.text)}${s.sources.map(checked).join("")}</p></div>`;
+  return `<figure class="scene"><img src="${pic(s)}" alt=""${s.focus ? ` style="object-position:${s.focus}"` : ""}><figcaption>${s.when ? `<b>${esc(s.when)}</b>` : ""}Photo: ${esc(s.shows)}</figcaption></figure>
+    <div class="told"><h2>${esc(s.title || j.name)}</h2><p>${esc(s.text)}${s.sources.map(checked).join("")}</p></div>`;
 }
 const bars = (j) => j.steps.map((_, i) => `<i${i <= at[j.id] ? ' class="on"' : ""}></i>`).join("");
 const last = (j) => at[j.id] === j.steps.length - 1;
@@ -32,7 +32,7 @@ export const journey = {
   restart(id) { delete at[id]; },
   html(j, next) {
     now = j; at[j.id] ??= 0;
-    return `<section class="journey" aria-label="${esc(j.name)}"><div class="bars" aria-hidden="true">${bars(j)}</div><h1>${esc(j.name)}</h1>
+    return `<section class="journey" aria-label="${esc(j.name)}"><div class="bars" aria-hidden="true">${bars(j)}</div><h1 class="unseen">${esc(j.name)}</h1>
       <div class="stage" aria-live="polite">${stage(j)}</div><div class="keys">${keys(j)}</div>
       <a class="follow then" href="#stories/${next.id}" data-journey="${next.id}"${last(j) ? "" : " hidden"}>Next: ${esc(next.name)}</a></section>`;
   },

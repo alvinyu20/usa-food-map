@@ -231,22 +231,6 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:National_Coney_Island_coney_dog_and_Greek_salad.jpg"
  },
- "coney-dog": {
-  "name": "Coney dog",
-  "img": "coney-dog",
-  "author": "JJonahJackalope",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Coney_Island_hot_dog_from_American_Coney_Island_in_Detroit.jpg"
- },
- "cuba-1914": {
-  "name": "Cuba 1914",
-  "img": "cuba-1914",
-  "author": "Internet Archive Book Images",
-  "licence": "no known copyright restrictions",
-  "licence_url": "https://www.flickr.com/commons/usage/",
-  "source": "https://commons.wikimedia.org/wiki/File:The_Cuba_review_(1914)_(14761571001).jpg"
- },
  "ybor-factory": {
   "name": "Ybor factory",
   "img": "ybor-factory",
@@ -550,5 +534,237 @@
   "licence": "Public domain",
   "licence_url": "",
   "source": "https://commons.wikimedia.org/wiki/File:America's_Highways_1776–1976_-_page_430b.jpg"
+ },
+ "camp-pendleton-1975": {
+  "name": "Camp pendleton 1975",
+  "img": "camp-pendleton-1975",
+  "author": "Marine Corps Base Camp Pendleton",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Camp_Talega,_Vietnamese_refugee_tent_camps,_Camp_Pendleton,_1975_(cropped).jpg"
+ },
+ "randys-donuts": {
+  "name": "Randys donuts",
+  "img": "randys-donuts",
+  "author": "Onel5969",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Randy's_Donut_Shop,_Los_Angeles.jpg"
+ },
+ "american-coney-corner": {
+  "name": "American coney corner",
+  "img": "american-coney-corner",
+  "author": "Eric Vance",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Lafayette_and_American_Coney_Islands,_October_2011.jpg"
+ },
+ "katzs-line": {
+  "name": "Katzs line",
+  "img": "katzs-line",
+  "author": "City Foodsters",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crowded_line_inside_Katz's_Delicatessen,_NYC_June_2013.jpg"
+ },
+ "nikkei-roll": {
+  "name": "Nikkei roll",
+  "img": "nikkei-roll",
+  "author": "Lou Stejskal",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:California_Roll_(Nikkei)-_Potato_causa,_jumbo_lump_crab,_spicy_mayo,_cucumber,_avocado,_tobiko,_huancaina_sauce_$16.jpg"
+ },
+ "bagel-and-lox": {
+  "name": "Bagel and lox",
+  "img": "bagel-and-lox",
+  "author": "LinguisticsGirl.Librarian",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Lox_Bagel_Sandwich_with_Cream_Cheese_Schmear_Onion_Tomato.jpg"
+ },
+ "krakow": {
+  "name": "Krakow",
+  "img": "krakow",
+  "author": "Igor123121",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Józefa_Street,_view_from_E,_Kazimierz,_Kraków,_Poland.jpg"
+ },
+ "hester-street-1938": {
+  "name": "Hester street 1938",
+  "img": "hester-street-1938",
+  "author": "Berenice Abbott",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Hester_Street_between_Allen_and_Orchard_Streets_in_Manhattan_in1938.jpg"
+ },
+ "hand-rolling": {
+  "name": "Hand rolling",
+  "img": "hand-rolling",
+  "author": "Kowarski",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fairmount_Bagel_Bakery_Products.png"
+ },
+ "lenders": {
+  "name": "Lenders",
+  "img": "lenders",
+  "author": "Carl Lender",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lender's_Bagel_Bakery_-_Archives_(26397374393).jpg"
+ },
+ "gumbo-pot": {
+  "name": "Gumbo pot",
+  "img": "gumbo-pot",
+  "author": "jc.winkler",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gumbo_in_the_Pot.jpg"
+ },
+ "sassafras": {
+  "name": "Sassafras",
+  "img": "sassafras",
+  "author": "Randy Everette",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sassafras_Leaves_June_Nbg_(261691941).jpeg"
+ },
+ "dried-okra": {
+  "name": "Dried okra",
+  "img": "dried-okra",
+  "author": "Uthman salma",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Dried_Okra_Pods.jpg"
+ },
+ "french-market": {
+  "name": "French market",
+  "img": "french-market",
+  "author": "an unknown photographer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:New_Orleans_LA_-_French_Market_(NBY_431783).jpg"
+ },
+ "roux": {
+  "name": "Roux",
+  "img": "roux",
+  "author": "JaseMan",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Roux_is_Done.jpg"
+ },
+ "naples-macaroni-1880": {
+  "name": "Naples macaroni 1880",
+  "img": "naples-macaroni-1880",
+  "author": "Giorgio Sommer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Sommer,_Giorgio_(1834-1914)_-_n._6144_-_Macaroni_eaters,_Naples.jpg"
+ },
+ "mulberry-street-1900": {
+  "name": "Mulberry street 1900",
+  "img": "mulberry-street-1900",
+  "author": "Detroit Publishing Co. , publisher",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Mulberry_Street_NYC_c1900_LOC_3g04637u_edit.jpg"
+ },
+ "italian-vendor": {
+  "name": "Italian vendor",
+  "img": "italian-vendor",
+  "author": "The Library of Congress from Washington, DC, United States",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_vendor,_Italian_wares_(LOC)_-_Flickr_-_The_Library_of_Congress.jpg"
+ },
+ "supermarket-spaghetti": {
+  "name": "Supermarket spaghetti",
+  "img": "supermarket-spaghetti",
+  "author": "Ser Amantio di Nicolao",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_Meatballs_in_Marinara_Sauce_found_in_the_cold_case_at_7-Eleven.jpg"
+ },
+ "halal-counter": {
+  "name": "Halal counter",
+  "img": "halal-counter",
+  "author": "Losthornet",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_food_vendors_in_Midtown_Manhattan_at_night,_March_2024.jpg"
+ },
+ "hot-dog-cart": {
+  "name": "Hot dog cart",
+  "img": "hot-dog-cart",
+  "author": "Jazz Guy from New Jersey, United States",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Food_Cart,_New_York_City_day_trip,_Dec_6,_2008_(3089690837).jpg"
+ },
+ "halal-cart-2013": {
+  "name": "Halal cart 2013",
+  "img": "halal-cart-2013",
+  "author": "City Foodsters",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Late_Night_Halal_Cart_Visit_(9166924397).jpg"
+ },
+ "greene-street-1990s": {
+  "name": "Greene street 1990s",
+  "img": "greene-street-1990s",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:8-34_Greene_Street_in_1990s.jpg"
+ },
+ "halal-guys-dc": {
+  "name": "Halal guys dc",
+  "img": "halal-guys-dc",
+  "author": "Harrison Keely",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Halal_Guys_restaurant_at_Union_Station_in_Washington,_D.C.jpg"
+ },
+ "hot-tamales": {
+  "name": "Hot tamales",
+  "img": "hot-tamales",
+  "author": "LRD615",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hot_tamales_from_Hicks'_Tamales.jpg"
+ },
+ "cotton-1939": {
+  "name": "Cotton 1939",
+  "img": "cotton-1939",
+  "author": "Marion Post Wolcott",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Picking_cotton_on_plantation_outside_Clarksdale,_Mississippi_Delta,_Mississippi,_8a41348.jpg"
+ },
+ "airport-grocery": {
+  "name": "Airport grocery",
+  "img": "airport-grocery",
+  "author": "Nathan Cardozo",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Airport_Grocery-_Louisiana_nachos,_hot_tamales,_fried_crawfish.jpg"
+ },
+ "tamale-marker": {
+  "name": "Tamale marker",
+  "img": "tamale-marker",
+  "author": "Chillin662",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:HotTamalesAndTheBluesMSBluesTrailMarker.jpg"
+ },
+ "does-eat-place": {
+  "name": "Does eat place",
+  "img": "does-eat-place",
+  "author": "Nicholas Brown",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Doe's_Place.JPG"
  }
 }
