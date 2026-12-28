@@ -26,7 +26,7 @@ WALKS = [
     ("#cities", ["#cities/west", "#city/seattle-wa", "#thai/metro-seattle-wa"], ["Seattle, WA", "West", "Cities"]),
     ("#stories", ["#stories/refuge", ".stops .cover", ".stops .visit"], ["Refugee cities", "Stories"]),
     ("#stories", ["div#era-cards .cover", "div#era-cards .visit"], ["Stories"]),
-    ("#stories", [".journeys a", "[data-step='1']", "[data-step='1']", "[data-step='1']", "[data-step='1']", ".keys a"], ["How crawfish got its garlic butter", "Stories"]),
+    ("#stories", [".journeys [data-journey=crawfish]", "[data-step='1']", "[data-step='1']", "[data-step='1']", "[data-step='1']", ".keys a"], ["How crawfish got its garlic butter", "Stories"]),
     ("#cuisines", [".tile[href='#thai']", "#isan"], ["Thai", "Cuisines"]),
     ("food/isan/", [], ["Thai", "Cuisines"]),
     ("#cuisines/dishes", ["#cuisines/dishes/dumplings", "#cuisines/dishes/rice", ".families .tile"], ["Rice", "Cuisines by dish"]),

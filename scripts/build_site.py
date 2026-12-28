@@ -367,12 +367,12 @@ def explore():
         if c["id"] in TASTE:
             c["taste"] = [step(dict(zip(guides.TASTES, TASTE[c["id"]]["levels"]))[k]) for k, _ in SHOWN]
             c["level"] = [round(dict(zip(guides.TASTES, TASTE[c["id"]]["levels"]))[k]) for k, _ in SHOWN]
-    return {"families": [{"id": tags[t], "name": t, "say": say, "img": next(d["i"] for d in by_dish.values() if d["n"] == n)} for t, n, say in FAMILIES], "cuisines": cuisines, "dishes": list(by_dish.values()), "trails": [[i, name] for i, name, _ in TRAILS], "journeys": [{k: j[k] for k in ("id", "name", "img", "links", "words")} for j in journeys()]}
+    return {"families": [{"id": tags[t], "name": t, "say": say, "img": next(d["i"] for d in by_dish.values() if d["n"] == n)} for t, n, say in FAMILIES], "cuisines": cuisines, "dishes": list(by_dish.values()), "trails": [[i, name] for i, name, _ in TRAILS], "journeys": [{k: j[k] for k in ("id", "name", "links", "words")} for j in journeys()]}
 
 
 def credits():
     rows = "".join(f'<li><a href="{e(c["source"])}">{e(w)}</a> by {e(c["author"])}, ' + (f'<a href="{e(c["licence_url"])}">{e(c["licence"])}</a>' if c.get("licence_url") else e(c["licence"])) + "</li>"
-                   for w, c in [*sorted(PHOTOS.items()), *((v["img"].replace("-", " ").title(), v) for v in read("data/pages/city-photos.json").values())] if c.get("img"))
+                   for w, c in [*sorted(PHOTOS.items()), *((v["img"].replace("-", " ").title(), v) for v in read("data/pages/city-photos.json").values()), *((v["name"], v) for v in read("data/pages/journey-photos.json").values())] if c.get("img"))
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Photo credits</title><link rel="stylesheet" href="food/guide.css"></head>
 <body><header class="top"><a href="./">USA World Food Map</a></header><main><section><h1 class="plain">Photo credits</h1><p>All photos come from Wikimedia Commons. They are resized, and round ones are cropped.</p><ul>{rows}</ul></section></main><footer></footer></body></html>
@@ -554,24 +554,27 @@ def born():
 def journeys():
     """One food's trip in a few steps, from data/journeys.txt."""
     out, names = [], {k: c["name"] for k, c in INDEX.items()}
-    art = set(re.findall(r"^  (\w+): \"M", (ROOT / "journey.js").read_text(), re.M)) | {"photo"}
+    photos = read("data/pages/journey-photos.json")
     for line in (ROOT / "data/journeys.txt").read_text().splitlines():
         if not line.strip() or line[0] == "#":
             continue
         parts = [x.strip() for x in line.split(" | ")]
         if line[0] == "=":
-            i, name, photo, city, to, links, words = parts
+            i, name, photo, cover, to, links, words = parts
             c, area = to.split("/")
-            d = read(f"data/map/{c}.json")
+            d = {"hubs": read("data/cities.json"), "metros": []} if c == "city" else read(f"data/map/{c}.json")
             h = next(h for h in d["hubs"] + d["metros"] if h["id"] == area)
-            assert img(photo) and (ROOT / f"img/dishes/{img(photo)}.webp").exists() and (ROOT / f"img/cities/{city}.webp").exists(), f"{name}: a photo is missing"
+            dish = f"journeys/{photo}" if photo in photos else f"dishes/{img(photo)}"
+            assert (ROOT / f"img/{dish}.webp").exists() and cover in photos, f"{name}: a photo is missing"
             for k, _, a in (x.partition("/") for x in links.split(", ")):
-                assert k in INDEX and (a in ("", "*") or any(x["id"] == a for m in [read(f"data/map/{k}.json")] for x in m["hubs"] + m["metros"])), f"{name}: no page {k}/{a}"
-            out.append({"id": i.lstrip("= "), "name": name, "img": img(photo), "photo": city, "to": to, "c": c, "place": h["name"], "links": links.split(", "), "words": words.split(", "), "steps": []})
+                assert k == "city" and any(x["id"] == a for x in read("data/cities.json")) or k in INDEX and (a in ("", "*") or any(x["id"] == a for m in [read(f"data/map/{k}.json")] for x in m["hubs"] + m["metros"])), f"{name}: no page {k}/{a}"
+            out.append({"id": i.lstrip("= "), "name": name, "dish": dish, "cover": cover, "to": to, "c": c, "place": h["name"], "links": links.split(", "), "words": words.split(", "), "steps": []})
         else:
-            when, where, text, drawing, source = parts
-            assert drawing in art, f"no drawing called {drawing}"
-            out[-1]["steps"].append({"when": when, "where": where, "text": text, "art": drawing, "sources": source.split("; ")})
+            when, where, text, photo, shows, source = parts
+            photo, _, focus = photo.partition("@")
+            photo = out[-1]["dish"] if photo == "dish" else f"journeys/{photo}"
+            assert (ROOT / f"img/{photo}.webp").exists() and photo.split("/")[1] in {*photos, *(p.get("img") for p in PHOTOS.values())}, f"no journey photo called {photo}"
+            out[-1]["steps"].append({"when": when, "where": where, "text": text, "pic": photo, "shows": shows, **({"focus": focus} if focus else {}), "sources": source.split("; ")})
     return out
 
 

@@ -331,7 +331,7 @@ const why = (h) => {
 };
 
 /* The journey of a food this place is part of */
-const followIt = (h) => lib.all.journeys.filter((j) => j.links.includes(`${data.id}/*`) || j.links.includes(`${data.id}/${h.id}`)).map((j) => `<a class="on-trail" href="#stories/${j.id}" data-journey="${j.id}">Follow the ${esc(j.words[0])} journey</a>`).join("");
+const followIt = (h, of = data.id) => lib.all.journeys.filter((j) => j.links.includes(`${of}/*`) || j.links.includes(`${of}/${h.id}`)).map((j) => `<a class="on-trail" href="#stories/${j.id}" data-journey="${j.id}">Follow the ${esc(j.words[0])} journey</a>`).join("");
 
 /* From a place's story to others like it */
 const onTrail = (s) => (s || []).slice(2).map((id) => lib.all.trails.find((t) => t[0] === id)).filter(Boolean).map(([id, name]) => `<a class="on-trail" href="#stories/${id}">More: ${esc(name)}</a>`).join("");
@@ -405,7 +405,7 @@ async function showCity(id) {
     ${plates.length ? `<h2 data-jump="Best">Best cuisines</h2><p class="soft">Score out of 100, and rank ${c.kind === "metro" ? "among US metro areas" : "in the US"}</p>` : ""}
     <div class="go-for">${plates.join("")}</div>
     ${small.length ? `<p class="too-small">${plates.length ? "Also here, but too few to score" : "Too few of any one food here to score. What there is"}: ${and(small.map((r) => esc(kind(r).short)))}.</p>` : ""}
-    ${c.local || c.known ? `<h2 data-jump="Known for">Known for</h2>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><ul class="names">${c.known.map(([n, t]) => `<li>${esc(n)} <b>${times(t)}</b></li>`).join("")}</ul>` : ""}` : ""}
+    ${c.local || c.known ? `<h2 data-jump="Known for">Known for</h2>${c.local ? `<ul class="local">${c.local.map(([n, what]) => `<li><b>${esc(n)}</b>${esc(what)}</li>`).join("")}</ul>${followIt(c, "city")}` : ""}${c.known ? `<p class="soft">Dishes in more restaurant names here than elsewhere</p><ul class="names">${c.known.map(([n, t]) => `<li>${esc(n)} <b>${times(t)}</b></li>`).join("")}</ul>` : ""}` : ""}
     ${c.stories ? `<h2 data-jump="Stories">Why they're here</h2><div class="stops">${c.stories.map(([k, brief, text, source]) => storyCard({ id: `city/${c.id}/${k}`, pic: `<span class="dish"><img src="img/plates/${plate(k)}.webp" alt="" loading="lazy"></span>`, name: about(k).short, short: brief, text, source, to: local(k), visit: `${about(k).short} in ${c.name}`, score: c.all.find((r) => r.id === k)?.score, mark: "" })).join("")}</div>` : ""}
     ${c.change ? moves(c.change) : ""}
     ${c.punch.length ? `<h2 data-jump="Stands out">Punches above its weight</h2><p class="soft">Times more common here than nationwide</p><div class="heavy">${[...c.punch].sort((a, b) => b.times - a.times).map((r) => `<a href="${to(r)}" data-pin="${r.id}"><img src="img/plates/${kind(r).img}.webp" alt=""><span><b>${esc(kind(r).short)}</b>${spot(r)}</span><em>${times(r.times)}</em></a>`).join("")}</div>` : ""}

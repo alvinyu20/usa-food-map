@@ -1,0 +1,554 @@
+{
+ "fortune-1878": {
+  "name": "Fortune 1878",
+  "img": "fortune-1878",
+  "author": "孟斉芳虎・画",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Fortune_Cookie_1878.jpg"
+ },
+ "tea-garden-1900": {
+  "name": "Tea garden 1900",
+  "img": "tea-garden-1900",
+  "author": "an unknown photographer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Detroit_Photographic_Company_(0114).jpg"
+ },
+ "japantown-sf-1942": {
+  "name": "Japantown sf 1942",
+  "img": "japantown-sf-1942",
+  "author": "Dorothea Lange",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:San_Fransico,_California._Street_scene_in_Japanese_quarter_on_day_preceding_evacuation_to_assembly_._._._-_NARA_-_537682.jpg"
+ },
+ "boarding-up-1942": {
+  "name": "Boarding up 1942",
+  "img": "boarding-up-1942",
+  "author": "Dorothea Lange",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Dorothea_Lange,_Japanese-American_boarding_up_store_front_before_relocation,_San_Francisco,_1942.jpg"
+ },
+ "chinatown-sf-1954": {
+  "name": "Chinatown sf 1954",
+  "img": "chinatown-sf-1954",
+  "author": "sturm_sf from San Francisco",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1954_View-Master_San_Francisco's_Chinatown_(8383209248).jpg"
+ },
+ "fortune-cookie": {
+  "name": "Fortune cookie",
+  "img": "fortune-cookie",
+  "author": "Famartin",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019-05-11_17_06_56_An_intact_Chinese_fortune_cookie_from_the_Panda_Express_at_the_Fair_Oaks_Mall_in_Fair_Oaks,_Fairfax_County,_Virginia.jpg"
+ },
+ "refugee-boat-1975": {
+  "name": "Refugee boat 1975",
+  "img": "refugee-boat-1975",
+  "author": "USN",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Boat_with_refugees_during_Operation_Frequent_Wind_in_1975.jpg"
+ },
+ "refugee-boats-1975": {
+  "name": "Refugee boats 1975",
+  "img": "refugee-boats-1975",
+  "author": "PH3 Harold Brown",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Boatloads_of_Vietnamese_refugees_approach_the_US_fleet.jpg"
+ },
+ "bolsa-avenue": {
+  "name": "Bolsa avenue",
+  "img": "bolsa-avenue",
+  "author": "Orange County Archives",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Asian_Village_Center,_9191_Bolsa_Ave.jpg"
+ },
+ "biloxi-fisherman": {
+  "name": "Biloxi fisherman",
+  "img": "biloxi-fisherman",
+  "author": "Leif Skoogfors",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:FEMA_-_22003_-_Photograph_by_Leif_Skoogfors_taken_on_02-04-2006_in_Mississippi.jpg"
+ },
+ "old-taipei": {
+  "name": "Old taipei",
+  "img": "old-taipei",
+  "author": "The original uploader was Aco at Chinese Wikipedia.",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Taiwan_First_Commercial_Bank_HQ_and_Hankou_Street_sign.png"
+ },
+ "new-york-taxis-1973": {
+  "name": "New york taxis 1973",
+  "img": "new-york-taxis-1973",
+  "author": "Chester Higgins, Jr.",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:NEW_YORK_CITY_CANYON-TALL_BUILDINGS_JUT_INTO_THE_AIR,_YELLOW_CABS_AND_OTHER_VEHICLES_CRAWL_THROUGH_THE_CONGESTED..._-_NARA_-_548331.jpg"
+ },
+ "sixth-avenue-1973": {
+  "name": "Sixth avenue 1973",
+  "img": "sixth-avenue-1973",
+  "author": "Dan McCoy",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:6th_Avenue_and_32nd_Street,_New_York._-_NARA_-_554293.jpg"
+ },
+ "changsha": {
+  "name": "Changsha",
+  "img": "changsha",
+  "author": "EditQ",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taiping_Street_at_night,_Changsha.jpg"
+ },
+ "phnom-penh-1975": {
+  "name": "Phnom penh 1975",
+  "img": "phnom-penh-1975",
+  "author": "Department of Defense. Department of the Navy. U.S. Marine Corps. 9/18/1947",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:278_-_Operation_Eagle_Pull_(1975_evacuation_of_Phnom_Penh_and_Saigon)_-_April_12,_1975_-_DPLA_-_685159da7921f5453ea1d421746a7ab7.jpg"
+ },
+ "winchells": {
+  "name": "Winchells",
+  "img": "winchells",
+  "author": "Carol M. Highsmith",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Donut_shop_neon_sign_on_Santa_Monica_Boulevard_in_West_Hollywood,_California_LCCN2013631566.tif"
+ },
+ "donut-king": {
+  "name": "Donut king",
+  "img": "donut-king",
+  "author": "Jengod",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Donut_King_II_in_Gardena_big_donut_of_California.jpg"
+ },
+ "pink-box": {
+  "name": "Pink box",
+  "img": "pink-box",
+  "author": "Tony Webster from Minneapolis, Minnesota, United States",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Glam_Doll_Donuts_Pink_Box_(24807437981).jpg"
+ },
+ "donut-counter": {
+  "name": "Donut counter",
+  "img": "donut-counter",
+  "author": "Pedro Xing",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Royal_Donut_Shop_3141_02.JPG"
+ },
+ "spam-can-1936": {
+  "name": "Spam can 1936",
+  "img": "spam-can-1936",
+  "author": "Anon a mouse Lee",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1936canHormelSpicedHam.jpg"
+ },
+ "pearl-harbor-1941": {
+  "name": "Pearl harbor 1941",
+  "img": "pearl-harbor-1941",
+  "author": "Alfred T. Palmer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Attack_on_Pearl_Harbor.jpg"
+ },
+ "spam-musubi-plate": {
+  "name": "Spam musubi plate",
+  "img": "spam-musubi-plate",
+  "author": "Dllu",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spam_musubi_dllu.jpg"
+ },
+ "lihue": {
+  "name": "Lihue",
+  "img": "lihue",
+  "author": "Christopher P. Becker aka Polihale at en.wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lihue-hawaii-aerial.jpg"
+ },
+ "spam-musubi-wrapped": {
+  "name": "Spam musubi wrapped",
+  "img": "spam-musubi-wrapped",
+  "author": "Janine from South Korea, United States",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spam_musubi_(3915187982).jpg"
+ },
+ "balkan-refugees-1913": {
+  "name": "Balkan refugees 1913",
+  "img": "balkan-refugees-1913",
+  "author": "Friedrich Immanuel, Асен Чилингиров.",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Bulgarian_Refugee_Children.jpg"
+ },
+ "flint-coney": {
+  "name": "Flint coney",
+  "img": "flint-coney",
+  "author": "LG2 (talk) (Transfered by Diádoco/Original uploaded by LG2)",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Flint_coney_island.jpg"
+ },
+ "american-coney": {
+  "name": "American coney",
+  "img": "american-coney",
+  "author": "JJonahJackalope",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coney_Island_hot_dog_from_American_Coney_Island_in_Detroit.jpg"
+ },
+ "coney-neighbors": {
+  "name": "Coney neighbors",
+  "img": "coney-neighbors",
+  "author": "Michael Barera",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Detroit_December_2015_35_(Lafayette_Coney_Island_and_American_Coney_Island).jpg"
+ },
+ "coney-and-salad": {
+  "name": "Coney and salad",
+  "img": "coney-and-salad",
+  "author": "Todd Van Hoosear",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:National_Coney_Island_coney_dog_and_Greek_salad.jpg"
+ },
+ "coney-dog": {
+  "name": "Coney dog",
+  "img": "coney-dog",
+  "author": "JJonahJackalope",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coney_Island_hot_dog_from_American_Coney_Island_in_Detroit.jpg"
+ },
+ "cuba-1914": {
+  "name": "Cuba 1914",
+  "img": "cuba-1914",
+  "author": "Internet Archive Book Images",
+  "licence": "no known copyright restrictions",
+  "licence_url": "https://www.flickr.com/commons/usage/",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Cuba_review_(1914)_(14761571001).jpg"
+ },
+ "ybor-factory": {
+  "name": "Ybor factory",
+  "img": "ybor-factory",
+  "author": "James E. Scholz",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ybor_Factory_Building_1.jpg"
+ },
+ "ybor-1920": {
+  "name": "Ybor 1920",
+  "img": "ybor-1920",
+  "author": "an unknown photographer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ybor_Cigar_workers.jpg"
+ },
+ "tampa-cigars-1909": {
+  "name": "Tampa cigars 1909",
+  "img": "tampa-cigars-1909",
+  "author": "Hine, Lewis Wickes; National Child Labor Committee Collection",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Cigarmakers_in_factory_of_Filogamo_&_Alvarez,_Tampa,_Fla._Work_was_slack._LOC_nclc.05408.jpg"
+ },
+ "freedom-flight": {
+  "name": "Freedom flight",
+  "img": "freedom-flight",
+  "author": "Esteban Martin",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FreedomFlights.png"
+ },
+ "hester-street-1898": {
+  "name": "Hester street 1898",
+  "img": "hester-street-1898",
+  "author": "an unknown photographer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Norfolk_and_Hester_Street_around_1898.jpg"
+ },
+ "pastrami-sandwich": {
+  "name": "Pastrami sandwich",
+  "img": "pastrami-sandwich",
+  "author": "jeffreyw",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pastrami_on_rye.jpg"
+ },
+ "katzs-sign": {
+  "name": "Katzs sign",
+  "img": "katzs-sign",
+  "author": "Shinya Suzuki from New York, U.S.A.",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Katz's_Delicatessen_sign.jpg"
+ },
+ "katzs-pastrami": {
+  "name": "Katzs pastrami",
+  "img": "katzs-pastrami",
+  "author": "Gerda Arendt",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Katz's_pastrami_sandwich.jpg"
+ },
+ "avocado-rolls": {
+  "name": "Avocado rolls",
+  "img": "avocado-rolls",
+  "author": "RoyTek",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Salmon_and_avocado_uramaki_with_smelt_egg_topping,_avocado_norimaki.jpg"
+ },
+ "inside-out-roll": {
+  "name": "Inside out roll",
+  "img": "inside-out-roll",
+  "author": "Tim Reckmann from Hamm, Deutschland",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:California_Sushi_mit_Kaviar_(26545022496).jpg"
+ },
+ "vancouver-rolls": {
+  "name": "Vancouver rolls",
+  "img": "vancouver-rolls",
+  "author": "Geoff Peters from Vancouver, BC, Canada",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sushi_(3031752970).jpg"
+ },
+ "grilled-skewers": {
+  "name": "Grilled skewers",
+  "img": "grilled-skewers",
+  "author": "PattayaPatrol",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DFC_2095_Savory_grilled_pork_skewers_sizzling_and_caramelized_to_a_perfect_golden-brown.jpg"
+ },
+ "japantown-seattle-1909": {
+  "name": "Japantown seattle 1909",
+  "img": "japantown-seattle-1909",
+  "author": "Webster & Stevens",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_Japantown_1909_01.jpg"
+ },
+ "seattle-1976": {
+  "name": "Seattle 1976",
+  "img": "seattle-1976",
+  "author": "Seattle Municipal Archives from Seattle, WA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:C.T._Takahashi_&_Co.,_1976_(52617983333).jpg"
+ },
+ "teriyaki-sign-1987": {
+  "name": "Teriyaki sign 1987",
+  "img": "teriyaki-sign-1987",
+  "author": "John Margolies",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Han_Yang_Teriyaki_Restaurant,_Seattle,_Washington_LCCN2017709251.tif"
+ },
+ "moravian-kolache": {
+  "name": "Moravian kolache",
+  "img": "moravian-kolache",
+  "author": "Tombart",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Makovy_frgal.jpg"
+ },
+ "galveston-strand": {
+  "name": "Galveston strand",
+  "img": "galveston-strand",
+  "author": "Ken Lund",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cold,_Foggy,_and_Empty_Night,_The_Strand_Historic_District,_Galveston,_Texas_(204908).jpg"
+ },
+ "czech-stop": {
+  "name": "Czech stop",
+  "img": "czech-stop",
+  "author": "Hicks, William",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Czech_Stop_And_Little_Czech_Bakery_in_West_Texas_-_DPLA_-_3779739db77dbb45945f5da5965dc2c0.jpg"
+ },
+ "sausage-kolache": {
+  "name": "Sausage kolache",
+  "img": "sausage-kolache",
+  "author": "Steveprutz",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Texas_kolache_sausage_cheese_jalapeno.jpg"
+ },
+ "czech-stop-front": {
+  "name": "Czech stop front",
+  "img": "czech-stop-front",
+  "author": "Lm13700",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:CzechStopFFF2010_4kpx.jpg"
+ },
+ "kastoria": {
+  "name": "Kastoria",
+  "img": "kastoria",
+  "author": "stefg74",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_Street_Kastoria_Crop_Dimitris_Mansion.jpg"
+ },
+ "cheese-coney": {
+  "name": "Cheese coney",
+  "img": "cheese-coney",
+  "author": "Jason Zhang",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Skyline_Chili_cheese_coney.jpg"
+ },
+ "chili-and-onions": {
+  "name": "Chili and onions",
+  "img": "chili-and-onions",
+  "author": "Valereee",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_Cincinnati_chili_and_onions.jpg"
+ },
+ "skyline-chili": {
+  "name": "Skyline chili",
+  "img": "skyline-chili",
+  "author": "EEJCC",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Skyline_Chili_-_Oakley,_Cincinnati.jpg"
+ },
+ "cincinnati-chili": {
+  "name": "Cincinnati chili",
+  "img": "cincinnati-chili",
+  "author": "leyla.a from Chicago, USA",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ohio_Chili_(5012017552).jpg"
+ },
+ "taishan-village": {
+  "name": "Taishan village",
+  "img": "taishan-village",
+  "author": "Rzmlvlk",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:浮月村洋楼_20250719.jpg"
+ },
+ "new-york-1915": {
+  "name": "New york 1915",
+  "img": "new-york-1915",
+  "author": "Internet Archive Book Images",
+  "licence": "no known copyright restrictions",
+  "licence_url": "https://www.flickr.com/commons/usage/",
+  "source": "https://commons.wikimedia.org/wiki/File:The_California_Expositions_Opening_on_Time_(1915)_(14795949223).jpg"
+ },
+ "li-hongzhang-1896": {
+  "name": "Li hongzhang 1896",
+  "img": "li-hongzhang-1896",
+  "author": "Internet Archive Book Images",
+  "licence": "no known copyright restrictions",
+  "licence_url": "https://www.flickr.com/commons/usage/",
+  "source": "https://commons.wikimedia.org/wiki/File:Christian_herald_and_signs_of_our_times_(1896)_(14789641563).jpg"
+ },
+ "chop-stick-1945": {
+  "name": "Chop stick 1945",
+  "img": "chop-stick-1945",
+  "author": "army.arch from USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:\"The_Chop_Stick\"_\"Chinese_Food\"_and_two_flags_of_the_Republic_of_China,_from-_San_Francisco,_CA_Chinatown_in_1945_(2729050830)_(cropped).jpg"
+ },
+ "chop-suey-chicago": {
+  "name": "Chop suey chicago",
+  "img": "chop-suey-chicago",
+  "author": "S Jones from Chicago, IL, USA",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Guey_Lon_Chop_Suey_Restaurant_Sign_-_Flickr_-_pixeljones.jpg"
+ },
+ "smyrna-1922": {
+  "name": "Smyrna 1922",
+  "img": "smyrna-1922",
+  "author": "an unknown photographer",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Greek_refugees_Smyrna_1922.jpg"
+ },
+ "greektown-chicago": {
+  "name": "Greektown chicago",
+  "img": "greektown-chicago",
+  "author": "Flickr user: Thomas Sly San Francisco https://www.flickr.com/photos/tomsly/",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Popular_Greektown.jpg"
+ },
+ "gyro-meat": {
+  "name": "Gyro meat",
+  "img": "gyro-meat",
+  "author": "Jonathunder",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gyro_meat.jpg"
+ },
+ "gyro-plate": {
+  "name": "Gyro plate",
+  "img": "gyro-plate",
+  "author": "jeffreyw",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gyro_meat_on_pita.jpg"
+ },
+ "cornish-mine-1893": {
+  "name": "Cornish mine 1893",
+  "img": "cornish-mine-1893",
+  "author": "John Charles Burrow (1852—1918)",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Dolcoath_mine_man_engine.jpg"
+ },
+ "calumet-miners": {
+  "name": "Calumet miners",
+  "img": "calumet-miners",
+  "author": "In Memoriam Wystan",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Group_of_Miners,_Just_up_from_Underground,_Calumet_and_Hecla_Mine,_Calumet,_Michigan.jpg"
+ },
+ "quincy-mine": {
+  "name": "Quincy mine",
+  "img": "quincy-mine",
+  "author": "Wickanninish",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Keweenaw_Quincy_Mine,_Hancock_MI.jpg"
+ },
+ "mackinac-bridge": {
+  "name": "Mackinac bridge",
+  "img": "mackinac-bridge",
+  "author": "Federal Highway Administration",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:America's_Highways_1776–1976_-_page_430b.jpg"
+ }
+}
