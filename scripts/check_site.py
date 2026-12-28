@@ -27,6 +27,7 @@ WALKS = [
     ("#stories", ["#stories/refuge", ".stops .cover", ".stops .visit"], ["Refugee cities", "Stories"]),
     ("#stories", ["div#era-cards .cover", "div#era-cards .visit"], ["Stories"]),
     ("#stories", [".journeys [data-journey=crawfish]", "[data-step='1']", "[data-step='1']", "[data-step='1']", "[data-step='1']", ".keys a"], ["How crawfish got its garlic butter", "Stories"]),
+    ("#stories", ["a.more[href='#stories/born']", ".born-all [data-journey=gyro]"], ["Born in the US", "Stories"]),
     ("#cuisines", [".tile[href='#thai']", "#isan"], ["Thai", "Cuisines"]),
     ("food/isan/", [], ["Thai", "Cuisines"]),
     ("#cuisines/dishes", ["#cuisines/dishes/dumplings", "#cuisines/dishes/rice", ".families .tile"], ["Rice", "Cuisines by dish"]),

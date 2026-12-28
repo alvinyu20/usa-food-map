@@ -10,7 +10,7 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 export const WORLD = [["East Asia", "East Asia"], ["South and Central Asia", "South Asia", "Central Asia"], ["Southeast Asia", "Southeast Asia"], ["US and Pacific", "United States and Pacific"],
   ["Middle East", "Middle East"], ["Africa", "Africa"], ["Europe", "Europe"], ["Latin America and the Caribbean", "Latin America and the Caribbean"]];
 const REGIONS = ["West", "Midwest", "South", "Northeast"];
-const EXTRA = { only: "Only here", rising: "Rising scenes", uneven: "Small community, big scene", born: "More born in the US" };  // pages that aren't a region or a reason
+const EXTRA = { only: "Only here", rising: "Rising scenes", uneven: "Small community, big scene", born: "Born in the US" };  // pages that aren't a region or a reason
 /* Three ways to browse the Cuisines tab: by part of the world, by kind of dish, by taste */
 const WAYS = { "": "By region", dishes: "By dish", taste: "By taste" };
 const TASTES = ["spicy", "sour", "sweet", "umami", "rich", "fragrant"];  // in the order of a cuisine's "taste", which goes from 1 to 5
@@ -290,7 +290,7 @@ function storyPage() {
   const t = focus && lib.trails.find((x) => x.id === focus);
   if (!t) return `${quiet("Stories")}${timeline.html()}
     <h2 class="why-came">Born in the US</h2><p class="why-say">Foods that immigrants invented or changed after they got here.</p>
-    <div class="trails journeys">${lib.journeys.map((j) => `<a href="#stories/${j.id}" data-journey="${j.id}"><img class="photo" src="img/journeys/${j.cover}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/${j.dish}.webp" alt="" loading="lazy"><div><h3>${esc(j.name)}</h3></div></a>`).join("")}</div><a class="more" href="#stories/born">${lib.born.length} more foods</a>
+    <div class="trails journeys">${lib.journeys.slice(0, phone.matches ? 4 : 10).map((j) => `<a href="#stories/${j.id}" data-journey="${j.id}"><img class="photo" src="img/journeys/${j.cover}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/${j.plate}.webp" alt="" loading="lazy"><div><h3>${esc(j.name)}</h3></div></a>`).join("")}</div><a class="more" href="#stories/born">See all ${lib.journeys.length + lib.born.length}</a>
     <h2 class="why-came">Why people came</h2>
     <div class="trails">${lib.trails.map((x) => `<a href="#stories/${x.id}"><img class="photo" src="img/cities/${x.cover.photo}.webp" alt="" loading="lazy" width="656" height="284"><img class="plate" src="img/plates/${dish(x.cover.c)}.webp" alt="" loading="lazy"><div><h3>${esc(x.name)}</h3><small>${esc(x.cover.food)} in ${esc(x.cover.name)}</small></div></a>`).join("")}</div>`;
   const next = lib.trails[(lib.trails.indexOf(t) + 1) % lib.trails.length];
@@ -299,7 +299,9 @@ function storyPage() {
     <div class="stops">${varied(long ? t.stops.slice(0, 10) : t.stops, (s, img) => stopCard(s, img, t.id))}</div>${long ? `<button class="more" data-more="${t.id}">Show all ${t.stops.length}</button>` : ""}
     <a class="more" href="#stories/${next.id}">Next: ${esc(next.name)}</a>`;
 }
-const bornPage = () => `<div class="page-head"><h1>More born in the US</h1><p>Oldest first. Some have more than one birthplace, so we say who else claims them.</p></div>
+const bornPage = () => `<div class="page-head"><h1>Born in the US</h1></div>
+  <div class="tiles born-all">${lib.journeys.map((j) => `<a class="tile" href="#stories/${j.id}" data-journey="${j.id}"><span class="dish"><img src="img/${j.plate}.webp" alt="" loading="lazy"></span><b>${esc(j.food)}</b></a>`).join("")}</div>
+  <h2 class="why-came">More foods</h2>
   <div class="stops born">${lib.born.map((b) => `<article class="book" id="born-${b.id}">${plate(b.img)}<div><b>${esc(b.name)}<i>${esc(b.when)}</i></b><p>${esc(b.text)}${checked(b.source)}</p>${b.claim ? `<p class="claim"><strong>${b.claim.startsWith("Myth: ") ? "Myth" : "Disputed"}</strong> ${esc(b.claim.replace("Myth: ", ""))}</p>` : ""}<a class="to-map" href="#${b.c}/${b.at}">${PIN}<span>${esc(explorer.byId.get(b.c).short)} food in ${esc(b.place)}</span><em style="${ink(b.score)}">${b.score}</em></a></div></article>`).join("")}</div>`;
 const section = (head, tiles, kind = "tiles", more = "") => `<section>${head ? `<h2>${esc(head)}</h2>` : ""}${more}<div class="${kind}">${tiles.join("")}</div></section>`;
 
@@ -313,7 +315,7 @@ function where() {
   const steps = c ? [up ? [up.short, `#${up.id}`] : ["Cuisines", "#cuisines"], [c.short]] : tab === "cities" ? [["Cities", "#cities"], ...(state ? [[focus, `#cities/${focus.toLowerCase()}`], [STATES[state]]] : [[EXTRA[focus] || focus]])] : [["Stories", "#stories"], [EXTRA[focus] || storyName(focus) || ""]];
   const region = focus && focus.toLowerCase(), page = c ? sidePage(c, up, `#cuisines/${c.id}`)
     : tab === "cities" ? (state ? { url: `#cities/${region}/${state.toLowerCase()}`, label: STATES[state], group: `states/${region}`, up: { url: `#cities/${region}`, label: focus } } : { url: `#cities/${region}`, label: EXTRA[focus] || focus, group: "regions", up: { url: "#cities", label: "Cities" } })
-    : { url: `#stories/${focus}`, label: EXTRA[focus] || storyName(focus) || "Stories", group: "trails", up: { url: "#stories", label: "Stories" } };
+    : { url: `#stories/${focus}`, label: EXTRA[focus] || storyName(focus) || "Stories", group: focus === "born" ? "born" : t ? "trails" : "journeys", up: { url: "#stories", label: "Stories" } };
   return `<div class="crumb"><nav class="trail" aria-label="Where you are">${trail(steps, "", track(page))}</nav>${c ? `<nav class="ctabs" aria-label="This cuisine">${sides(c, "Styles")}</nav>` : ""}</div>`;
 }
 

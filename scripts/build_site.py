@@ -568,7 +568,7 @@ def journeys():
             assert (ROOT / f"img/{dish}.webp").exists() and cover in photos, f"{name}: a photo is missing"
             for k, _, a in (x.partition("/") for x in links.split(", ")):
                 assert k == "city" and any(x["id"] == a for x in read("data/cities.json")) or k in INDEX and (a in ("", "*") or any(x["id"] == a for m in [read(f"data/map/{k}.json")] for x in m["hubs"] + m["metros"])), f"{name}: no page {k}/{a}"
-            out.append({"id": i.lstrip("= "), "name": name, "dish": dish, "cover": cover, "to": to, "c": c, "place": h["name"], "links": links.split(", "), "words": words.split(", "), "steps": []})
+            out.append({"id": i.lstrip("= "), "name": name, "dish": dish, "plate": next((x for x in ("plates/" + dish.split("/")[1], dish) if (ROOT / f"img/{x}.webp").exists())), "cover": cover, "to": to, "c": c, "place": h["name"], "links": links.split(", "), "food": words.split(", ")[0][0].upper() + words.split(", ")[0][1:], "words": words.split(", "), "steps": []})
         else:
             when, where, title, text, photo, shows, source = ("" if x == "-" else x for x in parts)
             photo, _, focus = photo.partition("@")
